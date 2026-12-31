@@ -986,3 +986,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **84/1,064 pairs inspected; 69 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 85–88: `activity_ho_room_user_info_details.xml`, `activity_ho_transfer_order_record.xml`, `activity_ho_video_chat_search_room.xml`, and `activity_honor_title.xml`.
+- All four pairs are equivalent after normalization. The only raw token-order difference in this batch was `app:layout_scrollFlags="scroll|exitUntilCollapsed"` vs `exitUntilCollapsed|scroll`; these are the same flag set.
+- Updated cumulative sample: **88/1,064 pairs inspected; 73 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
