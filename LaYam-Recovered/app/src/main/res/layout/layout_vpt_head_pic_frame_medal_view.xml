@@ -17,7 +17,7 @@
             android:scaleType="centerCrop"/>
         <LinearLayout
             android:gravity="center"
-            android:layout_gravity="bottom|center_horizontal"
+            android:layout_gravity="bottom|center"
             android:id="@+id/llRoomOnLine"
             android:background="@drawable/bg_semicircle_list"
             android:paddingBottom="5dp"
