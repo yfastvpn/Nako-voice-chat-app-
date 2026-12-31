@@ -1,0 +1,62 @@
+name: Map recovered Java dependencies
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/map-recovered-dependencies.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  map-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Map source packages and unresolved imports
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re,json
+          root=Path("LaYam-Recovered/app/src/main/java")
+          files=list(root.rglob("*.java"))
+          declared=set()
+          imports=[]
+          for p in files:
+              text=p.read_text(errors="ignore")
+              m=re.search(r"(?m)^\s*package\s+([A-Za-z0-9_$.]+)\s*;",text)
+              if m: declared.add(m.group(1))
+              for line in text.splitlines():
+                  m=re.match(r"\s*import\s+(static\s+)?([A-Za-z0-9_$.]+)(\.\*)?\s*;",line)
+                  if m:
+                      imports.append({"file":str(p.relative_to(root)),"target":m.group(2),"static":bool(m.group(1)),"wildcard":bool(m.group(3))})
+          external={}
+          for item in imports:
+              target=item["target"]
+              parts=target.split(".")
+              pkg=target if item["wildcard"] else (".".join(parts[:-1]) if len(parts)>1 else target)
+              if any(pkg==d or pkg.startswith(d+".") for d in declared): continue
+              if pkg.startswith(("android.","java.","javax.","kotlin.","kotlinx.","dalvik.","libcore.")): continue
+              external.setdefault(pkg,set()).add(item["file"])
+          rows=[{"package":k,"source_file_count":len(v),"sample_files":sorted(v)[:3]} for k,v in sorted(external.items())]
+          report={"java_source_files":len(files),"declared_java_packages":len(declared),"import_statements":len(imports),"unresolved_external_import_packages":len(rows),"external_packages":rows}
+          Path("LaYam-Recovered/JAVA-DEPENDENCY-MAP.json").write_text(json.dumps(report,indent=2)+"\n")
+          lines=["# Recovered Java dependency map","",f"- Java source files: {len(files)}",f"- Declared Java packages: {len(declared)}",f"- Import statements: {len(imports)}",f"- External import package candidates not found in recovered Java tree: {len(rows)}","","These are package-level candidates, not automatically missing Gradle dependencies. Verify whether each is supplied by Android SDK, generated code, resources, or a separate artifact.","","## External package candidates"]
+          for item in rows:
+              lines.append("- " + item["package"] + " — used by " + str(item["source_file_count"]) + " source files")
+          lines += ["","No Gradle dependency was added and no APK was built."]
+          Path("LaYam-Recovered/JAVA-DEPENDENCY-MAP.md").write_text("\n".join(lines)+"\n")
+          print("\n".join(lines))
+          PY
+      - name: Commit dependency map
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash push --include-untracked -m dependency-map-output
+          git pull --rebase origin main
+          git stash pop
+          git add LaYam-Recovered/JAVA-DEPENDENCY-MAP.json LaYam-Recovered/JAVA-DEPENDENCY-MAP.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Map recovered Java package dependencies"
+          git push origin HEAD:main
