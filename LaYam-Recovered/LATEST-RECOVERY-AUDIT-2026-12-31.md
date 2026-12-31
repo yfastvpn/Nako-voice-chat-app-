@@ -1742,3 +1742,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, and layout attributes. No additional structural or behavioral attribute differences were found.
 - Updated cumulative sample: **496/1,064 pairs inspected; 461 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 497–500: `fragment_vpt_exchange_page.xml`, `fragment_vpt_index_cp_page.xml`, `fragment_vpt_mall_page.xml`, and `fragment_vpt_medal_page.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, layout weights, span counts, and other layout attributes. No additional structural or behavioral attribute differences were found.
+- Updated cumulative sample: **500/1,064 pairs inspected; 465 matches and 29 flagged**. **564 pairs remain**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
