@@ -474,3 +474,8 @@ Compared another 20 high-priority room, VIP, family, video-chat, game, sign-task
 ## Further room layout checks and restorations (2026-12-31)
 
 Compared 10 more room/game layouts. Two genuine reconstruction errors fixed and verified: `activity_ho_room.xml` exact combo icon dimension precision restored (`44.569977dp`, `41.70999dp`), commit `e96441a390b754e56f69a9480cbd2b54630f0d5e`; `item_room_smash_log.xml` original leading backslash in text restored and exact attribute equality confirmed, commit `cf2c439cac3a9878591282b533561592c2eb413e`. The current-turn high-priority layout sample now has five corrected files, all re-fetched and verified. No APK built.
+
+
+## User-info, family and room layouts (2026-12-31)
+
+Compared another 20 layouts for user-info cosmetics, family home/member pages, game-center level rewards, room themes, gift walls and rankings. One genuine mismatch fixed: `activity_user_info.xml` title's original `app:menuRightImg="@null"` restored instead of an active drawable resource ID; re-fetched and verified. Commit `0a8296cd101ff45f9fc345ce0927f8ae91c096f6`. Other observed differences were serialization aliases or ambiguous original text-dump artifacts and were left unchanged. No APK built.
