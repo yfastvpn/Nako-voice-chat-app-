@@ -758,3 +758,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Five remain unresolved due to original `@null` versus generated numeric drawable IDs: `nim_message_button_bottom_add_selector.xml`, `nim_message_button_bottom_audio_selector.xml`, `nim_message_button_bottom_emoji_selector.xml`, `nim_nim_action_bar_button_selector.xml`, and `nim_play_btn_select.xml`. Preserve both variants pending binary resource-table verification.
 - Cumulative verified total in this continuation: 953 pairs; 917 semantic matches and 36 unresolved (34 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Drawable XML continuation — next 30 files
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `nim_video_play_icon_selector.xml` through `ps_btn_left_normal.xml`; 26 match semantically after Android serialization normalization.
+- Four remain unresolved due to original `@null` versus generated numeric drawable IDs: `nim_video_play_icon_selector.xml`, `notification_bg.xml`, `notification_bg_low.xml`, and `notification_tile_bg.xml`. Preserve both variants pending binary resource-table verification.
+- Cumulative verified total in this continuation: 983 pairs; 943 semantic matches and 40 unresolved (38 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
