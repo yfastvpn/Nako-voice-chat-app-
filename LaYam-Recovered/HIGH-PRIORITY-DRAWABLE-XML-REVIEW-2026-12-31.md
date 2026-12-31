@@ -107,3 +107,10 @@ Compared the next 30 alphabetically ordered original/active Drawable XML pairs, 
 Files checked: `bg_4d000000_20dp.xml`, `bg_4dffffff_4dp.xml`, `bg_a_000000_ffc547_000000.xml`, `bg_a_0ee3f1_32d.xml`, `bg_a_261f17_left_23dp.xml`, `bg_a_3a1807.xml`, `bg_a_3dacfe_12dp.xml`, `bg_a_722500_2dp.xml`, `bg_a_724df2_top_8dp.xml`, `bg_a_992d0b02_12dp.xml`, `bg_a_ae6900_100dp.xml`, `bg_a_ae6900_12dp.xml`, `bg_a_ae6900_23dp.xml`, `bg_a_ae6900_4dp.xml`, `bg_a_cc2d0b02_12dp.xml`, `bg_a_ccffffff_8dp.xml`, `bg_a_e6000000_top_16dp.xml`, `bg_a_e6e6e6_12dp.xml`, `bg_a_f2f2f2_8dp.xml`, `bg_a_f33535_12dp.xml`, `bg_a_fbfaf5_12d.xml`, `bg_a_fbfaf5_8dp.xml`, `bg_a_fce040_fda209_270.xml`, `bg_a_fef7ee_12d.xml`, `bg_a_ff772e_top_12d.xml`, `bg_a_ff9d08_ffb526_12dp.xml`, `bg_a_ffb92e_12dp.xml`, `bg_a_ffb92e_19dp.xml`, `bg_a_ffc850_4dp.xml`, and `bg_a_ffc850_8dp.xml`.
 
 Cumulative total across 83 pairs in this continuation: 66 semantically equivalent, 15 unresolved `@null` versus generated numeric-ID substitutions, and two unresolved generated AVD resource-name mappings. No resource source was modified and no APK was built.
+
+
+## Further Drawable XML comparison (2026-12-31)
+
+Compared ten more original/active Drawable XML pairs from the next alphabetical section. All ten match semantically after normalizing implicit opaque alpha in six-digit colors, `dp`/`dip`, decimal/integer gradient angles and numeric values, and XML formatting. The checked files were `bg_a_ffc850_ae6900_12dp.xml`, `bg_a_ffc850_ae6900_8dp.xml`, `bg_a_ffc85d_f_12d.xml`, `bg_a_ffd448_32d.xml`, `bg_a_ffda53_or_fcf0b2_270_0d.xml`, `bg_a_ffe3a2_or_00000000_left_top_12d.xml`, `bg_a_ffe59c_936f0d_ffe59c_left_23dp.xml`, `bg_a_fff6ee_or_ffffff_270_12d.xml`, `bg_a_ffffff_12dp.xml`, and `bg_a_ffffff_9dp.xml`. No source changes were made.
+
+Cumulative verified total in this continuation: 93 pairs; 76 semantic matches, 15 unresolved `@null`/generated numeric-ID substitutions, and two unresolved generated AVD resource-name mappings. The next 20 candidate files have not yet been compared.
