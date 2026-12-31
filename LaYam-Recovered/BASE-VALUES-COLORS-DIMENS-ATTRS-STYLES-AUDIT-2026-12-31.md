@@ -85,3 +85,8 @@ Compared all eight non-base qualified style files: `values-v24`, `values-watch`,
 ## Qualified drawables and public resource IDs
 
 Restored `res/values-ldrtl/drawables.xml` exactly from original APK evidence: two RTL arrow drawable aliases were reconstructed as `<drawable>` but the original uses `<item type="drawable">`. The base `values/drawables.xml` had already been restored exactly earlier. Compared all 15,049 original and active `public.xml` resource entries: all resource IDs are unchanged; six generated AVD drawable names differ only by reconstruction suffixes (`$avd_*__N` versus `_avd_*__N_res_0x...`) at the same six IDs. These generated names were not renamed because their original compiled resource identity is not proven by a textual name substitution. No ID collisions or changed IDs were found in this comparison.
+
+
+## All qualified plurals semantic comparison
+
+Compared all 85 original `res/values*/plurals.xml` files against active source. Every file has matching plural resource names and quantity/value pairs; missing names: 0, extra names: 0, semantic quantity/value differences: 0. This includes four additional locale qualifiers with only one plural resource each (`values-as`, `values-pt-rBR`, `values-b+es+419`, `values-or`). The earlier apparent diffs were caused by the order of `one` and `other` elements in XML; comparison by quantity confirms equivalence. No plural source needed modification.
