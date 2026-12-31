@@ -514,3 +514,12 @@ Compared 20 additional layouts. Element sequences matched throughout; observed g
 ## Fourteen more locale string sets checked (2026-12-31)
 
 Compared 2,705 named strings across 14 more locale folders. All entry names/counts match. Thirteen locales have zero semantic text differences; two Spanish (Spain) entries retain an unresolved truncated-original-versus-trailing-newline ambiguity, left unchanged pending binary verification. Full notes: [locale strings audit](LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md). No APK built.
+
+
+## Full preserved resource XML semantic audit — 2026-12-31
+
+- Added a GitHub Actions workflow to compare every preserved original XML file under `base-apk-variants/differing-originals/res` against the active `app/src/main/res` counterpart.
+- Normalized XML attribute order/entities, Android `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, shorthand `?android:attr` references, and order of commutative gravity/textStyle flags.
+- Inspected 2,764 original XML files; 763 match after these normalizations, 2,001 retain structural/value differences, zero active counterparts are missing, and zero XML parse errors occurred. Eight non-XML variant files were not included.
+- This is a conservative structural comparison, not proof of runtime equivalence. No app resources were changed. Do not bulk-merge remaining differences; continue with targeted layout/drawable/value diffs and binary-resource verification.
+- Workflow run succeeded: `53003408915`. Normalized report: `FULL-RESOURCE-XML-NORMALIZED-SEMANTIC-AUDIT-2026-12-31.md`.
