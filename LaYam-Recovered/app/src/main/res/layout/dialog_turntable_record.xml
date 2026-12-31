@@ -120,7 +120,7 @@
             android:paddingRight="7dp"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:text="Bet\10Multiples"
+            android:text="Bet\nMultiples"
             android:layout_weight="1"
             android:paddingHorizontal="7dp"/>
         <TextView
@@ -131,7 +131,7 @@
             android:paddingRight="7dp"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:text="Lottery\10results"
+            android:text="Lottery\nresults"
             android:layout_weight="1"
             android:paddingHorizontal="7dp"/>
         <TextView
