@@ -1,0 +1,68 @@
+name: Merge LaYam cosmetic PNGs from ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "LaYam_Recovered_Cosmetics_Merge_Package.zip"
+      - ".github/workflows/merge-layam-cosmetics.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify and extract the six approved PNGs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile
+
+          archive = pathlib.Path("LaYam_Recovered_Cosmetics_Merge_Package.zip")
+          if not archive.is_file():
+              raise SystemExit(f"Missing archive: {archive}")
+
+          expected = {
+              "test_entry.png": "1b6ca86015b978bef18077e0e7865b0cf56f37622dc0148532f19dc242fb10f7",
+              "icon_vpt_room_user_details_noble_bg_1.png": "58f98fa49cdbcfeabbba319fbcb39a48f07e20b0e4d80c110611e25dd43d4a4d",
+              "icon_vpt_room_user_details_noble_bg_2.png": "0bbd08f9f28c4c63dca5d3f3f6b78a73254fedef730fbef5fe54883e2b9cc647",
+              "icon_vpt_room_user_details_noble_bg_3.png": "5eb3a829f8aa424b4ee7825a2095dfbc7aec3e5252b66791dbe67c5715cbfb47",
+              "icon_vpt_room_user_details_noble_bg_4.png": "7ee7e17fa379ff4f9a9a4258fef286682cec2ee32ce15e5b9cb8f22f0724ac92",
+              "icon_vpt_room_background_select_bg.png": "5ee1d2283fa42508d2e8380a10d9abb35f205966550de7f7f0ab1a4cb886aa",
+          }
+          target = pathlib.Path("LaYam-Recovered/recovered-cosmetics/assets")
+          target.mkdir(parents=True, exist_ok=True)
+
+          with zipfile.ZipFile(archive) as z:
+              members = z.namelist()
+              for name, digest in expected.items():
+                  matches = [m for m in members if m.endswith("/" + name) or m == name]
+                  if len(matches) != 1:
+                      raise SystemExit(f"Expected exactly one {name} in ZIP, found {len(matches)}")
+                  data = z.read(matches[0])
+                  actual = hashlib.sha256(data).hexdigest()
+                  if actual != digest:
+                      raise SystemExit(f"SHA256 mismatch for {name}: {actual}")
+                  (target / name).write_bytes(data)
+                  print(f"Verified and extracted {name} ({len(data)} bytes)")
+          PY
+
+      - name: Commit recovered PNGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/recovered-cosmetics/assets/test_entry.png             LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_1.png             LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_2.png             LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_3.png             LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_4.png             LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_background_select_bg.png
+          if git diff --cached --quiet; then
+            echo "All six files already match; nothing to commit."
+          else
+            git commit -m "Recover six LaYam room and entry cosmetics"
+            git push origin HEAD:main
+          fi
