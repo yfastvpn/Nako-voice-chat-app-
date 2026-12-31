@@ -2460,3 +2460,35 @@ Confirmed semantic matches:
 No material differences were found in view hierarchy/order, dimensions/units, visibility, constraints, text, styles, or custom attributes. Formatting and equivalent resource/ID notation changes were treated as non-semantic where the same view/resource identity and behavior are retained.
 
 Updated cumulative layout audit: **912/1,064 pairs inspected; 832 confirmed matches, 41 flagged/unresolved, and 39 classification-pending**. **152 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 893–912 (2027-01-01; 20-file batch)
+
+The full directory inventory was re-established using Git tree traversal by directory SHA (non-recursive subtrees), avoiding the recursive-tree truncation and Contents API 1,000-item limit. The layout directory contains exactly **1,064 XML files**, and the next alphabetical range is confirmed as positions 893–912.
+
+Fetched and compared all 20 original/active XML pairs. **20 pairs confirmed semantic matches; 0 new flagged; 0 new classification-pending.**
+
+Confirmed semantic matches:
+- `nim_adapter_folder_list_item.xml`
+- `nim_adapter_image_list_camera.xml`
+- `nim_adapter_image_list_item.xml`
+- `nim_adapter_image_list_section.xml`
+- `nim_adapter_preview_item.xml`
+- `nim_ait_contact_label_item.xml`
+- `nim_ait_contact_robot_item.xml`
+- `nim_capture_video_activity.xml`
+- `nim_chat_room_message_fragment.xml`
+- `nim_custom_dialog_list_item.xml`
+- `nim_easy_alert_dialog_bottom_button.xml`
+- `nim_easy_alert_dialog_default_layout.xml`
+- `nim_easy_alert_dialog_title.xml`
+- `nim_easy_alert_dialog_with_edit_text.xml`
+- `nim_easy_alert_dialog_with_listview.xml`
+- `nim_easy_progress_dialog.xml`
+- `nim_emoji_item.xml`
+- `nim_emoji_layout.xml`
+- `nim_image_layout_multi_touch.xml`
+- `nim_image_preview_item.xml`
+
+Comparison accounted for formatting-only differences, fill_parent/match_parent, dp/dip, @id/@+id references, and equivalent color notation. No material hierarchy, attribute, dimension, visibility, text, or layout behavior differences were found.
+
+Updated cumulative layout audit: **912/1,064 pairs inspected; 832 confirmed matches, 41 flagged/unresolved, and 39 classification-pending**. **152 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
