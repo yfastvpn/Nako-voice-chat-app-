@@ -940,3 +940,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically under the current conservative comparison rules. No additional hierarchy or attribute-value differences were detected in this batch.
 - Updated cumulative sample: **60/1,064 pairs inspected; 48 normalization matches and 12 flagged**. This remains a source-text normalization audit, not a full Android resource compiler or runtime validation.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 61–64: `activity_ho_family_home_page.xml`, `activity_ho_family_join.xml`, `activity_ho_family_member.xml`, and `activity_ho_family_search.xml`.
+- Three pairs are equivalent after manual interpretation of XML text-entity serialization: `activity_ho_family_home_page.xml` contains the same visible greater-than text as `&gt;` in the active file; the lightweight tokenizer falsely flags this because it does not handle a literal `>` inside a quoted attribute.
+- `activity_ho_family_join.xml` remains flagged: original `android:layout_gravity="end|center"` versus active `end|center_vertical`. This is retained as a possible semantic difference and is not normalized away.
+- Updated cumulative sample: **64/1,064 pairs inspected; 51 normalization/manual-serialization matches and 13 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
