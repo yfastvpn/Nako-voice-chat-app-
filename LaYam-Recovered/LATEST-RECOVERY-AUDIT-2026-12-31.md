@@ -1007,3 +1007,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/manual XML interpretation. Differences were flag ordering in `android:textStyle` (`bold|italic` vs `italic|bold`) and XML text escaping (`>>>` vs `&gt;&gt;&gt;`); neither changes the represented value.
 - Updated cumulative sample: **96/1,064 pairs inspected; 81 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 97–100: `activity_invite_friend_how_use.xml`, `activity_join_host_tip.xml`, `activity_joy_game_tuan_table_h5.xml`, and `activity_lyam_lucky_win_or_lose_record.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **100/1,064 pairs inspected; 85 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
