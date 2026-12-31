@@ -2190,3 +2190,33 @@ Files:
 Observed differences are serialization/formatting equivalents, including attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque ARGB shorthand, and ID declaration/reference notation. No unresolved semantic difference was found in this batch.
 
 Updated cumulative layout audit: **732/1,064 pairs inspected; 690 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **332 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 733–752 (2027-01-01; 20-file batch)
+
+Fetched and compared all 20 original/active layout XML pairs. This batch is **classification-pending**, not counted as confirmed matches: the XML text differs in serialization, but the first automated normalization pass was not sufficiently reliable to prove equivalence across every pair. The source pairs have been retained for a stricter structural comparison.
+
+Files:
+- `item_user_info_medal_small_item.xml`
+- `item_user_info_support_item.xml`
+- `item_user_info_vehicle_item.xml`
+- `item_userinfo_circle.xml`
+- `item_video.xml`
+- `item_vpt_dc_purse_recharge.xml`
+- `item_vpt_dc_recharge.xml`
+- `item_vpt_friend_fans_follower.xml`
+- `item_vpt_inside_room_rank_rv_header.xml`
+- `item_vpt_inside_room_rank_rv_item.xml`
+- `item_vpt_main_home_play_rank_rv_header.xml`
+- `item_vpt_main_home_play_rank_rv_item.xml`
+- `item_vpt_main_home_rank_rv_header.xml`
+- `item_vpt_main_home_rank_rv_item.xml`
+- `item_vpt_purse_list.xml`
+- `item_vpt_purse_recharge.xml`
+- `item_vpt_room_active_user_item.xml`
+- `item_vpt_room_admin_item.xml`
+- `item_vpt_room_music_list.xml`
+- `item_vpt_room_music_local_list.xml`
+
+No source files were modified. These 20 are counted as inspected but not confirmed; no APK build or runtime test was performed.
+
+Updated cumulative layout audit: **752/1,064 pairs inspected; 690 confirmed matches, 36 flagged/unresolved, and 26 classification-pending**. **312 pairs remain uninspected**.
