@@ -425,3 +425,8 @@ Compared all 67 original APK locale `strings.xml` files against active source. A
 ## Locale strings comparison completed (2026-12-31)
 
 Compared all 61 original locale/base `values*/strings.xml` files in the manifest (six previously checked plus the remaining 55). Resource names/counts match and canonical decoded text has zero residual differences. Exact original whitespace/line breaks were restored in Turkish, Urdu (Pakistan), and Vietnamese locale files and all three re-fetched/re-verified. Other resource types in qualified values folders remain to be audited. Detailed results: [Base values and locale strings audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
+
+
+## Qualified arrays restoration (2026-12-31)
+
+Restored all 81 original `res/values*/arrays.xml` files from preserved base-APK resource evidence into the active source, preserving their original XML resource types and values. Original evidence remains untouched. Sampled qualified plurals in Basque and Hindi: resource names and quantity/value pairs match; only `one`/`other` element order differs. The remaining 83 qualified plural files require full semantic comparison. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
