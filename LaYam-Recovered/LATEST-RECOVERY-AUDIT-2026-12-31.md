@@ -814,3 +814,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared `values-kn` (210), `values-ko` (226), `values-ky` (160), and `values-ml` (210): 806 entries total.
 - All four have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
+
+
+### Locale strings continuation — eight additional folders
+- Compared `values-mr` (210), `values-ms` (210), `values-nb` (209), `values-nl` (210), `values-or` (135), `values-pa` (210), `values-pl` (210), and `values-pt` (137): 1,531 entries total.
+- All eight have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
