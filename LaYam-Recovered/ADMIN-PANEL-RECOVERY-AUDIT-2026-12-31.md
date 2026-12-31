@@ -217,3 +217,16 @@ The recovered Android repository exposes room-level administration and guild/BD 
 
 ### Next recovery requirement
 To continue beyond the Android client evidence, the source artifact needed is the original admin website repository/archive, its exact URL/domain, or backend/API documentation. Preserve the current Android source and do not build an APK as part of this investigation.
+
+
+## Sixth pass — targeted frontend and admin-path search (2026-12-31)
+
+- Ran repository-scoped GitHub code searches for HTML, JavaScript, PHP, Vue, and TSX frontend files. No matching files were returned by those extension searches.
+- Searched repository paths for `admin`, `console`, and `backstage`. Admin path matches were Android room-admin entities, adapters, layouts, fragments, and device-admin SDK code. The only `console` matches were SDK logging classes; no `backstage` path was returned.
+- These targeted searches reinforce that the checked repository is an Android recovery/source repository rather than a bundled web-admin frontend. GitHub code search and the truncated recursive tree are not exhaustive proofs of absence.
+
+### Final status after six passes
+**Global Admin / Super Admin Control Panel: NOT FOUND in the inspected repository.** Verified admin-related app screens are scoped room administration, guild/BD management, and limited recharge/withdrawal/user-service operations. No confirmed global user management, platform-wide wallet adjustment, payment approval console, staff-role control, or system configuration dashboard has been recovered.
+
+### Required next source to continue
+The next meaningful recovery input is one of: the original admin website URL, a separate admin frontend repository/archive, backend/API documentation, or an authorized admin account/session that can expose the platform's actual dashboard routes. No login URL has been guessed, and no APK build or app modification was performed.
