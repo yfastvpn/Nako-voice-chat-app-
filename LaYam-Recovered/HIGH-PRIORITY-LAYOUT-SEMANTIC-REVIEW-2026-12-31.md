@@ -1,0 +1,63 @@
+# LaYam High-Priority Layout Semantic Review — 2026-12-31
+
+Repository: `yfastvpn/Nako-voice-chat-app-`
+Branch: `main`
+Scope: selected original APK variant XML layouts compared with matching reconstructed `app/src/main/res/layout` files.
+No original evidence files were modified. One confirmed original layout attribute was restored to the active reconstructed layout.
+
+## Comparison method
+
+Compared element/tag sequence and XML attributes in the preserved original variant against the active reconstructed copy. Normalized common Apktool/binary-XML serialization changes for comparison:
+- `fill_parent` / `match_parent`
+- `@id/name` / `@+id/name`
+- decimal `.0` and `dip` / `dp`, `sp`
+- explicit opaque alpha forms such as `#ffffffff` / `#ffffff`
+
+This is a source-level comparison, not AAPT/AAPT2 resource linking or runtime verification. Original binary XML can decode into malformed textual XML when literal text contains reserved characters such as `>`; those cases are identified below.
+
+## Results
+
+| Layout | Original/current element tags | Remaining differences after common normalization |
+|---|---:|---|
+| `activity_vpt_login.xml` | 49 / 49 | 0 |
+| `activity_ho_login_index.xml` | 20 / 20 | 0 |
+| `activity_email_login.xml` | 19 / 19 | 0 |
+| `activity_ho_email_login.xml` | 19 / 19 | 0 |
+| `activity_ho_room.xml` | 224 / 224 | 4 initially; one confirmed layout difference |
+| `activity_ho_room_setting.xml` | 43 / 43 | 0 |
+| `activity_ho_room_user_info_details.xml` | 177 / 177 | 8 raw attribute/text differences; reserved-character decode issue |
+| `activity_ho_gold_recharge.xml` | 8 / 8 | 1 order-only style flag difference |
+| `activity_ho_charging_list.xml` | 12 / 12 | 0 |
+| `activity_ho_edit_profile.xml` | 28 / 28 | 0 |
+| `activity_game_center.xml` | 101 / 101 | 0 |
+| `activity_ho_family_home_page.xml` | 91 / 91 | 3 raw differences, including reserved-character decode issue |
+| `item_room_chat_choose_gift.xml` | 22 / 22 | 0 |
+| `item_user_info_headwear_item.xml` | 2 / 2 | 0 |
+| `item_user_info_medal_item.xml` | 2 / 2 | 0 |
+
+## Confirmed functional difference and correction
+
+In `activity_ho_room.xml`, the entry-effects icon `ivEntryEffectsIcon` had:
+- Preserved original: `android:layout_gravity="center|right"`
+- Reconstructed copy: `android:layout_gravity="center"`
+
+This changes horizontal placement (right-aligned vs centered). The original value was restored in the active reconstructed layout only. The original variant evidence remains untouched.
+
+Commit: `94258a1a2cfdfbe430c126062da10eed0a1e4eac`
+
+## Qualified differences not changed
+
+- In `activity_ho_room_user_info_details.xml`, three TextViews contain literal `>` characters. The preserved original decoded XML text is cut off at `android:text=">`, whereas the current reconstructed XML correctly escapes this as `&gt;` and also carries `android:includeFontPadding="false"`. This is consistent with a reserved-character decode/reconstruction issue; the original textual dump is insufficient to safely overwrite these attributes.
+- In `activity_ho_family_home_page.xml`, two similar arrow TextViews are present as `&gt;` in the current copy; the original text dump truncates at the literal `>`.
+- `activity_ho_gold_recharge.xml` reverses the order of `bold|italic` to `italic|bold`. These are bit-flag style tokens and appear equivalent; no change made.
+- `activity_ho_room_user_info_details.xml` changes the order of `scroll|exitUntilCollapsed` flags and expands `?android:progressBarStyleHorizontal` to `?android:attr/progressBarStyleHorizontal`; these appear to be equivalent serialization forms. No change made.
+
+## Scope still outstanding
+
+This is a representative high-priority review, not a full pass over all 1,074 layout XML files or all 1,093 drawable XML variants. Remaining work includes:
+1. Compare room gift, entry-effect, profile frame, medal, vehicle, and room-theme drawable resources.
+2. Compare the remaining app-specific layouts and qualified resource folders.
+3. Inspect the eight preserved PNG variants and nine-patch metadata.
+4. Run resource linking and UI tests only after the missing build toolchain/dependencies are recovered.
+
+No APK was built. No production service or admin account was accessed.
