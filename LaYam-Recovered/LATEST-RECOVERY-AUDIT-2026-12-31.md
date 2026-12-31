@@ -1557,3 +1557,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android theme-attribute shorthand interpretation; `?android:progressBarStyleHorizontal` and `?android:attr/progressBarStyleHorizontal` are equivalent references.
 - Updated cumulative sample: **404/1,064 pairs inspected; 371 matches and 27 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 405–408: `dialog_vpt_noble_purchase.xml`, `dialog_vpt_noble_purchase_success.xml`, `dialog_vpt_pk_rule.xml`, and `dialog_vpt_recommend_room.xml`.
+- Three pairs normalize identically.
+- `dialog_vpt_pk_rule.xml` is newly flagged: original rule text uses escaped line breaks `\\n\\n2.`, `\\n\\n3.`, `\\n\\n4.`; active text contains `\\10\\102.`, `\\10\\103.`, `\\10\\104.`. This may alter the displayed PK rules and requires AAPT resource-escape validation.
+- Updated cumulative sample: **408/1,064 pairs inspected; 374 matches and 28 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
