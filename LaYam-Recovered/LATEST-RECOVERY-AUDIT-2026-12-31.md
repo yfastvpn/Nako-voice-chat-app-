@@ -1945,3 +1945,34 @@ Compared the following four original/active layout XML pairs:
 - `item_ho_ani_emoji.xml` — semantic match; only Android serialization/formatting equivalents were found.
 
 Updated cumulative layout audit: **572/1,064 pairs inspected; 535 confirmed matches, 31 flagged/unresolved, and 6 classification-pending**. **492 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 573–592 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs. Results:
+
+**Confirmed semantic matches (19):**
+- `item_ho_called.xml`
+- `item_ho_charge_list.xml`
+- `item_ho_chat_room_msg.xml` — `autoLink` token order differs (`email|phone|web` vs `phone|email|web`), but the enabled link types are identical.
+- `item_ho_dc_recharge.xml`
+- `item_ho_follows.xml`
+- `item_ho_hone_room_rank_detail.xml`
+- `item_ho_index_video_chat_big_linear.xml`
+- `item_ho_index_video_chat_big.xml`
+- `item_ho_leave_message.xml`
+- `item_ho_me.xml`
+- `item_ho_room_admin_item.xml`
+- `item_ho_room_black_item.xml`
+- `item_ho_room_egg_item.xml`
+- `item_ho_room_pic_bg.xml` — gravity notation `bottom|center` vs `bottom|center_horizontal` resolves to bottom + horizontal center.
+- `item_ho_room_rank_item.xml` — gravity notation `start|center` vs `start|center_vertical` resolves to start + vertical center.
+- `item_ho_search_result.xml`
+- `item_ho_search_room_result.xml`
+- `item_ho_user_rank.xml`
+- `item_ho_video_chat_search_log.xml`
+
+**Flagged for review (1):**
+- `item_ho_my_guild_charm_details.xml` — original `LinearLayout#android:gravity` is `center|right`; active value is `center`. The horizontal alignment differs and must remain unresolved pending source review.
+
+Updated cumulative layout audit: **592/1,064 pairs inspected; 554 confirmed matches, 32 flagged/unresolved, and 6 classification-pending**. **472 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
