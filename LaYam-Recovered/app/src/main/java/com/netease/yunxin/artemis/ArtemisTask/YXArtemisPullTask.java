@@ -436,8 +436,8 @@ public class YXArtemisPullTask extends b {
         HashMap<String, String> map = new HashMap<>();
         String strValueOf = String.valueOf(this.random.nextInt(1000));
         String strValueOf2 = String.valueOf(System.currentTimeMillis() / 1000);
-        String strA = com.netease.yunxin.artemis.a.b.a("2ebae1de6a438", strValueOf, strValueOf2);
-        map.put("AuthKey", "b167f75a566c403d8e9ac33d311a6b7c");
+        String strA = com.netease.yunxin.artemis.a.b.a("ARTEMIS_SIGNING_KEY_NOT_CONFIGURED", strValueOf, strValueOf2);
+        map.put("AuthKey", "ARTEMIS_AUTH_KEY_NOT_CONFIGURED");
         map.put("Nonce", strValueOf);
         map.put("CurTime", strValueOf2);
         map.put("CheckSum", strA);
