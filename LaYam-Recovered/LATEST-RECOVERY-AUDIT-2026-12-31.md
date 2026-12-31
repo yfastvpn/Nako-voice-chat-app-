@@ -1528,3 +1528,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_turntable_record.xml` is newly flagged: original table headings contain escaped line breaks `Bet\\nMultiples` and `Lottery\\nresults`; active contains `Bet\\10Multiples` and `Lottery\\10results`. This may alter the rendered column headings and needs AAPT resource-escape validation.
 - Updated cumulative sample: **388/1,064 pairs inspected; 356 matches and 26 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 389–392: `dialog_turntable_rule.xml`, `dialog_update_force.xml`, `dialog_video_chat_room_user_details.xml`, and `dialog_voice_exit_room.xml`.
+- Three pairs normalize identically.
+- `dialog_turntable_rule.xml` is newly flagged: the original rule text uses multiple escaped line breaks `\\n\\n`; the active text serializes them as `\\10\\10`. Apostrophe entities are equivalent, but the line-break escape difference may alter rendered rule formatting and needs AAPT resource-escape validation.
+- Updated cumulative sample: **392/1,064 pairs inspected; 359 matches and 27 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
