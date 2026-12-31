@@ -1148,3 +1148,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **176/1,064 pairs inspected; 160 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 177–180: `brvah_quick_view_load_more_diy.xml`, `com_facebook_activity_layout.xml`, `com_facebook_device_auth_dialog_fragment.xml`, and `com_facebook_login_fragment.xml`.
+- All four pairs are equivalent after normalization and XML namespace-scope interpretation. In `com_facebook_device_auth_dialog_fragment.xml`, the original repeats the Android namespace declaration on a nested LinearLayout while the active file correctly inherits the root declaration; this is not a content or hierarchy change.
+- Updated cumulative sample: **180/1,064 pairs inspected; 160 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
