@@ -1335,3 +1335,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after namespace-alias interpretation. `dialog_ho_room_master_click_self.xml` repeats the auto-res namespace under `custom`; the active layout inherits the same URI through `app`.
 - Updated cumulative sample: **280/1,064 pairs inspected; 253 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 281–284: `dialog_ho_room_smash_egg.xml`, `dialog_ho_room_smash_egg_bingo1.xml`, `dialog_ho_room_smash_egg_gift.xml`, and `dialog_ho_room_smash_egg_gift_bingo_more.xml`.
+- All four pairs are equivalent after namespace-alias interpretation. The apparent mismatches in three files were only the original `custom` vs active `app` prefix for the same auto-res namespace; normalized content matches.
+- Updated cumulative sample: **284/1,064 pairs inspected; 257 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
