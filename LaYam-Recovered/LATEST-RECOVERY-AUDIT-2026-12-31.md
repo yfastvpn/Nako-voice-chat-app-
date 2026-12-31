@@ -405,3 +405,8 @@ Recompared all 1,145 original and active base styles. All style names match, wit
 ## Base strings semantic comparison (2026-12-31)
 
 Compared all 2,317 original and active base `values/strings.xml` entries. Missing names: 0; extra names: 0; semantic text differences: 0 after canonical handling of Android resource quote delimiters, escaped apostrophes, escaped/literal newlines, XML entities and line endings. The 58 raw differences were serialization-only. No strings source was modified. Detailed report: [Base values colors, dimensions, attrs, styles and strings audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
+
+
+## Base dimension precision restoration (2026-12-31)
+
+Restored the three percentage dimensions exactly from the preserved original APK XML: `abc_dialog_fixed_height_major=79.99999%`, `abc_dialog_min_width_minor=95.00001%`, and `m3_fab_corner_size=29.999996%`. Re-fetched the active `values/dimens.xml` and verified all three original precision strings are present. Active blob SHA: `c8a3203a37a81e8c8ac6d6832d579dd2bc8170fa`. Detailed report updated. No APK built.
