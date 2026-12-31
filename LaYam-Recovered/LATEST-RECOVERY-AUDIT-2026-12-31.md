@@ -430,3 +430,8 @@ Compared all 61 original locale/base `values*/strings.xml` files in the manifest
 ## Qualified arrays restoration (2026-12-31)
 
 Restored all 81 original `res/values*/arrays.xml` files from preserved base-APK resource evidence into the active source, preserving their original XML resource types and values. Original evidence remains untouched. Sampled qualified plurals in Basque and Hindi: resource names and quantity/value pairs match; only `one`/`other` element order differs. The remaining 83 qualified plural files require full semantic comparison. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
+
+
+## Qualified colors and dimensions review (2026-12-31)
+
+All three non-base qualified color files match the original after alpha normalization. All 18 qualified dimension files have matching resource names/counts; four files were restored exactly from original APK XML to correct item/dimen type and precision reconstruction errors: `values-sw600dp`, `values-xlarge`, `values-large`, and `values-v28`. The remaining 14 qualified dimension files showed no semantic differences. AAPT/AAPT2 and runtime validation remain outstanding. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
