@@ -905,3 +905,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Three pairs normalize identically. `activity_create_circle.xml` remains flagged: the original contains `android:gravity="center|top"`, while the active file contains `android:gravity="top"`; this is a potentially material layout behavior change and is not normalized away.
 - Updated cumulative sample: **40/1,064 pairs inspected; 28 normalization matches and 12 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 41–44: `activity_email_login.xml`, `activity_endisable_service.xml`, `activity_feedback.xml`, and `activity_feedback_record.xml`.
+- All four pairs normalize identically under the current conservative comparison rules.
+- Updated cumulative sample: **44/1,064 pairs inspected; 32 normalization matches and 12 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed.
