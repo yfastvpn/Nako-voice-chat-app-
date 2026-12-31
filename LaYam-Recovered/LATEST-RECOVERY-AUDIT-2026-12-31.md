@@ -2606,3 +2606,16 @@ Correct cumulative totals: **932/1,064 inspected; 847 confirmed matches, 46 flag
 - All four pairs are semantically equivalent after canonical Android XML normalization. Differences were limited to integral layout-weight serialization (`1.0` versus `1`), `dip`/dp formatting, opaque color alpha notation, and equivalent gravity combinations: `bottom|center` versus `bottom|center_horizontal`, and `center|start` versus `center_vertical|start`.
 - Updated cumulative sample: **152/1,064 pairs inspected; 137 normalization/manual-semantic matches and 15 flagged**. The 15 earlier flagged pairs remain unresolved; this batch introduced no new flagged differences.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 933–936 (2027-01-01; 4-file batch)
+
+Fetched and compared all four original/active XML pairs from the complete alphabetically sorted 1,064-file layout inventory. **4 pairs confirmed semantic matches; 0 new flagged; 0 new classification-pending.**
+
+Confirmed semantic matches:
+- `nim_message_item_picture.xml` — same image view, sizing, scale type, description, and progress include; `@id` versus `@+id` and `0.0dip` versus `0dp` are equivalent for the existing resource.
+- `nim_message_item_robot.xml` — same hierarchy and attributes; `fill_parent`/ `match_parent`, resource-ID declaration notation, and reference notation are equivalent.
+- `nim_message_item_text.xml` — same four-child layout and behavior; `center` in the gravity vertical axis is equivalent to `center_vertical`; autoLink flag order and numeric unit/color notation are equivalent.
+- `nim_message_item_thumb_progress_bar_text.xml` — same hierarchy and attributes; the explicit `android:attr/` qualification of the framework style and resource-ID declaration notation are equivalent.
+
+Updated cumulative layout audit: **936/1,064 pairs inspected; 851 confirmed matches, 46 flagged/unresolved, and 39 classification-pending**. **128 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
