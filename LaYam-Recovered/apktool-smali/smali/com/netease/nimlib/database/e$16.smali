@@ -1,0 +1,77 @@
+.class final Lcom/netease/nimlib/database/e$16;
+.super Lcom/netease/nimlib/database/a/e$a;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/netease/nimlib/database/e;->e()Lcom/netease/nimlib/database/a/e;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = null
+.end annotation
+
+
+# direct methods
+.method public constructor <init>(I)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0, p1}, Lcom/netease/nimlib/database/a/e$a;-><init>(I)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+    .line 5
+    .line 6
+    .line 7
+    .line 8
+    .line 9
+    .line 10
+    .line 11
+    .line 12
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+.end method
+
+
+# virtual methods
+.method public a()[Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    const-string v0, "CREATE TABLE IF NOT EXISTS system_msg(messageid Integer PRIMARY KEY AUTOINCREMENT, id Varchar(32) NOT NULL, fromid Varchar(32) NOT NULL, type Integer, time Long, status Integer, content TEXT, attach TEXT)"
+
+    filled-new-array {v0}, [Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public a(Lcom/netease/nimlib/database/a/e$a;)[Ljava/lang/String;
+    .locals 0
+
+    const/4 p1, 0x0
+
+    .line 2
+    new-array p1, p1, [Ljava/lang/String;
+
+    return-object p1
+.end method

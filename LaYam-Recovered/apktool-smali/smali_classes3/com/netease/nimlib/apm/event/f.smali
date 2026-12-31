@@ -1,0 +1,36 @@
+.class public final synthetic Lcom/netease/nimlib/apm/event/f;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Lcom/netease/nimlib/apm/event/a;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/netease/nimlib/apm/event/a;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lcom/netease/nimlib/apm/event/f;->a:Lcom/netease/nimlib/apm/event/a;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lcom/netease/nimlib/apm/event/f;->a:Lcom/netease/nimlib/apm/event/a;
+
+    invoke-static {v0}, Lcom/netease/nimlib/apm/event/a;->o(Lcom/netease/nimlib/apm/event/a;)V
+
+    return-void
+.end method

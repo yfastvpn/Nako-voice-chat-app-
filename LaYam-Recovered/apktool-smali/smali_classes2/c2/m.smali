@@ -1,0 +1,36 @@
+.class public final synthetic Lc2/m;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# instance fields
+.field public final synthetic a:Lcom/bofu/library/listener/SVGAAdapter;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lcom/bofu/library/listener/SVGAAdapter;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lc2/m;->a:Lcom/bofu/library/listener/SVGAAdapter;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final run()V
+    .locals 1
+
+    .line 1
+    iget-object v0, p0, Lc2/m;->a:Lcom/bofu/library/listener/SVGAAdapter;
+
+    invoke-static {v0}, Lcom/bofu/library/listener/SVGAAdapter$b;->a(Lcom/bofu/library/listener/SVGAAdapter;)V
+
+    return-void
+.end method

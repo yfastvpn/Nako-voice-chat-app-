@@ -1,0 +1,238 @@
+.class abstract Lcom/netease/nimlib/amazonaws/services/s3/model/transform/NotificationConfigurationStaxUnmarshaller;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/netease/nimlib/amazonaws/transform/Unmarshaller;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<T:",
+        "Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lcom/netease/nimlib/amazonaws/transform/Unmarshaller<",
+        "Ljava/util/Map$Entry<",
+        "Ljava/lang/String;",
+        "Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;",
+        ">;",
+        "Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;",
+        ">;"
+    }
+.end annotation
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public abstract createConfiguration()Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()TT;"
+        }
+    .end annotation
+.end method
+
+.method public abstract handleXmlEvent(Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;I)Z
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TT;",
+            "Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;",
+            "I)Z"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+.end method
+
+.method public bridge synthetic unmarshall(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 1
+    check-cast p1, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;
+
+    invoke-virtual {p0, p1}, Lcom/netease/nimlib/amazonaws/services/s3/model/transform/NotificationConfigurationStaxUnmarshaller;->unmarshall(Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;)Ljava/util/Map$Entry;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public unmarshall(Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;)Ljava/util/Map$Entry;
+    .locals 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;",
+            ")",
+            "Ljava/util/Map$Entry<",
+            "Ljava/lang/String;",
+            "Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;",
+            ">;"
+        }
+    .end annotation
+
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 2
+    invoke-virtual {p1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->getCurrentDepth()I
+
+    move-result v0
+
+    add-int/lit8 v1, v0, 0x1
+
+    .line 3
+    invoke-virtual {p1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->isStartOfDocument()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    add-int/lit8 v1, v0, 0x2
+
+    .line 4
+    :cond_0
+    invoke-virtual {p0}, Lcom/netease/nimlib/amazonaws/services/s3/model/transform/NotificationConfigurationStaxUnmarshaller;->createConfiguration()Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;
+
+    move-result-object v2
+
+    const/4 v3, 0x0
+
+    move-object v4, v3
+
+    .line 5
+    :cond_1
+    :goto_0
+    invoke-virtual {p1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->nextEvent()I
+
+    move-result v5
+
+    const/4 v6, 0x1
+
+    if-ne v5, v6, :cond_2
+
+    return-object v3
+
+    :cond_2
+    const/4 v6, 0x2
+
+    if-ne v5, v6, :cond_6
+
+    .line 6
+    invoke-virtual {p0, v2, p1, v1}, Lcom/netease/nimlib/amazonaws/services/s3/model/transform/NotificationConfigurationStaxUnmarshaller;->handleXmlEvent(Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_3
+
+    goto :goto_0
+
+    .line 7
+    :cond_3
+    const-string v5, "Id"
+
+    invoke-virtual {p1, v5, v1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->testExpression(Ljava/lang/String;I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_4
+
+    .line 8
+    invoke-static {}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeStaxUnmarshallers$StringStaxUnmarshaller;->getInstance()Lcom/netease/nimlib/amazonaws/transform/SimpleTypeStaxUnmarshallers$StringStaxUnmarshaller;
+
+    move-result-object v4
+
+    invoke-virtual {v4, p1}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeStaxUnmarshallers$StringStaxUnmarshaller;->unmarshall(Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;)Ljava/lang/String;
+
+    move-result-object v4
+
+    goto :goto_0
+
+    .line 9
+    :cond_4
+    const-string v5, "Event"
+
+    invoke-virtual {p1, v5, v1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->testExpression(Ljava/lang/String;I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_5
+
+    .line 10
+    invoke-static {}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeStaxUnmarshallers$StringStaxUnmarshaller;->getInstance()Lcom/netease/nimlib/amazonaws/transform/SimpleTypeStaxUnmarshallers$StringStaxUnmarshaller;
+
+    move-result-object v5
+
+    invoke-virtual {v5, p1}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeStaxUnmarshallers$StringStaxUnmarshaller;->unmarshall(Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual {v2, v5}, Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;->addEvent(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    .line 11
+    :cond_5
+    const-string v5, "Filter"
+
+    invoke-virtual {p1, v5, v1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->testExpression(Ljava/lang/String;I)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_1
+
+    .line 12
+    invoke-static {}, Lcom/netease/nimlib/amazonaws/services/s3/model/transform/FilterStaxUnmarshaller;->getInstance()Lcom/netease/nimlib/amazonaws/services/s3/model/transform/FilterStaxUnmarshaller;
+
+    move-result-object v5
+
+    invoke-virtual {v5, p1}, Lcom/netease/nimlib/amazonaws/services/s3/model/transform/FilterStaxUnmarshaller;->unmarshall(Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;)Lcom/netease/nimlib/amazonaws/services/s3/model/Filter;
+
+    move-result-object v5
+
+    invoke-virtual {v2, v5}, Lcom/netease/nimlib/amazonaws/services/s3/model/NotificationConfiguration;->setFilter(Lcom/netease/nimlib/amazonaws/services/s3/model/Filter;)V
+
+    goto :goto_0
+
+    :cond_6
+    const/4 v6, 0x3
+
+    if-ne v5, v6, :cond_1
+
+    .line 13
+    invoke-virtual {p1}, Lcom/netease/nimlib/amazonaws/transform/StaxUnmarshallerContext;->getCurrentDepth()I
+
+    move-result v5
+
+    if-ge v5, v0, :cond_1
+
+    .line 14
+    new-instance p1, Ljava/util/AbstractMap$SimpleEntry;
+
+    invoke-direct {p1, v4, v2}, Ljava/util/AbstractMap$SimpleEntry;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p1
+.end method

@@ -1,0 +1,22 @@
+.class public interface abstract Lcom/franmontiel/persistentcookiejar/cache/CookieCache;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Ljava/lang/Iterable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/lang/Iterable<",
+        "Lokhttp3/Cookie;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract addAll(Ljava/util/Collection;)V
+.end method

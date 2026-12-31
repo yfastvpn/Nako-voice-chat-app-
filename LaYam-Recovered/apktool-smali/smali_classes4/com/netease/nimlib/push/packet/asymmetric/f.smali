@@ -1,0 +1,1072 @@
+.class public Lcom/netease/nimlib/push/packet/asymmetric/f;
+.super Lcom/netease/nimlib/push/packet/asymmetric/a;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/netease/nimlib/push/packet/asymmetric/f$a;
+    }
+.end annotation
+
+
+# static fields
+.field private static final d:Lcom/netease/nimlib/push/packet/a/b/a/a/a/a;
+
+.field private static final e:Ljava/math/BigInteger;
+
+.field private static final f:Ljava/math/BigInteger;
+
+.field private static final g:Lcom/netease/nimlib/push/packet/a/b/a/h;
+
+.field private static final h:Lcom/netease/nimlib/push/packet/a/a/c/f;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 5
+
+    .line 1
+    new-instance v0, Lcom/netease/nimlib/push/packet/a/b/a/a/a/a;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Lcom/netease/nimlib/push/packet/a/b/a/a/a/a;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Lcom/netease/nimlib/push/packet/asymmetric/f;->d:Lcom/netease/nimlib/push/packet/a/b/a/a/a/a;
+
+    .line 7
+    .line 8
+    new-instance v1, Ljava/math/BigInteger;
+
+    .line 9
+    .line 10
+    const-string v2, "32C4AE2C1F1981195F9904466A39C9948FE30BBFF2660BE1715A4589334C74C7"
+
+    .line 11
+    .line 12
+    const/16 v3, 0x10
+
+    .line 13
+    .line 14
+    invoke-direct {v1, v2, v3}, Ljava/math/BigInteger;-><init>(Ljava/lang/String;I)V
+
+    .line 15
+    .line 16
+    .line 17
+    sput-object v1, Lcom/netease/nimlib/push/packet/asymmetric/f;->e:Ljava/math/BigInteger;
+
+    .line 18
+    .line 19
+    new-instance v2, Ljava/math/BigInteger;
+
+    .line 20
+    .line 21
+    const-string v4, "BC3736A2F4F6779C59BDCEE36B692153D0A9877CC62A474002DF32E52139F0A0"
+
+    .line 22
+    .line 23
+    invoke-direct {v2, v4, v3}, Ljava/math/BigInteger;-><init>(Ljava/lang/String;I)V
+
+    .line 24
+    .line 25
+    .line 26
+    sput-object v2, Lcom/netease/nimlib/push/packet/asymmetric/f;->f:Ljava/math/BigInteger;
+
+    .line 27
+    .line 28
+    invoke-virtual {v0, v1, v2}, Lcom/netease/nimlib/push/packet/a/b/a/d;->b(Ljava/math/BigInteger;Ljava/math/BigInteger;)Lcom/netease/nimlib/push/packet/a/b/a/h;
+
+    .line 29
+    .line 30
+    .line 31
+    move-result-object v1
+
+    .line 32
+    sput-object v1, Lcom/netease/nimlib/push/packet/asymmetric/f;->g:Lcom/netease/nimlib/push/packet/a/b/a/h;
+
+    .line 33
+    .line 34
+    new-instance v2, Lcom/netease/nimlib/push/packet/a/a/c/f;
+
+    .line 35
+    .line 36
+    invoke-virtual {v0}, Lcom/netease/nimlib/push/packet/a/b/a/d;->g()Ljava/math/BigInteger;
+
+    .line 37
+    .line 38
+    .line 39
+    move-result-object v3
+
+    .line 40
+    invoke-virtual {v0}, Lcom/netease/nimlib/push/packet/a/b/a/d;->h()Ljava/math/BigInteger;
+
+    .line 41
+    .line 42
+    .line 43
+    move-result-object v4
+
+    .line 44
+    invoke-direct {v2, v0, v1, v3, v4}, Lcom/netease/nimlib/push/packet/a/a/c/f;-><init>(Lcom/netease/nimlib/push/packet/a/b/a/d;Lcom/netease/nimlib/push/packet/a/b/a/h;Ljava/math/BigInteger;Ljava/math/BigInteger;)V
+
+    .line 45
+    .line 46
+    .line 47
+    sput-object v2, Lcom/netease/nimlib/push/packet/asymmetric/f;->h:Lcom/netease/nimlib/push/packet/a/a/c/f;
+
+    .line 48
+    .line 49
+    return-void
+    .line 50
+    .line 51
+    .line 52
+    .line 53
+    .line 54
+    .line 55
+    .line 56
+    .line 57
+    .line 58
+    .line 59
+    .line 60
+    .line 61
+    .line 62
+    .line 63
+    .line 64
+    .line 65
+    .line 66
+    .line 67
+    .line 68
+    .line 69
+    .line 70
+    .line 71
+    .line 72
+    .line 73
+    .line 74
+    .line 75
+    .line 76
+    .line 77
+    .line 78
+    .line 79
+    .line 80
+    .line 81
+    .line 82
+    .line 83
+    .line 84
+    .line 85
+    .line 86
+    .line 87
+    .line 88
+    .line 89
+    .line 90
+    .line 91
+    .line 92
+    .line 93
+    .line 94
+    .line 95
+    .line 96
+    .line 97
+    .line 98
+    .line 99
+    .line 100
+    .line 101
+    .line 102
+    .line 103
+    .line 104
+    .line 105
+    .line 106
+    .line 107
+    .line 108
+    .line 109
+    .line 110
+    .line 111
+    .line 112
+    .line 113
+    .line 114
+    .line 115
+    .line 116
+    .line 117
+    .line 118
+    .line 119
+    .line 120
+    .line 121
+    .line 122
+    .line 123
+    .line 124
+    .line 125
+    .line 126
+    .line 127
+    .line 128
+    .line 129
+    .line 130
+    .line 131
+.end method
+
+.method public constructor <init>(Landroid/content/Context;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0, p1}, Lcom/netease/nimlib/push/packet/asymmetric/a;-><init>(Landroid/content/Context;)V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+    .line 5
+    .line 6
+    .line 7
+    .line 8
+    .line 9
+    .line 10
+    .line 11
+    .line 12
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+    .line 29
+    .line 30
+    .line 31
+    .line 32
+.end method
+
+.method private a(Ljava/security/PublicKey;)Lcom/netease/nimlib/push/packet/a/a/c/i;
+    .locals 3
+
+    .line 46
+    instance-of v0, p1, Lcom/netease/nimlib/push/packet/asymmetric/f$a;
+
+    if-nez v0, :cond_0
+
+    const/4 p1, 0x0
+
+    return-object p1
+
+    .line 47
+    :cond_0
+    check-cast p1, Lcom/netease/nimlib/push/packet/asymmetric/f$a;
+
+    .line 48
+    invoke-static {p1}, Lcom/netease/nimlib/push/packet/asymmetric/f$a;->a(Lcom/netease/nimlib/push/packet/asymmetric/f$a;)Ljava/math/BigInteger;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/math/BigInteger;->toByteArray()[B
+
+    move-result-object v0
+
+    .line 49
+    invoke-static {p1}, Lcom/netease/nimlib/push/packet/asymmetric/f$a;->b(Lcom/netease/nimlib/push/packet/asymmetric/f$a;)Ljava/math/BigInteger;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/math/BigInteger;->toByteArray()[B
+
+    move-result-object p1
+
+    .line 50
+    new-instance v1, Lcom/netease/nimlib/push/packet/a/b/a/a/a/c;
+
+    new-instance v2, Ljava/math/BigInteger;
+
+    invoke-direct {v2, v0}, Ljava/math/BigInteger;-><init>([B)V
+
+    invoke-direct {v1, v2}, Lcom/netease/nimlib/push/packet/a/b/a/a/a/c;-><init>(Ljava/math/BigInteger;)V
+
+    .line 51
+    new-instance v0, Lcom/netease/nimlib/push/packet/a/b/a/a/a/c;
+
+    new-instance v2, Ljava/math/BigInteger;
+
+    invoke-direct {v2, p1}, Ljava/math/BigInteger;-><init>([B)V
+
+    invoke-direct {v0, v2}, Lcom/netease/nimlib/push/packet/a/b/a/a/a/c;-><init>(Ljava/math/BigInteger;)V
+
+    .line 52
+    new-instance p1, Lcom/netease/nimlib/push/packet/a/b/a/a/a/d;
+
+    sget-object v2, Lcom/netease/nimlib/push/packet/asymmetric/f;->d:Lcom/netease/nimlib/push/packet/a/b/a/a/a/a;
+
+    invoke-direct {p1, v2, v1, v0}, Lcom/netease/nimlib/push/packet/a/b/a/a/a/d;-><init>(Lcom/netease/nimlib/push/packet/a/b/a/d;Lcom/netease/nimlib/push/packet/a/b/a/e;Lcom/netease/nimlib/push/packet/a/b/a/e;)V
+
+    .line 53
+    new-instance v0, Lcom/netease/nimlib/push/packet/a/a/c/i;
+
+    sget-object v1, Lcom/netease/nimlib/push/packet/asymmetric/f;->h:Lcom/netease/nimlib/push/packet/a/a/c/f;
+
+    invoke-direct {v0, p1, v1}, Lcom/netease/nimlib/push/packet/a/a/c/i;-><init>(Lcom/netease/nimlib/push/packet/a/b/a/h;Lcom/netease/nimlib/push/packet/a/a/c/f;)V
+
+    return-object v0
+.end method
+
+.method private a(Ljava/io/InputStream;Z)Z
+    .locals 6
+
+    const/16 v0, 0x100
+
+    .line 3
+    new-array v0, v0, [B
+
+    const/4 v1, 0x0
+
+    .line 4
+    :try_start_0
+    invoke-virtual {p1, v0}, Ljava/io/InputStream;->read([B)I
+
+    move-result v2
+
+    .line 5
+    invoke-static {v0}, Ljava/nio/ByteBuffer;->wrap([B)Ljava/nio/ByteBuffer;
+
+    move-result-object v0
+
+    if-eqz p2, :cond_0
+
+    .line 6
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getLong()J
+
+    move-result-wide v3
+
+    add-int/lit8 v2, v2, -0x8
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p2
+
+    goto :goto_2
+
+    :catch_0
+    move-exception p2
+
+    goto :goto_1
+
+    :cond_0
+    const-wide/16 v3, 0x0
+
+    .line 7
+    :goto_0
+    invoke-virtual {v0}, Ljava/nio/ByteBuffer;->getInt()I
+
+    move-result v5
+
+    iput v5, p0, Lcom/netease/nimlib/push/packet/asymmetric/a;->b:I
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-gez v5, :cond_1
+
+    .line 8
+    :try_start_1
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+    :try_end_1
+    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_1
+
+    :catch_1
+    return v1
+
+    :cond_1
+    add-int/lit8 v2, v2, -0x4
+
+    .line 9
+    :try_start_2
+    new-array v2, v2, [B
+
+    .line 10
+    invoke-virtual {v0, v2}, Ljava/nio/ByteBuffer;->get([B)Ljava/nio/ByteBuffer;
+
+    .line 11
+    new-instance v0, Lcom/netease/nimlib/push/packet/asymmetric/f$a;
+
+    invoke-direct {v0, p0, v2}, Lcom/netease/nimlib/push/packet/asymmetric/f$a;-><init>(Lcom/netease/nimlib/push/packet/asymmetric/f;[B)V
+
+    iput-object v0, p0, Lcom/netease/nimlib/push/packet/asymmetric/a;->c:Ljava/security/PublicKey;
+
+    if-eqz p2, :cond_2
+
+    .line 12
+    invoke-static {v0}, Lcom/netease/nimlib/push/packet/asymmetric/f$a;->a(Lcom/netease/nimlib/push/packet/asymmetric/f$a;)Ljava/math/BigInteger;
+
+    move-result-object p2
+
+    const/16 v2, 0x10
+
+    invoke-virtual {p2, v2}, Ljava/math/BigInteger;->toString(I)Ljava/lang/String;
+
+    move-result-object p2
+
+    .line 13
+    invoke-static {v0}, Lcom/netease/nimlib/push/packet/asymmetric/f$a;->b(Lcom/netease/nimlib/push/packet/asymmetric/f$a;)Ljava/math/BigInteger;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v2}, Ljava/math/BigInteger;->toString(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 14
+    invoke-static {p2, v0, v3, v4}, Lcom/netease/nimlib/push/packet/asymmetric/a;->a(Ljava/lang/String;Ljava/lang/String;J)Z
+
+    move-result p2
+
+    if-nez p2, :cond_2
+
+    .line 15
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/a;->g()V
+
+    const/4 p2, 0x0
+
+    .line 16
+    iput-object p2, p0, Lcom/netease/nimlib/push/packet/asymmetric/a;->c:Ljava/security/PublicKey;
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    .line 17
+    :try_start_3
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+    :try_end_3
+    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_2
+
+    :catch_2
+    return v1
+
+    :cond_2
+    :try_start_4
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_3
+
+    :catch_3
+    const/4 p1, 0x1
+
+    return p1
+
+    .line 18
+    :goto_1
+    :try_start_5
+    invoke-virtual {p2}, Ljava/lang/Throwable;->printStackTrace()V
+    :try_end_5
+    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+
+    .line 19
+    :try_start_6
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+    :try_end_6
+    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_4
+
+    :catch_4
+    return v1
+
+    :goto_2
+    :try_start_7
+    invoke-virtual {p1}, Ljava/io/InputStream;->close()V
+    :try_end_7
+    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_5
+
+    .line 20
+    :catch_5
+    throw p2
+.end method
+
+.method private h()V
+    .locals 7
+
+    .line 1
+    const/4 v0, 0x1
+
+    .line 2
+    new-instance v1, Ljava/io/File;
+
+    .line 3
+    .line 4
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/a;->b()Ljava/lang/String;
+
+    .line 5
+    .line 6
+    .line 7
+    move-result-object v2
+
+    .line 8
+    invoke-direct {v1, v2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 9
+    .line 10
+    .line 11
+    :try_start_0
+    const-string v2, "SM2Asymmetric"
+
+    .line 12
+    .line 13
+    const-string v3, "loadIn keyFile.exists %s"
+
+    .line 14
+    .line 15
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    .line 16
+    .line 17
+    .line 18
+    move-result v4
+
+    .line 19
+    invoke-static {v4}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    .line 20
+    .line 21
+    .line 22
+    move-result-object v4
+
+    .line 23
+    new-array v5, v0, [Ljava/lang/Object;
+
+    .line 24
+    .line 25
+    const/4 v6, 0x0
+
+    .line 26
+    aput-object v4, v5, v6
+
+    .line 27
+    .line 28
+    invoke-static {v3, v5}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    .line 29
+    .line 30
+    .line 31
+    move-result-object v3
+
+    .line 32
+    invoke-static {v2, v3}, Lcom/netease/nimlib/log/c/b/a;->d(Ljava/lang/String;Ljava/lang/String;)V
+
+    .line 33
+    .line 34
+    .line 35
+    invoke-virtual {v1}, Ljava/io/File;->exists()Z
+
+    .line 36
+    .line 37
+    .line 38
+    move-result v2
+
+    .line 39
+    if-eqz v2, :cond_0
+
+    .line 40
+    .line 41
+    new-instance v2, Ljava/io/FileInputStream;
+
+    .line 42
+    .line 43
+    invoke-direct {v2, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
+
+    .line 44
+    .line 45
+    .line 46
+    goto :goto_0
+
+    .line 47
+    :catch_0
+    move-exception v0
+
+    .line 48
+    goto :goto_1
+
+    .line 49
+    :cond_0
+    const/4 v2, 0x0
+
+    .line 50
+    :goto_0
+    if-eqz v2, :cond_1
+
+    .line 51
+    .line 52
+    invoke-direct {p0, v2, v0}, Lcom/netease/nimlib/push/packet/asymmetric/f;->a(Ljava/io/InputStream;Z)Z
+
+    .line 53
+    .line 54
+    .line 55
+    move-result v2
+
+    .line 56
+    if-nez v2, :cond_2
+
+    .line 57
+    .line 58
+    :cond_1
+    iget-object v2, p0, Lcom/netease/nimlib/push/packet/asymmetric/a;->a:Landroid/content/Context;
+
+    .line 59
+    .line 60
+    invoke-virtual {v2}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+
+    .line 61
+    .line 62
+    .line 63
+    move-result-object v2
+
+    .line 64
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/f;->e()Ljava/lang/String;
+
+    .line 65
+    .line 66
+    .line 67
+    move-result-object v3
+
+    .line 68
+    invoke-virtual {v2, v3}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+
+    .line 69
+    .line 70
+    .line 71
+    move-result-object v2
+
+    .line 72
+    invoke-direct {p0, v2, v0}, Lcom/netease/nimlib/push/packet/asymmetric/f;->a(Ljava/io/InputStream;Z)Z
+
+    .line 73
+    .line 74
+    .line 75
+    move-result v0
+
+    .line 76
+    if-nez v0, :cond_2
+
+    .line 77
+    .line 78
+    const-string v0, "load public key from assets failed!!"
+
+    .line 79
+    .line 80
+    invoke-static {v0}, Lcom/netease/nimlib/log/c/b/a;->O(Ljava/lang/String;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 81
+    .line 82
+    .line 83
+    goto :goto_2
+
+    .line 84
+    :goto_1
+    const-string v2, "core"
+
+    .line 85
+    .line 86
+    const-string v3, "load public key error"
+
+    .line 87
+    .line 88
+    invoke-static {v2, v3, v0}, Lcom/netease/nimlib/log/c/b/a;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    .line 89
+    .line 90
+    .line 91
+    :cond_2
+    :goto_2
+    iget-object v0, p0, Lcom/netease/nimlib/push/packet/asymmetric/a;->c:Ljava/security/PublicKey;
+
+    .line 92
+    .line 93
+    if-nez v0, :cond_3
+
+    .line 94
+    .line 95
+    invoke-virtual {v1}, Ljava/io/File;->delete()Z
+
+    .line 96
+    .line 97
+    .line 98
+    :cond_3
+    return-void
+    .line 99
+    .line 100
+    .line 101
+    .line 102
+    .line 103
+    .line 104
+    .line 105
+    .line 106
+    .line 107
+    .line 108
+    .line 109
+    .line 110
+    .line 111
+    .line 112
+    .line 113
+    .line 114
+    .line 115
+    .line 116
+    .line 117
+    .line 118
+    .line 119
+    .line 120
+    .line 121
+    .line 122
+    .line 123
+    .line 124
+    .line 125
+    .line 126
+    .line 127
+    .line 128
+    .line 129
+    .line 130
+    .line 131
+.end method
+
+
+# virtual methods
+.method public a()V
+    .locals 0
+
+    .line 1
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/a;->f()V
+
+    .line 2
+    invoke-direct {p0}, Lcom/netease/nimlib/push/packet/asymmetric/f;->h()V
+
+    return-void
+.end method
+
+.method public a(ILjava/lang/String;Ljava/lang/String;J)V
+    .locals 3
+
+    if-eqz p2, :cond_3
+
+    if-nez p3, :cond_0
+
+    goto/16 :goto_3
+
+    .line 21
+    :cond_0
+    invoke-static {p2, p3, p4, p5}, Lcom/netease/nimlib/push/packet/asymmetric/a;->a(Ljava/lang/String;Ljava/lang/String;J)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    return-void
+
+    :cond_1
+    const/4 v0, 0x0
+
+    .line 22
+    :try_start_0
+    new-instance v1, Ljava/math/BigInteger;
+
+    const/16 v2, 0x10
+
+    invoke-direct {v1, p2, v2}, Ljava/math/BigInteger;-><init>(Ljava/lang/String;I)V
+
+    .line 23
+    new-instance p2, Ljava/math/BigInteger;
+
+    invoke-direct {p2, p3, v2}, Ljava/math/BigInteger;-><init>(Ljava/lang/String;I)V
+
+    .line 24
+    new-instance p3, Lcom/netease/nimlib/push/packet/asymmetric/f$a;
+
+    invoke-direct {p3, p0, v1, p2}, Lcom/netease/nimlib/push/packet/asymmetric/f$a;-><init>(Lcom/netease/nimlib/push/packet/asymmetric/f;Ljava/math/BigInteger;Ljava/math/BigInteger;)V
+
+    .line 25
+    invoke-interface {p3}, Ljava/security/Key;->getEncoded()[B
+
+    move-result-object p2
+
+    .line 26
+    array-length p3, p2
+
+    add-int/lit8 p3, p3, 0xc
+
+    invoke-static {p3}, Ljava/nio/ByteBuffer;->allocate(I)Ljava/nio/ByteBuffer;
+
+    move-result-object p3
+
+    .line 27
+    invoke-virtual {p3, p4, p5}, Ljava/nio/ByteBuffer;->putLong(J)Ljava/nio/ByteBuffer;
+
+    .line 28
+    invoke-virtual {p3, p1}, Ljava/nio/ByteBuffer;->putInt(I)Ljava/nio/ByteBuffer;
+
+    .line 29
+    invoke-virtual {p3, p2}, Ljava/nio/ByteBuffer;->put([B)Ljava/nio/ByteBuffer;
+
+    .line 30
+    new-instance p1, Ljava/io/File;
+
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/a;->b()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    .line 31
+    invoke-virtual {p1}, Ljava/io/File;->exists()Z
+
+    move-result p2
+
+    if-nez p2, :cond_2
+
+    .line 32
+    invoke-virtual {p1}, Ljava/io/File;->getParentFile()Ljava/io/File;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/io/File;->mkdirs()Z
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_2
+
+    .line 33
+    :cond_2
+    :goto_0
+    new-instance p1, Ljava/io/FileOutputStream;
+
+    new-instance p2, Ljava/io/File;
+
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/a;->b()Ljava/lang/String;
+
+    move-result-object p4
+
+    invoke-direct {p2, p4}, Ljava/io/File;-><init>(Ljava/lang/String;)V
+
+    invoke-direct {p1, p2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    .line 34
+    :try_start_1
+    invoke-virtual {p3}, Ljava/nio/ByteBuffer;->array()[B
+
+    move-result-object p2
+
+    invoke-virtual {p3}, Ljava/nio/Buffer;->capacity()I
+
+    move-result p3
+
+    const/4 p4, 0x0
+
+    invoke-virtual {p1, p2, p4, p3}, Ljava/io/FileOutputStream;->write([BII)V
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    .line 35
+    invoke-static {p1}, Lcom/netease/nimlib/log/c/a/a;->a(Ljava/io/Closeable;)V
+
+    goto :goto_1
+
+    :catchall_1
+    move-exception p2
+
+    move-object v0, p1
+
+    move-object p1, p2
+
+    goto :goto_2
+
+    :catch_0
+    move-object v0, p1
+
+    .line 36
+    :catch_1
+    :try_start_2
+    invoke-virtual {p0}, Lcom/netease/nimlib/push/packet/asymmetric/a;->g()V
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    .line 37
+    invoke-static {v0}, Lcom/netease/nimlib/log/c/a/a;->a(Ljava/io/Closeable;)V
+
+    :goto_1
+    return-void
+
+    :goto_2
+    invoke-static {v0}, Lcom/netease/nimlib/log/c/a/a;->a(Ljava/io/Closeable;)V
+
+    .line 38
+    throw p1
+
+    :cond_3
+    :goto_3
+    return-void
+.end method
+
+.method public a(Ljava/security/PublicKey;[BII)[B
+    .locals 3
+
+    const/4 v0, 0x0
+
+    if-eqz p2, :cond_2
+
+    if-ltz p3, :cond_2
+
+    if-ltz p4, :cond_2
+
+    .line 39
+    array-length v1, p2
+
+    if-ge p3, v1, :cond_2
+
+    add-int/2addr p4, p3
+
+    array-length v1, p2
+
+    if-le p4, v1, :cond_0
+
+    goto :goto_0
+
+    .line 40
+    :cond_0
+    invoke-direct {p0, p1}, Lcom/netease/nimlib/push/packet/asymmetric/f;->a(Ljava/security/PublicKey;)Lcom/netease/nimlib/push/packet/a/a/c/i;
+
+    move-result-object p1
+
+    if-nez p1, :cond_1
+
+    return-object v0
+
+    .line 41
+    :cond_1
+    new-instance v1, Lcom/netease/nimlib/push/packet/a/a/b/a;
+
+    sget-object v2, Lcom/netease/nimlib/push/packet/a/a/b/a$a;->a:Lcom/netease/nimlib/push/packet/a/a/b/a$a;
+
+    invoke-direct {v1, v2}, Lcom/netease/nimlib/push/packet/a/a/b/a;-><init>(Lcom/netease/nimlib/push/packet/a/a/b/a$a;)V
+
+    .line 42
+    new-instance v2, Lcom/netease/nimlib/push/packet/a/a/c/k;
+
+    invoke-direct {v2, p1}, Lcom/netease/nimlib/push/packet/a/a/c/k;-><init>(Lcom/netease/nimlib/push/packet/a/a/a;)V
+
+    const/4 p1, 0x1
+
+    .line 43
+    invoke-virtual {v1, p1, v2}, Lcom/netease/nimlib/push/packet/a/a/b/a;->a(ZLcom/netease/nimlib/push/packet/a/a/a;)V
+
+    .line 44
+    :try_start_0
+    invoke-virtual {v1, p2, p3, p4}, Lcom/netease/nimlib/push/packet/a/a/b/a;->a([BII)[B
+
+    move-result-object p1
+    :try_end_0
+    .catch Lcom/netease/nimlib/push/packet/a/a/g; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p1
+
+    :catch_0
+    move-exception p1
+
+    .line 45
+    invoke-virtual {p1}, Ljava/lang/Throwable;->printStackTrace()V
+
+    :cond_2
+    :goto_0
+    return-object v0
+.end method
+
+.method public c()Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    const-string v0, "nim/sm2/"
+
+    .line 2
+    .line 3
+    return-object v0
+    .line 4
+    .line 5
+    .line 6
+    .line 7
+    .line 8
+    .line 9
+    .line 10
+    .line 11
+    .line 12
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method
+
+.method public e()Ljava/lang/String;
+    .locals 1
+
+    .line 1
+    invoke-static {}, Lcom/netease/nimlib/f/e;->c()Z
+
+    .line 2
+    .line 3
+    .line 4
+    move-result v0
+
+    .line 5
+    if-eqz v0, :cond_0
+
+    .line 6
+    .line 7
+    const-string v0, "bbgsvirgin4"
+
+    .line 8
+    .line 9
+    goto :goto_0
+
+    .line 10
+    :cond_0
+    const-string v0, "nim/sm2/r.jks"
+
+    .line 11
+    .line 12
+    :goto_0
+    return-object v0
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+    .line 24
+    .line 25
+    .line 26
+    .line 27
+    .line 28
+.end method

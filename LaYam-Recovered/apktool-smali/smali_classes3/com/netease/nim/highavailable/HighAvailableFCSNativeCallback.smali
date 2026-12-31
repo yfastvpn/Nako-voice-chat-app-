@@ -1,0 +1,61 @@
+.class interface abstract Lcom/netease/nim/highavailable/HighAvailableFCSNativeCallback;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# virtual methods
+.method public abstract fcsChannelRequest(IIJ[B)V
+.end method
+
+.method public abstract getCustomAuthToken(Ljava/lang/String;)V
+.end method
+
+.method public abstract onDownloadProgress(JJJ)V
+.end method
+
+.method public abstract onDownloadResult(JIILjava/lang/String;Ljava/util/HashMap;)V
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(JII",
+            "Ljava/lang/String;",
+            "Ljava/util/HashMap<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+.end method
+
+.method public abstract onDownloadSpeed(JJ)V
+.end method
+
+.method public abstract onGetResourceInfo(ILjava/lang/String;Ljava/util/HashMap;)V
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I",
+            "Ljava/lang/String;",
+            "Ljava/util/HashMap<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+.end method
+
+.method public abstract onInitCallback(Z)V
+.end method
+
+.method public abstract onResourceEventCallback(Ljava/lang/String;)V
+.end method
+
+.method public abstract onUploadProgress(JJJ)V
+.end method
+
+.method public abstract onUploadResult(JIILjava/lang/String;)V
+.end method
+
+.method public abstract onUploadResume(JJJI)V
+.end method
+
+.method public abstract onUploadSpeed(JJ)V
+.end method

@@ -1,0 +1,285 @@
+.class public Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/netease/nimlib/amazonaws/transform/Unmarshaller;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "DateJsonUnmarshaller"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lcom/netease/nimlib/amazonaws/transform/Unmarshaller<",
+        "Ljava/util/Date;",
+        "Lcom/netease/nimlib/amazonaws/transform/JsonUnmarshallerContext;",
+        ">;"
+    }
+.end annotation
+
+
+# static fields
+.field private static final DATE_MULTIPLIER:I = 0x3e8
+
+.field private static instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+
+# instance fields
+.field private final format:Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;
+
+
+# direct methods
+.method private constructor <init>(Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p1, p0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->format:Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;
+
+    .line 5
+    .line 6
+    return-void
+    .line 7
+    .line 8
+    .line 9
+    .line 10
+    .line 11
+    .line 12
+    .line 13
+    .line 14
+    .line 15
+    .line 16
+    .line 17
+    .line 18
+    .line 19
+    .line 20
+    .line 21
+    .line 22
+    .line 23
+.end method
+
+.method public static getInstance()Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+    .locals 2
+
+    .line 1
+    sget-object v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    if-nez v0, :cond_0
+
+    .line 2
+    new-instance v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    sget-object v1, Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;->UNIX_TIMESTAMP:Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;
+
+    invoke-direct {v0, v1}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;-><init>(Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;)V
+
+    sput-object v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    .line 3
+    :cond_0
+    sget-object v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    return-object v0
+.end method
+
+.method public static getInstance(Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;)Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+    .locals 1
+
+    .line 4
+    sget-object v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->format:Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;
+
+    invoke-virtual {v0, p0}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    .line 5
+    :cond_0
+    new-instance v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    invoke-direct {v0, p0}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;-><init>(Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;)V
+
+    sput-object v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    .line 6
+    :cond_1
+    sget-object p0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->instance:Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;
+
+    return-object p0
+.end method
+
+
+# virtual methods
+.method public bridge synthetic unmarshall(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 1
+    check-cast p1, Lcom/netease/nimlib/amazonaws/transform/JsonUnmarshallerContext;
+
+    invoke-virtual {p0, p1}, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->unmarshall(Lcom/netease/nimlib/amazonaws/transform/JsonUnmarshallerContext;)Ljava/util/Date;
+
+    move-result-object p1
+
+    return-object p1
+.end method
+
+.method public unmarshall(Lcom/netease/nimlib/amazonaws/transform/JsonUnmarshallerContext;)Ljava/util/Date;
+    .locals 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/lang/Exception;
+        }
+    .end annotation
+
+    .line 2
+    invoke-virtual {p1}, Lcom/netease/nimlib/amazonaws/transform/JsonUnmarshallerContext;->getReader()Lcom/netease/nimlib/amazonaws/util/json/AwsJsonReader;
+
+    move-result-object p1
+
+    invoke-interface {p1}, Lcom/netease/nimlib/amazonaws/util/json/AwsJsonReader;->nextString()Ljava/lang/String;
+
+    move-result-object p1
+
+    if-nez p1, :cond_0
+
+    const/4 p1, 0x0
+
+    return-object p1
+
+    .line 3
+    :cond_0
+    :try_start_0
+    sget-object v0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$1;->$SwitchMap$com$netease$nimlib$amazonaws$transform$TimestampFormat:[I
+
+    iget-object v1, p0, Lcom/netease/nimlib/amazonaws/transform/SimpleTypeJsonUnmarshallers$DateJsonUnmarshaller;->format:Lcom/netease/nimlib/amazonaws/transform/TimestampFormat;
+
+    invoke-virtual {v1}, Ljava/lang/Enum;->ordinal()I
+
+    move-result v1
+
+    aget v0, v0, v1
+
+    const/4 v1, 0x1
+
+    if-eq v0, v1, :cond_2
+
+    const/4 v1, 0x2
+
+    if-eq v0, v1, :cond_1
+
+    .line 4
+    new-instance v0, Ljava/util/Locale;
+
+    const-string v1, "en"
+
+    invoke-direct {v0, v1}, Ljava/util/Locale;-><init>(Ljava/lang/String;)V
+
+    invoke-static {v0}, Ljava/text/NumberFormat;->getInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
+
+    move-result-object v0
+
+    invoke-virtual {v0, p1}, Ljava/text/NumberFormat;->parse(Ljava/lang/String;)Ljava/lang/Number;
+
+    move-result-object v0
+
+    .line 5
+    new-instance v1, Ljava/util/Date;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v2
+
+    const-wide/16 v4, 0x3e8
+
+    mul-long/2addr v2, v4
+
+    invoke-direct {v1, v2, v3}, Ljava/util/Date;-><init>(J)V
+
+    return-object v1
+
+    :catch_0
+    move-exception v0
+
+    goto :goto_0
+
+    :catch_1
+    move-exception v0
+
+    goto :goto_0
+
+    .line 6
+    :cond_1
+    invoke-static {p1}, Lcom/netease/nimlib/amazonaws/util/DateUtils;->parseRFC822Date(Ljava/lang/String;)Ljava/util/Date;
+
+    move-result-object p1
+
+    return-object p1
+
+    .line 7
+    :cond_2
+    invoke-static {p1}, Lcom/netease/nimlib/amazonaws/util/DateUtils;->parseISO8601Date(Ljava/lang/String;)Ljava/util/Date;
+
+    move-result-object p1
+    :try_end_0
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/text/ParseException; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p1
+
+    .line 8
+    :goto_0
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Unable to parse date \'"
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, "\':  "
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    .line 9
+    invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    .line 10
+    new-instance v1, Lcom/netease/nimlib/amazonaws/AmazonClientException;
+
+    invoke-direct {v1, p1, v0}, Lcom/netease/nimlib/amazonaws/AmazonClientException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v1
+.end method
