@@ -826,3 +826,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared `values-pt-rPT` (293), `values-ro` (226), `values-ru-rRU` (83), `values-sk` (210), and `values-sv` (210): 1,022 entries total.
 - All five have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
+
+
+### Locale strings continuation — six additional folders
+- Compared `values-ta` (210), `values-te` (210), `values-th` (210), `values-tl` (209), `values-vi-rVN` (80), and `values-zh-rHK` (214): 1,133 entries total.
+- All six have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
