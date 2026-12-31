@@ -484,3 +484,8 @@ Compared another 20 layouts for user-info cosmetics, family home/member pages, g
 ## Additional 14-layout semantic comparison (2026-12-31)
 
 Compared 14 more original/active room-theme, room-setting, mall, medal, user-level, gift-wall and profile-cosmetic layouts. All 14 preserved element order and matched semantically after canonicalizing AAPT serialization aliases; no further source corrections were needed. Detailed file list and scope limitations are recorded in [the high-priority layout semantic review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). This remains a sample, not a full layout pass. No APK built.
+
+
+## Further eight layout comparisons (2026-12-31)
+
+Compared eight additional mall, medal, gift-wall and room-background layouts. Six matched semantically; two differences are equivalent Android gravity bitmasks (`bottom|center` versus `bottom|center_horizontal`) and were intentionally left unchanged. Full list and comparison notes are in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
