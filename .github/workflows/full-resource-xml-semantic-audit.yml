@@ -1,0 +1,97 @@
+name: Full recovered resource XML semantic audit
+
+on:
+  push:
+    paths:
+      - ".github/workflows/full-resource-xml-semantic-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare preserved original XML with active resources
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import json, hashlib
+
+          original = Path("LaYam-Recovered/base-apk-variants/differing-originals/res")
+          active = Path("LaYam-Recovered/app/src/main/res")
+          report_path = Path("LaYam-Recovered/FULL-RESOURCE-XML-SEMANTIC-AUDIT-2026-12-31.md")
+
+          def canonical(path):
+              root = ET.parse(path).getroot()
+              def node(el):
+                  attrs = []
+                  for key, value in el.attrib.items():
+                      local = key.rsplit("}", 1)[-1]
+                      if local in {"gravity", "layout_gravity", "textStyle"} and "|" in value:
+                          value = "|".join(sorted(x.strip() for x in value.split("|")))
+                      attrs.append((key, value))
+                  attrs.sort()
+                  text = el.text or ""
+                  if len(el):
+                      text = text.strip()
+                  return (el.tag, tuple(attrs), text,
+                          tuple(node(child) for child in list(el)),
+                          (el.tail or "").strip() if el.tail and el.tail.strip() else "")
+              return node(root)
+
+          originals = sorted(p for p in original.rglob("*.xml") if p.is_file())
+          counts = {"identical": 0, "semantic_different": 0, "missing_active": 0, "parse_error": 0}
+          differences = []
+          for src in originals:
+              rel = src.relative_to(original)
+              dst = active / rel
+              if not dst.exists():
+                  counts["missing_active"] += 1
+                  differences.append((str(rel), "missing active counterpart"))
+                  continue
+              try:
+                  if canonical(src) == canonical(dst):
+                      counts["identical"] += 1
+                  else:
+                      counts["semantic_different"] += 1
+                      if len(differences) < 150:
+                          differences.append((str(rel), "semantic difference"))
+              except Exception as exc:
+                  counts["parse_error"] += 1
+                  if len(differences) < 150:
+                      differences.append((str(rel), "XML parse error: " + str(exc)[:180]))
+
+          non_xml = sum(1 for p in original.rglob("*") if p.is_file() and p.suffix.lower() != ".xml")
+          lines = [
+              "# Full Resource XML Semantic Audit — 2026-12-31", "",
+              "Repository: yfastvpn/Nako-voice-chat-app-",
+              "Branch: main",
+              "Original evidence: LaYam-Recovered/base-apk-variants/differing-originals/res",
+              "Active source: LaYam-Recovered/app/src/main/res", "",
+              "## Method",
+              "Parsed every preserved original XML resource with Python ElementTree and compared recursive element structure, text, and sorted attributes. XML entity encoding and attribute order are therefore normalized by parsing. Order of child elements is preserved. Pipe-delimited gravity/layout_gravity/textStyle flags are sorted only as commutative flag sets. No source resource was modified.", "",
+              f"- Original XML files inspected: {len(originals)}",
+              f"- Non-XML files in original variant tree (not assessed by this report): {non_xml}",
+              f"- Semantically identical: {counts['identical']}",
+              f"- Semantic differences: {counts['semantic_different']}",
+              f"- Missing active counterparts: {counts['missing_active']}",
+              f"- XML parse errors: {counts['parse_error']}", "",
+              "## Differences / errors (first 150)",
+          ]
+          lines += [f"- `{p}` — {reason}" for p, reason in differences] or ["- None"]
+          lines += ["", "## Interpretation", "This is a structural XML comparison, not an Android resource-linker or runtime equivalence test. Differences are retained as evidence and must be reviewed before any merge. Binary assets and XML files outside the preserved differing-originals tree are not covered.", ""]
+          report_path.write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines[:24]))
+          PY
+      - name: Commit audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/FULL-RESOURCE-XML-SEMANTIC-AUDIT-2026-12-31.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Audit all preserved original resource XML semantics"
+          git push origin HEAD:main
