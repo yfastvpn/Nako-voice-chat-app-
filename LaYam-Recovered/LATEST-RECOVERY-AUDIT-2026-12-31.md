@@ -1328,3 +1328,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **276/1,064 pairs inspected; 249 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 277–280: `dialog_ho_room_invite_success.xml`, `dialog_ho_room_master_click_self.xml`, `dialog_ho_room_remove_admin.xml`, and `dialog_ho_room_select_self.xml`.
+- All four pairs are equivalent after namespace-alias interpretation. `dialog_ho_room_master_click_self.xml` repeats the auto-res namespace under `custom`; the active layout inherits the same URI through `app`.
+- Updated cumulative sample: **280/1,064 pairs inspected; 253 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
