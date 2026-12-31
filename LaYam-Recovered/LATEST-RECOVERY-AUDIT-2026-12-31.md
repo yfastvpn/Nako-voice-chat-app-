@@ -546,3 +546,10 @@ Compared five more drawable pairs. All five retain original @null versus active 
 ## Further drawable source comparison (2026-12-31)
 
 Compared 30 more original/active drawable XML pairs: 21 semantically equivalent after Android serialization normalization; five retain original @null versus generated numeric-ID substitutions; and two animated-vector resources have unresolved original `$avd_*` versus generated `_avd_*_res_0x...` name mappings. Across all 53 pairs in this continuation, 36 are equivalent and 17 remain unresolved. No resource source changed; APK not built. Details and complete unresolved list: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
+
+### Drawable XML follow-up — 2026-12-31
+- Corrected the earlier 30-pair batch equivalent count from 21 to 23.
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs (`bg_4d000000_20dp.xml` through `bg_a_ffc850_8dp.xml`); all 30 match semantically after Android serialization normalization.
+- Cumulative comparison in the current continuation: 83 pairs; 66 semantic matches, 15 unresolved `@null`/generated numeric-ID substitutions, and two unresolved generated AVD resource-name mappings.
+- Detailed results and filenames: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
+- No resource source changed; no APK build or runtime test performed.
