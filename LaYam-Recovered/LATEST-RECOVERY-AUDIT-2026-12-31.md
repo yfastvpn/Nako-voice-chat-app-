@@ -410,3 +410,8 @@ Compared all 2,317 original and active base `values/strings.xml` entries. Missin
 ## Base dimension precision restoration (2026-12-31)
 
 Restored the three percentage dimensions exactly from the preserved original APK XML: `abc_dialog_fixed_height_major=79.99999%`, `abc_dialog_min_width_minor=95.00001%`, and `m3_fab_corner_size=29.999996%`. Re-fetched the active `values/dimens.xml` and verified all three original precision strings are present. Active blob SHA: `c8a3203a37a81e8c8ac6d6832d579dd2bc8170fa`. Detailed report updated. No APK built.
+
+
+## Base arrays and plurals review (2026-12-31)
+
+Compared five base arrays and three plural resources. All array values/types match. All plural names and quantity/value pairs match; only the order of `one` and `other` elements differs in the three plural resources. No source change needed. Detailed report: [Base values colors, dimensions, attrs, styles and strings audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
