@@ -832,3 +832,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared `values-ta` (210), `values-te` (210), `values-th` (210), `values-tl` (209), `values-vi-rVN` (80), and `values-zh-rHK` (214): 1,133 entries total.
 - All six have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
+
+
+### Default and Traditional Chinese (Taiwan) strings
+- Compared default `values` (2,316 entries) and `values-zh-rTW` (306): 2,622 entries total.
+- Both have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
