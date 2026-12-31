@@ -1672,3 +1672,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android text-style flag-order interpretation. `bold|italic` and `italic|bold` represent the same style flags in `fragment_ho_rank_list.xml`.
 - Updated cumulative sample: **456/1,064 pairs inspected; 421 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 457–460: `fragment_ho_room_deal_user_list.xml`, `fragment_ho_room_inner_rank.xml`, `fragment_ho_room_manager_list.xml`, and `fragment_home_discover.xml`.
+- All four pairs are equivalent after XML text-entity interpretation. In `fragment_home_discover.xml`, original literal `>` and active `&gt;` represent the same text.
+- Updated cumulative sample: **460/1,064 pairs inspected; 425 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
