@@ -24,3 +24,8 @@ Compared original versus active `strings.xml` in `values-id` (23 entries), `valu
 ## Further locale string audit — Kannada, Korean, Kyrgyz and Malayalam (2026-12-31)
 
 Compared original versus active `strings.xml` in `values-kn` (210 entries), `values-ko` (226), `values-ky` (160), and `values-ml` (210): 806 named entries total. All four folders have identical entry counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes and no APK built.
+
+
+## Further locale string audit — Marathi, Malay, Norwegian, Dutch, Odia, Punjabi, Polish and Portuguese (2026-12-31)
+
+Compared original versus active `strings.xml` in `values-mr` (210 entries), `values-ms` (210), `values-nb` (209), `values-nl` (210), `values-or` (135), `values-pa` (210), `values-pl` (210), and `values-pt` (137): 1,531 named entries total. All eight folders have identical entry counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes and no APK built.
