@@ -1,3 +1,5 @@
+> Preliminary comparison only. Superseded by `FULL-RESOURCE-XML-NORMALIZED-SEMANTIC-AUDIT-2026-12-31.md`, which applies Android serialization normalization. Use the normalized report for current triage.
+
 # Full Resource XML Semantic Audit — 2026-12-31
 
 Repository: yfastvpn/Nako-voice-chat-app-
