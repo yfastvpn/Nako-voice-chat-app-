@@ -31,7 +31,7 @@ jobs:
                   token = value
           if not token:
               preview = response.text[:200000] if "text" in response.headers.get("content-type", "") else ""
-              match = re.search(r'[?&]confirm=([^&"\\']+)', preview)
+              match = re.search(r'confirm=([A-Za-z0-9_-]+)', preview)
               if match:
                   token = match.group(1)
           if token:
