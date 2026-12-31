@@ -1233,3 +1233,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/XML entity interpretation. In `dialog_cp_rule.xml`, apostrophe serialization `CP's` vs `CP&apos;s` represents the same text.
 - Updated cumulative sample: **224/1,064 pairs inspected; 203 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 225–228: `dialog_create_family.xml`, `dialog_crystal_explosion.xml`, `dialog_crystal_explosion_my_record.xml`, and `dialog_crystal_explosion_reward.xml`.
+- All four pairs are equivalent after Android XML string-escape interpretation. In `dialog_crystal_explosion.xml`, original `android:text="\\?"` and active `android:text="?"` both represent a literal question-mark label; the earlier token comparison incorrectly treated a literal question mark as a theme-attribute reference.
+- Updated cumulative sample: **228/1,064 pairs inspected; 207 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
