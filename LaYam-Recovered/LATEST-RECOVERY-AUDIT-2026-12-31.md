@@ -2248,3 +2248,33 @@ Files:
 - `layout_empty_view_turntable_record.xml`
 
 Updated cumulative layout audit: **772/1,064 pairs inspected; 710 confirmed matches, 36 flagged/unresolved, and 26 classification-pending**. **292 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 773–792 (2027-01-01; 20-file batch)
+
+Fetched all 20 original/active XML pairs. **14 pairs are confirmed semantic matches; 6 remain classification-pending** because their large/truncated XML content or a resource-reference discrepancy needs full structural/resource-table verification. No uncertain pair was counted as a match.
+
+Confirmed matches:
+- `layout_empty_view.xml`
+- `layout_gift_view.xml`
+- `layout_level_image_text.xml`
+- `layout_ludo.xml`
+- `layout_ly_me_item_view.xml`
+- `layout_me_item_view.xml`
+- `layout_msg_icon_num.xml`
+- `layout_normal_video_view.xml`
+- `layout_pretty_num_view.xml`
+- `layout_pretty_num_view2.xml`
+- `layout_props_view.xml`
+- `layout_recharge_indicator.xml`
+- `layout_tab_bottom.xml`
+- `layout_tab_left.xml`
+
+Classification-pending (not confirmed):
+- `layout_home_room_header.xml` — large file; full structural comparison required.
+- `layout_my_guild_header.xml` — active XML contains a numeric resource reference where original excerpt shows a different/background representation; resolve against original resource table before classification.
+- `layout_room_gift.xml` — large file; full structural comparison required.
+- `layout_room_mic_pk.xml` — fetched in batch; full structural comparison required.
+- `layout_send_gift_animation.xml` — fetched in batch; full structural comparison required.
+- `layout_statistics.xml` — large file; full structural comparison required.
+
+Updated cumulative layout audit: **792/1,064 pairs inspected; 724 confirmed matches, 36 flagged/unresolved, and 32 classification-pending**. **272 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
