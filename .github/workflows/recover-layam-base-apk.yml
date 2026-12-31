@@ -1,0 +1,113 @@
+name: Recover complete LaYam base APK contents
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/recover-layam-base-apk.yml"
+      - "LaYam-Recovered/BASE-APK-RECOVERY-TRIGGER.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify original XAPK
+        run: |
+          set -euo pipefail
+          mkdir -p recovery/xapk recovery/base-decoded
+          curl -fL --retry 3 --retry-delay 3 --connect-timeout 30 \
+            -A "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36" \
+            "https://drive.usercontent.google.com/download?id=1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ&export=download&confirm=t" \
+            -o recovery/LaYam-1.7.6.xapk
+          echo "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546  recovery/LaYam-1.7.6.xapk" | sha256sum -c -
+          unzip -tq recovery/LaYam-1.7.6.xapk
+          unzip -q recovery/LaYam-1.7.6.xapk -d recovery/xapk
+      - name: Decode original base APK including smali
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y apktool
+          apktool d -f recovery/xapk/com.bofu.chat.layam.apk -o recovery/base-decoded
+      - name: Merge missing resources, assets, smali and raw DEX
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil, zipfile
+          root=Path("LaYam-Recovered")
+          app=root/"app/src/main"
+          decoded=Path("recovery/base-decoded")
+          added=[]; identical=[]; conflicts=[]
+          def merge_tree(src, dst, label):
+              if not src.exists(): return
+              for f in src.rglob("*"):
+                  if not f.is_file(): continue
+                  rel=f.relative_to(src); out=dst/rel
+                  out.parent.mkdir(parents=True,exist_ok=True)
+                  data=f.read_bytes()
+                  if out.exists():
+                      old=out.read_bytes()
+                      (identical if hashlib.sha256(old).digest()==hashlib.sha256(data).digest() else conflicts).append(f"{label}/{rel}")
+                  else:
+                      out.write_bytes(data); added.append(f"{label}/{rel}")
+          merge_tree(decoded/"res", app/"res", "res")
+          merge_tree(decoded/"assets", app/"assets", "assets")
+          merge_tree(decoded/"smali", root/"apktool-smali/smali", "smali")
+          for smali_dir in sorted(decoded.glob("smali_classes*")):
+              merge_tree(smali_dir, root/"apktool-smali"/smali_dir.name, smali_dir.name)
+          dexdir=root/"original-dex"; dexdir.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile("recovery/xapk/com.bofu.chat.layam.apk") as apk:
+              for name in apk.namelist():
+                  if name.endswith(".dex") and "/" not in name:
+                      out=dexdir/name; data=apk.read(name)
+                      if out.exists():
+                          (identical if hashlib.sha256(out.read_bytes()).digest()==hashlib.sha256(data).digest() else conflicts).append(f"original-dex/{name}")
+                      else:
+                          out.write_bytes(data); added.append(f"original-dex/{name}")
+          manifest=decoded/"AndroidManifest.xml"
+          if manifest.exists():
+              dest=root/"recovery-metadata/AndroidManifest-original-decoded.xml"
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              if not dest.exists(): shutil.copy2(manifest,dest); added.append(str(dest))
+          report=root/"BASE-APK-RECOVERY-1.7.6.md"
+          report.write_text(
+              "# LaYam 1.7.6 base APK recovery\n\n"
+              "- Source: verified original XAPK (SHA-256 f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546)\n"
+              "- Decoded with APKTool including resources and smali.\n"
+              f"- Newly recovered files: {len(added)}\n- Identical files already present: {len(identical)}\n- Conflicting files preserved, not overwritten: {len(conflicts)}\n\n"
+              "## Newly recovered\n"+"\n".join(f"- {x}" for x in added)+
+              "\n\n## Identical\n"+"\n".join(f"- {x}" for x in identical)+
+              "\n\n## Conflicts preserved\n"+"\n".join(f"- {x}" for x in conflicts)+"\n"
+          )
+          print(f"added={len(added)} identical={len(identical)} conflicts={len(conflicts)}")
+          PY
+      - name: Commit recovered base APK contents
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered
+          if ! git diff --cached --quiet; then
+            git commit -m "Recover original LaYam base APK resources and smali"
+            git push origin HEAD:main
+          else
+            echo "No new files to commit."
+          fi
+      - name: Preserve original APK bundle and complete decoded output
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-1.7.6-complete-original-apk-recovery
+          path: |
+            recovery/LaYam-1.7.6.xapk
+            recovery/xapk/
+            recovery/base-decoded/
+            LaYam-Recovered/BASE-APK-RECOVERY-1.7.6.md
+          if-no-files-found: error
+          retention-days: 30
