@@ -1543,3 +1543,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **396/1,064 pairs inspected; 363 matches and 27 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 397–400: `dialog_vpt_in_room_game_choose.xml`, `dialog_vpt_leave_message.xml`, `dialog_vpt_mall_buy_confirm.xml`, and `dialog_vpt_mall_preview_confirm.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **400/1,064 pairs inspected; 367 matches and 27 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
