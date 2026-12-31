@@ -1707,3 +1707,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android serialization normalization. This includes implicit opaque alpha (`#fff7f6f8` / `#f7f6f8`), `@id` / `@+id`, `fill_parent` / `match_parent`, and decimal dimension formatting. No hierarchy or functional attribute differences remained.
 - Updated cumulative sample: **476/1,064 pairs inspected; 441 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 477–480: `fragment_room_act.xml`, `fragment_room_all_msg.xml`, `fragment_room_pk_square.xml`, and `fragment_room_pk_wating_square.xml`.
+- All four original/active pairs normalize identically after Android serialization normalization; no structural or attribute-value differences were detected.
+- Updated cumulative sample: **480/1,064 pairs inspected; 445 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
