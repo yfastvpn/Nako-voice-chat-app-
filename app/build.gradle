@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.bofu.chat.layam'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.bofu.chat.layam'
+        minSdk 23
+        targetSdk 36
+        versionCode 119
+        versionName '1.7.6'
+        multiDexEnabled true
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile '../LaYam-Recovered/app/src/main/AndroidManifest.xml'
+            java.srcDirs = ['../LaYam-Recovered/app/src/main/java']
+            res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
+            assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
+            jniLibs.srcDirs = ['../LaYam-Recovered/app/src/main/jniLibs']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
+    implementation 'androidx.multidex:multidex:2.0.1'
+}
