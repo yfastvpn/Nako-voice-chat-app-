@@ -2036,3 +2036,32 @@ Compared 20 original/active layout XML pairs. All 20 are confirmed semantic matc
 Differences were limited to Android XML formatting/serialization equivalents, including attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal unit formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. The gravity flag combinations in the contact avatar indicators reduce to the same effective edge alignment. No hierarchy, view type, ID, resource reference, dimension, text, visibility, or layout behavior change requiring a flag was identified.
 
 Updated cumulative layout audit: **632/1,064 pairs inspected; 592 confirmed matches, 34 flagged/unresolved, and 6 classification-pending**. **432 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 633–652 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs. All 20 are confirmed semantic matches:
+- `item_ly_room_gift_wall.xml`
+- `item_mall_indicator.xml`
+- `item_mall_page_expired.xml`
+- `item_mall_page_item.xml`
+- `item_may_policy_award_zi.xml`
+- `item_may_policy_award.xml`
+- `item_may_policy_rule.xml`
+- `item_may_policy.xml`
+- `item_medal_carouse.xml`
+- `item_medal_details.xml`
+- `item_medal_page_item.xml`
+- `item_medal_wear_dialog_item.xml`
+- `item_missed.xml`
+- `item_moments_barrage.xml`
+- `item_my_guild_invite_reward_ormember_details.xml`
+- `item_my_guild_membver_list.xml`
+- `item_my_guild_room_revenue.xml`
+- `item_my_guild_total_income_list.xml`
+- `item_my_visitor.xml`
+- `item_myroom_act_inside_page_item.xml`
+
+The reviewed differences are Android serialization/formatting equivalents: attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque color notation, and `@id`/`@+id` references. The gravity expression `start|center` maps to the same horizontal-start and vertical-center alignment as `start|center_vertical`. View hierarchy, dimensions, resource references, visibility, text, and effective layout behavior are retained. No unresolved semantic difference was found in this batch.
+
+Updated cumulative layout audit: **652/1,064 pairs inspected; 612 confirmed matches, 34 flagged/unresolved, and 6 classification-pending**. **412 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
