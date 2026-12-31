@@ -912,3 +912,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically under the current conservative comparison rules.
 - Updated cumulative sample: **44/1,064 pairs inspected; 32 normalization matches and 12 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 45–48: `activity_feedback_record_detail.xml`, `activity_flow_details.xml`, `activity_forget.xml`, and `activity_friend_follwers.xml`.
+- All four pairs normalize identically under the current conservative comparison rules; differences are formatting/serialization forms already covered by the normalization rules (including dimension units, color alpha shorthand, and generated ID declaration form).
+- Updated cumulative sample: **48/1,064 pairs inspected; 36 normalization matches and 12 flagged**. These are source-text comparison results, not full Android semantic validation.
+- No layout source files were changed; no APK build or runtime test was performed.
