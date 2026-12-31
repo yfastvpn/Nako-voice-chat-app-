@@ -44,3 +44,15 @@ Compared original versus active `strings.xml` in `values-ta` (210 entries), `val
 ## Default and Traditional Chinese (Taiwan) string audit (2026-12-31)
 
 Compared original versus active `strings.xml` in the default `values` folder (2,316 named entries) and `values-zh-rTW` (306): 2,622 entries total. Both folders have identical entry counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes and no APK built.
+
+
+## Non-string values resource audit — all original files (2026-12-31)
+
+Refreshed the original and active `res/values*` trees. All 126 original `values*` directories exist in active source. The original tree contains 269 XML files across these directories; all 269 paths exist in active source (zero missing). The active tree contains 338 files, including 69 active-only additions; these were preserved.
+
+Compared all 202 original non-`strings.xml` resource files: 200 are semantically equivalent after Android resource serialization normalization (attribute order, implicit theme-attribute syntax, color alpha shorthand, `dp`/`dip`, decimal/integer forms, resource `<item type=...>` aliases, style enum values, and resource declaration ordering). Two files retain documented unresolved source differences:
+
+- `values/styles.xml`: both sides contain 1,145 styles, with no missing or extra style names and no parent changes. Two original style items are absent in active source: `Base.Widget.Material3.CollapsingToolbar / statusBarScrim = @empty` and `Widget.MaterialComponents.Button / android:background = @empty`. The remaining decoded value differences normalize to equivalent Android enum/resource syntax; one `0` versus `0x0` value is numeric-equivalent. Preserve the two missing `@empty` items for compiled-resource verification; do not silently insert them.
+- `values/public.xml`: both sides contain 15,049 public resource entries with identical IDs and types, and no missing or extra IDs. Six drawable names at IDs `0x7f080000`–`0x7f080005` differ: original `$avd_hide_password__0..2` and `$avd_show_password__0..2` versus generated active names containing `_res_0x7f080000..005`. These are unresolved generated AVD name mappings; preserve the active names and original evidence pending compiled resource-table verification.
+
+No resource source was modified and no APK was built.
