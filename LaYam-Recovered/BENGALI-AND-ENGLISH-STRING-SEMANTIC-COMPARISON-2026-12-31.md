@@ -43,3 +43,14 @@ The same original-versus-active comparison was extended to four more locale fold
 All four locales were equivalent after the same canonical normalization. The active-only `values-ar/drawables.xml` remains preserved and was not deleted; it is outside this string comparison.
 
 Across the six reviewed locale folders (Bengali, English, Arabic, Hindi, Simplified Chinese and Russian), 7,844 original string entries were compared; all names matched and no residual semantic text differences were detected after normalization.
+
+
+## Complete original locale strings coverage — 2026-12-31
+
+Extended the semantic comparison to every original APK locale `strings.xml` listed in the preserved recovery manifest: **67 files total**. All original resource names exist in the active source; no extra names were found in the compared locale files. Canonical comparison found and resolved the remaining differences in four locales:
+- Turkish (`values-tr`): restored 77 raw-different source entries from the original; 12 were meaningful leading/trailing whitespace losses, with the remainder being quote/escape serialization variants.
+- Urdu Pakistan (`values-ur-rPK`): restored 4 original entries with lost leading/trailing spaces.
+- Vietnamese (`values-vi`): restored 11 original entries with lost leading/trailing spaces.
+- Indonesian (`values-in`): restored 13 raw-different entries; 12 whitespace corrections and one escaped replacement-character representation.
+
+The four files were re-fetched after the updates and verified: resource-name omissions 0, extra names 0, semantic text differences 0 in each. The other original locale files also had zero semantic text differences after canonical normalization. No original variant evidence was changed.
