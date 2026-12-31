@@ -1,0 +1,121 @@
+name: Full normalized resource XML semantic audit
+
+on:
+  push:
+    paths:
+      - ".github/workflows/full-resource-xml-normalized-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare original XML with Android serialization normalization
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          from decimal import Decimal, InvalidOperation
+          import re
+
+          original = Path("LaYam-Recovered/base-apk-variants/differing-originals/res")
+          active = Path("LaYam-Recovered/app/src/main/res")
+          report = Path("LaYam-Recovered/FULL-RESOURCE-XML-NORMALIZED-SEMANTIC-AUDIT-2026-12-31.md")
+
+          numeric = re.compile(r"^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)$")
+          dimension = re.compile(r"^([+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))(dip|dp|sp|px)$")
+
+          def norm_value(key, value):
+              local = key.rsplit("}", 1)[-1]
+              if value == "fill_parent":
+                  return "match_parent"
+              m = dimension.fullmatch(value)
+              if m:
+                  unit = "dp" if m.group(2) == "dip" else m.group(2)
+                  return format(Decimal(m.group(1)).normalize(), "f") + unit
+              if numeric.fullmatch(value):
+                  try:
+                      return format(Decimal(value).normalize(), "f")
+                  except InvalidOperation:
+                      pass
+              if local in {"gravity", "layout_gravity", "textStyle"} and "|" in value:
+                  return "|".join(sorted(x.strip() for x in value.split("|")))
+              if value.startswith("?android:") and "/" not in value:
+                  return value.replace("?android:", "?android:attr/", 1)
+              return value
+
+          def canonical(path):
+              root = ET.parse(path).getroot()
+              def node(el):
+                  attrs = tuple(sorted((k, norm_value(k, v)) for k, v in el.attrib.items()))
+                  txt = el.text or ""
+                  if len(el):
+                      txt = txt.strip()
+                  tail = (el.tail or "").strip() if el.tail and el.tail.strip() else ""
+                  return (el.tag, attrs, txt, tuple(node(c) for c in list(el)), tail)
+              return node(root)
+
+          files = sorted(p for p in original.rglob("*.xml") if p.is_file())
+          counts = dict(identical=0, different=0, missing=0, parse_error=0)
+          by_folder = {}
+          examples = []
+          for src in files:
+              rel = src.relative_to(original)
+              dst = active / rel
+              folder = str(rel.parent)
+              stat = by_folder.setdefault(folder, dict(total=0, identical=0, different=0, missing=0, parse_error=0))
+              stat["total"] += 1
+              if not dst.exists():
+                  counts["missing"] += 1; stat["missing"] += 1
+                  if len(examples) < 200: examples.append((str(rel), "missing active counterpart"))
+                  continue
+              try:
+                  same = canonical(src) == canonical(dst)
+                  if same:
+                      counts["identical"] += 1; stat["identical"] += 1
+                  else:
+                      counts["different"] += 1; stat["different"] += 1
+                      if len(examples) < 200: examples.append((str(rel), "remaining structural/value difference"))
+              except Exception as e:
+                  counts["parse_error"] += 1; stat["parse_error"] += 1
+                  if len(examples) < 200: examples.append((str(rel), "parse error: " + str(e)[:160]))
+
+          non_xml = sum(1 for p in original.rglob("*") if p.is_file() and p.suffix.lower() != ".xml")
+          lines = [
+              "# Full Normalized Resource XML Semantic Audit — 2026-12-31", "",
+              "Repository: yfastvpn/Nako-voice-chat-app-",
+              "Branch: main",
+              "Original evidence: LaYam-Recovered/base-apk-variants/differing-originals/res",
+              "Active source: LaYam-Recovered/app/src/main/res", "",
+              "## Method",
+              "Compared every preserved original XML resource with its active-source counterpart using parsed XML trees. Attribute order and XML entity spelling are normalized by parsing. Also normalized Android serialization aliases: fill_parent/match_parent, dip/dp, equivalent numeric formatting, shorthand ?android:attr references, and ordering of pipe-delimited gravity/layout_gravity/textStyle flags. Child order and all other values are preserved. No app resource files were modified.", "",
+              f"- Original XML files inspected: {len(files)}",
+              f"- Non-XML original variant files not assessed: {non_xml}",
+              f"- Identical after listed normalization: {counts['identical']}",
+              f"- Remaining differences: {counts['different']}",
+              f"- Missing active counterparts: {counts['missing']}",
+              f"- XML parse errors: {counts['parse_error']}", "",
+              "## Results by resource folder",
+              "| Folder | Files | Identical | Different | Missing | Parse errors |",
+              "|---|---:|---:|---:|---:|---:|"
+          ]
+          for folder, s in sorted(by_folder.items()):
+              lines.append(f"| `{folder}` | {s['total']} | {s['identical']} | {s['different']} | {s['missing']} | {s['parse_error']} |")
+          lines += ["", "## First 200 remaining differences"]
+          lines += [f"- `{p}` — {why}" for p, why in examples] or ["- None"]
+          lines += ["", "## Interpretation", "Remaining differences are not automatically defects: some may be harmless resource-ID reconstruction, decompiler output, or true content changes. This audit is not an Android resource-linker/runtime equivalence test. Do not overwrite any variant based on this report alone. Binary resources and original XML outside the preserved differing-originals tree are not covered.", ""]
+          report.write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines[:30]))
+          PY
+      - name: Commit normalized audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/FULL-RESOURCE-XML-NORMALIZED-SEMANTIC-AUDIT-2026-12-31.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add normalized full resource XML semantic audit"
+          git push origin HEAD:main
