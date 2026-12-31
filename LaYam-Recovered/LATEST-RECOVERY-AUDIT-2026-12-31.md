@@ -1049,3 +1049,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_recommend.xml`, original `end|bottom|center` and active `end|bottom` resolve to the same end-bottom placement because the end and bottom bits override center's corresponding axes.
 - Updated cumulative sample: **120/1,064 pairs inspected; 105 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 121–124: `activity_register_status_failed.xml`, `activity_register_status_wait.xml`, `activity_report.xml`, and `activity_reset_password.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **124/1,064 pairs inspected; 109 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
