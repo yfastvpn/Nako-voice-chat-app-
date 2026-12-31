@@ -14,39 +14,29 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Download recovered source archive from Google Drive
+      - name: Download recovered source archive
         run: |
           python - <<'PY'
-          import re
+          import hashlib
           import requests
           from pathlib import Path
 
-          file_id = "1HykI8I_3B-aV185cbf2ftKh-afTQtxXuX"
-          url = "https://drive.google.com/uc"
-          session = requests.Session()
-          response = session.get(url, params={"export": "download", "id": file_id}, stream=True, timeout=60)
-          token = None
-          for key, value in response.cookies.items():
-              if key.startswith("download_warning"):
-                  token = value
-          if not token:
-              preview = response.text[:200000] if "text" in response.headers.get("content-type", "") else ""
-              match = re.search(r'confirm=([A-Za-z0-9_-]+)', preview)
-              if match:
-                  token = match.group(1)
-          if token:
-              response = session.get(url, params={"export": "download", "id": file_id, "confirm": token}, stream=True, timeout=120)
-          response.raise_for_status()
+          url = "https://store-eu-par-6.gofile.io/download/web/d7f1ce55-8959-4b86-9235-144694ddcd7f/LaYam-Recovered-Source.zip"
           target = Path("/tmp/LaYam-Recovered-Source.zip")
+          response = requests.get(url, stream=True, timeout=(30, 300), headers={"User-Agent": "Mozilla/5.0"})
+          response.raise_for_status()
           total = 0
+          digest = hashlib.sha256()
           with target.open("wb") as output:
               for chunk in response.iter_content(1024 * 1024):
                   if chunk:
                       output.write(chunk)
+                      digest.update(chunk)
                       total += len(chunk)
-          if total < 100_000_000 or target.read_bytes()[:2] != b"PK":
-              raise SystemExit(f"Download verification failed: {total} bytes; not a ZIP archive")
-          print(f"Verified archive: {target.name}, {total} bytes")
+          expected = "e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d"
+          if total != 110475240 or digest.hexdigest() != expected or target.read_bytes()[:2] != b"PK":
+              raise SystemExit(f"Archive verification failed: bytes={total}, sha256={digest.hexdigest()}")
+          print(f"Verified {target.name}: {total} bytes, SHA256 {digest.hexdigest()}")
           PY
       - name: Extract recovered source
         run: |
