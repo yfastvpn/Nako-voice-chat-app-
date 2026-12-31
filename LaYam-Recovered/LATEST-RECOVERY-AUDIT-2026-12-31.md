@@ -2310,3 +2310,33 @@ Classification-pending:
 - `layout_title_view.xml`
 
 Updated cumulative layout audit: **812/1,064 pairs inspected; 736 confirmed matches, 37 flagged/unresolved, and 39 classification-pending**. **252 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 813–832 (2027-01-01; 20-file batch)
+
+Fetched and compared all 20 original/active XML pairs. **19 pairs confirmed semantic matches; 1 pair flagged for a confirmed layout-attribute difference.** No classification-pending pairs added in this batch.
+
+Confirmed semantic matches:
+- `m3_alert_dialog_title.xml`
+- `m3_auto_complete_simple_item.xml`
+- `material_chip_input_combo.xml`
+- `material_clock_display_divider.xml`
+- `material_clock_display.xml`
+- `material_clock_period_toggle.xml`
+- `material_clockface_textview.xml`
+- `material_clockface_view.xml`
+- `material_radial_view_group.xml`
+- `material_textinput_timepicker.xml`
+- `material_time_chip.xml`
+- `material_time_input.xml`
+- `material_timepicker_dialog.xml`
+- `material_timepicker_textinput_display.xml`
+- `material_timepicker.xml`
+- `md_dialog_base_bottomsheet.xml`
+- `md_dialog_base_no_buttons.xml`
+- `md_dialog_base.xml`
+- `md_dialog_stub_buttons.xml`
+
+Flagged/unresolved semantic difference:
+- `m3_alert_dialog.xml` — original root `android:gravity="start|center|top"`; active counterpart has `android:gravity="start|top"`. The removed `center` gravity token is a real attribute-value difference, not formatting.
+
+Updated cumulative layout audit: **832/1,064 pairs inspected; 755 confirmed matches, 38 flagged/unresolved, and 39 classification-pending**. **232 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
