@@ -61,3 +61,8 @@ This is a representative high-priority review, not a full pass over all 1,074 la
 4. Run resource linking and UI tests only after the missing build toolchain/dependencies are recovered.
 
 No APK was built. No production service or admin account was accessed.
+
+
+## Additional game-center and mall layout semantic sample (2026-12-31)
+
+Compared 10 original and active layout XML files for game-center bill/select/rewards, mall preview and goods, medal page, medal/profile header, greedy ranking, and home ranking. Nine matched after canonicalizing generated-ID syntax (`@id`/`@+id`), `fill_parent`/`match_parent`, color alpha serialization, escaped apostrophes, and equivalent gravity aliases. One genuine alignment difference was found in `dialog_greedy_ranking_list.xml`: the Profile and Name labels had active `gravity="center"` instead of original `gravity="center|left"`. Restored both attributes to `center|left` and re-fetched the file; both are verified present. Commit: `07438d5b756446ab8e14d4561a8e30e47ff84236`. No APK build performed.
