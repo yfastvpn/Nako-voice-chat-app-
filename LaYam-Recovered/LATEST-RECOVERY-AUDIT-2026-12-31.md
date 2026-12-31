@@ -972,3 +972,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_ho_login_index.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same horizontal-bottom gravity combination because the bottom bit overrides center's vertical component.
 - Updated cumulative sample: **76/1,064 pairs inspected; 61 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 77–80: `activity_ho_my_visitor.xml`, `activity_ho_register_completion.xml`, `activity_ho_room.xml`, and `activity_ho_room_adminlist.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. In the register layout, `start|center` is equivalent to `start|center_vertical`; in the room layout, `bottom|center` is equivalent to `bottom|center_horizontal` because the vertical bottom bit overrides center's vertical component and the horizontal start/center bits resolve as expected.
+- Updated cumulative sample: **80/1,064 pairs inspected; 65 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
