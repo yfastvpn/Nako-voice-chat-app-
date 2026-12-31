@@ -802,3 +802,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared `values-en-rGB` (191), `values-en-rUS` (83), `values-fr-rFR` (80), `values-hr` (210), and `values-hu` (210): 774 entries total, identical original/active counts, no missing or extra names.
 - `values-en-rGB`, `values-hr`, and `values-hu` match semantically. `values-en-rUS` and `values-fr-rFR` retain only the known two quoted-multiline/trailing-`\\n` dump edge cases; preserved pending compiled-resource verification.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`. No APK build.
+
+
+### Locale strings continuation — seven additional folders
+- Compared `values-id` (23), `values-in` (1,980), `values-it` (226), `values-iw` (210), `values-ja` (226), `values-ja-rJP` (80), and `values-kk-rKZ` (76): 2,821 entries total.
+- All seven have identical original/active counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes; no APK build.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
