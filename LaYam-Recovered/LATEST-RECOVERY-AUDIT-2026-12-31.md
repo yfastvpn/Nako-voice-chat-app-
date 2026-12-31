@@ -1198,3 +1198,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation; `design_text_input_start_icon.xml` uses equivalent `start|center` / `start|center_vertical` gravity.
 - Updated cumulative sample: **204/1,064 pairs inspected; 183 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 205–208: `dialog_banner_cards_use.xml`, `dialog_beautiful_account.xml`, `dialog_become_vip.xml`, and `dialog_bill_type.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **208/1,064 pairs inspected; 187 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
