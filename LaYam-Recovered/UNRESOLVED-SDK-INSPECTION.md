@@ -3,14 +3,14 @@
 Automated inspection of recovered source and native libraries. A candidate string is not treated as a confirmed SDK version unless its context clearly identifies the component.
 
 ## Agora native library
-- Library: 
-- SHA-256: 
+- Library: LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so
+- SHA-256: 2c8dc5ee2d1555c6939c4b444b1df9594ab69abe28cfcd9e7f4e73c444c7422e
 - ELF metadata:
   -   Class:                             ELF64
   -   Type:                              DYN (Shared object file)
   -   Machine:                           AArch64
 
-Version-like strings with nearby context:
+Version-like strings with nearby context (not necessarily Agora SDK versions):
   Io__Agora__Pb__Vosdk__VideoAlgorithmVerify
   io.agora.pb.vosdk.VideoAlgorithmVerify
   1.3.0.1-motley
