@@ -1,104 +1,91 @@
-# Complete Repository Inventory — 2026-12-31
+# Complete Repository Inventory — refreshed 2026-12-31
 
-Repository: yfastvpn/Nako-voice-chat-app-
-Branch: main
-Audited commit: 4a0b50d9b3be23a0763bf502f01d6a7dd545444f
-Method: Git Trees API, non-recursive at repository root and recursive separately for every top-level subtree. Every subtree returned truncated=false. Counts below are exact for the audited commit.
+Repository: `yfastvpn/Nako-voice-chat-app-`
+Branch: `main`
+Audited commit before this inventory refresh: `e99f4b23c92237c1793983ea6de0f75732b9f4ec`
+Method: GitHub Contents API for root/directories and non-truncated recursive Git Trees queries for each major subtree. The full-repository recursive tree response is truncated by GitHub's API limit, so major subtrees were counted separately.
 
-## Exact totals
+## Exact current file totals
 
-- Files: 56,498
-- Directories: 4,374
-- Total tree entries (files + directories): 60,872
-- After adding this inventory document, current main has 56,499 files and 60,873 total entries.
+- Files: **56,776**
+- `.github/workflows/`: 14 files
+- Root-level files: 7
+- Root `app/` Gradle scaffold: 1 file
+- `LaYam-Recovered/`: 56,754 files, including 38 top-level report/document files
 
-## Root structure
+## LaYam-Recovered breakdown
 
-- .github/ — 13 workflow YAML files
-- LaYam-Recovered/ — recovered app, decompiled source, assets, variants, original DEX and audit reports
-- app/ — initial Android Gradle app module scaffold
-- BUILDING-LAYAM.md
-- LaYam-asset-recovery-trigger.txt
-- README.md
-- build.gradle
-- gradle.properties
-- settings.gradle
+| Path | Files |
+|---|---:|
+| Top-level reports/documents | 38 |
+| `apktool-smali/` | 34,441 |
+| `app/` | 19,054 |
+| `base-apk-variants/` | 2,944 |
+| `original-dex/` | 4 |
+| `recovery-metadata/` | 3 |
+| `source-archive-variants/` | 11 |
+| `recovered-cosmetics/` | 259 |
+| **Total** | **56,754** |
 
-Root-level files: 6.
+### Recovered app module
 
-## LaYam-Recovered exact breakdown
+- Java source: 12,846 files.
+- Android resources: 4,847 files.
+  - XML: 2,882
+  - PNG: 1,712
+  - WebP: 227
+  - GIF: 16
+  - M4A: 3
+  - WAV: 2
+  - JPG: 1
+  - JPEG: 1
+  - TTF: 1
+  - binary protobuf: 1
+  - extensionless: 1
+- Assets: 1,341 files.
+  - PNG: 1,274
+  - JSON: 28
+  - SVGA: 15
+  - MP3: 5
+  - SO: 4
+  - JKS: 4
+  - BKS: 3
+  - XML: 1
+  - PAG: 1
+  - PROF: 1
+  - PROFM: 1
+  - extensionless: 4
+- Native JNI libraries: 19 `.so` files, arm64-v8a only.
+- AndroidManifest.xml: 1.
 
-- Top-level report/document files: 22
-- apktool-smali/: 34,441 .smali files; 2,084 directories
-- app/: 19,054 files; 2,093 directories
-- base-apk-variants/: 2,944 files; 178 directories
-- original-dex/: 4 .dex files
-- recovery-metadata/: 3 files (2 .txt, 1 .xml)
-- source-archive-variants/: 11 files (9 .png, 2 .xml); 8 directories
+Check: 12,846 + 4,847 + 1,341 + 19 + 1 = 19,054.
 
-LaYam-Recovered total: 56,479 files.
+### Smali
 
-## app/ exact breakdown (19,054 files)
+- `smali/`: 8,590
+- `smali_classes2/`: 10,146
+- `smali_classes3/`: 9,314
+- `smali_classes4/`: 6,391
+- Total: 34,441.
 
-- src/main/java/: 12,846 .java files
-- src/main/res/: 4,847 files
-  - 2,882 .xml
-  - 1,712 .png
-  - 227 .webp
-  - 16 .gif
-  - 3 .m4a
-  - 2 .wav
-  - 1 .jpg
-  - 1 .jpeg
-  - 1 .ttf
-  - 1 .binarypb
-  - 1 extensionless file
-- src/main/assets/: 1,341 files
-  - 1,274 .png
-  - 28 .json
-  - 15 .svga
-  - 5 .mp3
-  - 4 .so
-  - 4 .jks
-  - 3 .bks
-  - 1 .xml
-  - 1 .pag
-  - 1 .prof
-  - 1 .profm
-  - 4 extensionless files
-- src/main/jniLibs/: 19 .so files (arm64-v8a)
-- src/main/AndroidManifest.xml: 1 file
+### APK variants
 
-Total check: 12,846 + 4,847 + 1,341 + 19 + 1 = 19,054.
+- `differing-originals/`: 2,774 files.
+- `missing-from-working-tree/`: 167 files.
+- Three top-level metadata files (README, manifest, redacted Gitleaks output).
+- Total: 2,944.
 
-## apktool-smali exact breakdown
+### Other recovered content
 
-- smali/: 8,590 files
-- smali_classes2/: 10,146 files
-- smali_classes3/: 9,314 files
-- smali_classes4/: 6,391 files
-- Total: 34,441 .smali files
+- Original DEX: four files (`classes.dex` through `classes4.dex`).
+- Recovery metadata: three files.
+- Source archive variants: 11 files (nine PNG and two XML).
+- Consolidated cosmetics: 220 binary images and 39 supporting UI XML files.
 
-## base-apk-variants exact breakdown
+## Build and recovery interpretation
 
-2,944 files under:
-- differing-originals/
-- missing-from-working-tree/
+This remains a decompiled recovery plus an initial Gradle scaffold, not the original complete Android Studio source project. The original source build configuration, wrapper, complete SDK dependencies, signing private key, backend source, database schema/migrations and remote catalogue data are not established as recovered.
 
-File types include 2,767 .xml, 69 .version, 58 .properties, 15 .java, 8 .png, 7 .kotlin_builtins, 5 .json, plus small metadata/signature/binary files. This is a preserved variant/difference collection, not proof that every file is safe to merge into the current source tree.
+The 2,944 APK variant files are preserved evidence and must be reconciled individually; do not merge them blindly. No APK build or packaging was started.
 
-## Other preserved material
-
-- original-dex/: 4 DEX files
-- recovery-metadata/: 3 files
-- source-archive-variants/: 11 source-archive differing files, 8 directories
-- .github/workflows/: 13 YAML workflows
-
-## Important interpretation
-
-- The repository contains a decompiled recovery and an initial Gradle scaffold, not the original developer's complete Android Studio project.
-- Decompiled Java may need correction; original source comments/formatting and original build/dependency declarations are not necessarily present.
-- Backend server source/database and credentials are not included in this inventory.
-- The presence of certificates, trust stores, or embedded SDK artifacts does not establish that corresponding private signing keys or credentials have been recovered.
-- This audit counts Git tree entries on the audited commit. It does not claim that every original APK/source-archive file has been recovered or that the app builds/runs.
-- No files were modified by this inventory audit; this document is the only intended addition.
+See `LATEST-RECOVERY-AUDIT-2026-12-31.md` for current missing items, CI status, provenance checks and the ordered recovery plan.
