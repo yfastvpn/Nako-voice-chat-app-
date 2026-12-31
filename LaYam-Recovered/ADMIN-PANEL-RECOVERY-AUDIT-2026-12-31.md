@@ -304,3 +304,60 @@ The public 1.7.6 XAPK is a new **candidate comparison source**, not yet recovere
 
 ### Conclusion
 External discovery found a newer public release candidate (1.7.6) and confirmed the app's public privacy route, but it did **not** reveal the Global Admin Panel. The 1.7.6 package still needs byte-level retrieval and verification before it can be counted as recovered.
+
+
+## Confirmed public Global Admin frontend discovery via Firecrawl (2026-12-31)
+
+### Confirmed admin hostname and login page
+
+Public DNS-over-HTTPS lookup returned an A record for `admin.layamteam.com` resolving to `8.211.32.110`. The public host and its login route were fetched successfully:
+
+- **Admin URL:** https://admin.layamteam.com/login
+- Root route redirects to `/login?redirect=%2Findex`.
+- HTTP status: `200`.
+- HTML title: `LaYam Admin`.
+- Visible panel heading: `DreamChat Admin`.
+- Login page shows a remember-password option and login action.
+- The page footer says `Copyright © 2018-2022 ruoyi.vip All Rights Reserved.`
+
+This is strong evidence that the discovered hostname is LaYam's real administration frontend. The exact role scope available after login remains account-permission dependent and has not been tested.
+
+### Frontend build and public asset inventory
+
+The login HTML references these public assets:
+
+- `/static/css/chunk-libs.a5063752.css`
+- `/static/css/app.dd9db996.css`
+- `/static/js/chunk-elementUI.c3347015.js`
+- `/static/js/chunk-libs.68a862ca.js`
+- `/static/js/app.20b1c1df.js`
+- `/static/js/chunk-8bcbb5ae.f5b30fc2.js`
+- `/static/js/chunk-8f1f7d44.b55abc04.js`
+
+The publicly served bundles identify a Vue/Webpack frontend using Element UI and a RuoYi-derived admin layout. The app build configuration contains `VUE_APP_TITLE: "LaYam Admin"`, `VUE_APP_BASE_API: "/api"`, and `BASE_URL: "/"`. Thus the frontend's configured API prefix is same-origin `/api`; this is configuration evidence only, not permission to call protected APIs.
+
+Source-map URL probes returned the login SPA fallback rather than source-map content. The original editable Vue source project and backend source have not yet been recovered.
+
+### Global and business administration modules identified in the public frontend
+
+The lazy-loaded business bundle exposes these endpoint families, labels, and permission keys:
+
+- **Platform administration:** `/system/user`, `/system/role`, `/system/menu`, `/system/config`, `/getRouters`, role/user allocation and permission management.
+- **User management:** `system:user:add/edit/remove/resetPwd/import/export`.
+- **Voice rooms:** `/voicechat/room/list`, room update/state/recommendation, room comment clearing, top/cancel top, room gift list, room mic and live-room close controls.
+- **Guild/family:** `/voicechat/guildInfo/list`, guild member management, family creation applications, BD salary statistics and salary settlement records.
+- **Recharge/refund/financial operations:** recharge configuration, recharge/refund records, `/voicechat/chargeRefundRecord/list`, `/voicechat/diamondOrder/list`, `/voicechat/diamondOrder/review`; UI labels include recharge totals by channel, approve/reject review, withdrawal and guild-owner withdrawal.
+- **Gifts and balances:** gift conversion to crystal, gift-card audit, noble privileges, lucky-gift pools, gift-week settlements, crystal awards and grant records.
+- **Games and activities:** game configuration, game-user daily statistics, stomach-king/turntable/rocket games, daily tasks, lottery records, universal activity award records and game results.
+- **App/content configuration:** app-version management, multilingual and region-language configuration, homepage navigation, emoji/medal/noble icon configuration, feedback replies and user risk-device exports.
+- **Audit/operations:** operation logs, scheduled job and job-log pages, exports and system configuration.
+
+These are frontend-declared API routes and permission keys, not proof that each backend endpoint is currently enabled or that the signed-in user has permission to use it.
+
+### Access and safety boundary
+
+Only public DNS, login-page HTML and static frontend bundles were inspected. No login credentials, account tokens, cookies or protected API data were submitted or retrieved. Do not publish or reuse any token discovered elsewhere. To inspect authenticated modules, use the user's legitimate authorized admin account through the normal login page; do not bypass login or role checks.
+
+### Current conclusion
+
+**The Global Admin frontend URL has now been found:** `https://admin.layamteam.com/login`. This closes the earlier "unknown admin URL" gap. What remains missing is the original editable frontend source repository, backend source and database schema/migrations, and an authorized confirmation of the actual account's role and enabled modules. The public static frontend has been analyzed but has not yet been copied into the recovery repository as original source.
