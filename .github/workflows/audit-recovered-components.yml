@@ -8,51 +8,68 @@ on:
 
 permissions:
   contents: write
-  actions: read
 
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download verified original APK recovery artifact
-        env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+      - name: Download and verify original XAPK from source
         run: |
-          curl -fL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/yfastvpn/Nako-voice-chat-app-/actions/artifacts/18297523875/zip \
-            -o /tmp/base-recovery.zip
-          unzip -tq /tmp/base-recovery.zip
-          mkdir /tmp/base-recovery
-          unzip -q /tmp/base-recovery.zip -d /tmp/base-recovery
-          test -d /tmp/base-recovery/recovery/base-decoded
-      - name: Inventory APK splits, native libraries, SDK markers and local binaries
+          python - <<'PY'
+          import hashlib,re,requests
+          from html import unescape
+          from pathlib import Path
+          file_id="1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ"
+          session=requests.Session()
+          headers={"User-Agent":"Mozilla/5.0"}
+          response=session.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=headers,timeout=60)
+          response.raise_for_status()
+          if "text/html" in response.headers.get("Content-Type",""):
+              html=response.text
+              match=re.search(r'<form[^>]+action="([^"]+)"',html,re.I)
+              fields=dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"',html,re.I))
+              if not match or fields.get("id")!=file_id or not fields.get("uuid"):
+                  raise SystemExit("Unverified Google Drive confirmation form")
+              response=session.get(unescape(match.group(1)),params=fields,headers=headers,stream=True,timeout=300)
+          else:
+              response=session.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=headers,stream=True,timeout=300)
+          response.raise_for_status()
+          path=Path("/tmp/original.xapk"); digest=hashlib.sha256(); size=0
+          with path.open("wb") as out:
+              for chunk in response.iter_content(1024*1024):
+                  if chunk: out.write(chunk); digest.update(chunk); size+=len(chunk)
+          expected="f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546"
+          if size!=153487248 or digest.hexdigest()!=expected or path.read_bytes()[:2]!=b"PK":
+              raise SystemExit(f"Original XAPK verification failed: {size} bytes")
+          print("Original XAPK checksum verified.")
+          PY
+          mkdir /tmp/original-xapk
+          unzip -q /tmp/original.xapk -d /tmp/original-xapk
+      - name: Inventory native libraries, SDK markers and local dependencies
         run: |
           python - <<'PY'
           from pathlib import Path
-          import zipfile, hashlib, json, re
+          import zipfile,hashlib,json,re
           repo=Path("LaYam-Recovered")
-          base=Path("/tmp/base-recovery/recovery/base-decoded")
-          root=Path("/tmp/base-recovery")
-          apk_files=list(root.rglob("*.apk"))
+          apk_files=list(Path("/tmp/original-xapk").rglob("*.apk"))
           split_entries=[]
           apk_native_hashes={}
+          sdk_meta=set()
           for apk in apk_files:
-              try:
-                  with zipfile.ZipFile(apk) as z:
-                      names=z.namelist()
-                      libs=[n for n in names if n.startswith("lib/") and n.endswith(".so")]
-                      props=[n for n in names if n.startswith("META-INF/") and n.endswith(".properties")]
-                      records=[]
-                      for n in libs:
-                          digest=hashlib.sha256(z.read(n)).hexdigest()
-                          records.append({"path":n,"sha256":digest})
-                          apk_native_hashes[n.split("/")[-1]]=digest
-                      split_entries.append({"apk":apk.name,"bytes":apk.stat().st_size,"native_libraries":records,"sdk_metadata_files":sorted(Path(n).name for n in props)})
-              except zipfile.BadZipFile:
-                  continue
+              with zipfile.ZipFile(apk) as z:
+                  names=z.namelist()
+                  libs=[n for n in names if n.startswith("lib/") and n.endswith(".so")]
+                  props=[n for n in names if n.startswith("META-INF/") and n.endswith(".properties")]
+                  sdk_meta.update(Path(n).name for n in props)
+                  records=[]
+                  for n in libs:
+                      digest=hashlib.sha256(z.read(n)).hexdigest()
+                      records.append({"path":n,"sha256":digest})
+                      apk_native_hashes[n.split("/")[-1]]=digest
+                  split_entries.append({"apk":apk.name,"bytes":apk.stat().st_size,"native_libraries":records,"sdk_metadata_files":sorted(Path(n).name for n in props)})
           repo_so={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in repo.rglob("*.so")}
-          jar_aar=[str(p.relative_to(Path("."))) for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in {".jar",".aar"} and ".git" not in p.parts]
+          jar_aar=[str(p) for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in {".jar",".aar"} and ".git" not in p.parts]
           src_java=list(repo.rglob("*.java"))
           imports=set()
           for p in src_java:
@@ -63,7 +80,6 @@ jobs:
               except OSError: pass
           packages=sorted(imports)
           native_names=sorted(apk_native_hashes)
-          sdk_meta=sorted({name for split in split_entries for name in split["sdk_metadata_files"]})
           missing=sorted(set(native_names)-set(repo_so))
           mismatches=sorted(n for n,h in apk_native_hashes.items() if n in repo_so and repo_so[n]!=h)
           report={
@@ -75,11 +91,10 @@ jobs:
             "native_library_names_in_repository":sorted(repo_so),
             "native_library_name_gaps_vs_apk":missing,
             "native_library_hash_mismatches_vs_original_splits":mismatches,
-            "sdk_metadata_markers":sdk_meta,
+            "sdk_metadata_markers":sorted(sdk_meta),
             "top_level_java_import_namespaces":packages
           }
-          out=Path("LaYam-Recovered/COMPONENT-DEPENDENCY-AUDIT.json")
-          out.write_text(json.dumps(report,indent=2)+"\n")
+          Path("LaYam-Recovered/COMPONENT-DEPENDENCY-AUDIT.json").write_text(json.dumps(report,indent=2)+"\n")
           md=[
             "# Recovered component and dependency audit","",
             f"- Java source files scanned: {len(src_java)}",
@@ -101,7 +116,7 @@ jobs:
             *([f"- {x}" for x in jar_aar] or ["- None recovered"]),
             "",
             "## SDK metadata markers",
-            *[f"- {x}" for x in sdk_meta],
+            *[f"- {x}" for x in sorted(sdk_meta)],
             "",
             "## Top-level Java import namespaces",
             *[f"- {x}" for x in packages],
