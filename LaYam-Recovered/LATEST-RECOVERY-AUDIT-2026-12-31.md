@@ -853,3 +853,8 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `values/styles.xml`: 1,145 style entries on both sides, no missing/extra styles or parent changes; two original `@empty` style items are missing in active source and remain unresolved pending compiled-resource verification.
 - `values/public.xml`: 15,049 entries on both sides, identical public IDs/types and no missing/extra IDs; six generated hide/show-password AVD drawable names differ while IDs remain identical. Preserve both source evidence and active generated names.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Cumulative strings resource coverage
+- All 67 original `values*/strings.xml` paths have been semantically audited: 53 folders itemized in the locale report plus 14 earlier verified folders (`bn`, `en`, `ar`, `hi`, `zh-rCN`, `ru`, `zh`, `ko-rKR`, `es`, `el`, `de-rDE`, `tr`, `ur-rPK`, `vi`). No missing/extra named entries; earlier `values-tr` whitespace-only source difference was restored and reverified.
+- Five folders retain the same two-string quoted-multiline/trailing-newline decoded-dump ambiguity: `values-es-rES`, `values-ar-rAE`, `values-cs-rCZ`, `values-en-rUS`, `values-fr-rFR`. No guessed source changes.
