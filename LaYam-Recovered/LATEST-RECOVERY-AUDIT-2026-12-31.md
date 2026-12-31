@@ -1776,3 +1776,12 @@ The running layout audit tally needs an explicit classification correction. The 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching view hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, colors, and layout attributes. In the recharge-rank layout, explicit opaque color values such as `#fffefd67` and active shorthand `#fefd67` are equivalent; `dip` / `dp` and decimal weight formatting are also equivalent.
 - Updated cumulative sample: **512/1,064 pairs inspected; 477 confirmed matches, 29 flagged/unresolved, and 6 classification-pending**. **552 pairs remain uninspected**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 513–516: `ime_base_split_test_activity.xml`, `ime_secondary_split_test_activity.xml`, `include_pickerview_topbar.xml`, and `isb_indicator.xml`.
+- Three pairs are semantically equivalent after Android serialization normalization. In `ime_secondary_split_test_activity.xml`, `200.0px` / `200px`, `fill_parent` / `match_parent`, and `@id` / `@+id` are equivalent in this context.
+- **Flagged discrepancy:** `include_pickerview_topbar.xml` changes the Cancel button gravity from `center|left` to `center`, and the Submit button gravity from `center|right` to `center`. These are meaningful alignment changes and are not treated as serialization-only differences. Original source was not modified.
+- Updated cumulative sample: **516/1,064 pairs inspected; 480 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **548 pairs remain uninspected**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
