@@ -103,3 +103,45 @@ No standalone, platform-wide control panel has been identified in the recovered 
 ### Remaining boundary
 
 The Android repository cannot by itself establish whether a separate admin website exists. To recover that exact panel, the missing evidence is likely one of: the original admin website URL, the original server/backend source or API documentation, or an authorized account/role that exposes the dashboard route. Continue tracing the API helper and navigation only where repository evidence supports it; do not fabricate an admin URL or build a substitute panel.
+
+
+## Fourth-pass API-helper / endpoint trace (2026-12-31)
+
+The obfuscated Retrofit helper `com.bofu.chat.layam.http.c` was inspected. Its endpoint strings are partly Base64-encoded; decoding them reveals the app's API route names. The related Retrofit `ApiService` methods accept a route path and POST the request. This is useful for distinguishing actual app features from admin-console features.
+
+### Confirmed screen-to-endpoint mappings
+
+| Android screen | Helper call | Decoded API route | What it establishes |
+|---|---|---|---|
+| `VptRoomAdminListActivity` | `c.Y2(...)` | `api/voicechat/room/queryRoomAdminUser` | Lists administrators for a specific room; room-scoped, not platform-wide. |
+| `HoGuildApprovalActivity` | `c.r0(...)` | `api/voicechat/guild/apply/list` | Retrieves guild applications. |
+| `HoGuildApprovalActivity` | `c.L1(...)` | `api/voicechat/guild/apply/operate` | Operates on guild applications; this is guild workflow, not evidence of a global staff console. |
+| `BDCenterActivity` | `c.Y3(...)` | `api/voicechat/guild/bd/saveGuild` | Saves BD/guild information. |
+| `BDCenterActivity` | `c.Z3(...)` | `api/voicechat/guild/bd/saveGuildApply` | Submits BD/guild application information. |
+| `HoChargingListActivity` | `c.P(...)` | `api/voicechat/behalfRecharge/firstLevelUserList` | Retrieves first-level users for behalf-recharge workflow. |
+| `OfficialWithdrawalActivity` | `c.B4(...)` | `api/voicechat/userAccount/list` | Retrieves the current user's account/payment methods. |
+| `OfficialWithdrawalActivity` | `c.i0(...)` | `api/diamond/balance/getV2` | Retrieves diamond balance. |
+| `OfficialWithdrawalActivity` | `c.d4(...)` | `api/voicechat/withdraw/order/save` | Submits a withdrawal order; not an approval endpoint. |
+
+Other related routes found in the same client helper include:
+- `api/voicechat/withdraw/order/list` and `api/voicechat/withdraw/order/cancel`: user withdrawal order history/cancellation.
+- `api/voicechat/userAccount/behalfRechargeOrderCreate` and `.../behalfRechargeOrderQuery`: behalf-recharge order creation/query.
+- `api/voicechat/guild/bd/queryGuildApply` and `api/voicechat/guild/bd/optGuildApply`: BD/guild application retrieval/operation.
+- `api/voicechat/guild/statistics/incomeList`, `api/voicechat/guild/member/listV2`, and `api/voicechat/guild/member/statistics/list`: guild/agency-scoped data.
+- `api/voicechat/userService/feedback/list` and `.../reply/list`: customer-support feedback flows.
+
+### Fourth-pass conclusion
+
+The traced API calls support the earlier distinction: the Android app contains room-level administration, guild/BD management, support/feedback, user account, recharge and withdrawal workflows. The mapped endpoints are scoped to those features. No route in the inspected helper establishes global user administration, platform-wide coin adjustment, global payment/withdrawal approval, staff-role management, or system-wide configuration.
+
+This does not rule out server-side routes that are not called by this Android client, nor a separate web admin product. The app's generic H5 loader can display a URL supplied at runtime, but the inspected Android code has not revealed a fixed admin-console URL.
+
+### Exact code evidence
+
+- [API helper containing decoded route calls](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c.smali)
+- [Retrofit API interface](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/ApiService.smali)
+- [Room admin activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/VptRoomAdminListActivity.smali)
+- [Guild approval activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/guild/HoGuildApprovalActivity.smali)
+- [BD Center activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/BDCenterActivity.smali)
+- [Withdrawal activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/withdraw/OfficialWithdrawalActivity.smali)
+- [Charging list activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/withdraw/HoChargingListActivity.smali)
