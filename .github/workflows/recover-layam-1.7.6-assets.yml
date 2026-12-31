@@ -14,7 +14,7 @@ permissions:
 jobs:
   recover:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - name: Download the user's Google Drive XAPK
         shell: bash
