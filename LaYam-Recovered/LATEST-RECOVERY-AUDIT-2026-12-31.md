@@ -957,3 +957,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `activity_ho_family_star.xml` remains flagged: original `android:gravity="start|center"` vs active `start|center_vertical`; retained as a possible semantic difference.
 - Updated cumulative sample: **68/1,064 pairs inspected; 54 matches (including verified serialization/flag-order equivalents) and 14 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 69–72: `activity_ho_guild_application_record.xml`, `activity_ho_guild_approval.xml`, `activity_ho_guild_invite_reward_list.xml`, and `activity_ho_invite_friend_code.xml`.
+- Three pairs match after normalization.
+- `activity_ho_guild_invite_reward_list.xml` remains flagged: original `android:gravity="center|right"` vs active `center`. This may change horizontal alignment; it is retained as a potential semantic difference.
+- Updated cumulative sample: **72/1,064 pairs inspected; 57 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
