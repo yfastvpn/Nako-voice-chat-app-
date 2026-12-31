@@ -22,7 +22,7 @@
         style="@style/dialog_button_text_style"/>
     <ImageView
         android:id="@+id/menu_select_icon"
-        android:background="0x7f08070c"
+        android:background="@null"
         android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
