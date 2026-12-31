@@ -726,3 +726,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_ho_bg_gray_black_50dp.xml` through `dice_anim.xml`; all 30 match semantically after Android serialization normalization, including animated-selector and frame-animation resources.
 - Cumulative verified total in this continuation: 833 pairs; 807 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Drawable XML continuation — next 30 files
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_ho_bg_gray_black_50dp.xml` through `dice_anim.xml`; all 30 match semantically after Android serialization normalization, including animated-selector and frame-animation resources.
+- Cumulative verified total in this continuation: 863 pairs; 837 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
