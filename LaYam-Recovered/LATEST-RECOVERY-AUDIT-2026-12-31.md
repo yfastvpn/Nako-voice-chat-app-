@@ -1520,3 +1520,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_tarot_cards_prize_record.xml` is newly flagged: original table-cell `android:gravity="center|left"` vs active `center`, potentially changing left alignment of the Reward Details column.
 - Updated cumulative sample: **384/1,064 pairs inspected; 353 matches and 25 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 385–388: `dialog_turntable_current_result.xml`, `dialog_turntable_join_affirm.xml`, `dialog_turntable_no_enough.xml`, and `dialog_turntable_record.xml`.
+- Three pairs are equivalent; `Don't prompt again` / `Don&apos;t prompt again` is the same text.
+- `dialog_turntable_record.xml` is newly flagged: original table headings contain escaped line breaks `Bet\\nMultiples` and `Lottery\\nresults`; active contains `Bet\\10Multiples` and `Lottery\\10results`. This may alter the rendered column headings and needs AAPT resource-escape validation.
+- Updated cumulative sample: **388/1,064 pairs inspected; 356 matches and 26 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
