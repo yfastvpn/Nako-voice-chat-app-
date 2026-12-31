@@ -1256,3 +1256,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_edit_pk_phone.xml` is newly flagged: original `android:digits="\\ 0123456789"` vs active `android:digits="0123456789"`, the same possible accepted-character change identified in `dialog_edit_document.xml`.
 - Updated cumulative sample: **236/1,064 pairs inspected; 213 matches and 19 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 237–240: `dialog_effect.xml`, `dialog_exit_family.xml`, `dialog_family_level_tip.xml`, and `dialog_family_public.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. `dialog_family_public.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
+- Updated cumulative sample: **240/1,064 pairs inspected; 217 matches and 19 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
