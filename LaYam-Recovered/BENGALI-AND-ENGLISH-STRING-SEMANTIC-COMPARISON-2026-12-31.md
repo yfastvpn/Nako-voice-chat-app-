@@ -1,0 +1,29 @@
+# LaYam Bengali and English String Resource Semantic Comparison — 2026-12-31
+
+Repository: `yfastvpn/Nako-voice-chat-app-`
+Branch: `main`
+Original evidence: `LaYam-Recovered/base-apk-variants/differing-originals/res`
+Active source: `LaYam-Recovered/app/src/main/res`
+
+## Scope and method
+
+Compared the original preserved XML and active source XML for:
+- `values-bn/strings.xml`
+- `values-en/strings.xml`
+
+Compared resource names and string text after normalizing reconstruction/decoder serialization forms: a whole-value outer quote wrapper, escaped versus literal newline sequences, escaped apostrophes, XML quote/apostrophe/ampersand/angle entities, and horizontal whitespace. This normalization was used only for comparison; neither source file was rewritten.
+
+## Results
+
+| Folder | Original string resources | Active string resources | Missing names | Extra names | Residual semantic text differences |
+|---|---:|---:|---:|---:|---:|
+| `values-bn` | 1,860 | 1,860 | 0 | 0 | 0 |
+| `values-en` | 15 | 15 | 0 | 0 | 0 |
+
+The initial raw-text comparison showed 44 Bengali differences and one English difference. After canonical normalization, all were equivalent. Observed differences were serialization forms, including quoted decoded values, escaped/literal newlines, apostrophe escaping, and XML entity spelling. No resource names were missing or added in these two files.
+
+## Conclusion and limits
+
+The Bengali and English string resource files are semantically equivalent under the stated normalization for all compared entries. This is a focused string-resource comparison, not a full XML parser/AAPT validation and not proof of runtime rendering. Other locales, qualified values files, colors, dimensions, styles, attributes, plurals, arrays and public resource IDs remain to be reviewed.
+
+No app source was modified. No APK was built or packaged.
