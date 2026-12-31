@@ -77,3 +77,21 @@ No manifest identity, permissions, authorities, callback schemes, or nested comp
 5. Re-run manifest merge and AAPT/AAPT2 validation only when the original dependencies and toolchain are recovered.
 
 No APK was built. No backend/admin service was accessed. Original manifest evidence was not modified.
+
+
+## Follow-up: nested component names verified and corrected
+
+The recovered Smali class descriptors were checked for all eight nested components:
+- `Lcom/netease/nimlib/service/NimService$Aux;`
+- `Lcom/blankj/utilcode/util/MessengerUtils$ServerService;`
+- `Landroidx/work/impl/utils/ForceStopRunnable$BroadcastReceiver;`
+- Four `ConstraintProxy$...` receiver classes (BatteryCharging, BatteryNotLow, StorageNotLow, NetworkState)
+- `Lcom/facebook/AuthenticationTokenManager$CurrentAuthenticationTokenChangedBroadcastReceiver;`
+
+All eight binary class names were present in recovered Smali. The active manifest's dot-separated forms were therefore corrected to the exact JVM binary names using `$`. The updated manifest was fetched again: each corrected name occurs exactly once and each old dot-separated form occurs zero times. This resolves the eight nested-component spelling mismatches; it does not resolve the separate package/applicationId and custom permission namespace decision.
+
+Manifest correction commit: `b3fc8406cb0b8bc6f019f8bcce262fb259fcbe5a`.
+
+## Qualified values resource coverage spot-check
+
+Compared original and active file inventories in nine representative configuration folders: `values-en`, `values-bn`, `values-night`, `values-v24`, `values-ar`, `values-de`, `values-zh-rCN`, `values-sw600dp`, and `values-watch`. Every original file in these folders exists in the active source. Active-only reconstructed files were found in `values-night/drawables.xml`, `values-ar/drawables.xml`, `values-sw600dp/integers.xml`, `values-sw600dp/styles.xml`, and `values-watch/colors.xml` plus `drawables.xml`. These additions were left untouched. This was an inventory/path-coverage pass, not a semantic comparison of all localized strings or configuration values.
