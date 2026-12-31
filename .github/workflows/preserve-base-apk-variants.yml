@@ -7,7 +7,7 @@ on:
       - ".github/workflows/preserve-base-apk-variants.yml"
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -78,6 +78,36 @@ jobs:
           print(f"Potential secret candidates (redacted): {len(findings)}")
           PY
           tar -czf base-apk-variant-review.tar.gz -C variant-review .
+      - name: Commit sanitized original variants without overwriting app files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report=json.loads(Path("variant-review/gitleaks-redacted.json").read_text())
+          if report:
+              raise SystemExit(f"Refusing repository commit: {len(report)} secret-scan candidates remain")
+          src=Path("variant-review/base-apk-variants")
+          dst=Path("LaYam-Recovered/base-apk-variants")
+          import shutil
+          if src.exists():
+              shutil.copytree(src,dst,dirs_exist_ok=True)
+          for name in ("manifest.json","README.txt","gitleaks-redacted.json"):
+              p=Path("variant-review")/name
+              if p.exists():
+                  target=dst/name
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(p,target)
+          print("Sanitized variants ready for commit.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/base-apk-variants
+          if git diff --cached --quiet; then
+            echo "No new variant files to commit."
+          else
+            git commit -m "Preserve sanitized original base APK variants"
+            git push origin HEAD:main
+          fi
       - name: Upload preserved original variants for review
         uses: actions/upload-artifact@v4
         with:
