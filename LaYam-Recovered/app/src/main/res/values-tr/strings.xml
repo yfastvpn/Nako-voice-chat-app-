@@ -1,21 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="Average_call_duration_line_feed_week">Ortalama arama süresi \n (hafta)</string>
+    <string name="Average_call_duration_line_feed_week">"Ortalama arama süresi 
+ (hafta)"</string>
     <string name="BDCenter">BD Merkezi</string>
     <string name="BDRecord">BD Kaydı</string>
     <string name="Call">Arama</string>
     <string name="Continue">Devam etmek</string>
     <string name="Game">Oyun</string>
     <string name="Matching_times">Eşleştirme süreleri</string>
-    <string name="Matching_times_line_feed_day">Eşleşme saatleri \n (gün)</string>
+    <string name="Matching_times_line_feed_day">"Eşleşme saatleri 
+ (gün)"</string>
     <string name="Message">İleti</string>
     <string name="No_message">Mesaj yok</string>
     <string name="No_permission">İzin reddedildi</string>
     <string name="No_pictures_on_your_phone">telefonunuzda resim yok</string>
     <string name="Present_Price">Mevcut Fiyat:</string>
     <string name="_0_hour">0 saat</string>
-    <string name="_1_100_reward_for_smashing_eggs_n_n2_the_gifts_obtained_can_be_viewed_in_the_backpack_interface_n_n3_the_ranking_list_is_sorted_according_to_the_total_value_of_gifts_received_n_n4_bonus_pool_mode_there_is_a_probability_to_trigger_the_lucky_time_when_smashing_eggs_which_can_divide_the_gold_coins_in_the_bonus_pool">Yumurtaları kırmak için %1,100 ödül \n\n2. Elde edilen hediyeler sırt çantası arayüzünde görülebilir \n\n3. Sıralama listesi, alınan hediyelerin toplam değerine göre sıralanır \n\n4. Bonus havuz modu: Bonus havuzundaki altın paraları bölebilen yumurtaları kırarken şanslı zamanı tetikleme olasılığı vardır.</string>
-    <string name="_1_share_the_invitation_code_with_your_friends_who_can_successfully_register">1. Davet kodunu, uygulamaya başarıyla kaydolabilecek ve davet ödülünü almak için uygulamaya girerken 6 haneli davet kodunu doldurabilecek arkadaşlarınızla paylaşın \n2. Arkadaşlarınızı elmas yüklemeye davet edin ve 20 puan kazanın % davet bonusu</string>
+    <string name="_1_100_reward_for_smashing_eggs_n_n2_the_gifts_obtained_can_be_viewed_in_the_backpack_interface_n_n3_the_ranking_list_is_sorted_according_to_the_total_value_of_gifts_received_n_n4_bonus_pool_mode_there_is_a_probability_to_trigger_the_lucky_time_when_smashing_eggs_which_can_divide_the_gold_coins_in_the_bonus_pool">"Yumurtaları kırmak için %1,100 ödül 
+
+2. Elde edilen hediyeler sırt çantası arayüzünde görülebilir 
+
+3. Sıralama listesi, alınan hediyelerin toplam değerine göre sıralanır 
+
+4. Bonus havuz modu: Bonus havuzundaki altın paraları bölebilen yumurtaları kırarken şanslı zamanı tetikleme olasılığı vardır."</string>
+    <string name="_1_share_the_invitation_code_with_your_friends_who_can_successfully_register">"1. Davet kodunu, uygulamaya başarıyla kaydolabilecek ve davet ödülünü almak için uygulamaya girerken 6 haneli davet kodunu doldurabilecek arkadaşlarınızla paylaşın 
+2. Arkadaşlarınızı elmas yüklemeye davet edin ve 20 puan kazanın % davet bonusu"</string>
     <string name="abc_action_bar_home_description">Eve gidiş yolunu göster</string>
     <string name="abc_action_bar_up_description">Yukarı git</string>
     <string name="abc_action_menu_overflow_description">Diğer seçenekler</string>
@@ -75,17 +84,18 @@
     <string name="admin">yönetici</string>
     <string name="admin_settings">yönetici ayarları</string>
     <string name="admins">Yöneticiler</string>
-    <string name="after_entering_the_top_10_you_can_get_the_corresponding_ranking_reward_which_will_be_automatically_distributed_every_week">İlk 10\'a girdikten sonra, her hafta otomatik olarak dağıtılacak olan ilgili sıralama ödülünü alabilirsiniz.</string>
+    <string name="after_entering_the_top_10_you_can_get_the_corresponding_ranking_reward_which_will_be_automatically_distributed_every_week">"İlk 10'a girdikten sonra, her hafta otomatik olarak dağıtılacak olan ilgili sıralama ödülünü alabilirsiniz."</string>
     <string name="agency">Ajans</string>
     <string name="agency1">Ajans</string>
     <string name="agency_application">Ajansı Uygulaması</string>
     <string name="agency_customer_service">Ajans sorumlusu</string>
-    <string name="agency_id">Ajans Kimliği: </string>
+    <string name="agency_id">"Ajans Kimliği: "</string>
     <string name="agency_total_income">Ajans Toplam Geliri</string>
     <string name="agent_id">Temsilci Kimliği:</string>
     <string name="agent_salary">temsilci maaşı</string>
     <string name="agree">Kabul et</string>
-    <string name="agree_dialog_content">LaYam\'a güvendiğiniz ve kullandığınız için teşekkür ederiz!\nBilgilerinizi korumak için her zaman önde gelen güvenlik önlemlerini alıyoruz. Hizmeti kullanımınızın belirli özelliklerine dayalı olarak bazı işlevsel izinleri yetkilendirmenizi isteyeceğiz. Sizin tarafınızdan izin verilmediği sürece bilgilerinizi herhangi bir üçüncü Tarafa vermeyeceğiz. Bilgileri yetkiniz veya amacınız için kullanırsak, önceden tekrar onayınızı isteyeceğiz. Ayrıntıları görmek için %1$s ve %2$s bölümlerimizi okuyabilirsiniz.</string>
+    <string name="agree_dialog_content">"LaYam'a güvendiğiniz ve kullandığınız için teşekkür ederiz!
+Bilgilerinizi korumak için her zaman önde gelen güvenlik önlemlerini alıyoruz. Hizmeti kullanımınızın belirli özelliklerine dayalı olarak bazı işlevsel izinleri yetkilendirmenizi isteyeceğiz. Sizin tarafınızdan izin verilmediği sürece bilgilerinizi herhangi bir üçüncü Tarafa vermeyeceğiz. Bilgileri yetkiniz veya amacınız için kullanırsak, önceden tekrar onayınızı isteyeceğiz. Ayrıntıları görmek için %1$s ve %2$s bölümlerimizi okuyabilirsiniz."</string>
     <string name="agree_dialog_title">User agreement&amp;privacy policy summary</string>
     <string name="agree_tips">Lütfen önce kullanıcı sözleşmesini ve gizlilik politikasını kabul edin</string>
     <string name="album">Albüm</string>
@@ -98,7 +108,8 @@
     <string name="all_microphones_are_unlocked_successfully">Tüm mikrofonların kilidi başarıyla açıldı</string>
     <string name="all_microphones_locked_successfully">Tüm mikrofonlar başarıyla kilitlendi</string>
     <string name="all_rewards">Tüm ödüller</string>
-    <string name="allmicnext">TÜM\nMİK</string>
+    <string name="allmicnext">"TÜM
+MİK"</string>
     <string name="already_worn">Zaten Takılı</string>
     <string name="amount">Miktar</string>
     <string name="anchor">barındırılacak</string>
@@ -109,9 +120,9 @@
     <string name="app_error">Uygulama Hatası</string>
     <string name="application_has_been_submitted">Başvuru yapıldı</string>
     <string name="application_record">Uygulama Geçmişi</string>
-    <string name="application_time">Uygulama Süresi: </string>
+    <string name="application_time">"Uygulama Süresi: "</string>
     <string name="apply_record_video_live">20 saniyelik videonuzu canlı kaydetmeniz gerekiyor, şimdi başlayalım mı?</string>
-    <string name="approval_status">Onay durumu: </string>
+    <string name="approval_status">"Onay durumu: "</string>
     <string name="approved">Onaylandı</string>
     <string name="arabic">عربية</string>
     <string name="are_you_boy_girl">Kadın mısın erkek mi?</string>
@@ -135,7 +146,8 @@
     <string name="avchat_notification">%1$s aranıyor, devam etmek için tıklayın</string>
     <string name="avchat_price_notify">Dakikada %1$d elmas harcayacaksınız</string>
     <string name="avchat_wait_answer">Diğerinin cevap vermesini bekliyorum...</string>
-    <string name="average_connection_rate_line_feed_week">Ortalama bağlantı oranı \n (hafta)</string>
+    <string name="average_connection_rate_line_feed_week">"Ortalama bağlantı oranı 
+ (hafta)"</string>
     <string name="award_conditions">Ödül Koşulları</string>
     <string name="back">Geri</string>
     <string name="background">Arka plan</string>
@@ -193,8 +205,8 @@
     <string name="call_timeout">Arama zaman aşımı</string>
     <string name="camera">Kamera</string>
     <string name="cancel">İptal etmek</string>
-    <string name="cancel_room_cross_pk">PK\'yi iptal etmek istediğinizden emin misiniz? İptal ederseniz, PK\'yi kaybedersiniz</string>
-    <string name="cancel_room_mic_pk">PK\'yi iptal etmek istediğinizden emin misiniz? İptal ettikten sonra, bu oyunda kazanan veya kaybeden olmayacak</string>
+    <string name="cancel_room_cross_pk">"PK'yi iptal etmek istediğinizden emin misiniz? İptal ederseniz, PK'yi kaybedersiniz"</string>
+    <string name="cancel_room_mic_pk">"PK'yi iptal etmek istediğinizden emin misiniz? İptal ettikten sonra, bu oyunda kazanan veya kaybeden olmayacak"</string>
     <string name="cancel_wearing">Giymeyi iptal et</string>
     <string name="canceled">İptal edildi</string>
     <string name="cancelled">İptal edildi</string>
@@ -234,7 +246,8 @@
     <string name="claim">Al</string>
     <string name="claimed">Alındı</string>
     <string name="classic">Klasik</string>
-    <string name="clean_screen">Temiz\nEkran</string>
+    <string name="clean_screen">"Temiz
+Ekran"</string>
     <string name="clear_all_conversations_sure">Tüm konuşmalar silinsin mi?</string>
     <string name="clear_cache">Önbelleği Temizle</string>
     <string name="clear_empty">Boş</string>
@@ -244,7 +257,7 @@
     <string name="cleared_charisma_successfully">Karizma başarıyla temizlendi</string>
     <string name="click_to_refresh">yenilemek için tıklayın</string>
     <string name="click_to_start">Başlamak için tıklayın</string>
-    <string name="clicking_the_corresponding_card_will_copy_their_account_for_you_a_whatsapp_at_the_same_time_all_dealers_displayed_here_have_been_verifhedyou_should_get_diam_any_of_them_only_lf_you_get_diamonds_from_someone_else_and_mee">* İlgili karta tıklamak, hesaplarını aynı anda sizin için bir WhatsApp\'a kopyalayacaktır. * Burada görüntülenen tüm bayiler doğrulanmıştır, yalnızca herhangi birinden çap almalısınız. Başka birinden elmas alırsan ve ben.</string>
+    <string name="clicking_the_corresponding_card_will_copy_their_account_for_you_a_whatsapp_at_the_same_time_all_dealers_displayed_here_have_been_verifhedyou_should_get_diam_any_of_them_only_lf_you_get_diamonds_from_someone_else_and_mee">"* İlgili karta tıklamak, hesaplarını aynı anda sizin için bir WhatsApp'a kopyalayacaktır. * Burada görüntülenen tüm bayiler doğrulanmıştır, yalnızca herhangi birinden çap almalısınız. Başka birinden elmas alırsan ve ben."</string>
     <string name="close">Kapat</string>
     <string name="close_do_not_disturb_call">Rahatsız etmeyini kapat - Arayın</string>
     <string name="close_do_not_disturb_msg">Rahatsız etmeyini kapat - Msj</string>
@@ -302,7 +315,7 @@
     <string name="common_google_play_services_wear_update_text">Google Play hizmetlerinin yeni sürümü gerekiyor. Kendisini kısa süre içinde güncelleyecektir.</string>
     <string name="common_open_on_phone">Telefonda aç</string>
     <string name="common_signin_button_text">Oturum aç</string>
-    <string name="common_signin_button_text_long">Google\'da oturum aç</string>
+    <string name="common_signin_button_text_long">"Google'da oturum aç"</string>
     <string name="complete_material">Materyeli doldur</string>
     <string name="completed">Tamamlanmış</string>
     <string name="complex_button_template_trigger_message">[Karmaşık düğme şablonu tetik mesajı]</string>
@@ -334,7 +347,8 @@
     <string name="country_region_mao">Ülke/Bölge:</string>
     <string name="couple">Çift</string>
     <string name="cp">CP</string>
-    <string name="cp_nlist">CP\nListesi</string>
+    <string name="cp_nlist">"CP
+Listesi"</string>
     <string name="cp_pairing_rules">CP Eşleştirme Kuralları</string>
     <string name="cp_rules">CP Kuralları</string>
     <string name="cp_square">CP Meydanı</string>
@@ -345,7 +359,12 @@
     <string name="creation_time_mao">Oluşturma zamanı:</string>
     <string name="crop_failed_toast">Kırpma başarısız oldu, başka bir tane deneyin</string>
     <string name="crystal_balance_insufficient">Mevcut miktardan fazla olamaz</string>
-    <string name="crystal_explosion_rule">1. Roket seviyesi ve ödüller her gün 12:00\'de sıfırlanır.\n2. Odada hediye gönderdikçe roketin değeri artar. Değer tamamen dolduğunda roket otomatik olarak patlar.\n3. İlk üç sıradaki kullanıcılar sıralama ödülleri alır ve odaya giren tüm katılımcılar oda ödülleri alır.\n4. Odadaki tüm kullanıcılar ödül toplamaya katılabilir.\n5. Kazandığınız araçları ve avatar çerçevelerini \"Cebim\" bölümünde görüntüleyebilirsiniz.\n6. Seviye ne kadar yüksek olursa ödüller o kadar zengin olur.</string>
+    <string name="crystal_explosion_rule">"1. Roket seviyesi ve ödüller her gün 12:00'de sıfırlanır.
+2. Odada hediye gönderdikçe roketin değeri artar. Değer tamamen dolduğunda roket otomatik olarak patlar.
+3. İlk üç sıradaki kullanıcılar sıralama ödülleri alır ve odaya giren tüm katılımcılar oda ödülleri alır.
+4. Odadaki tüm kullanıcılar ödül toplamaya katılabilir.
+5. Kazandığınız araçları ve avatar çerçevelerini \"Cebim\" bölümünde görüntüleyebilirsiniz.
+6. Seviye ne kadar yüksek olursa ödüller o kadar zengin olur."</string>
     <string name="crystal_records">Kristal Kayıtları</string>
     <string name="crystals">Kristaller</string>
     <string name="cumulative_invited">Toplam Davet</string>
@@ -402,7 +421,7 @@
     <string name="diamonds">Elmaslar</string>
     <string name="diamonds_balance">Elmas Dengesi</string>
     <string name="diamonds_per">Elmaslar /</string>
-    <string name="diamonds_to_become">Elmas\'a çevir</string>
+    <string name="diamonds_to_become">"Elmas'a çevir"</string>
     <string name="diamonds_to_continue_to_become_a">elmas olmaya devam edecek</string>
     <string name="did_you_apply_through_this_host">Bunu sunucu olarak başvurdunuz?</string>
     <string name="dimonds_quantity">Kristal miktarı</string>
@@ -413,7 +432,7 @@
     <string name="do_not_disturb_message">Rahatsız Etmeyin-Mesaj</string>
     <string name="do_not_prompt">İstenmiyor</string>
     <string name="do_not_prompt_again">Bir daha hatırlatma</string>
-    <string name="do_you_want_to_apply_to_join_the_current_agency">Ajans\'a katılma isteği göndermek ister misiniz?</string>
+    <string name="do_you_want_to_apply_to_join_the_current_agency">"Ajans'a katılma isteği göndermek ister misiniz?"</string>
     <string name="do_you_want_to_clear_the_charm_value_of_the_current_user_bit">Geçerli kullanıcı bitinin çekicilik değerini silmek istiyor musunuz?</string>
     <string name="do_you_want_to_unfollow">Takibi bırakmak istiyor musun?</string>
     <string name="do_you_want_unbind_current_account">Mevcut hesabın bağlantısını kaldırmak istiyor musunuz?</string>
@@ -496,7 +515,7 @@
     <string name="estimated_income">Tahmini gelir</string>
     <string name="event_time">Etkinlik zamanı :</string>
     <string name="every_minute">/dk</string>
-    <string name="every_time_users_max_5">Ekip başına maksimum kişi sayısı 5\'tir.</string>
+    <string name="every_time_users_max_5">"Ekip başına maksimum kişi sayısı 5'tir."</string>
     <string name="exchange">Değiştir</string>
     <string name="exchange_coins">Altın takası</string>
     <string name="exchange_coint">Altın değişimi</string>
@@ -579,7 +598,7 @@
     <string name="family_apply">Uygula</string>
     <string name="family_avatar">Aile Avatarı</string>
     <string name="family_bd_salary">BD maaşı</string>
-    <string name="family_contact_whatsapp">WhatsApp\'la iletişime geçin</string>
+    <string name="family_contact_whatsapp">"WhatsApp'la iletişime geçin"</string>
     <string name="family_create">Aile Oluştur</string>
     <string name="family_create_tip">Aile oluşturduğunuzda %1$s altın düşülecektir. Oluşturulup oluşturulmayacağı</string>
     <string name="family_day_reward">Gün ödülü</string>
@@ -588,7 +607,7 @@
     <string name="family_disband_tip">Dağılan ailenin verileri temizlenecek ve dağılmak için %1$s altın ödemeniz gerekiyor.</string>
     <string name="family_enter_the_id">Kimliği girin</string>
     <string name="family_exit">Aileden Çık</string>
-    <string name="family_exit_tip">Aileden ayrılmak için aile reisine %1$s altın ödemeniz gerekiyor. O zaman mevcut gelir verileri 0\'a sıfırlanacak ve 24 saat içerisinde başvuru yapılamayacaktır. Lütfen diğer ailelere katılın</string>
+    <string name="family_exit_tip">"Aileden ayrılmak için aile reisine %1$s altın ödemeniz gerekiyor. O zaman mevcut gelir verileri 0'a sıfırlanacak ve 24 saat içerisinde başvuru yapılamayacaktır. Lütfen diğer ailelere katılın"</string>
     <string name="family_experience">Mevcut Deneyim:</string>
     <string name="family_fill_in_contact_information">İletişim bilgilerini doldurun</string>
     <string name="family_fill_out_the_family_name">Aile adını doldurun</string>
@@ -722,7 +741,7 @@
     <string name="go_to_view_order">Siparişi görüntülemeye git&gt;&gt;</string>
     <string name="going_online_hint">Lütfen yüzünüzü kameraya doğru bir şekilde doğrultun Kullanıcının sizinle eşleşmesini ve sizinle konuşmasını bekleyin</string>
     <string name="gold">Altın</string>
-    <string name="gold_coins_will_be_deducted_for_participating_in_the_game_and_the_winner_will_receive_90_of_the_total_bet">oyuna katılmak için altın paralar düşülecek ve kazanan toplam bahsin %90\'ını alacak</string>
+    <string name="gold_coins_will_be_deducted_for_participating_in_the_game_and_the_winner_will_receive_90_of_the_total_bet">"oyuna katılmak için altın paralar düşülecek ve kazanan toplam bahsin %90'ını alacak"</string>
     <string name="goldnum_error">AltınSayı Hatası</string>
     <string name="google_pay_unavailable">Google ödemesi kullanılamıyor</string>
     <string name="greeting">Selamlama</string>
@@ -734,11 +753,11 @@
     <string name="harassment_or_repulsive_language">Taciz veya itici Dil</string>
     <string name="headwear">Başlık</string>
     <string name="hello_i_am_the_official_customer_service">Merhaba, ben resmi müşteri hizmetleriyim.</string>
-    <string name="hi_i_m_using_dreamchat_my_id_is">Merhaba~ LaYam kullanıyorum. Kimliğim </string>
+    <string name="hi_i_m_using_dreamchat_my_id_is">"Merhaba~ LaYam kullanıyorum. Kimliğim "</string>
     <string name="hms_apk_not_installed_hints">HMS Core cihazınızda yüklü değil. %1$s uygulamasındaki bazı özellikler HMS Core olmadan düzgün çalışmayabilir.</string>
-    <string name="hms_bindfaildlg_message">%1$s HMS Core\'u kullanamıyor. Optimizer\'ı (Telefon Yöneticisi) başlatın veya Ayarlar\'a gidin, %2$s için tüm izinleri (otomatik başlatma ve ikincil başlatma dahil) etkinleştirin ve tekrar deneyin.</string>
+    <string name="hms_bindfaildlg_message">"%1$s HMS Core'u kullanamıyor. Optimizer'ı (Telefon Yöneticisi) başlatın veya Ayarlar'a gidin, %2$s için tüm izinleri (otomatik başlatma ve ikincil başlatma dahil) etkinleştirin ve tekrar deneyin."</string>
     <string name="hms_confirm">Tamam</string>
-    <string name="hms_is_spoof">Cihazınızda HMS Core\'un (%1$s) resmi olmayan bir sürümü yüklü gibi görünüyor. Lütfen Ayarlar bölümünden HMS Core\'u kaldırın ve resmi sürümü yüklemek için bu uygulamaya dönün.</string>
+    <string name="hms_is_spoof">"Cihazınızda HMS Core'un (%1$s) resmi olmayan bir sürümü yüklü gibi görünüyor. Lütfen Ayarlar bölümünden HMS Core'u kaldırın ve resmi sürümü yüklemek için bu uygulamaya dönün."</string>
     <string name="hms_spoof_hints">Not</string>
     <string name="home_activity_list">Aktivite Listesi</string>
     <string name="home_cp_list">CP listesi</string>
@@ -792,7 +811,7 @@
     <string name="incorrect_information">Yanlış bilgi</string>
     <string name="incorrect_room_password">yanlış oda şifresi</string>
     <string name="info">Bilgi</string>
-    <string name="initiate_pk">PK\'yi başlat</string>
+    <string name="initiate_pk">"PK'yi başlat"</string>
     <string name="input_desc_first">Etkinlik açıklaması profili boş olamaz</string>
     <string name="input_level">Girdi Seviyesi</string>
     <string name="input_panel_gift">Hediye</string>
@@ -840,21 +859,21 @@
     <string name="invite_reward_todays_earnings">Bugünkü kazanç</string>
     <string name="invite_reward_total_income">Toplam gelir</string>
     <string name="invite_reward_total_invite">Toplam davet</string>
-    <string name="invite_reward_up_to_coins">700000 Coin\'e kadar</string>
+    <string name="invite_reward_up_to_coins">"700000 Coin'e kadar"</string>
     <string name="invite_reward_you_getting_beans_reward">Fasulye ödülü alıyorsunuz</string>
     <string name="invite_users_list">Kullanıcı listesini davet et</string>
     <string name="invite_users_reward">Kullanıcıları davet etme ödülü</string>
     <string name="invited_users">Davet edilen kullanıcılar</string>
     <string name="invites_you_to_join">sizi katılmaya davet ediyor</string>
     <string name="invites_you_to_on_mic">) sizi mikrofona davet ediyor</string>
-    <string name="is_in_the_red_envelope_and_got_a_golds"> kırmızı zarfın içinde ve Altınları var</string>
+    <string name="is_in_the_red_envelope_and_got_a_golds">" kırmızı zarfın içinde ve Altınları var"</string>
     <string name="is_send_video">Bu videoyu göndermek istiyor musunuz?</string>
     <string name="item_passed">geçti</string>
     <string name="item_rejected">Reddedilmiş</string>
     <string name="item_under_review">inceleme altında</string>
     <string name="item_view_role_description">Sekme</string>
     <string name="join">Katılmak</string>
-    <string name="join_the_current_Agency">Ajans\'a katıl</string>
+    <string name="join_the_current_Agency">"Ajans'a katıl"</string>
     <string name="join_the_family_and">Aileye katıl ve</string>
     <string name="join_the_guild_security_code">Lonca güvenlik koduna katılın:</string>
     <string name="just_a_moment_please">Bir saniye lütfen</string>
@@ -873,7 +892,8 @@
     <string name="leave_message">İzlenim</string>
     <string name="leave_msg_hour_ago">, bana %1$s mesaj bırakın</string>
     <string name="leave_msg_minutes_ago">, %1$s dakika önce bana bir mesaj bırakın</string>
-    <string name="leave_room">Odayı\nterket</string>
+    <string name="leave_room">"Odayı
+terket"</string>
     <string name="left_coins">Altınlar</string>
     <string name="left_conins">altınlar</string>
     <string name="left_hour">saat</string>
@@ -905,7 +925,8 @@
     <string name="log_in_with_visitor">ZİYARETÇİ OLARAK GİRİŞ</string>
     <string name="log_out">Çıkış Yap</string>
     <string name="log_report">Günlük Raporu</string>
-    <string name="login_completion_tip">doğum günü、Ülke ve Cinsiyet seçimi sıfırlanamaz.\n Lütfen doğru olduğundan emin olun.</string>
+    <string name="login_completion_tip">"doğum günü、Ülke ve Cinsiyet seçimi sıfırlanamaz.
+ Lütfen doğru olduğundan emin olun."</string>
     <string name="login_failed">kullanıcı şifre hatası</string>
     <string name="login_failed_data_abnormality">Giriş başarısız, veri anormalliği</string>
     <string name="long_press_combo">Uzun basma kombosu</string>
@@ -924,7 +945,7 @@
     <string name="lucky_star">Lucky Star</string>
     <string name="ludo_game_has_been_created">LUDO oyunu oluşturuldu</string>
     <string name="ludo_has_not_created">LUDO oyunu henüz oluşturulmadı. Lütfen oyunu oluşturmak için oda sahibi/oda yöneticisi ile iletişime geçin.</string>
-    <string name="ludo_join_tip">Ludo\'ya başka bir odada katıldınız, o odaya atlamak ister misiniz?</string>
+    <string name="ludo_join_tip">"Ludo'ya başka bir odada katıldınız, o odaya atlamak ister misiniz?"</string>
     <string name="ludo_prompt">LUDO Uyarısı</string>
     <string name="magic">Sihirli</string>
     <string name="magic_gift_times">%1$s اوقات</string>
@@ -952,7 +973,7 @@
     <string name="man">Erkek</string>
     <string name="manager">Müdür</string>
     <string name="match">Eşleşme</string>
-    <string name="material_clock_toggle_content_description">ÖÖ veya ÖS\'yi seçin</string>
+    <string name="material_clock_toggle_content_description">"ÖÖ veya ÖS'yi seçin"</string>
     <string name="material_hour_selection">Saat seçin</string>
     <string name="material_hour_suffix">Saat %1$s</string>
     <string name="material_minute_selection">Dakikayı seçin</string>
@@ -965,8 +986,8 @@
     <string name="material_timepicker_select_time">Zamanı seçin</string>
     <string name="material_timepicker_text_input_mode_description">Zaman girişi için metin girişi moduna geçin.</string>
     <string name="max_5_medals">En fazla 10 MADALYA takabilirsiniz</string>
-    <string name="maximum_number_of_people_does_not_exceed">Maksimum kişi sayısı geçmez </string>
-    <string name="maximum_quantity_does_not_exceed">Maksimum miktar aşılmaz </string>
+    <string name="maximum_number_of_people_does_not_exceed">"Maksimum kişi sayısı geçmez "</string>
+    <string name="maximum_quantity_does_not_exceed">"Maksimum miktar aşılmaz "</string>
     <string name="may_policy_agent">Acente</string>
     <string name="may_policy_host_day_reward">Ev sahipliği günü ödülü($)</string>
     <string name="may_policy_host_target_salary">Ana makine hedefi maaşı($)</string>
@@ -1006,7 +1027,7 @@
     <string name="mine_option_vip">Vip</string>
     <string name="mine_option_wallet">Cüzdan</string>
     <string name="minimize">Küçült</string>
-    <string name="minimum_quantity_is_at_least">Minimum miktar en az </string>
+    <string name="minimum_quantity_is_at_least">"Minimum miktar en az "</string>
     <string name="minimum_transfer_quantity_for_withdrawal_cannot_beless_than">Para çekme için minimum transfer miktarı şu miktardan az olamaz %1$s</string>
     <string name="minute">Dakika</string>
     <string name="minute_s">dakika(lar)</string>
@@ -1115,8 +1136,8 @@
     <string name="no_data_yet">Henüz veri yok</string>
     <string name="no_friend_no_chat">Birbirinizle arkadaş değilsiniz. Karşılıklı ilgi arkadaş olabilir</string>
     <string name="no_gift_yet_click_here_to_get_it">Henüz hediye yok, almak için buraya tıklayın</string>
-    <string name="no_google_app_store">Google App Store algılanmadı, lütfen güncellemek için App Store\'a gidin.</string>
-    <string name="no_huawei_app_store">Huawei App Store algılanmadı, lütfen güncellemek için App Store\'a gidin</string>
+    <string name="no_google_app_store">"Google App Store algılanmadı, lütfen güncellemek için App Store'a gidin."</string>
+    <string name="no_huawei_app_store">"Huawei App Store algılanmadı, lütfen güncellemek için App Store'a gidin"</string>
     <string name="no_mas_msg_count">Yetersiz sayıda toplu mesaj</string>
     <string name="no_match_user">Eşleşen Kullanıcı Yok</string>
     <string name="no_message">Mesaj yok</string>
@@ -1188,7 +1209,7 @@
     <string name="official_user">Üzgünüz, elmas çekme işlemleri yalnızca yayıncılara açıktır.</string>
     <string name="official_view_voucher">Kuponu görüntüle</string>
     <string name="official_withdrawal_amount">Para Çekme Tutarı</string>
-    <string name="official_withdrawal_time">Lütfen her ayın %1$s \'ından %2$s \'ına kadar paranızı çekin!</string>
+    <string name="official_withdrawal_time">"Lütfen her ayın %1$s 'ından %2$s 'ına kadar paranızı çekin!"</string>
     <string name="official_withdrawals_record">Para Çekme Kaydı</string>
     <string name="offline">Çevrimdışı</string>
     <string name="offline_mode_cannot_enter_matching">Çevrimdışı mod eşleştirmeye giremez</string>
@@ -1201,7 +1222,8 @@
     <string name="online_user">Çevrimiçi Kullanıcı</string>
     <string name="only_available_in_agency_leader_room">(Yalnızca Ajans Lideri odasında kullanılabilir)</string>
     <string name="only_display_records_from_the_last_30_days">(Yalnızca son 30 güne ait kayıtlar gösterilir.)</string>
-    <string name="only_vip_users_can_view">Yalnızca VIP kullanıcılar özel\n albümleri ve videoları görüntüleyebilir</string>
+    <string name="only_vip_users_can_view">"Yalnızca VIP kullanıcılar özel
+ albümleri ve videoları görüntüleyebilir"</string>
     <string name="open_do_not_disturb_call">Rahatsız etmeyini aç - Ara</string>
     <string name="open_do_not_disturb_msg">Rahatsız etmeyini aç - Msj</string>
     <string name="open_mic">Mikrofonu aç</string>
@@ -1262,7 +1284,7 @@
     <string name="pick_video">video seç</string>
     <string name="picker_image_error">resim alınırken hata oluştu</string>
     <string name="picture">Resim</string>
-    <string name="picture_restrictions">Resim %1$sKB\'ı aşamaz</string>
+    <string name="picture_restrictions">"Resim %1$sKB'ı aşamaz"</string>
     <string name="picture_save_fail">Resim kaydedilemedi</string>
     <string name="picture_save_to">Resim telefona kaydedildi</string>
     <string name="picture_sent_in">Resim %s olarak gönderildi</string>
@@ -1290,7 +1312,7 @@
     <string name="please_enter_the_activity_theme">Lütfen etkinlik temasını girin</string>
     <string name="please_enter_the_union_leader_id">Lütfen birlik lideri kimliğini girin</string>
     <string name="please_enter_the_union_leader_nickname">Lütfen birlik liderinin takma adını girin</string>
-    <string name="please_enter_the_union_leader_whatsapp">Lütfen birlik lideri Whatsapp\'ı giriniz</string>
+    <string name="please_enter_the_union_leader_whatsapp">"Lütfen birlik lideri Whatsapp'ı giriniz"</string>
     <string name="please_enter_the_verification_code">Lütfen doğrulama kodunu giriniz</string>
     <string name="please_enter_user_id">Lütfen kullanıcı kimliğini girin</string>
     <string name="please_enter_your_mobile_phone">Lütfen cep telefonunuzu giriniz</string>
@@ -1313,7 +1335,7 @@
     <string name="please_upload_the_payment_receipt">Lütfen ödeme makbuzunu yükleyin</string>
     <string name="please_upload_your_profile_picture_first">Lütfen önce profil resminizi yükleyin...</string>
     <string name="posts_details">Gönderi ayrıntıları</string>
-    <string name="press_again_to_exit_the_app">APP\'den çıkmak için tekrar basın</string>
+    <string name="press_again_to_exit_the_app">"APP'den çıkmak için tekrar basın"</string>
     <string name="preview_image_count">%1$d/%2$d</string>
     <string name="previous_song">Önceki şarkı</string>
     <string name="price">Fiyat</string>
@@ -1330,7 +1352,7 @@
     <string name="purchase_headwear_confirm">Mor Elmas Şapka Satın Alındığını Onaylıyor musunuz?</string>
     <string name="purchase_room_headwear_confirm">Yapacak Oda Başçamaşırlarını onaylayın mı?</string>
     <string name="purchase_vehicle_confirm">Motosiklet Aracı Satın Alındığını Onaylıyor musunuz?</string>
-    <string name="pwd_lengtg_can_not_less_8">Lütfen 8\'den fazla karakter içeren bir şifre girin</string>
+    <string name="pwd_lengtg_can_not_less_8">"Lütfen 8'den fazla karakter içeren bir şifre girin"</string>
     <string name="quantity">Miktar</string>
     <string name="quick_registration">Hızlı Kayıt</string>
     <string name="quit">Çıkış yapmak</string>
@@ -1344,7 +1366,8 @@
     <string name="rank_monthly">Aylık</string>
     <string name="ranking">Sıralama</string>
     <string name="ranking_board">Sıralama Tablosu</string>
-    <string name="ranking_nlist">Sıralama\nListe</string>
+    <string name="ranking_nlist">"Sıralama
+Liste"</string>
     <string name="ranking_reward_m">Sıralama Ödülü:</string>
     <string name="rate_error">ORAN HATASI</string>
     <string name="re_passage">com.vidptword</string>
@@ -1354,7 +1377,8 @@
     <string name="rebate_on_new_friends">Yeni arkadaşların %1$s gün içindeki yüklemelerinden geri ödeme.</string>
     <string name="receive">Al</string>
     <string name="receive_gifts_details">Hediye alma ayrıntıları</string>
-    <string name="receive_privilege_rewards">Sevgili VIP, lütfen VIP\n ayrıcalık ödüllerinizi alın</string>
+    <string name="receive_privilege_rewards">"Sevgili VIP, lütfen VIP
+ ayrıcalık ödüllerinizi alın"</string>
     <string name="receive_red_envelopes_come">gel ve onu al</string>
     <string name="receive_red_envelopes_got">Bende var</string>
     <string name="recharge">Yükle</string>
@@ -1370,7 +1394,8 @@
     <string name="recharge_offer">Yükleme Teklifi</string>
     <string name="recharge_online">Çevrimiçi yükleme</string>
     <string name="recharge_recommend_text">Size en iyi yükleme paketini öneriyoruz</string>
-    <string name="recharge_to_continue_video_chatting">Görüntülü sohbete\n devam etmek için daha fazla elmas kazanın</string>
+    <string name="recharge_to_continue_video_chatting">"Görüntülü sohbete
+ devam etmek için daha fazla elmas kazanın"</string>
     <string name="recipient_rewards">Alıcı ödülleri</string>
     <string name="recommend_room">Odayı Tavsiye Et</string>
     <string name="reconnect">Yeniden bağlan</string>
@@ -1475,18 +1500,18 @@
     <string name="room_pk">Oda PK</string>
     <string name="room_pk_cancel_successfully">Başarıyla iptal edildi</string>
     <string name="room_pk_countdown">Geri sayım</string>
-    <string name="room_pk_invitation_cancel_tip">Bu PK\'yı iptal etmek istediğinizden emin misiniz?</string>
-    <string name="room_pk_invitation_confirm_tip">Bu PK\'ya katılmak istediğinizden emin misiniz?</string>
+    <string name="room_pk_invitation_cancel_tip">"Bu PK'yı iptal etmek istediğinizden emin misiniz?"</string>
+    <string name="room_pk_invitation_confirm_tip">"Bu PK'ya katılmak istediğinizden emin misiniz?"</string>
     <string name="room_pk_invitation_successfully">Davet başarılı</string>
-    <string name="room_pk_invitation_tip">sizi %1$s PK\'ya davet ediyor</string>
+    <string name="room_pk_invitation_tip">"sizi %1$s PK'ya davet ediyor"</string>
     <string name="room_pk_invited">Davet edildi</string>
     <string name="room_pk_square">PK Karesi</string>
     <string name="room_pk_the_room_you_are_in_is_pk">İçinde bulunduğunuz oda PK</string>
     <string name="room_pk_wating">Bekliyor</string>
-    <string name="room_pk_you_are_already_in_pk">Zaten PK\'dasınız</string>
+    <string name="room_pk_you_are_already_in_pk">"Zaten PK'dasınız"</string>
     <string name="room_pk_you_have_initiated_pk">Bir PK başlattınız</string>
-    <string name="room_query_identity_network_anomaly">ağ anomalisi... </string>
-    <string name="room_query_identity_network_err">ağ hatası... </string>
+    <string name="room_query_identity_network_anomaly">"ağ anomalisi... "</string>
+    <string name="room_query_identity_network_err">"ağ hatası... "</string>
     <string name="room_rank">Oda Sıralaması</string>
     <string name="room_revenue">Oda geliri</string>
     <string name="room_setting_please_enter_introduction">Lütfen tanıtma giriniz</string>
@@ -1500,7 +1525,7 @@
     <string name="rtc_channel_disconnected">rtc kanalı bağlantısı kesildi.</string>
     <string name="rule">Kural</string>
     <string name="rules">Kurallar</string>
-    <string name="s_room">\'nin odası</string>
+    <string name="s_room">"'nin odası"</string>
     <string name="saturday">Cumartesi</string>
     <string name="save">Kaydet</string>
     <string name="save_decorate">kaydet dekore et</string>
@@ -1622,14 +1647,14 @@
     <string name="sure">Belirlemek</string>
     <string name="surface_created">Yüzey oluşturuldu</string>
     <string name="surface_has_not_been_created">Yüzey henüz oluşturulmadı</string>
-    <string name="svip_activate">SVIP\'yi Etkinleştir</string>
+    <string name="svip_activate">"SVIP'yi Etkinleştir"</string>
     <string name="svip_activate_now">Şimdi etkinleştir（%1$s）</string>
-    <string name="svip_activate_rule">Ödeme, satın alma onayı sırasında iTunes hesabınızdan tahsil edilecektir. Otomatik olarak iTunes hesaplarının yenilenmesi, sürenin dolmasından önceki 24 saat içinde ücretlendirilecektir. O zamana kadar, siz iTunes/Apple ID Ayarları Yönetimi\'nde otomatik yenilemeyi manuel olarak kapatabilirsiniz. Bu projesi LaYam tarafından sağlanmaktadır ve Apple Inc. ile bağlantılı değildir.</string>
-    <string name="svip_activate_svip_enjoy_the_privileges">SVIP\'i etkinleştirin, ayrıcalıkların tadını çıkarın</string>
+    <string name="svip_activate_rule">"Ödeme, satın alma onayı sırasında iTunes hesabınızdan tahsil edilecektir. Otomatik olarak iTunes hesaplarının yenilenmesi, sürenin dolmasından önceki 24 saat içinde ücretlendirilecektir. O zamana kadar, siz iTunes/Apple ID Ayarları Yönetimi'nde otomatik yenilemeyi manuel olarak kapatabilirsiniz. Bu projesi LaYam tarafından sağlanmaktadır ve Apple Inc. ile bağlantılı değildir."</string>
+    <string name="svip_activate_svip_enjoy_the_privileges">"SVIP'i etkinleştirin, ayrıcalıkların tadını çıkarın"</string>
     <string name="svip_check_in">SVIP girişi</string>
     <string name="svip_check_in_rewards">Check-in ödülleri</string>
     <string name="svip_check_in_rule">Check-in kuralı</string>
-    <string name="svip_check_in_rules">1. SVIP check-in görevi yalnızca SVIP kullanıcıları tarafından kullanılabilir; 2. Ücretsiz altın altın almak için her gün oturum açın; 3. Her doğal ay bir ödül döngüsüdür ve her ayın 1\'i oturum açma döngüsünün başlangıç tarihi. İmzalamadıktan sonra elde edilen ödüller talep edilmeyecektir;</string>
+    <string name="svip_check_in_rules">"1. SVIP check-in görevi yalnızca SVIP kullanıcıları tarafından kullanılabilir; 2. Ücretsiz altın altın almak için her gün oturum açın; 3. Her doğal ay bir ödül döngüsüdür ve her ayın 1'i oturum açma döngüsünün başlangıç tarihi. İmzalamadıktan sonra elde edilen ödüller talep edilmeyecektir;"</string>
     <string name="svip_check_in_success">Check-in başarısı</string>
     <string name="svip_checked_day">Bu ay %1$s günü için giriş yapıldı</string>
     <string name="svip_checked_total_day">Giriş yapılan %1$s gün için SVIP olun</string>
@@ -1651,14 +1676,14 @@
     <string name="svip_free_get_coins">Ücretsiz jeton alın</string>
     <string name="svip_not_activated">Etkinleştirilmedi</string>
     <string name="svip_not_available">Şu anda satın alınamaz</string>
-    <string name="svip_please_activate_svip">Lütfen SVIP\'yi etkinleştirin</string>
+    <string name="svip_please_activate_svip">"Lütfen SVIP'yi etkinleştirin"</string>
     <string name="svip_please_agree_to_the_agreement_first">Lütfen önce sözleşmeyi kabul edin</string>
     <string name="svip_remaining">Kalan</string>
     <string name="svip_service_agreed">okudum ve kabul ettim</string>
-    <string name="svip_service_agreement">\'SVIP Hizmet Sözleşmesi\'</string>
+    <string name="svip_service_agreement">"'SVIP Hizmet Sözleşmesi'"</string>
     <string name="svip_service_and">Ve</string>
     <string name="svip_special_id">Özel Kimlik</string>
-    <string name="svip_subscription_service_agreement">\'Abonelik Hizmet Sözleşmesi\'</string>
+    <string name="svip_subscription_service_agreement">"'Abonelik Hizmet Sözleşmesi'"</string>
     <string name="svip_svip_badge">SVIP Rozeti</string>
     <string name="switching_the_mic">Mikrofon konumu modunu değiştirmek herkesi mikrofondan uzaklaştıracaktır.</string>
     <string name="system_information">Sistem bilgisi</string>
@@ -1687,11 +1712,11 @@
     <string name="the_data_is_submitted_successfully_please_wait_for_the_platform_review_the_review_will_be_completed_in_1_2_working_days_please_log_in_and_view_it">Veriler başarıyla gönderildi. Lütfen platform incelemesini bekleyin. İnceleme 1-2 iş günü içinde tamamlanacaktır. Lütfen giriş yapın ve görüntüleyin.</string>
     <string name="the_game_is_not_available_in_this_room">Oyun bu odada mevcut değil</string>
     <string name="the_log_file_does_not_exist">Günlük dosyası mevcut değil</string>
-    <string name="the_maximum_quantity_is_199">Maksimum miktar 1000\'dur.</string>
-    <string name="the_minimum_number_is_at_least">Minimum sayı en az </string>
+    <string name="the_maximum_quantity_is_199">"Maksimum miktar 1000'dur."</string>
+    <string name="the_minimum_number_is_at_least">"Minimum sayı en az "</string>
     <string name="the_nobility_has_not_yet_been_opened">Asalet henüz açılmadı</string>
     <string name="the_number_must_be_greater_than_the_number_of_people">Sayı, kişi sayısından büyük olmalıdır.</string>
-    <string name="the_number_of_words_is_limited_to">kelime sayısı sınırlıdır </string>
+    <string name="the_number_of_words_is_limited_to">"kelime sayısı sınırlıdır "</string>
     <string name="the_other_party_canceled">Karşı taraf iptal etti</string>
     <string name="the_other_party_has_been_unmuted">Karşı tarafın sesi açıldı</string>
     <string name="the_other_party_has_refused">Karşı taraf reddetti</string>
@@ -1709,7 +1734,7 @@
     <string name="the_two_passwords_are_inconsistent">İki şifre tutarsız</string>
     <string name="the_uploaded_background_02">*. Özel arka plan yüklemeleri, 30 günde 500 altın tüketir. Başarıyla oluşturulduktan sonra hesaplama başlar ve 30 gün içinde sona erer.</string>
     <string name="the_uploaded_background_03">*. Yüklenen arka plan resimlerini inceleyeceğiz ve incelemeyi 24 saat içinde tamamlamak için elimizden gelenin en iyisini yapacağız</string>
-    <string name="the_uploaded_background_image_cannot_exceed_3mb">*. Yüklenen arka plan resmi 3 MB\'ı aşamaz</string>
+    <string name="the_uploaded_background_image_cannot_exceed_3mb">"*. Yüklenen arka plan resmi 3 MB'ı aşamaz"</string>
     <string name="the_user_has_been_removed_from_the_administrator_list">Kullanıcı, yönetici listesinden kaldırıldı</string>
     <string name="the_user_has_been_set_as_an_administrator">Kullanıcı yönetici olarak ayarlandı</string>
     <string name="the_user_has_not_created_a_room_yet">Kullanıcı henüz bir oda oluşturmadı</string>
@@ -1740,10 +1765,13 @@
     <string name="to_a_mailbox">bir posta kutusuna</string>
     <string name="to_a_mobile_phone">Cep Telefonuna</string>
     <string name="to_join_a_guild_please_enter_the_guild_check_code">Bir loncaya katılmak için lütfen lonca kontrol kodunu girin</string>
-    <string name="today_call_duration">Bugünün görüşme süresi\n(%1$s/%2$d%3$s)</string>
-    <string name="today_calls">Bugünün çağrıları\n(%1$d/%2$d%3$s)</string>
+    <string name="today_call_duration">"Bugünün görüşme süresi
+(%1$s/%2$d%3$s)"</string>
+    <string name="today_calls">"Bugünün çağrıları
+(%1$d/%2$d%3$s)"</string>
     <string name="today_charm_value">Bugün cazibe değeri</string>
-    <string name="today_connection_rate">Dünün bağlantı oranı\n(%1$d%2$s/%3$d%4$s)</string>
+    <string name="today_connection_rate">"Dünün bağlantı oranı
+(%1$d%2$s/%3$d%4$s)"</string>
     <string name="today_duration_m">Bugünkü Süre (dakika):</string>
     <string name="today_income_m">Bugünkü Gelir:</string>
     <string name="today_invited_number">Bugün davet edilen numara</string>
@@ -1758,7 +1786,8 @@
     <string name="total">Toplam:</string>
     <string name="total_bonus">Toplam Bonus</string>
     <string name="total_call_time">Toplam arama süresi</string>
-    <string name="total_call_time_line_feed_day">Toplam arama süresi \n (gün)</string>
+    <string name="total_call_time_line_feed_day">"Toplam arama süresi 
+ (gün)"</string>
     <string name="total_charm_value">Toplam çekicilik değeri</string>
     <string name="total_coins">Toplam Altın</string>
     <string name="total_flowing">Toplam takipler</string>
@@ -1796,9 +1825,9 @@
     <string name="unknown_notification_reminder">Unknown notification reminder</string>
     <string name="unlock">Kilidini aç</string>
     <string name="unlock_all">Hepsinin kilidini aç</string>
-    <string name="unlock_cp1_part1">CP\'yi iptal ederseniz, diğer tarafla olan bağlayıcı ilişkinizi kaybedersiniz ve tüm verileri temizlersiniz. Ödemelisin</string>
+    <string name="unlock_cp1_part1">"CP'yi iptal ederseniz, diğer tarafla olan bağlayıcı ilişkinizi kaybedersiniz ve tüm verileri temizlersiniz. Ödemelisin"</string>
     <string name="unlock_cp1_part2">Kıdem tazminatı olarak altın.</string>
-    <string name="unlock_fd1_part1">Arkadaş\'ı iptal ederseniz, diğer tarafla olan bağlayıcı ilişkinizi kaybedersiniz ve tüm verileri temizlersiniz. Ödemelisin</string>
+    <string name="unlock_fd1_part1">"Arkadaş'ı iptal ederseniz, diğer tarafla olan bağlayıcı ilişkinizi kaybedersiniz ve tüm verileri temizlersiniz. Ödemelisin"</string>
     <string name="unlock_reward_tasks">ödül görevlerinin kilidini aç!</string>
     <string name="unlocked_faile">Kilid açılamadı</string>
     <string name="unlocked_privileges">Kilidi açılmış ayrıcalıklar</string>
@@ -1852,7 +1881,8 @@
     <string name="user_no_on_mic">Kullanıcı artık mikrofonda değil</string>
     <string name="users">Kullanıcılar</string>
     <string name="users_join_the_guild_by_entering_this_security_code_you_can_click_randomly_generate_a_new_security_code">Kullanıcılar bu güvenlik kodunu girerek loncaya katılır, Rastgele tıklayarak yeni bir güvenlik kodu oluşturabilirsiniz.</string>
-    <string name="using_autokrator_privileges_more_details">Autokrator ayrıcalıkları kullanılıyor\nDaha fazla detay&gt;</string>
+    <string name="using_autokrator_privileges_more_details">"Autokrator ayrıcalıkları kullanılıyor
+Daha fazla detay>"</string>
     <string name="valid_date">Geçerli tarih</string>
     <string name="valid_time">Geçerli Zaman</string>
     <string name="value">Değer</string>
@@ -1898,7 +1928,7 @@
     <string name="weekly_invited">Haftalık Davet</string>
     <string name="welcome_left">Hoş geldin</string>
     <string name="welcome_right">odaya</string>
-    <string name="welcome_to_yiya">LaYam\'ya hoş geldiniz</string>
+    <string name="welcome_to_yiya">"LaYam'ya hoş geldiniz"</string>
     <string name="whatsapp">Whatsapp</string>
     <string name="whether_invite_room">onu odaya davet edip etmeme？</string>
     <string name="whether_to_buy_mic_type">Bu mikrofon temasını satın almak istediğinize emin misiniz?</string>
@@ -1922,7 +1952,7 @@
     <string name="withdrawal_records">Para çekme kayıtları</string>
     <string name="withdrawal_right">%) :</string>
     <string name="withdrawal_time">para çekme süresi</string>
-    <string name="withdrawal_tips">Her hafta Pazartesi günü nakit çekme başvurusunda bulunabilirsiniz ve 1-3 iş günü içinde size ödeme yapılır. Her para çekme işlemi, çekilmek için 15 dolardan fazla gerektirir. Para çekme işlemi için %3\'lük para çekme hizmeti ücreti alınacak ve düşülen tutar tam saLaYam yuvarlanacaktır.</string>
+    <string name="withdrawal_tips">"Her hafta Pazartesi günü nakit çekme başvurusunda bulunabilirsiniz ve 1-3 iş günü içinde size ödeme yapılır. Her para çekme işlemi, çekilmek için 15 dolardan fazla gerektirir. Para çekme işlemi için %3'lük para çekme hizmeti ücreti alınacak ve düşülen tutar tam saLaYam yuvarlanacaktır."</string>
     <string name="withdrawn">Çekildi &gt;</string>
     <string name="withdrew_a_member_message"> üye mesajını geri çekti</string>
     <string name="withdrew_a_message"> bir mesajı geri çekti</string>
@@ -1930,7 +1960,7 @@
     <string name="yesterday">Dün</string>
     <string name="you">Sen</string>
     <string name="you_can_not_gifs">GIF ayarlamak için yeterli izniniz yok</string>
-    <string name="you_don_have_any">Hiç 【%1$s】\'iniz yok.</string>
+    <string name="you_don_have_any">"Hiç 【%1$s】'iniz yok."</string>
     <string name="you_get_rewards_below">Aşağıdaki ödülleri kazandınız</string>
     <string name="you_have_a_pending_recharge_order">Bekleyen bir yeniden yükleme siparişiniz var</string>
     <string name="you_have_been_banned_from_speaking">konuşman yasaklandı</string>
