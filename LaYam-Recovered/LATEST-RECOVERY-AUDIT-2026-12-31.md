@@ -1000,3 +1000,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_image_preview.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same bottom-centered placement.
 - Updated cumulative sample: **92/1,064 pairs inspected; 77 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 93–96: `activity_inside_room_rank.xml`, `activity_invite_anchor_detail.xml`, `activity_invite_code_guild.xml`, and `activity_invite_friend.xml`.
+- All four pairs are equivalent after normalization/manual XML interpretation. Differences were flag ordering in `android:textStyle` (`bold|italic` vs `italic|bold`) and XML text escaping (`>>>` vs `&gt;&gt;&gt;`); neither changes the represented value.
+- Updated cumulative sample: **96/1,064 pairs inspected; 81 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
