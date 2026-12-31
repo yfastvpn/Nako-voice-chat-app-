@@ -1,0 +1,107 @@
+name: Merge LaYam 1.7.6 split resources
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/merge-layam-splits.yml"
+      - "LaYam-Recovered/ASSET-SPLIT-RECOVERY-1.7.6-TRIGGER.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify the original XAPK
+        run: |
+          set -euo pipefail
+          mkdir -p recovery/bundle
+          curl -fL --retry 3 --retry-delay 3 --connect-timeout 30 \
+            -A "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36" \
+            "https://drive.usercontent.google.com/download?id=1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ&export=download&confirm=t" \
+            -o recovery/LaYam-1.7.6.xapk
+          echo "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546  recovery/LaYam-1.7.6.xapk" | sha256sum -c -
+          unzip -t recovery/LaYam-1.7.6.xapk
+          unzip -q recovery/LaYam-1.7.6.xapk -d recovery/bundle
+
+      - name: Decode density split
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y apktool
+          apktool d -f -s recovery/bundle/config.xxhdpi.apk -o recovery/decoded-xxhdpi
+
+      - name: Merge only missing files and write report
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile, hashlib
+          root=Path("LaYam-Recovered/app/src/main")
+          added=[]; identical=[]; conflicts=[]
+          libdir=root/"jniLibs/arm64-v8a"
+          libdir.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile("recovery/bundle/config.arm64_v8a.apk") as z:
+              for name in z.namelist():
+                  if not name.startswith("lib/arm64-v8a/") or name.endswith("/"): continue
+                  dest=libdir/Path(name).name; data=z.read(name)
+                  if dest.exists():
+                      (identical if hashlib.sha256(dest.read_bytes()).digest()==hashlib.sha256(data).digest() else conflicts).append(str(dest))
+                  else:
+                      dest.write_bytes(data); added.append(str(dest))
+          src=Path("recovery/decoded-xxhdpi/res")
+          for file in src.rglob("*"):
+              if not file.is_file(): continue
+              dest=root/"res"/file.relative_to(src); dest.parent.mkdir(parents=True,exist_ok=True); data=file.read_bytes()
+              if dest.exists():
+                  (identical if hashlib.sha256(dest.read_bytes()).digest()==hashlib.sha256(data).digest() else conflicts).append(str(dest))
+              else:
+                  dest.write_bytes(data); added.append(str(dest))
+          report=Path("LaYam-Recovered/ASSET-SPLIT-RECOVERY-1.7.6-DECODED.md")
+          report.write_text(
+            "# LaYam 1.7.6 split merge result\n\n"
+            "- Package: `com.bofu.chat.layam`\n- VersionCode: `119`\n"
+            "- Verified XAPK SHA-256: `f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546`\n"
+            f"- Newly added files: {len(added)}\n- Identical existing files: {len(identical)}\n"
+            f"- Conflicting existing files preserved without overwrite: {len(conflicts)}\n\n"
+            "## Added files\n" + "\n".join(f"- `{x}`" for x in added) +
+            "\n\n## Conflicts preserved\n" + "\n".join(f"- `{x}`" for x in conflicts) + "\n"
+          )
+          Path("recovery/merge-summary.txt").write_text(
+            f"added={len(added)}\nidentical={len(identical)}\nconflicts={len(conflicts)}\n"
+            + "\n".join(added)
+          )
+          print("Added",len(added),"Identical",len(identical),"Conflicts",len(conflicts))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/app/src/main/jniLibs/arm64-v8a LaYam-Recovered/app/src/main/res
+          git add LaYam-Recovered/ASSET-SPLIT-RECOVERY-1.7.6-DECODED.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Merge missing LaYam 1.7.6 split resources"
+            git push origin HEAD:main
+          else
+            echo "No new source files to commit; see report."
+          fi
+
+      - name: Preserve split APKs and decoded resource report
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-1.7.6-decoded-split-resources
+          path: |
+            recovery/LaYam-1.7.6.xapk
+            recovery/bundle/config.arm64_v8a.apk
+            recovery/bundle/config.xxhdpi.apk
+            recovery/decoded-xxhdpi/res/
+            recovery/merge-summary.txt
+            LaYam-Recovered/ASSET-SPLIT-RECOVERY-1.7.6-DECODED.md
+          if-no-files-found: error
+          retention-days: 7
