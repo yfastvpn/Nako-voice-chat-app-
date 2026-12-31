@@ -504,3 +504,8 @@ Compared 10 additional room administration, ranking, region-room and game-dialog
 ## Further 20 room, profile, ranking and gift layouts (2026-12-31)
 
 Compared 20 additional layouts. Element sequences matched throughout; observed gravity-token differences were equivalent Android alignment bitmasks, and one namespace-only difference was the same res-auto URI. No source changes required. Full file list and notes are in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
+
+
+## Drawable density/night/RTL/watch review (2026-12-31)
+
+10 priority Arabic RTL drawables and all seven night drawables matched semantically. The four watch drawables include one clean match and three Google sign-in XMLs with unresolved @null-versus-generated-drawable-ID source representation differences; preserved both versions pending binary-level confirmation. All seven original hdpi Nine-Patch PNGs and the one original xhdpi Nine-Patch PNG are byte-identical to active files. Details: [drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md). No source changes or APK build.
