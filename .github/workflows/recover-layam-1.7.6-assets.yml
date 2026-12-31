@@ -3,10 +3,6 @@ name: Recover LaYam 1.7.6 split assets
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/recover-layam-1.7.6-assets.yml"
-      - ".recovery-trigger"
-      - "recovery-trigger.txt"
   workflow_dispatch:
 
 permissions:
