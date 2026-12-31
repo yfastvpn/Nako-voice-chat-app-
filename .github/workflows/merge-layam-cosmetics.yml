@@ -51,8 +51,15 @@ jobs:
                   actual = hashlib.sha256(data).hexdigest()
                   if actual != digest:
                       raise SystemExit(f"SHA256 mismatch for {name}: {actual}")
-                  (target / name).write_bytes(data)
-                  print(f"Verified and extracted {name} ({len(data)} bytes)")
+                  destination = target / name
+                  if destination.exists():
+                      existing = hashlib.sha256(destination.read_bytes()).hexdigest()
+                      if existing != digest:
+                          raise SystemExit(f"Refusing to overwrite conflicting existing file: {name} ({existing})")
+                      print(f"Already present and verified: {name} ({len(data)} bytes)")
+                  else:
+                      destination.write_bytes(data)
+                      print(f"Verified and extracted {name} ({len(data)} bytes)")
           PY
 
       - name: Commit recovered PNGs
