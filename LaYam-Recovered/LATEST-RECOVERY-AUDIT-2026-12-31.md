@@ -1536,3 +1536,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_turntable_rule.xml` is newly flagged: the original rule text uses multiple escaped line breaks `\\n\\n`; the active text serializes them as `\\10\\10`. Apostrophe entities are equivalent, but the line-break escape difference may alter rendered rule formatting and needs AAPT resource-escape validation.
 - Updated cumulative sample: **392/1,064 pairs inspected; 359 matches and 27 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 393–396: `dialog_vpt_bind_account.xml`, `dialog_vpt_campaign_rules.xml`, `dialog_vpt_charm_exchange.xml`, and `dialog_vpt_charm_exchange_confirm.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **396/1,064 pairs inspected; 363 matches and 27 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
