@@ -1573,3 +1573,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `activity_ho_family_star.xml` remains flagged: original uses `android:gravity="start|center"` for two TextViews, while active uses `start|center_vertical`. Retain as a possible semantic difference; do not normalize it away.
 - Updated cumulative sample: **68/1,064 pairs inspected; 54 normalization/manual-equivalence matches and 14 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 69–72: `activity_ho_guild_application_record.xml`, `activity_ho_guild_approval.xml`, `activity_ho_guild_invite_reward_list.xml`, and `activity_ho_invite_friend_code.xml`.
+- Three pairs match after normalization. `activity_ho_guild_invite_reward_list.xml` remains flagged: original `android:gravity="center|right"` versus active `android:gravity="center"` on `tvTodayInvitedReward`. The right-alignment flag may be material; preserve as unresolved.
+- Updated cumulative sample: **72/1,064 pairs inspected; 57 normalization/manual-equivalence matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
