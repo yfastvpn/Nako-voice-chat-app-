@@ -1,0 +1,77 @@
+name: Deep SDK fingerprint audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/deep-sdk-fingerprint-audit.yml
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Inspect native and source fingerprints
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sdk-audit
+          OUT=/tmp/sdk-audit/deep-sdk-fingerprint-audit.md
+          {
+            echo '# Deep SDK fingerprint audit'
+            echo
+            echo 'Static inspection only. No dependency versions are inferred from unrelated strings.'
+            echo
+            echo '## Agora native SDK'
+            LIB=LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so
+            if [ -f "$LIB" ]; then
+              sha256sum "$LIB"
+              file "$LIB"
+              readelf -Ws "$LIB" 2>/dev/null | grep -Ei 'nativeGetSdkVersion|GetSdkVersion|sdk.?version|version' | head -80 || true
+              echo '### Targeted strings'
+              strings -a "$LIB" | grep -Ei -C 2 'agora.?rtc|rtc.?sdk|sdk.?version|version[ :=_-]+[0-9]+\.[0-9]+|AgoraCC|webrtc' | head -240 || true
+            else
+              echo 'Agora native library missing.'
+            fi
+            echo
+            echo '## SQLCipher native fingerprints'
+            find LaYam-Recovered/app/src/main/jniLibs -type f -name '*.so' -print0 | while IFS= read -r -d '' f; do
+              hits=$(strings -a "$f" | grep -Ei 'sqlcipher_version|sqlite3_key|sqlite3_key_v2|cipher_version|SQLCipher' | head -30 || true)
+              if [ -n "$hits" ]; then
+                echo "### $f"
+                printf '%s\n' "$hits"
+              fi
+            done
+            echo
+            echo '## SQLCipher Java API evidence'
+            grep -RInE 'net\.zetetic\.database\.sqlcipher|sqlite3_key|sqlcipherVersion|SQLCipher' LaYam-Recovered/app/src/main/java/com/netease/nimlib/database LaYam-Recovered/app/src/main/java 2>/dev/null | head -100 || true
+            echo
+            echo '## Huawei IAP version/build metadata'
+            find LaYam-Recovered -type f \( -iname '*iap*version*' -o -iname '*iap*buildconfig*' -o -iname '*huawei*version*' \) -print | head -100
+            grep -RInE 'VERSION_NAME|VERSION_CODE|BuildConfig|HMS_IAP|hms\.iap|iap.*[0-9]+\.[0-9]+' LaYam-Recovered/app/src/main/java/com/huawei/hms/iap LaYam-Recovered/app/src/main/java/com/huawei/hms/iapfull 2>/dev/null | head -160 || true
+            echo
+            echo '## SmartRefreshLayout version/build metadata'
+            grep -RInE 'VERSION_NAME|VERSION_CODE|BuildConfig|SmartRefreshLayout.*[0-9]+\.[0-9]+' LaYam-Recovered/app/src/main/java/com/scwang/smart 2>/dev/null | head -120 || true
+            find LaYam-Recovered -type f \( -iname '*refresh*version*' -o -iname '*smartrefresh*' \) -print | head -100
+            echo
+            echo '## BaseRecyclerViewAdapterHelper version/build metadata'
+            grep -RInE 'VERSION_NAME|VERSION_CODE|BuildConfig|brvah.*[0-9]+\.[0-9]+' LaYam-Recovered/app/src/main/java/com/chad/library/adapter/base 2>/dev/null | head -120 || true
+            find LaYam-Recovered -type f \( -iname '*brvah*version*' -o -iname '*adapter*version*' \) -print | head -100
+            echo
+            echo '## Packaged SDK marker files'
+            find LaYam-Recovered -type f -path '*/META-INF/*.version' -print | sort | while read -r f; do printf '%s: ' "$f"; tr -d '\r\n' < "$f"; echo; done
+          } > "$OUT"
+          cp "$OUT" LaYam-Recovered/DEEP-SDK-FINGERPRINT-AUDIT.md
+      - name: Commit audit report
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add LaYam-Recovered/DEEP-SDK-FINGERPRINT-AUDIT.md
+          if git diff --cached --quiet; then
+            echo 'No report changes.'
+          else
+            git commit -m 'docs: add deep SDK fingerprint audit'
+            git push origin main
+          fi
