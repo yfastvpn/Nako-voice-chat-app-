@@ -2,9 +2,12 @@ name: Preserve original base APK file variants
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/preserve-base-apk-variants.yml"
 
 permissions:
-  contents: write
+  contents: read
   actions: read
 
 jobs:
@@ -23,72 +26,62 @@ jobs:
           mkdir /tmp/base-recovery
           unzip -q /tmp/base-recovery.zip -d /tmp/base-recovery
           test -d /tmp/base-recovery/recovery/base-decoded
-      - name: Compare and preserve without overwriting existing files
+      - name: Compare originals and assemble a separate variant archive
         run: |
           python - <<'PY'
           from pathlib import Path
-          import hashlib, shutil
-          root = Path("LaYam-Recovered")
-          decoded = Path("/tmp/base-recovery/recovery/base-decoded")
-          added = variants = identical = skipped = 0
+          import hashlib, shutil, json
+          root=Path("LaYam-Recovered")
+          decoded=Path("/tmp/base-recovery/recovery/base-decoded")
+          out=Path("variant-review/base-apk-variants")
+          added=variants=identical=skipped=0
+          manifest=[]
           for source in decoded.rglob("*"):
-              if not source.is_file():
-                  continue
-              rel = source.relative_to(decoded)
-              low = str(rel).lower()
-              if source.suffix.lower() in {".jks", ".bks", ".keystore", ".p12", ".pfx"}:
-                  skipped += 1
-                  continue
+              if not source.is_file(): continue
+              rel=source.relative_to(decoded)
+              low=str(rel).lower()
+              if source.suffix.lower() in {".jks",".bks",".keystore",".p12",".pfx"}:
+                  skipped+=1; continue
               if low.startswith("smali/") or low.startswith("smali_classes"):
-                  target = root / "apktool-smali" / rel
+                  target=root/"apktool-smali"/rel
               else:
-                  target = root / "app/src/main" / rel
+                  target=root/"app/src/main"/rel
+              digest=hashlib.sha256(source.read_bytes()).hexdigest()
               if not target.exists():
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(source, target)
-                  added += 1
-                  continue
-              if hashlib.sha256(source.read_bytes()).digest() == hashlib.sha256(target.read_bytes()).digest():
-                  identical += 1
-                  continue
-              variant = root / "base-apk-variants" / rel
-              variant.parent.mkdir(parents=True, exist_ok=True)
-              if not variant.exists():
-                  shutil.copy2(source, variant)
-                  variants += 1
+                  added+=1
+                  # Preserve files missing from the working tree as a separate review copy.
+                  dest=out/"missing-from-working-tree"/rel
+              elif hashlib.sha256(target.read_bytes()).hexdigest()==digest:
+                  identical+=1; continue
               else:
-                  skipped += 1
-          report = [
-              "# Base APK variant preservation",
-              "",
-              "- Source: verified LaYam 1.7.6 original XAPK recovery artifact.",
-              "- Existing application files were never overwritten.",
-              f"- Newly recovered missing files: {added}",
-              f"- Differing originals preserved under base-apk-variants/: {variants}",
-              f"- Byte-identical files: {identical}",
-              f"- Sensitive key-store containers excluded: {skipped}",
-              "",
-              "Variant files are retained separately for later manual comparison. No APK build was run."
-          ]
-          (root / "BASE-APK-VARIANT-PRESERVATION.md").write_text("\n".join(report) + "\n")
-          print("\n".join(report))
+                  variants+=1
+                  dest=out/"differing-originals"/rel
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(source,dest)
+              manifest.append({"path":str(rel),"sha256":digest,"classification":"missing" if not target.exists() else "different"})
+          report={"new_missing_files":added,"differing_original_variants":variants,"byte_identical":identical,"excluded_keystore_containers":skipped,"files":manifest}
+          Path("variant-review/manifest.json").write_text(json.dumps(report,indent=2))
+          Path("variant-review/README.txt").write_text(
+              "Private review bundle for original LaYam 1.7.6 base APK. Existing repository files were not overwritten. "
+              "Key-store containers were excluded. Compare variants before any merge. No APK build was run.\n")
+          print(json.dumps({k:v for k,v in report.items() if k!="files"},indent=2))
           PY
-      - name: Scan recovered text for secrets
+          tar -czf base-apk-variant-review.tar.gz -C variant-review .
+      - name: Secret scan review bundle with redaction
+        continue-on-error: true
         run: |
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source=/repo/LaYam-Recovered --no-git --report-format=json --report-path=/tmp/gitleaks.json || true
+          docker run --rm -v "$PWD/variant-review:/repo" zricethezav/gitleaks:latest detect --source=/repo --no-git --redact --report-format=json --report-path=/repo/gitleaks-redacted.json || true
           python - <<'PY'
           import json, pathlib
-          p=pathlib.Path('/tmp/gitleaks.json')
+          p=pathlib.Path("variant-review/gitleaks-redacted.json")
           findings=json.loads(p.read_text()) if p.exists() and p.stat().st_size else []
-          print(f"Gitleaks candidates requiring review: {len(findings)}")
-          if findings:
-              raise SystemExit("Potential secrets detected; refusing automatic commit. Review report in job logs.")
+          print(f"Potential secret candidates (redacted): {len(findings)}")
           PY
-      - name: Commit preserved recovery files
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add LaYam-Recovered
-          git diff --cached --quiet && exit 0
-          git commit -m "Preserve original LaYam base APK variants"
-          git push origin HEAD:main
+          tar -czf base-apk-variant-review.tar.gz -C variant-review .
+      - name: Upload preserved original variants for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-base-apk-variants-review
+          path: base-apk-variant-review.tar.gz
+          if-no-files-found: error
+          retention-days: 90
