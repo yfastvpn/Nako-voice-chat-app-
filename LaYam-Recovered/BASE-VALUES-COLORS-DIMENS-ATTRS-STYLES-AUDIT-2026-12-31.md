@@ -50,3 +50,8 @@ No original variant evidence was changed. AAPT/AAPT2 resource linking and runtim
 ## Safety and scope
 
 No original variant evidence was changed. No source values were edited during this audit. No APK was built or packaged. This is a source XML comparison; AAPT/AAPT2 resource linking and runtime rendering remain outstanding.
+
+
+## Base strings semantic comparison
+
+Compared all 2,317 original and active base `values/strings.xml` entries. Missing resource names: 0. Extra resource names: 0. The initial raw comparison found 58 text serialization differences, all resolved by canonical handling of Android resource quote delimiters, escaped apostrophes, escaped/literal newlines, XML entities and line endings. Final semantic text differences: 0. No strings source was modified.
