@@ -2680,3 +2680,56 @@ All ten corrections are committed on `main`; the original variant evidence and A
 **Updated layout audit totals: 1,064/1,064 inspected; 984 confirmed semantic matches; 41 flagged/unresolved; 39 classification-pending; 0 uninspected.** The 39 classification-pending items remain open because their earlier batch records do not yet identify a reliable per-file classification; they have not been silently counted as matches.
 
 No APK build, installation, AAPT/AAPT2 link, or runtime test was performed. The 41 remaining flagged cases and 39 classification-pending cases still require review.
+
+
+## Exact 1.7.6 XAPK provenance and remaining layout classification closure — 2027-01-01
+
+### Original artifact provenance
+
+Downloaded the preserved GitHub Actions artifact `layam-1.7.6-google-drive-xapk` (artifact ID `18296838542`) and inspected its ZIP contents. The inner `LaYam_-_Group_Voice_Chat_1.7.6_APKPure.xapk` is **153,487,248 bytes** and its SHA-256 is:
+
+`f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546`
+
+This exactly matches the previously recorded 1.7.6 XAPK checksum. Extracted the original base APK `com.bofu.chat.layam.apk` (85,037,378 bytes) and inspected its compiled `resources.arsc`. The package name is `com.bofu.chat.layam`, package ID `0x7f`; drawable resources use type ID `0x08`.
+
+### Numeric drawable-reference resolution
+
+Checked every flagged numeric drawable reference against all 13 drawable configuration chunks in the exact original base APK resource table and the active source `values/public.xml`. **Thirteen XML reference occurrences across twelve distinct numeric IDs are absent from the original compiled resource table and have no active public.xml mapping.** These are not valid original drawable references; they are reconstructed numeric substitutions where the preserved original XML uses `@null`:
+
+- `nim_media_item_normal.xml` — `0x7f08072b`
+- `nim_menu_dialog_item.xml` — `0x7f08070c`
+- `nim_message_activity_text_layout.xml` — `0x7f0806f7`
+- `nim_message_item.xml` — `0x7f080726` and `0x7f080727`
+- `nim_message_item_audio.xml` — `0x7f08070a`
+- `nim_text_trans_layout.xml` and `nim_voice_trans_layout.xml` — `0x7f0806e5` (two occurrences)
+- `ucrop_layout_rotate_wheel.xml` — `0x7f0807b2`
+- `upsdk_app_dl_progress_dialog.xml` — `0x7f0807c7`
+- `view_choose_avatar.xml` — `0x7f080652`
+- `layout_my_guild_header.xml` — `0x7f0804c7`
+- `layout_title_view.xml` — `0x7f0803ea`
+
+### Classification-pending closure
+
+Re-fetched and structurally compared the 39 previously classification-pending layout pairs against their preserved original variants. Normalization included XML namespace URI equivalence, attribute ordering, Android gravity bitmasks, theme-attribute shorthand, ID declaration/reference notation, dp/dip, fill_parent/match_parent, numeric formatting and opaque color notation.
+
+**All 39 are now classified: 34 additional semantic matches and 5 additional confirmed differences; zero classification-pending remain.** The five newly confirmed differences are:
+
+- `layout_my_guild_header.xml` — original `android:background="@null"`; active numeric drawable ID `0x7f0804c7` is absent from the original resource table.
+- `layout_title_view.xml` — original `android:background="@null"`; active numeric drawable ID `0x7f0803ea` is absent from the original resource table.
+- `layout_vpt_rank_123_content_view.xml` — original `layout_gravity="center|right"`; active `center` changes horizontal alignment.
+- `layout_vpt_room_setting_item_view.xml` — original `gravity="center|right"`; active `center` changes horizontal alignment.
+- `dialog_fruit_machine_ranking_list.xml` — original table-cell gravity includes `center|left`; active `center` removes the left-alignment flag.
+
+The following apparent differences were confirmed equivalent and not flagged: `brvah_quick_view_load_more_diy.xml` theme-attribute qualification; Facebook layout namespace declaration scope; gravity combinations such as `bottom|center` versus `bottom|center_horizontal` and `end|center` versus `end|center_vertical`; the corresponding large room/ranking layouts and item layouts in the pending batches.
+
+### Revised complete layout audit totals
+
+The previous arithmetic checkpoint kept 39 pairs classification-pending. That set is now fully reconciled, and the cumulative totals are revised:
+
+- **1,064 / 1,064 inspected**
+- **1,008 confirmed semantic matches**
+- **56 flagged differences** (including the 5 newly confirmed above)
+- **0 classification-pending**
+- **0 uninspected**
+
+No active layout source files were modified during this verification. Original evidence files remain untouched. No APK was built, installed, signed or runtime-tested. The numeric-reference cases and gravity mismatches are documented as confirmed reconstruction defects for a later explicitly authorized source-repair pass.
