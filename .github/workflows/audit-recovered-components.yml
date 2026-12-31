@@ -1,0 +1,109 @@
+name: Audit recovered Nako components and dependencies
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/audit-recovered-components.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified original APK recovery artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/yfastvpn/Nako-voice-chat-app-/actions/artifacts/18297523875/zip \
+            -o /tmp/base-recovery.zip
+          unzip -tq /tmp/base-recovery.zip
+          mkdir /tmp/base-recovery
+          unzip -q /tmp/base-recovery.zip -d /tmp/base-recovery
+          test -d /tmp/base-recovery/recovery/base-decoded
+      - name: Inventory APK splits, native libraries, SDK markers and local binaries
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile, hashlib, json, re
+          repo=Path("LaYam-Recovered")
+          base=Path("/tmp/base-recovery/recovery/base-decoded")
+          root=Path("/tmp/base-recovery")
+          xapks=list(root.rglob("*.xapk"))
+          apk_files=list(root.rglob("*.apk"))
+          split_entries=[]
+          for apk in apk_files:
+              try:
+                  with zipfile.ZipFile(apk) as z:
+                      names=z.namelist()
+                      libs=[n for n in names if n.startswith("lib/") and n.endswith(".so")]
+                      props=[n for n in names if n.startswith("META-INF/") and n.endswith(".properties")]
+                      split_entries.append({"apk":apk.name,"bytes":apk.stat().st_size,"native_libraries":[{"path":n,"sha256":hashlib.sha256(z.read(n)).hexdigest()} for n in libs],"sdk_metadata_files":sorted(Path(n).name for n in props)})
+              except zipfile.BadZipFile:
+                  continue
+          decoded_so={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in base.rglob("*.so")}
+          repo_so={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in repo.rglob("*.so")}
+          jar_aar=[str(p.relative_to(Path("."))) for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() in {".jar",".aar"} and ".git" not in p.parts]
+          sdk_meta=sorted({p.name for p in base.rglob("*.properties") if p.parent.name=="META-INF"})
+          src_java=list(repo.rglob("*.java"))
+          imports=set()
+          for p in src_java:
+              try:
+                  for line in p.read_text(errors="ignore").splitlines():
+                      m=re.match(r"\\s*import\\s+(?:static\\s+)?([A-Za-z0-9_$.]+)",line)
+                      if m: imports.add(m.group(1).split(".")[0])
+              except OSError: pass
+          packages=sorted(imports)
+          native_names=sorted({x["path"].split("/")[-1] for split in split_entries for x in split["native_libraries"]})
+          report={
+            "source_java_files":len(src_java),
+            "local_jar_aar_files":sorted(jar_aar),
+            "apk_split_count":len(split_entries),
+            "apk_splits":split_entries,
+            "native_library_names_in_apk_splits":native_names,
+            "native_library_names_in_decoded_base":sorted(decoded_so),
+            "native_library_names_in_repository":sorted(repo_so),
+            "native_library_name_gaps_vs_apk":sorted(set(native_names)-set(repo_so)),
+            "native_library_hash_mismatches_vs_decoded_base":[n for n,h in decoded_so.items() if n in repo_so and repo_so[n]!=h],
+            "sdk_metadata_markers":sdk_meta,
+            "top_level_java_import_namespaces":packages
+          }
+          out=Path("LaYam-Recovered/COMPONENT-DEPENDENCY-AUDIT.json")
+          out.write_text(json.dumps(report,indent=2)+"\\n")
+          md=[
+            "# Recovered component and dependency audit","",
+            f"- Java source files scanned: {len(src_java)}",
+            f"- Original APK splits inspected: {len(split_entries)}",
+            f"- Local JAR/AAR dependencies: {len(jar_aar)}",
+            f"- Native library names in original splits: {len(native_names)}",
+            f"- Native library names missing from repository: {len(report['native_library_name_gaps_vs_apk'])}",
+            f"- Native library hash mismatches against decoded base: {len(report['native_library_hash_mismatches_vs_decoded_base'])}",
+            f"- SDK metadata markers: {len(sdk_meta)}",
+            "",
+            "## Missing native libraries",
+            *([f"- {x}" for x in report["native_library_name_gaps_vs_apk"]] or ["- None by filename"]),
+            "",
+            "## Local JAR/AAR dependencies",
+            *([f"- {x}" for x in jar_aar] or ["- None recovered"]),
+            "",
+            "## SDK metadata markers",
+            *[f"- {x}" for x in sdk_meta],
+            "",
+            "Binary contents, certificate data and credential values are not included in this report. APK builds remain disabled."
+          ]
+          Path("LaYam-Recovered/COMPONENT-DEPENDENCY-AUDIT.md").write_text("\\n".join(md)+"\\n")
+          print("\\n".join(md))
+          PY
+      - name: Commit audit report only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/COMPONENT-DEPENDENCY-AUDIT.json LaYam-Recovered/COMPONENT-DEPENDENCY-AUDIT.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Audit recovered native libraries and SDK dependencies"
+          git push origin HEAD:main
