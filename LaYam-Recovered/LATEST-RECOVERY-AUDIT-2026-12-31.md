@@ -219,3 +219,21 @@ Key recovered values:
 Full per-artifact inventory: [Recovered APK SDK metadata](RECOVERED-APK-SDK-METADATA-2026-12-31.md).
 
 Interpretation: these are embedded packaged-component version records, not a complete original Gradle dependency graph. Do not add all components as direct dependencies without resolving transitive relationships and Maven coordinates. No Gradle files were changed and no APK was built.
+
+
+## APK packaging metadata recovered from original apktool.yml
+
+The preserved `base-apk-variants/missing-from-working-tree/apktool.yml` was inspected. It supplies packaging facts that were previously marked unresolved:
+
+- APK filename: `com.bofu.chat.layam.apk`.
+- Version name/code: **1.7.6 / 119**.
+- Minimum SDK: **23**.
+- Target SDK: **36**.
+- Apktool metadata version: **2.7.0-dirty**.
+- `isFrameworkApk: false`; forced package ID: `127`; no renameManifestPackage override.
+- The APK's `doNotCompress` list explicitly includes AndroidX `.version` metadata, coroutine service descriptors, SVGA/media assets, profile data and selected native/security files.
+- `unknownFiles` lists the 56 vendor component property files, including Huawei HMS, Firebase, Play services, Billing and transport components, confirming these were packaged in this APK variant.
+
+This is APK decode/packaging metadata, not a recovered Gradle build file. The Android Gradle Plugin 8.5.2 value comes from the separate embedded `app-metadata.properties` file. The original Gradle distribution/wrapper and complete dependency graph remain unverified.
+
+Source file: [preserved apktool.yml](base-apk-variants/missing-from-working-tree/apktool.yml).
