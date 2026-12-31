@@ -898,3 +898,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically after also accounting for Android theme-attribute shorthand (`?android:foo` versus `?android:attr/foo`). The two initially flagged comparisons were false positives caused by that omitted normalization rule.
 - Updated cumulative sample: **36/1,064 pairs inspected; 25 normalization matches and 11 flagged**. These remain source-text normalization results, not a substitute for AAPT2/resource-table or runtime validation.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 37–40: `activity_create_circle.xml`, `activity_crystal_bill.xml`, `activity_dark_mode.xml`, and `activity_effect_notification.xml`.
+- Three pairs normalize identically. `activity_create_circle.xml` remains flagged: the original contains `android:gravity="center|top"`, while the active file contains `android:gravity="top"`; this is a potentially material layout behavior change and is not normalized away.
+- Updated cumulative sample: **40/1,064 pairs inspected; 28 normalization matches and 12 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed.
