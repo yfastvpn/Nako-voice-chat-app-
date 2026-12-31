@@ -1665,3 +1665,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android theme-attribute and flag-order interpretation. `?actionBarSize` / `?attr/actionBarSize` is the same theme reference; `bold|italic` / `italic|bold` is the same text-style flag set.
 - Updated cumulative sample: **452/1,064 pairs inspected; 417 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 453–456: `fragment_ho_props_page.xml`, `fragment_ho_rank_list.xml`, `fragment_ho_room_admin_normal_user_list.xml`, and `fragment_ho_room_deal_admin.xml`.
+- All four pairs are equivalent after Android text-style flag-order interpretation. `bold|italic` and `italic|bold` represent the same style flags in `fragment_ho_rank_list.xml`.
+- Updated cumulative sample: **456/1,064 pairs inspected; 421 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
