@@ -23,7 +23,7 @@ After normalizing `dip` to `dp` and insignificant trailing decimal zeros, three 
 | `abc_dialog_min_width_minor` | `95.00001%` | `95%` |
 | `m3_fab_corner_size` | `29.999996%` | `30%` |
 
-Two alpha values also serialize as `1.0` versus `1`, numerically equal. The three percentage differences are very small, but are retained as unresolved reconstruction precision differences. No dimension source was modified.
+Two alpha values also serialize as `1.0` versus `1`, numerically equal. All three percentage values were restored exactly from the preserved original APK resource XML and verified in the active source: `79.99999%`, `95.00001%`, and `29.999996%`. No other dimension changes were made.
 
 ## Attributes
 
