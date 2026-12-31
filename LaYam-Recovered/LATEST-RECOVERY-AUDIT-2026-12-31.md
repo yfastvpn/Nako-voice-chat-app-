@@ -1285,3 +1285,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation. `dialog_gift_cards_use.xml` uses equivalent `end|center` / `end|center_vertical` alignment.
 - Updated cumulative sample: **252/1,064 pairs inspected; 226 matches and 20 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 253–256: `dialog_greedy_game.xml`, `dialog_greedy_lottery_record.xml`, `dialog_greedy_prize_record.xml`, and `dialog_greedy_ranking_list.xml`.
+- Three pairs are equivalent after XML entity interpretation; `Today's` and `Today&apos;s` represent identical text.
+- `dialog_greedy_prize_record.xml` is newly flagged: original table-cell `android:gravity="center|left"` vs active `center`, the same potential left-alignment loss as the fruit-machine prize-record layout.
+- Updated cumulative sample: **256/1,064 pairs inspected; 229 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
