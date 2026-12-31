@@ -73,3 +73,16 @@ Compared six more original/active drawable XML pairs:
 - abc_item_background_holo_dark.xml and abc_item_background_holo_light.xml retain unresolved @null-versus-generated-ID differences. The original decoded selectors use @null in disabled/focused states; the active reconstruction substitutes numeric drawable IDs 0x7f080032, 0x7f080033, and 0x7f08002c. Those IDs are not resolved by the active public.xml symbol map.
 
 No source replacement was made. These two selectors are added to the binary resource-table verification backlog; no APK was built.
+## Five additional AndroidX list/seekbar drawable comparisons (2026-12-31)
+
+Compared five further original/active drawable XML pairs:
+
+- abc_list_selector_background_transition_holo_dark.xml and abc_list_selector_background_transition_holo_light.xml: original transition items use @null; active reconstruction substitutes numeric drawable IDs 0x7f08002d, 0x7f08002e, and 0x7f08002f.
+- abc_list_selector_holo_dark.xml and abc_list_selector_holo_light.xml: original disabled/focused selector states use @null; active reconstruction substitutes numeric drawable IDs 0x7f080032, 0x7f080033, and 0x7f08002c.
+- abc_seekbar_thumb_material.xml: all four original bitmap sources are @null; active reconstruction substitutes 0x7f08003b, 0x7f08003c, and 0x7f08003d.
+
+These IDs remain unresolved by the active public.xml symbol map. Do not normalize these differences as cosmetic formatting: the original/active resource values differ materially at source level, but the compiled resource-table provenance is not yet available to determine which representation is authoritative. Both source variants remain preserved; no resource was changed and no APK was built.
+
+### AndroidX drawable comparison tally
+
+Across the 23 additional AndroidX drawable pairs reviewed in this continuation: 13 are semantically equivalent after serialization normalization; 10 contain unresolved @null-versus-generated-ID differences. The ten unresolved files are abc_btn_check_material.xml, abc_btn_radio_material.xml, abc_edit_text_material.xml, abc_item_background_holo_dark.xml, abc_item_background_holo_light.xml, abc_list_selector_background_transition_holo_dark.xml, abc_list_selector_background_transition_holo_light.xml, abc_list_selector_holo_dark.xml, abc_list_selector_holo_light.xml, and abc_seekbar_thumb_material.xml.
