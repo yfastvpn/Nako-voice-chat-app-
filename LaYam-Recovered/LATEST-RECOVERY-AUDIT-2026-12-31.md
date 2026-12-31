@@ -1127,3 +1127,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `activity_vpt_rules.xml` is newly flagged for a potential text-content difference. Original text uses literal escaped line breaks `\\n\\n2.`, `\\n\\n3.`, `\\n\\n4.`; active text contains `\\10\\102.`, `\\10\\103.`, `\\10\\104.`. This could alter rendered rule text; no correction was made pending resource-escape validation.
 - Updated cumulative sample: **164/1,064 pairs inspected; 148 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 165–168: `activity_vpt_tast_center_new.xml`, `activity_vpt_total_income.xml`, `activity_vpt_user_level.xml`, and `activity_vpt_video_chat_creat_room.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_vpt_total_income.xml`, `start|center` and `start|center_vertical` resolve to the same start-aligned, vertically centered placement.
+- Updated cumulative sample: **168/1,064 pairs inspected; 152 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
