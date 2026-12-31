@@ -1077,3 +1077,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_user_info.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same bottom-centered placement.
 - Updated cumulative sample: **136/1,064 pairs inspected; 121 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 137–140: `activity_verify_code.xml`, `activity_vip_level.xml`, `activity_vip_level_award.xml`, and `activity_vpt_alter_name.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **140/1,064 pairs inspected; 125 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
