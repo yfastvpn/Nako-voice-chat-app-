@@ -543,3 +543,6 @@ Compared six more drawable pairs: four are semantically equivalent after Android
 ## AndroidX list-selector and seekbar drawable follow-up (2026-12-31)
 
 Compared five more drawable pairs. All five retain original @null versus active generated numeric drawable-ID differences in transition/list selector or seekbar bitmap entries. Across the 23 AndroidX drawable pairs checked in this continuation, 13 are semantically equivalent and 10 remain unresolved pending original compiled resource-table verification. No source changes and no APK build. Details: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
+## Further drawable source comparison (2026-12-31)
+
+Compared 30 more original/active drawable XML pairs: 21 semantically equivalent after Android serialization normalization; five retain original @null versus generated numeric-ID substitutions; and two animated-vector resources have unresolved original `$avd_*` versus generated `_avd_*_res_0x...` name mappings. Across all 53 pairs in this continuation, 36 are equivalent and 17 remain unresolved. No resource source changed; APK not built. Details and complete unresolved list: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
