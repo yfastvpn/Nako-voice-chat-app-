@@ -1934,3 +1934,14 @@ Compared the following four original/active layout XML pairs:
 - `item_guild_application_record.xml` — semantic match.
 
 Differences were Android serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. The ranking row gravity `end|center` versus `end|center_vertical` resolves to the same horizontal-end and vertical-center alignment. View hierarchy, IDs, dimensions, resources, text, visibility, weights, and layout behavior matched. Updated cumulative layout audit: **568/1,064 pairs inspected; 532 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **496 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 569–572 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_guild_approval.xml` — semantic match; only Android serialization/formatting equivalents were found.
+- `item_guild_member_income_details_list.xml` — **flagged/unresolved**: the original `TextView#ivValue` has `android:layout_gravity="center|right"`, while the active source has `android:layout_gravity="center"`. These gravity values are not safely interchangeable; the active view may differ in horizontal placement. Preserve for targeted review; do not classify as a match.
+- `item_guild_user_list.xml` — semantic match; only Android serialization/formatting equivalents were found.
+- `item_ho_ani_emoji.xml` — semantic match; only Android serialization/formatting equivalents were found.
+
+Updated cumulative layout audit: **572/1,064 pairs inspected; 535 confirmed matches, 31 flagged/unresolved, and 6 classification-pending**. **492 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
