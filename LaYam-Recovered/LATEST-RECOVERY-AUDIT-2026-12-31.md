@@ -602,3 +602,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Cumulative verified total in this continuation: 263 pairs; 246 semantic matches, 15 unresolved numeric-ID substitutions, and two unresolved AVD resource-name mappings.
 - Detailed filenames and findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
 - No resource source changed; no APK build or runtime test performed.
+
+
+### Drawable XML continuation — next 30 files
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `bg_home_rank_lucky.xml` through `bg_im_family_refuse.xml`; all 30 match semantically after Android serialization normalization.
+- Cumulative verified total in this continuation: 293 pairs; 276 semantic matches, 15 unresolved numeric-ID substitutions, and two unresolved AVD resource-name mappings.
+- Detailed filenames and findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
+- No resource source changed; no APK build or runtime test performed.
