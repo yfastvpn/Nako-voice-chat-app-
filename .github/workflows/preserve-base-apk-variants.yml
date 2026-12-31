@@ -40,7 +40,7 @@ jobs:
               if not source.is_file(): continue
               rel=source.relative_to(decoded)
               low=str(rel).lower()
-              if source.suffix.lower() in {".jks",".bks",".keystore",".p12",".pfx"}:
+              if source.suffix.lower() in {".jks",".bks",".keystore",".p12",".pfx"} or low.endswith("meta-inf/com/netease/nimlib/basesdk/verification.properties"):
                   skipped+=1; continue
               if low.startswith("smali/") or low.startswith("smali_classes"):
                   target=root/"apktool-smali"/rel
