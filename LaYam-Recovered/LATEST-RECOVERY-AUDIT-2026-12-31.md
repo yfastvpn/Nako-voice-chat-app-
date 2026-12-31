@@ -400,3 +400,8 @@ Detailed report: [Base values colors, dimensions, attrs and styles audit](BASE-V
 ## Canonical base styles comparison and verified corrections (2026-12-31)
 
 Recompared all 1,145 original and active base styles. All style names match, with no parent-style differences. Canonical normalization resolved Android attribute-reference aliases and compiled enum/flag values. Restored 46 exact style entries from preserved original APK XML: 28 letter-spacing precision values, 17 `@null` values previously reconstructed as `?unknown_ref` placeholders, and one original `#44000000` inset foreground color. Active styles blob verified as `04c80f80c599954df4a12b8cad7753db955ced5b`. Seven serialized differences remain: five are `textAlignment=center` versus integer `4` (equivalent); two are unresolved `@empty` versus absent-item representations and were left unchanged. No APK built. Detailed report: [Base values colors, dimensions, attrs and styles audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
+
+
+## Base strings semantic comparison (2026-12-31)
+
+Compared all 2,317 original and active base `values/strings.xml` entries. Missing names: 0; extra names: 0; semantic text differences: 0 after canonical handling of Android resource quote delimiters, escaped apostrophes, escaped/literal newlines, XML entities and line endings. The 58 raw differences were serialization-only. No strings source was modified. Detailed report: [Base values colors, dimensions, attrs, styles and strings audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
