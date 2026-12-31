@@ -7,7 +7,7 @@
 - The detector remains enabled; no global allowlist or blanket suppression was added.
 
 ## Context review of remaining detections
-The reported lines were reviewed without reproducing their string contents:
+The current full-tree scan reported 24 generic-api-key detections across 9 unique file/rule pairs. The reported lines were reviewed without reproducing their string contents:
 
 - Huawei HMS `HuaweiPay.smali`: API field declaration and assignment, not a credential literal.
 - Netease AWS `KeyProvider18.smali` and `KeyProvider18.java`: cipher/provider identifiers, encrypted-key storage labels, and exception messages.
@@ -18,7 +18,7 @@ The reported lines were reviewed without reproducing their string contents:
 - Netease `ServerAddresses.java`: symbolic configuration-key names.
 - RxJava `SchedulerPoolFactory.java`: system-property names.
 
-These are classified as likely static SDK/decompiler false positives based on surrounding code context; none of the reviewed detections was identified as an active user credential. Keep Gitleaks enabled and re-review if these files or upstream SDK versions change.
+The 9 remaining file/rule pairs are classified as likely static SDK/decompiler false positives based on surrounding code context; none of the reviewed detections was identified as an active user credential. Keep Gitleaks enabled and re-review if these files or upstream SDK versions change.
 
 ## Artemis remediation
 The Artemis pull task had embedded authentication/signing constants in its Java and smali reconstructions. Both locations now contain `ARTEMIS_*_NOT_CONFIGURED` placeholders. Artemis pull-auth will not work until legitimate vendor-approved configuration is supplied.
