@@ -1293,3 +1293,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_greedy_prize_record.xml` is newly flagged: original table-cell `android:gravity="center|left"` vs active `center`, the same potential left-alignment loss as the fruit-machine prize-record layout.
 - Updated cumulative sample: **256/1,064 pairs inspected; 229 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 257–260: `dialog_greedy_result.xml`, `dialog_greedy_rule.xml`, `dialog_ho_circle_del.xml`, and `dialog_ho_first_charge.xml`.
+- All four pairs are equivalent after XML entity and Android gravity-bit interpretation. `This Round's` / `This Round&apos;s` is the same text; `bottom|center` / `bottom|center_horizontal` is the same placement.
+- Updated cumulative sample: **260/1,064 pairs inspected; 233 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
