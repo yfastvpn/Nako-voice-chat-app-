@@ -1714,3 +1714,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs normalize identically after Android serialization normalization; no structural or attribute-value differences were detected.
 - Updated cumulative sample: **480/1,064 pairs inspected; 445 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 481–484: `fragment_room_theme_server.xml`, `fragment_search_result_of_room.xml`, `fragment_svip_privilege_details.xml`, and `fragment_tag.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching view hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, and layout attributes. Normalized only equivalent serialization forms including `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, attribute ordering, and implicit opaque alpha color.
+- Updated cumulative sample: **484/1,064 pairs inspected; 449 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
