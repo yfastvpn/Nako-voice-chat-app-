@@ -455,3 +455,12 @@ Compared all 85 original and active `values*/plurals.xml` files. Every plural na
 ## Complete values XML audit coverage (2026-12-31)
 
 Completed the `res/values*` XML pass across all 269 original files: 81 arrays, 1 attrs, 4 colors, 19 dimens, 2 drawable aliases, 85 plurals, 1 public.xml, 67 strings, and 9 styles. Exact-original restorations are documented in the detailed report. Remaining major recovery/audit work is outside this resource category: 1,064 layout XML, 1,034 drawable XML, other XML resource directories, binary assets, full manifest/dependency resolution, and eventual AAPT/AAPT2/build validation. No APK built.
+
+
+## Additional XML semantic review (2026-12-31)
+
+- 40 additional high-priority drawable XML files compared against original APK XML: all element sequences and attributes match after canonical AAPT serialization normalization; no source changes needed. Detailed report: [High-priority drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md).
+- 10 game-center/mall/profile/ranking layout XML files compared. Nine matched after normalization. One real issue in `dialog_greedy_ranking_list.xml` was fixed: Profile and Name text labels restored to original `gravity="center|left"`; verified after commit `07438d5b756446ab8e14d4561a8e30e47ff84236`. Detailed report: [High-priority layout semantic review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md).
+- Re-verified Urdu Pakistan and Vietnamese locale strings: both have zero missing/extra names and zero semantic text differences after handling Android quote/newline escaping. No source changes required.
+
+Remaining resource work is still substantial; this is a targeted sample, not full drawable/layout coverage. No APK built.
