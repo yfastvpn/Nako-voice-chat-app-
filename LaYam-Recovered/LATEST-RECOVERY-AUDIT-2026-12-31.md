@@ -891,3 +891,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Three pairs (`activity_add_room_theme.xml`, `activity_bd_center.xml`, `activity_bd_center_details.xml`) normalize identically under the same conservative attribute/value normalization. `activity_bd_family_home.xml` remains flagged because the lightweight token comparison did not converge; it requires focused XML-level inspection.
 - Corrected cumulative sample: **32/1,064 pairs inspected; 21 normalization matches and 11 flagged**. These are comparison outcomes, not a complete Android semantic validation.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 33–36: `activity_bo_fu_game.xml`, `activity_circle_friends_details.xml`, `activity_common_web_view.xml`, and `activity_constellation.xml`.
+- All four pairs normalize identically after also accounting for Android theme-attribute shorthand (`?android:foo` versus `?android:attr/foo`). The two initially flagged comparisons were false positives caused by that omitted normalization rule.
+- Updated cumulative sample: **36/1,064 pairs inspected; 25 normalization matches and 11 flagged**. These remain source-text normalization results, not a substitute for AAPT2/resource-table or runtime validation.
+- No layout source files were changed; no APK build or runtime test was performed.
