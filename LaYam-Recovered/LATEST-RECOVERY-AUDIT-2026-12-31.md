@@ -382,3 +382,6 @@ During the first Bengali/English values semantic spot-check, found `values-bn/ar
 Compared original preserved and active `strings.xml` for `values-bn` (1,860 entries) and `values-en` (15 entries). Both have zero missing/extra resource names and zero residual text differences after canonical normalization of decoded XML quoting, escaped/literal newlines, apostrophes, XML entities and horizontal whitespace. The raw differences were serialization variants; no source files were changed. Other locales and values resource types remain to be checked. No APK built.
 
 Detailed report: [Bengali and English string semantic comparison](BENGALI-AND-ENGLISH-STRING-SEMANTIC-COMPARISON-2026-12-31.md).
+
+
+The localized string semantic review now covers six folders: Bengali (1,860), English (15), Arabic (1,855), Hindi (1,931), Simplified Chinese (309), and Russian (1,874). Across 7,844 original entries, all resource names match and no residual semantic text differences remain after canonical normalization. Active-only Arabic drawables were preserved. Detailed report: [Localized string semantic comparison](BENGALI-AND-ENGLISH-STRING-SEMANTIC-COMPARISON-2026-12-31.md).
