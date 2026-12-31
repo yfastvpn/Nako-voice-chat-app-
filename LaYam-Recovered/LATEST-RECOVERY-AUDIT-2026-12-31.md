@@ -1565,3 +1565,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_vpt_pk_rule.xml` is newly flagged: original rule text uses escaped line breaks `\\n\\n2.`, `\\n\\n3.`, `\\n\\n4.`; active text contains `\\10\\102.`, `\\10\\103.`, `\\10\\104.`. This may alter the displayed PK rules and requires AAPT resource-escape validation.
 - Updated cumulative sample: **408/1,064 pairs inspected; 374 matches and 28 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 65–68: `activity_ho_family_settlement_record.xml`, `activity_ho_family_star.xml`, `activity_ho_forget.xml`, and `activity_ho_gold_recharge.xml`.
+- Two pairs match after normalization. `activity_ho_gold_recharge.xml` also matches semantically for the observed attribute: `android:textStyle="bold|italic"` vs `italic|bold` (bit-flag token order only).
+- `activity_ho_family_star.xml` remains flagged: original uses `android:gravity="start|center"` for two TextViews, while active uses `start|center_vertical`. Retain as a possible semantic difference; do not normalize it away.
+- Updated cumulative sample: **68/1,064 pairs inspected; 54 normalization/manual-equivalence matches and 14 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
