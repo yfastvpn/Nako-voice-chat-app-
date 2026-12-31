@@ -2340,3 +2340,31 @@ Flagged/unresolved semantic difference:
 - `m3_alert_dialog.xml` — original root `android:gravity="start|center|top"`; active counterpart has `android:gravity="start|top"`. The removed `center` gravity token is a real attribute-value difference, not formatting.
 
 Updated cumulative layout audit: **832/1,064 pairs inspected; 755 confirmed matches, 38 flagged/unresolved, and 39 classification-pending**. **232 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 833–852 (2027-01-01; 20-file batch)
+
+Fetched and compared all 20 original/active XML pairs. **All 20 pairs confirmed semantic matches.** No new flagged or classification-pending pairs were added.
+
+Confirmed semantic matches:
+- `md_dialog_stub_message.xml`
+- `md_dialog_stub_recyclerview.xml`
+- `md_dialog_stub_scrollview.xml`
+- `md_dialog_stub_title.xml`
+- `md_griditem.xml`
+- `md_listitem_multichoice.xml`
+- `md_listitem_singlechoice.xml`
+- `md_listitem.xml`
+- `message_item_bd_center_family.xml`
+- `message_item_customer_service_notice.xml`
+- `message_item_gift.xml`
+- `message_item_invite_into_the_family.xml`
+- `message_item_invite_into_the_room.xml`
+- `message_item_service_kf_help.xml`
+- `message_item_service_kf_special_msg.xml`
+- `message_item_service_kf_third_recharge_msg.xml`
+- `messenger_button_send_blue_large.xml`
+- `messenger_button_send_blue_round.xml`
+- `messenger_button_send_blue_small.xml`
+- `messenger_button_send_white_large.xml`
+
+Updated cumulative layout audit: **852/1,064 pairs inspected; 775 confirmed matches, 38 flagged/unresolved, and 39 classification-pending**. **212 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
