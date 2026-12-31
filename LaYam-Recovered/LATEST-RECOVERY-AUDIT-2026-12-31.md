@@ -1798,3 +1798,10 @@ The running layout audit tally needs an explicit classification correction. The 
 - Searched for the exact package `com.bofu.chat.layam` and version `1.7.6`.
 - Found APKPure's version-matched XAPK download endpoint and published file metadata: 146.4 MB, SHA-256 `f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546`, SHA-1 `2516e7dcb3545e4096f47c7345dfd7fb12c99fb6`. Uptodown also indexes a 1.7.6 XAPK listing (reported 101.61 MB).
 - Firecrawl could not process the APKPure binary because it exceeds the 50 MiB file limit. No XAPK/APK bytes have been retrieved or added to the repository yet; these metadata records are leads, not proof of recovered files. Continue seeking a retrievable exact-version artifact and verify its hashes before extraction or repository changes.
+
+
+
+### Original artifact recovery — additional mirror checks (2027-01-01)
+- Firecrawl inspected Uptodown's version-specific download page. It confirms package `com.bofu.chat.layam`, version `1.7.6`, XAPK format, `arm64-v8a` architecture, size **101.61 MB**, and SHA-256 `7cae7b443a29f03992cc18589fe8f4c6c052e5d47558972c8e502a7e35b03e72`. This hash differs from APKPure's published XAPK hash, so the two mirror artifacts must be treated as separate builds/files until verified.
+- Uptodown's download flow is blocked by a Cloudflare Turnstile verification challenge. The connected Browser Use account also reported insufficient credits. Aptoide's version-history API returned zero uploads for this package.
+- **Recovery status:** no external XAPK/APK binary has been downloaded, hash-verified locally, extracted, or committed. Do not treat either mirror's metadata as a recovered artifact. Continue searching accessible original archives and alternate mirrors; only add files after obtaining and verifying their actual bytes and provenance.
