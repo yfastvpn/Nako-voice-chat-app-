@@ -188,3 +188,14 @@ The Android build workflow is manual-dispatch only. It has not been run. No APK 
 - [Security review](SECURITY-REVIEW-2026-12-31.md)
 - [Admin panel audit](ADMIN-PANEL-RECOVERY-AUDIT-2026-12-31.md)
 - [Cosmetic asset folder](recovered-cosmetics/assets/)
+
+
+## Variant comparison follow-up (same-day refresh)
+
+A direct Git blob comparison was run against the current recovered app tree:
+
+- Base APK differing originals: all 2,774 paths exist in the working tree, but **0 match** by blob SHA; all 2,774 differ (2,766 XML and 8 PNG). No files were merged.
+- Missing-from-working-tree: 167 entries are mostly packaging/build metadata: 69 dependency version markers, 58 SDK properties, seven Kotlin builtins, 15 original JSON.org Java source files and 18 other metadata/signature/service files. These are not 167 missing app Java classes.
+- Source archive variants: all 11 paths exist in the app tree, but none match by blob SHA. The archived manifest retains `package="com.bofu.chat.layam"`; the current decoded manifest omits the package attribute. The source archive's Facebook vector XML has malformed comma-formatted viewport values compared with the current normalized copy. No files were replaced.
+
+Detailed results: [APK variant comparison](APK-VARIANT-COMPARISON-RESULTS-2026-12-31.md).
