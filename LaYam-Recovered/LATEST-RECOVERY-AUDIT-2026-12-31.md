@@ -1420,3 +1420,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation. `dialog_rank_reward_bottom.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
 - Updated cumulative sample: **328/1,064 pairs inspected; 300 matches and 22 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 329–332: `dialog_red_package_open.xml`, `dialog_report.xml`, `dialog_room_basic.xml`, and `dialog_room_bot_more_msg_info.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **332/1,064 pairs inspected; 304 matches and 22 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
