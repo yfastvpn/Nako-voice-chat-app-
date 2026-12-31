@@ -479,3 +479,8 @@ Compared 10 more room/game layouts. Two genuine reconstruction errors fixed and 
 ## User-info, family and room layouts (2026-12-31)
 
 Compared another 20 layouts for user-info cosmetics, family home/member pages, game-center level rewards, room themes, gift walls and rankings. One genuine mismatch fixed: `activity_user_info.xml` title's original `app:menuRightImg="@null"` restored instead of an active drawable resource ID; re-fetched and verified. Commit `0a8296cd101ff45f9fc345ce0927f8ae91c096f6`. Other observed differences were serialization aliases or ambiguous original text-dump artifacts and were left unchanged. No APK built.
+
+
+## Additional 14-layout semantic comparison (2026-12-31)
+
+Compared 14 more original/active room-theme, room-setting, mall, medal, user-level, gift-wall and profile-cosmetic layouts. All 14 preserved element order and matched semantically after canonicalizing AAPT serialization aliases; no further source corrections were needed. Detailed file list and scope limitations are recorded in [the high-priority layout semantic review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). This remains a sample, not a full layout pass. No APK built.
