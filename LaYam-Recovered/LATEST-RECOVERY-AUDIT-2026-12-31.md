@@ -385,3 +385,13 @@ Detailed report: [Bengali and English string semantic comparison](BENGALI-AND-EN
 
 
 The localized string semantic review now covers six folders: Bengali (1,860), English (15), Arabic (1,855), Hindi (1,931), Simplified Chinese (309), and Russian (1,874). Across 7,844 original entries, all resource names match and no residual semantic text differences remain after canonical normalization. Active-only Arabic drawables were preserved. Detailed report: [Localized string semantic comparison](BENGALI-AND-ENGLISH-STRING-SEMANTIC-COMPARISON-2026-12-31.md).
+
+
+## Base values colors, dimensions, attrs and styles audit (2026-12-31)
+
+- Colors: all 627 names match; zero semantic color differences after canonical alpha expansion.
+- Dimensions: all 771 names match; three small percentage precision differences remain unresolved (`79.99999%`/ `80%`, `95.00001%`/ `95%`, `29.999996%`/ `30%`).
+- Attributes: all 1,813 names match; all enum/flag values match after numeric normalization, including signed 32-bit `-1` and `0xffffffff`.
+- Styles: all 1,145 names match; 264 styles still have at least one serialized parent/item difference and require deeper semantic review. No source values were modified.
+
+Detailed report: [Base values colors, dimensions, attrs and styles audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
