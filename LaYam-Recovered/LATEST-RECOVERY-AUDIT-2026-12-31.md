@@ -533,3 +533,7 @@ Compared the preserved original decoded manifest against the active reconstructi
 ## Complete Drawable source-path and RTL-density audit (2026-12-31)
 
 Used full Git object trees to avoid Contents API pagination/truncation. Original base Drawable tree has 1,034 entries; every original path exists in active source (zero omissions); active has 13 additional reconstructed files, all preserved. All 7 original hdpi binary assets and the original xhdpi Nine-Patch are byte-identical to active copies. All 24 original Arabic and 24 Urdu drawable XML files (shared source tree objects) match after Android serialization normalization. Earlier night/watch semantic reviews remain recorded in the detailed report. No source changes made. Detailed results: [Drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md).
+
+## Additional AndroidX drawable source comparison (2026-12-31)
+
+Compared 12 further drawable XML pairs. Nine match semantically after Android serialization normalization. Three retain unresolved original @null versus reconstructed generated numeric drawable-ID differences (abc_btn_check_material.xml, abc_btn_radio_material.xml, and abc_edit_text_material.xml). The referenced numeric IDs are not mapped by active public.xml; preserve both versions pending binary resource-table verification. No source changes and no APK build. Detailed notes: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
