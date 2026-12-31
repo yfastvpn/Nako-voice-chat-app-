@@ -16,7 +16,7 @@
             android:layout_marginLeft="15dp"
             android:layout_marginTop="30dp"
             android:layout_marginRight="15dp"
-            android:text="1.100% reward for smashing eggs \10\102. The gifts obtained can be viewed in the backpack interface \10\103. The ranking list is sorted according to the total value of gifts received \10\104. Bonus pool mode: there is a probability to trigger the lucky time when smashing eggs, which can divide the gold coins in the bonus pool"
+            android:text="1.100% reward for smashing eggs \n\n2. The gifts obtained can be viewed in the backpack interface \n\n3. The ranking list is sorted according to the total value of gifts received \n\n4. Bonus pool mode: there is a probability to trigger the lucky time when smashing eggs, which can divide the gold coins in the bonus pool"
             android:layout_marginHorizontal="15dp"/>
     </RelativeLayout>
 </RelativeLayout>
