@@ -10,26 +10,26 @@ Compared every preserved original XML resource with its active-source counterpar
 
 - Original XML files inspected: 2764
 - Non-XML original variant files not assessed: 8
-- Identical after listed normalization: 352
-- Remaining differences: 2412
+- Identical after listed normalization: 763
+- Remaining differences: 2001
 - Missing active counterparts: 0
 - XML parse errors: 0
 
 ## Results by resource folder
 | Folder | Files | Identical | Different | Missing | Parse errors |
 |---|---:|---:|---:|---:|---:|
-| `anim` | 81 | 5 | 76 | 0 | 0 |
-| `animator` | 33 | 16 | 17 | 0 | 0 |
+| `anim` | 81 | 37 | 44 | 0 | 0 |
+| `animator` | 33 | 33 | 0 | 0 | 0 |
 | `color` | 172 | 44 | 128 | 0 | 0 |
 | `color-night` | 3 | 0 | 3 | 0 | 0 |
 | `color-v31` | 10 | 10 | 0 | 0 | 0 |
-| `drawable` | 1034 | 119 | 915 | 0 | 0 |
-| `drawable-ar` | 24 | 0 | 24 | 0 | 0 |
-| `drawable-night` | 7 | 3 | 4 | 0 | 0 |
-| `drawable-ur` | 24 | 0 | 24 | 0 | 0 |
+| `drawable` | 1034 | 446 | 588 | 0 | 0 |
+| `drawable-ar` | 24 | 8 | 16 | 0 | 0 |
+| `drawable-night` | 7 | 6 | 1 | 0 | 0 |
+| `drawable-ur` | 24 | 8 | 16 | 0 | 0 |
 | `drawable-watch` | 4 | 1 | 3 | 0 | 0 |
-| `interpolator` | 11 | 7 | 4 | 0 | 0 |
-| `layout` | 1064 | 17 | 1047 | 0 | 0 |
+| `interpolator` | 11 | 11 | 0 | 0 | 0 |
+| `layout` | 1064 | 28 | 1036 | 0 | 0 |
 | `layout-land` | 3 | 0 | 3 | 0 | 0 |
 | `layout-ldrtl` | 1 | 0 | 1 | 0 | 0 |
 | `layout-sw600dp` | 2 | 0 | 2 | 0 | 0 |
@@ -163,21 +163,15 @@ Compared every preserved original XML resource with its active-source counterpar
 | `values-zh-rHK` | 3 | 2 | 1 | 0 | 0 |
 | `values-zh-rTW` | 3 | 1 | 2 | 0 | 0 |
 | `values-zu` | 2 | 1 | 1 | 0 | 0 |
-| `xml` | 15 | 13 | 2 | 0 | 0 |
+| `xml` | 15 | 14 | 1 | 0 | 0 |
 
 ## First 200 remaining differences
-- `anim/abc_fade_in.xml` — remaining structural/value difference
-- `anim/abc_fade_out.xml` — remaining structural/value difference
 - `anim/abc_grow_fade_in_from_bottom.xml` — remaining structural/value difference
-- `anim/abc_popup_enter.xml` — remaining structural/value difference
-- `anim/abc_popup_exit.xml` — remaining structural/value difference
 - `anim/abc_shrink_fade_out_from_bottom.xml` — remaining structural/value difference
 - `anim/abc_slide_in_bottom.xml` — remaining structural/value difference
 - `anim/abc_slide_in_top.xml` — remaining structural/value difference
 - `anim/abc_slide_out_bottom.xml` — remaining structural/value difference
 - `anim/abc_slide_out_top.xml` — remaining structural/value difference
-- `anim/abc_tooltip_enter.xml` — remaining structural/value difference
-- `anim/abc_tooltip_exit.xml` — remaining structural/value difference
 - `anim/activity_enter_anim.xml` — remaining structural/value difference
 - `anim/activity_exit_anim.xml` — remaining structural/value difference
 - `anim/alerter_pulse.xml` — remaining structural/value difference
@@ -187,78 +181,35 @@ Compared every preserved original XML resource with its active-source counterpar
 - `anim/alerter_slide_out_to_bottom.xml` — remaining structural/value difference
 - `anim/alerter_slide_out_to_right.xml` — remaining structural/value difference
 - `anim/alerter_slide_out_to_top.xml` — remaining structural/value difference
-- `anim/btn_checkbox_to_checked_box_inner_merged_animation.xml` — remaining structural/value difference
-- `anim/btn_checkbox_to_checked_box_outer_merged_animation.xml` — remaining structural/value difference
-- `anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml` — remaining structural/value difference
-- `anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml` — remaining structural/value difference
-- `anim/btn_radio_to_off_mtrl_dot_group_animation.xml` — remaining structural/value difference
-- `anim/btn_radio_to_off_mtrl_ring_outer_animation.xml` — remaining structural/value difference
-- `anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml` — remaining structural/value difference
-- `anim/btn_radio_to_on_mtrl_dot_group_animation.xml` — remaining structural/value difference
-- `anim/btn_radio_to_on_mtrl_ring_outer_animation.xml` — remaining structural/value difference
-- `anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml` — remaining structural/value difference
 - `anim/design_bottom_sheet_slide_in.xml` — remaining structural/value difference
 - `anim/design_bottom_sheet_slide_out.xml` — remaining structural/value difference
 - `anim/design_snackbar_in.xml` — remaining structural/value difference
 - `anim/design_snackbar_out.xml` — remaining structural/value difference
 - `anim/dialog_enter_anim.xml` — remaining structural/value difference
-- `anim/dialog_enter_anim_alpha.xml` — remaining structural/value difference
 - `anim/dialog_exit_anim.xml` — remaining structural/value difference
-- `anim/dialog_exit_anim_alpha.xml` — remaining structural/value difference
 - `anim/gift_clicked_scale.xml` — remaining structural/value difference
 - `anim/gift_float_flag_view_combo.xml` — remaining structural/value difference
 - `anim/gift_float_flag_view_in.xml` — remaining structural/value difference
 - `anim/gift_float_flag_view_num.xml` — remaining structural/value difference
-- `anim/interpolator_slight_anticipate.xml` — remaining structural/value difference
-- `anim/interpolator_slight_overshoot.xml` — remaining structural/value difference
 - `anim/mtrl_bottom_sheet_slide_in.xml` — remaining structural/value difference
 - `anim/mtrl_bottom_sheet_slide_out.xml` — remaining structural/value difference
-- `anim/mtrl_card_lowers_interpolator.xml` — remaining structural/value difference
 - `anim/pickerview_dialog_scale_in.xml` — remaining structural/value difference
 - `anim/pickerview_dialog_scale_out.xml` — remaining structural/value difference
 - `anim/pickerview_slide_in_bottom.xml` — remaining structural/value difference
 - `anim/pickerview_slide_out_bottom.xml` — remaining structural/value difference
-- `anim/popup_enter.xml` — remaining structural/value difference
-- `anim/popup_exit.xml` — remaining structural/value difference
 - `anim/ps_anim_album_dismiss.xml` — remaining structural/value difference
-- `anim/ps_anim_album_show.xml` — remaining structural/value difference
-- `anim/ps_anim_alpha_enter.xml` — remaining structural/value difference
-- `anim/ps_anim_alpha_exit.xml` — remaining structural/value difference
-- `anim/ps_anim_anticipate_interpolator.xml` — remaining structural/value difference
 - `anim/ps_anim_down_out.xml` — remaining structural/value difference
 - `anim/ps_anim_enter.xml` — remaining structural/value difference
 - `anim/ps_anim_exit.xml` — remaining structural/value difference
-- `anim/ps_anim_fade_in.xml` — remaining structural/value difference
-- `anim/ps_anim_fade_out.xml` — remaining structural/value difference
 - `anim/ps_anim_fall_enter.xml` — remaining structural/value difference
 - `anim/ps_anim_layout_fall_enter.xml` — remaining structural/value difference
 - `anim/ps_anim_modal_in.xml` — remaining structural/value difference
 - `anim/ps_anim_modal_out.xml` — remaining structural/value difference
-- `anim/ps_anim_overshoot_interpolator.xml` — remaining structural/value difference
 - `anim/ps_anim_up_in.xml` — remaining structural/value difference
-- `anim/scale_with_alpha.xml` — remaining structural/value difference
 - `anim/slide_in_right.xml` — remaining structural/value difference
 - `anim/slide_out_right.xml` — remaining structural/value difference
 - `anim/ucrop_item_animation_fall_down.xml` — remaining structural/value difference
 - `anim/ucrop_layout_animation_fall_down.xml` — remaining structural/value difference
-- `anim/ucrop_loader_circle_scale.xml` — remaining structural/value difference
-- `animator/design_appbar_state_list_animator.xml` — remaining structural/value difference
-- `animator/fragment_close_enter.xml` — remaining structural/value difference
-- `animator/fragment_close_exit.xml` — remaining structural/value difference
-- `animator/fragment_fade_enter.xml` — remaining structural/value difference
-- `animator/fragment_fade_exit.xml` — remaining structural/value difference
-- `animator/fragment_open_enter.xml` — remaining structural/value difference
-- `animator/fragment_open_exit.xml` — remaining structural/value difference
-- `animator/linear_indeterminate_line1_head_interpolator.xml` — remaining structural/value difference
-- `animator/linear_indeterminate_line1_tail_interpolator.xml` — remaining structural/value difference
-- `animator/linear_indeterminate_line2_head_interpolator.xml` — remaining structural/value difference
-- `animator/linear_indeterminate_line2_tail_interpolator.xml` — remaining structural/value difference
-- `animator/m3_card_elevated_state_list_anim.xml` — remaining structural/value difference
-- `animator/m3_card_state_list_anim.xml` — remaining structural/value difference
-- `animator/mtrl_card_state_list_anim.xml` — remaining structural/value difference
-- `animator/mtrl_extended_fab_hide_motion_spec.xml` — remaining structural/value difference
-- `animator/mtrl_extended_fab_show_motion_spec.xml` — remaining structural/value difference
-- `animator/scale_with_alpha.xml` — remaining structural/value difference
 - `color/abc_btn_colored_borderless_text_material.xml` — remaining structural/value difference
 - `color/abc_tint_btn_checkable.xml` — remaining structural/value difference
 - `color/abc_tint_default.xml` — remaining structural/value difference
@@ -366,6 +317,55 @@ Compared every preserved original XML resource with its active-source counterpar
 - `color/mtrl_fab_icon_text_color_selector.xml` — remaining structural/value difference
 - `color/mtrl_fab_ripple_color.xml` — remaining structural/value difference
 - `color/mtrl_filled_background_color.xml` — remaining structural/value difference
+- `color/mtrl_filled_icon_tint.xml` — remaining structural/value difference
+- `color/mtrl_filled_stroke_color.xml` — remaining structural/value difference
+- `color/mtrl_indicator_text_color.xml` — remaining structural/value difference
+- `color/mtrl_navigation_bar_colored_item_tint.xml` — remaining structural/value difference
+- `color/mtrl_navigation_bar_colored_ripple_color.xml` — remaining structural/value difference
+- `color/mtrl_navigation_bar_item_tint.xml` — remaining structural/value difference
+- `color/mtrl_navigation_bar_ripple_color.xml` — remaining structural/value difference
+- `color/mtrl_navigation_item_background_color.xml` — remaining structural/value difference
+- `color/mtrl_navigation_item_icon_tint.xml` — remaining structural/value difference
+- `color/mtrl_navigation_item_text_color.xml` — remaining structural/value difference
+- `color/mtrl_on_primary_text_btn_text_color_selector.xml` — remaining structural/value difference
+- `color/mtrl_on_surface_ripple_color.xml` — remaining structural/value difference
+- `color/mtrl_outlined_icon_tint.xml` — remaining structural/value difference
+- `color/mtrl_outlined_stroke_color.xml` — remaining structural/value difference
+- `color/mtrl_popupmenu_overlay_color.xml` — remaining structural/value difference
+- `color/mtrl_tabs_colored_ripple_color.xml` — remaining structural/value difference
+- `color/mtrl_tabs_icon_color_selector.xml` — remaining structural/value difference
+- `color/mtrl_tabs_icon_color_selector_colored.xml` — remaining structural/value difference
+- `color/mtrl_tabs_ripple_color.xml` — remaining structural/value difference
+- `color/mtrl_text_btn_text_color_selector.xml` — remaining structural/value difference
+- `color/radiobutton_themeable_attribute_color.xml` — remaining structural/value difference
+- `color-night/material_timepicker_button_stroke.xml` — remaining structural/value difference
+- `color-night/material_timepicker_clockface.xml` — remaining structural/value difference
+- `color-night/material_timepicker_modebutton_tint.xml` — remaining structural/value difference
+- `drawable/abc_btn_check_material.xml` — remaining structural/value difference
+- `drawable/abc_btn_check_material_anim.xml` — remaining structural/value difference
+- `drawable/abc_btn_radio_material.xml` — remaining structural/value difference
+- `drawable/abc_btn_radio_material_anim.xml` — remaining structural/value difference
+- `drawable/abc_dialog_material_background.xml` — remaining structural/value difference
+- `drawable/abc_edit_text_material.xml` — remaining structural/value difference
+- `drawable/abc_ic_ab_back_material.xml` — remaining structural/value difference
+- `drawable/abc_ic_arrow_drop_right_black_24dp.xml` — remaining structural/value difference
+- `drawable/abc_ic_clear_material.xml` — remaining structural/value difference
+- `drawable/abc_ic_go_search_api_material.xml` — remaining structural/value difference
+- `drawable/abc_ic_menu_copy_mtrl_am_alpha.xml` — remaining structural/value difference
+- `drawable/abc_ic_menu_cut_mtrl_alpha.xml` — remaining structural/value difference
+- `drawable/abc_ic_menu_overflow_material.xml` — remaining structural/value difference
+- `drawable/abc_ic_menu_paste_mtrl_am_alpha.xml` — remaining structural/value difference
+- `drawable/abc_ic_menu_selectall_mtrl_alpha.xml` — remaining structural/value difference
+- `drawable/abc_ic_menu_share_mtrl_alpha.xml` — remaining structural/value difference
+- `drawable/abc_ic_search_api_material.xml` — remaining structural/value difference
+- `drawable/abc_ic_voice_search_api_material.xml` — remaining structural/value difference
+- `drawable/abc_item_background_holo_dark.xml` — remaining structural/value difference
+- `drawable/abc_item_background_holo_light.xml` — remaining structural/value difference
+- `drawable/abc_list_selector_background_transition_holo_dark.xml` — remaining structural/value difference
+- `drawable/abc_list_selector_background_transition_holo_light.xml` — remaining structural/value difference
+- `drawable/abc_list_selector_holo_dark.xml` — remaining structural/value difference
+- `drawable/abc_list_selector_holo_light.xml` — remaining structural/value difference
+- `drawable/abc_seekbar_thumb_material.xml` — remaining structural/value difference
 
 ## Interpretation
 Remaining differences are not automatically defects: some may be harmless resource-ID reconstruction, decompiler output, or true content changes. This audit is not an Android resource-linker/runtime equivalence test. Do not overwrite any variant based on this report alone. Binary resources and original XML outside the preserved differing-originals tree are not covered.
