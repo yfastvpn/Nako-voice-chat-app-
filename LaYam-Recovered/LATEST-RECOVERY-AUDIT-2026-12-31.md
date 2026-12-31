@@ -979,3 +979,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In the register layout, `start|center` is equivalent to `start|center_vertical`; in the room layout, `bottom|center` is equivalent to `bottom|center_horizontal` because the vertical bottom bit overrides center's vertical component and the horizontal start/center bits resolve as expected.
 - Updated cumulative sample: **80/1,064 pairs inspected; 65 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 81–84: `activity_ho_room_blacklist.xml`, `activity_ho_room_pic_setting.xml`, `activity_ho_room_setting.xml`, and `activity_ho_room_type.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **84/1,064 pairs inspected; 69 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
