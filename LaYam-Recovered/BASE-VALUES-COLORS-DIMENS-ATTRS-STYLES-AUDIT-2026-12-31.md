@@ -60,3 +60,8 @@ Compared all 2,317 original and active base `values/strings.xml` entries. Missin
 ## Base arrays and plurals semantic comparison
 
 Compared all five original and active base arrays and all three plural resources. Array names, types and values match exactly after XML whitespace/entity normalization. All three plural resource names and quantity/value pairs match; only the serialized order of `one` and `other` quantity elements differs. No array or plural source was modified.
+
+
+## Remaining locale strings comparison
+
+Completed the remaining 55 original `values*/strings.xml` locale files listed in the preserved base-APK manifest, in addition to the six locales previously compared. For every checked locale, original and active resource-name counts match with no missing or extra string names, and canonical decoded text matches. Three files needed exact whitespace/line-break restoration from original evidence: `values-tr/strings.xml`, `values-ur-rPK/strings.xml`, and `values-vi/strings.xml`. Each was fetched again after the update and verified: respectively 1,944/1,944, 1,720/1,720, and 1,796/1,796 entries, with zero missing, extra or semantic text differences. The other locale files also had zero missing, extra or semantic text differences. This is a strings-only locale pass; other resource types in every qualifier folder still require inventory/semantic comparison.
