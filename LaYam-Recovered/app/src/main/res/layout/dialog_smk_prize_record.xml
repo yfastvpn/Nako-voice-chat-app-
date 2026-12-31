@@ -40,7 +40,7 @@
                 <TextView
                     android:textSize="13sp"
                     android:textColor="#333333"
-                    android:gravity="center"
+                    android:gravity="center|left"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="@string/smk_game_bet_time"
@@ -50,7 +50,7 @@
                 <TextView
                     android:textSize="13sp"
                     android:textColor="#333333"
-                    android:gravity="center"
+                    android:gravity="center|left"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="@string/smk_game_bet_details"
@@ -59,7 +59,7 @@
                 <TextView
                     android:textSize="13sp"
                     android:textColor="#333333"
-                    android:gravity="center"
+                    android:gravity="center|left"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="@string/smk_game_reward_details"
