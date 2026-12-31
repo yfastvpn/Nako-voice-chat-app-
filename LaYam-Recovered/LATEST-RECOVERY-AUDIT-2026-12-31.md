@@ -1805,3 +1805,11 @@ The running layout audit tally needs an explicit classification correction. The 
 - Firecrawl inspected Uptodown's version-specific download page. It confirms package `com.bofu.chat.layam`, version `1.7.6`, XAPK format, `arm64-v8a` architecture, size **101.61 MB**, and SHA-256 `7cae7b443a29f03992cc18589fe8f4c6c052e5d47558972c8e502a7e35b03e72`. This hash differs from APKPure's published XAPK hash, so the two mirror artifacts must be treated as separate builds/files until verified.
 - Uptodown's download flow is blocked by a Cloudflare Turnstile verification challenge. The connected Browser Use account also reported insufficient credits. Aptoide's version-history API returned zero uploads for this package.
 - **Recovery status:** no external XAPK/APK binary has been downloaded, hash-verified locally, extracted, or committed. Do not treat either mirror's metadata as a recovered artifact. Continue searching accessible original archives and alternate mirrors; only add files after obtaining and verifying their actual bytes and provenance.
+
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 521–524: `item_bd_family_home.xml`, `item_blind_box_prize.xml`, `item_blind_box_record.xml`, and `item_called.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching view hierarchy, IDs, dimensions, margins, padding, gravity, weights, text sizes/colors, and resource references. Differences are formatting or equivalent Android forms: `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal numeric formatting, and explicit/implicit opaque alpha color notation.
+- Updated cumulative sample: **524/1,064 pairs inspected; 488 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **540 pairs remain uninspected**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
