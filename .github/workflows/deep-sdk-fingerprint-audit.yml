@@ -1,3 +1,4 @@
+# Triggered for the requested static SDK fingerprint pass.
 name: Deep SDK fingerprint audit
 on:
   workflow_dispatch:
