@@ -875,3 +875,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - First 12 alphabetical file pairs have been compared with conservative XML normalization for attribute order, whitespace, `@id`/`@+id`, theme-attribute shorthand, `dip`/`dp`, and `fill_parent`/`match_parent` serialization.
 - Eight of the first 12 pairs normalize identically. Four pairs remain flagged for manual semantic review; differences include gravity/attribute values or numeric serialization and are not being counted as matches until verified.
 - This is a sample-progress checkpoint, not completion of the 1,064-file layout audit. No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — expanded checkpoint (2027-01-01)
+- Inventory remains complete: 1,064/1,064 original layout paths present; no missing or active-only layout paths.
+- Compared the first 24 alphabetical original/active XML pairs with conservative canonicalization for tag structure, sorted attributes, whitespace, `@id`/`@+id`, theme-attribute shorthand, `dip`/`dp`, `fill_parent`/`match_parent`, and integral decimal dimensions.
+- 18/24 pairs normalize identically; 6/24 remain flagged for manual semantic review. This is only an initial sample (24 of 1,064), not a full semantic audit.
+- Explicit potentially material differences found in flagged files include dialog gravity token changes (`start|center|top` vs `start|top`; `start|center` vs `start|center_vertical`) and foregroundGravity token changes (`fill_horizontal|center|top` vs `top|fill_horizontal`). Other flagged files include small serialization/value differences requiring per-file inspection. No flagged pair is counted as equivalent.
+- No layout source files were changed; no APK build or runtime test was performed.
