@@ -141,3 +141,12 @@ Other observations intentionally left unchanged: `activity_ho_family_home_page.x
 ## Additional room administration, rankings and game-dialog layouts (2026-12-31)
 
 Compared 10 more original/active layout pairs: `activity_ho_room_adminlist.xml`, `activity_ho_room_blacklist.xml`, `activity_ho_room_type.xml`, `activity_region_room_list.xml`, `activity_main_room_ac.xml`, `activity_inside_room_rank.xml`, `activity_main_home_rank.xml`, `dialog_game_center_select.xml`, `dialog_ho_room_close.xml`, and `dialog_ho_room_smash_egg.xml`. All 10 have matching ordered element sequences. Nine matched with no residual semantic attribute differences after AAPT normalization. The smash-egg dialog's remaining apparent differences are namespace-prefix aliases (`custom:` versus `app:`, both bound to the same res-auto URI), equivalent alpha/color serialization, and numeric `1.0` versus `1`; these were verified as equivalent and left unchanged. No source changes required. No APK build or runtime UI validation performed.
+
+
+## Additional room, profile, ranking and gift-dialog layout review (2026-12-31)
+
+Compared 20 more original/active layout pairs.
+
+First group: `activity_ho_room.xml`, `activity_ho_edit_profile.xml`, `activity_vpt_room_activelist.xml`, `activity_vpt_room_my_act.xml`, `activity_ho_video_chat_search_room.xml`, `activity_host_daily_task_rank.xml`, `activity_new_rank_list.xml`, `activity_my_guild_room_revenue.xml`, `activity_game_center_bill.xml`, and `activity_svip_privilege_details.xml`. All element sequences match. Nine have zero residual semantic attribute differences; the room layout has one equivalent gravity spelling (`bottom|center` versus `bottom|center_horizontal`).
+
+Second group: `dialog_choose_gift.xml`, `dialog_gift_cards_preview.xml`, `dialog_gift_cards_use.xml`, `dialog_props_gift.xml`, `dialog_rank_reward_bottom.xml`, `dialog_lucky_rank_rule.xml`, `dialog_ho_room_deal_one_mic.xml`, `dialog_ho_room_invite_open_mic.xml`, `dialog_ho_room_master_click_self.xml`, and `dialog_ho_room_remove_admin.xml`. All element sequences match. Differences in gift-use and rank-reward dialogs are equivalent gravity aliases: `end|center` versus `end|center_vertical`, and `bottom|center` versus `bottom|center_horizontal`; the relevant horizontal/vertical alignment flags are unchanged by Android's gravity bitmask semantics. The master-click-self dialog has only an extra original `custom` namespace declaration bound to the same `res-auto` URI. No source changes were required. No APK build or runtime UI validation performed.
