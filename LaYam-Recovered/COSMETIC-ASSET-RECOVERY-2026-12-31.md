@@ -7,7 +7,7 @@ Preserved copies: `LaYam-Recovered/recovered-cosmetics/assets/`
 
 ## Recovery result
 
-Recovered and preserved **28 original binary image assets** by reusing their existing Git blob objects. The original source files were not changed. This is a byte-for-byte Git-object copy, not a redraw or re-encoding.
+Recovered and preserved **29 original binary image assets** by reusing their existing Git blob objects. The original source files were not changed. This is a byte-for-byte Git-object copy, not a redraw or re-encoding.
 
 ### Medal artwork and UI images
 - `ic_me_medal.png`
