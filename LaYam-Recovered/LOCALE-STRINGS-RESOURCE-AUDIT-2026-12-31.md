@@ -19,3 +19,8 @@ Compared original versus active `strings.xml` in `values-en-rGB` (191 entries), 
 ## Further locale string audit — Indonesian, Italian, Hebrew, Japanese and Kazakh (2026-12-31)
 
 Compared original versus active `strings.xml` in `values-id` (23 entries), `values-in` (1,980), `values-it` (226), `values-iw` (210), `values-ja` (226), `values-ja-rJP` (80), and `values-kk-rKZ` (76): 2,821 named entries total. All seven folders have identical entry counts, no missing or extra names, and zero semantic text differences after normalizing quoted multiline strings, escaped newlines, XML entities, and apostrophe escaping. The original decoded dump for `values-ja-rJP` and `values-kk-rKZ` uses the same quote/newline serialization pattern already noted in other Photo Selector strings; normalized values match. No source changes and no APK built.
+
+
+## Further locale string audit — Kannada, Korean, Kyrgyz and Malayalam (2026-12-31)
+
+Compared original versus active `strings.xml` in `values-kn` (210 entries), `values-ko` (226), `values-ky` (160), and `values-ml` (210): 806 named entries total. All four folders have identical entry counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes and no APK built.
