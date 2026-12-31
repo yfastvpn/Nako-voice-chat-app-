@@ -1735,3 +1735,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, text/resource references, dimensions, margins, padding, and layout attributes. In `fragment_user_vip.xml`, the progress-bar style reference forms and `@id` / `@+id` references are equivalent; the serialized max-height value `3.399994dip` corresponds to the active rounded `3.4dp` value.
 - Updated cumulative sample: **492/1,064 pairs inspected; 457 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 493–496: `fragment_userinfo_gift_wall.xml`, `fragment_userinfo_moments.xml`, `fragment_voice_chat_big.xml`, and `fragment_vpt_crystals.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, and layout attributes. No additional structural or behavioral attribute differences were found.
+- Updated cumulative sample: **496/1,064 pairs inspected; 461 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
