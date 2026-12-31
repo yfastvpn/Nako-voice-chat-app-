@@ -1240,3 +1240,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android XML string-escape interpretation. In `dialog_crystal_explosion.xml`, original `android:text="\\?"` and active `android:text="?"` both represent a literal question-mark label; the earlier token comparison incorrectly treated a literal question mark as a theme-attribute reference.
 - Updated cumulative sample: **228/1,064 pairs inspected; 207 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 229–232: `dialog_crystal_explosion_rule.xml`, `dialog_custom_red_package.xml`, `dialog_daliy_tasks.xml`, and `dialog_edit_document.xml`.
+- Three pairs normalize identically.
+- `dialog_edit_document.xml` is newly flagged: original `android:digits="\\ 0123456789"` vs active `android:digits="0123456789"`. The original includes an escaped leading space; the active version omits it. This may change which characters the phone field accepts, so the difference is retained pending validation of Android string escaping and input behavior.
+- Updated cumulative sample: **232/1,064 pairs inspected; 210 matches and 18 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
