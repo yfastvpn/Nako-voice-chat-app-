@@ -1976,3 +1976,34 @@ Compared 20 original/active layout XML pairs. Results:
 - `item_ho_my_guild_charm_details.xml` — original `LinearLayout#android:gravity` is `center|right`; active value is `center`. The horizontal alignment differs and must remain unresolved pending source review.
 
 Updated cumulative layout audit: **592/1,064 pairs inspected; 554 confirmed matches, 32 flagged/unresolved, and 6 classification-pending**. **472 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 593–612 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs.
+
+**Confirmed semantic matches (18):**
+- `item_home_banner_cp_list.xml`
+- `item_home_banner_events.xml`
+- `item_home_banner_ranking_list.xml`
+- `item_home_banner_week_list.xml`
+- `item_home_moment.xml`
+- `item_home_region.xml`
+- `item_home_tag_indicator.xml`
+- `item_honor_title_15.xml`
+- `item_honor_title_19.xml`
+- `item_honor_title_27.xml`
+- `item_honor_title.xml`
+- `item_host_daily_task_record.xml`
+- `item_host_daily_task_reward.xml`
+- `item_invite_friend_activity_gear.xml`
+- `item_invite_friend_activity_record.xml`
+- `item_invite_friend_list.xml`
+- `item_invite_friend_reward_invited.xml`
+- `item_invite_friend_reward_weekly_bonus.xml`
+
+**Flagged for review (2):**
+- `item_home_banner_game_list.xml` — original `LinearLayout#android:gravity` is `bottom|center`; active value is `bottom|center_horizontal`. This is likely equivalent Android gravity notation, but retained as a conservative review item until validated against the Android resource/compiler semantics.
+- `item_home_list.xml` — original `TextView#android:textStyle` is `bold|italic`; active value is `italic|bold`. The style flags are the same set in a different order; retained for explicit normalization review rather than silently treating as a source-identical attribute.
+
+Updated cumulative layout audit: **612/1,064 pairs inspected; 572 confirmed matches, 34 flagged/unresolved, and 6 classification-pending**. **452 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
