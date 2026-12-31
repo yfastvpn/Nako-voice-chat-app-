@@ -1,0 +1,433 @@
+# Deep SDK fingerprint audit
+
+Static inspection only. No dependency versions are inferred from unrelated strings.
+
+## Agora native SDK
+2c8dc5ee2d1555c6939c4b444b1df9594ab69abe28cfcd9e7f4e73c444c7422e  LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so
+LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /system/bin/linker64, for Android 21, built by NDK r21e (7075529), BuildID[sha1]=175040bbc44e21281d190043f85aea1a363c2c56, stripped
+   844: 0000000000b88960    40 FUNC    GLOBAL DEFAULT   16 Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetMediaEngineVersion
+   865: 0000000001637124    28 FUNC    GLOBAL DEFAULT   16 getAgoraSdkVersion
+   954: 00000000013166b8   284 FUNC    GLOBAL DEFAULT   16 declareProviderVersion
+  1046: 0000000000b9a310    40 FUNC    GLOBAL DEFAULT   16 Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSetVoiceConversionParameters
+  1217: 0000000000b88920    64 FUNC    GLOBAL DEFAULT   16 Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetSdkVersion
+  1412: 0000000000b9a2a0    32 FUNC    GLOBAL DEFAULT   16 Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSetVoiceConversionPreset
+### Targeted strings
+aosl_task_create
+aosl_task_exec_args
+Java_io_agora_base_internal_voiceengine_WebRtcAudioManager_nativeNotifyPlayoutVolumeChange
+Java_io_agora_base_internal_voiceengine_WebRtcAudioManager_nativeNotifyRecordingStateChanged
+__system_property_get
+slCreateEngine
+Java_io_agora_base_internal_voiceengine_WebRtcAudioRecord_nativeCacheDirectBufferAddress
+Java_io_agora_base_internal_voiceengine_WebRtcAudioRecord_nativeDataIsRecorded
+aosl_ref_read_args
+Java_io_agora_base_internal_voiceengine_WebRtcAudioTrack_nativeCacheDirectBufferAddress
+Java_io_agora_base_internal_voiceengine_WebRtcAudioTrack_nativeGetPlayoutData
+SL_IID_ANDROIDCONFIGURATION
+SL_IID_BUFFERQUEUE
+--
+Java_io_agora_musiccontentcenter_internal_MusicContentCenterImpl_nativeSearchMusic
+Java_io_agora_musiccontentcenter_internal_MusicContentCenterImpl_nativeUnregisterEventHandler
+Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioDeviceStateChanged
+Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioRoutingCallbackEvent
+Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioRoutingChanged
+Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioRoutingError
+Java_io_agora_utils2_internal_Logging_nativeLog
+Java_io_agora_utils2_internal_RtcSystemEventListener_nativeAudioRoutingPhoneChanged
+--
+Java_io_agora_utils2_internal_RtcSystemEventListener_nativeNotifyGravityOriChange
+Java_io_agora_utils2_internal_RtcSystemEventListener_nativeNotifyNetworkChange
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAddVideoWatermark
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAddVideoWatermarkEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustAudioMixingPlayoutVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustAudioMixingPublishVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustAudioMixingVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustCustomAudioPlayoutVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustCustomAudioPublishVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustPlaybackSignalVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustRecordingSignalVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustUserPlaybackSignalVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeClearVideoWatermarkEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeClearVideoWatermarks
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeComplain
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeConfigRhythmPlayer
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateCustomAudioTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateCustomEncodedVideoTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateCustomVideoTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateDataStream
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateDataStream2
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateH265Transcoder
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateMediaPlayer
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroy
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroyCustomAudioTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroyCustomEncodedVideoTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroyCustomVideoTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDisableAudioSpectrumMonitor
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDisableVideo
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableAudio
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableAudioSpectrumMonitor
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableAudioVolumeIndication
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableContentInspect
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableCustomAudioLocalPlayback
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableDualStreamModeEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableEncryption
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableEncryptionEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableExtension
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableExtension2
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableExternalAudioSourceLocalPlayback
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableFaceDetection
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableInEarMonitoring
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableInstantMediaRendering
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableLocalAudio
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableLocalVideo
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableSoundPositionIndication
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableSpatialAudio
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVideo
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVideoImageSource
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVirtualBackground
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVoiceAITuner
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioDeviceInfo
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingCurrentPosition
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingDuration
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingPlayoutVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingPublishVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioTrackCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCallId
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCallIdEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraAutoFocusFaceModeSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraExposurePositionSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraExposureSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraFaceDetectSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraFocusSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraMaxZoomFactor
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraTorchSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraZoomSupported
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetConnectionState
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCurrentMonotonicTimeInMs
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetEffectCurrentPosition
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetEffectDuration
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetEffectsVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetErrorDescription
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetExtensionProperty
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetExtensionProperty2
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetFaceShapeAreaOptions
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetFaceShapeBeautyOptions
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetMediaEngineVersion
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetMediaPlayer
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetNetworkType
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetNtpWallTimeInMs
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetParameter
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetParameters
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetProfile
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetRtcEngine
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetSdkVersion
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUid
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUidEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUserAccount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUserAccountEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetVolumeOfEffect
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderEnableTranscode
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderQueryChannel
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderRegisterObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderTriggerTranscode
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderUnregisterObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeInitMediaPlayerCacheManager
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeIsFeatureAvailableOnDevice
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeIsSpeakerphoneEnabled
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannel
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannel2
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannelEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannelWithUserAccount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannelWithUserAccountEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLeaveChannel
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLeaveChannelEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLeaveChannelWithUserAccountEx
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLoadExtensionProvider
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMakeQualityReportUrl
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerAdjustPlayoutVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerAdjustPublishSignalVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerChangePlaybackSpeed
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerDestroy
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerEnableAutoRemoveCache
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerEnableAutoSwitchAgoraCDN
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetAgoraCDNLineCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetCacheDir
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetCacheFileCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetCurrentAgoraCDNIndex
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetDuration
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetMaxCacheFileCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetMaxCacheFileSize
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetMute
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPlayPosition
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPlaySrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPlayoutVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPublishSignalVolume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetState
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetStreamCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetStreamInfo
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerMute
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerOpen
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerOpenWithAgoraCDNSrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerOpenWithSource
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPause
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPlay
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPlayPreloadedSrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPreloadSrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRegisterAudioFrameObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRegisterPlayerObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRegisterVideoFrameObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRemoveAllCaches
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRemoveCacheByUri
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRemoveOldCache
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRenewAgoraCDNSrcToken
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerResume
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSeek
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSelectAudioTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSelectInternalSubtitle
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSelectMultiAudioTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetAudioDualMonoMode
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetAudioPitch
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetCacheDir
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetExternalSubtitle
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetLoopCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetMaxCacheFileCount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetMaxCacheFileSize
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetPlayerOption
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetPlayerOptionString
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetRenderMode
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetSpatialAudioParams
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetView
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerStop
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSwitchAgoraCDNLineByIndex
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSwitchAgoraCDNSrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSwitchSrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerTakeScreenshot
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerUnRegisterPlayerObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerUnloadSrc
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteAllRemoteAudioStreams
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteAllRemoteVideoStreams
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteLocalAudioStream
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteLocalVideoStream
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteRecordingSignal
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteRemoteAudioStream
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteRemoteVideoStream
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeObjectInit
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAllChannelMediaRelay
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAllEffects
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAudio
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAudioMixing
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseEffect
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePlayAllEffects
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePlayEffectWithFilePath
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePreloadChannel
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePreloadChannelWithUserAccount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePreloadEffect
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePullAudioFrame
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalAgoraVideoFrame
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalAudioFrameRawData
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalEncodedVideoFrame
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalVideoFrame
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryCameraFocalLengthCapability
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryCodecCapability
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryDeviceScore
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryScreenCaptureCapability
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRate
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRecordCreateEngineTimeStamp
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterAudioFrameObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterAudioSpectrumObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterExtension
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterFaceInfoObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterLocalUserAccount
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterMediaMetadataObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterMediaPlayerAudioSpectrumObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterVideoEncodedFrameObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterVideoFrameObserver
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeReleaseRecorder
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRenewToken
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAllChannelMediaRelay
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAllEffects
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAudio
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAudioMixing
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeEffect
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSelectAudioTrack
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSendAudioMetadata
+Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSendCustomReportMessage
+
+## SQLCipher native fingerprints
+
+## SQLCipher Java API evidence
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/a.java:5:import net.zetetic.database.sqlcipher.SQLiteDatabase;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:5:import net.zetetic.database.sqlcipher.SQLiteConnection;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:6:import net.zetetic.database.sqlcipher.SQLiteDatabaseHook;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:13:    private final int sqlcipherVersion;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:17:        this.sqlcipherVersion = i10;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:25:        return this.sqlcipherVersion;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/a.java:5:import net.zetetic.database.sqlcipher.SQLiteDatabase;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:5:import net.zetetic.database.sqlcipher.SQLiteConnection;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:6:import net.zetetic.database.sqlcipher.SQLiteDatabaseHook;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:13:    private final int sqlcipherVersion;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:17:        this.sqlcipherVersion = i10;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:25:        return this.sqlcipherVersion;
+
+## Huawei IAP version/build metadata
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ScanRedeemCodeResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/StartIapActivityResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentWithPriceReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ConsumeOwnedPurchaseReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ConsumeOwnedPurchaseResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsEnvReadyReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfoReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsEnvReadyResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/g.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseResultInfo.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfo.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/StartIapActivityReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/e.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/InAppPurchaseData.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsSandboxActivatedResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/a.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/b.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OwnedPurchasesReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/f.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/d.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsSandboxActivatedReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfoResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/SignAlgorithmConstants.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/RedeemCodeResultInfo.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OrderStatusCode.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/BaseReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/c.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OwnedPurchasesResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:1:package com.huawei.hms.iap;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:4:import com.huawei.hms.iap.entity.ConsumeOwnedPurchaseReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:5:import com.huawei.hms.iap.entity.IsEnvReadyReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:6:import com.huawei.hms.iap.entity.IsSandboxActivatedReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:7:import com.huawei.hms.iap.entity.OwnedPurchasesReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:8:import com.huawei.hms.iap.entity.ProductInfoReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:9:import com.huawei.hms.iap.entity.PurchaseIntentReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:10:import com.huawei.hms.iap.entity.PurchaseIntentWithPriceReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:11:import com.huawei.hms.iap.entity.PurchaseResultInfo;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:12:import com.huawei.hms.iap.entity.RedeemCodeResultInfo;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:13:import com.huawei.hms.iap.entity.StartIapActivityReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapApiException.java:1:package com.huawei.hms.iap;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/IapFailureTask.java:1:package com.huawei.hms.iap.task;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/IapFailureTask.java:4:import com.huawei.hms.iap.IapApiException;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:1:package com.huawei.hms.iap.task;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:5:import com.huawei.hms.iap.entity.OrderStatusCode;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:6:import com.huawei.hms.iap.entity.PurchaseIntentReq;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:7:import com.huawei.hms.iap.entity.PurchaseIntentResult;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:8:import com.huawei.hms.iapfull.IIapFullAPIVer4;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:9:import com.huawei.hms.iapfull.bean.WebProductPayRequest;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:36:    @Override // com.huawei.hms.iap.task.BaseIapFullTask
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:44:    @Override // com.huawei.hms.iap.task.BaseIapFullTask, rb.i
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:49:    @Override // com.huawei.hms.iap.task.BaseIapFullTask
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:1:package com.huawei.hms.iap.task;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:6:import com.huawei.hms.iap.IapApiException;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:7:import com.huawei.hms.iap.entity.OrderStatusCode;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:8:import com.huawei.hms.iapfull.IIapFullAPIVer4;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:9:import com.huawei.hms.iapfull.IapFullAPIFactory;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/i.java:1:package com.huawei.hms.iap;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:7:import com.huawei.hms.iapfull.IapFullAPIFactory;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:16:            Class.forName("com.huawei.hms.iapfull.pay.PayActivity");
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/b.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/IapClientHelper.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/c.java:1:package com.huawei.hms.iap.util;
+
+## SmartRefreshLayout version/build metadata
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$b.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h$a.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$a.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$k.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$l.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$c.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$e.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$d.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h$a$a.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$f.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$g.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i$a.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i$b.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$j.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$m.smali
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version
+
+## BaseRecyclerViewAdapterHelper version/build metadata
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.cursoradapter_cursoradapter.version
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.databinding_baseAdapters.version
+
+## Packaged SDK marker files
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.activity_activity-ktx.version: 1.10.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.activity_activity.version: 1.10.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.annotation_annotation-experimental.version: 1.4.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.appcompat_appcompat-resources.version: 1.4.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.appcompat_appcompat.version: 1.4.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.arch.core_core-runtime.version: task ':arch:core:core-runtime:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.asynclayoutinflater_asynclayoutinflater.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.browser_browser.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.cardview_cardview.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.coordinatorlayout_coordinatorlayout.version: 1.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.core_core-ktx.version: 1.13.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.core_core-viewtree.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.core_core.version: 1.13.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.cursoradapter_cursoradapter.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.customview_customview.version: 1.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.databinding_baseAdapters.version: 8.5.2
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.databinding_databindingKtx.version: 8.5.2
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.databinding_library.version: 8.5.2
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.databinding_viewbinding.version: 8.5.2
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.documentfile_documentfile.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.drawerlayout_drawerlayout.version: 1.1.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.dynamicanimation_dynamicanimation.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.emoji2_emoji2-views-helper.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.emoji2_emoji2.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.exifinterface_exifinterface.version: 1.3.6
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.fragment_fragment-ktx.version: 1.8.6
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.fragment_fragment.version: 1.8.6
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.interpolator_interpolator.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.legacy_legacy-support-core-ui.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.legacy_legacy-support-core-utils.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.legacy_legacy-support-v4.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-extensions.version: 2.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version: task ':lifecycle:lifecycle-livedata-core-ktx:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-livedata-core.version: task ':lifecycle:lifecycle-livedata-core:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-livedata.version: task ':lifecycle:lifecycle-livedata:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-process.version: task ':lifecycle:lifecycle-process:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version: task ':lifecycle:lifecycle-runtime-ktx:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-runtime.version: task ':lifecycle:lifecycle-runtime:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-service.version: task ':lifecycle:lifecycle-service:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version: task ':lifecycle:lifecycle-viewmodel-ktx:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version: task ':lifecycle:lifecycle-viewmodel-savedstate:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.lifecycle_lifecycle-viewmodel.version: task ':lifecycle:lifecycle-viewmodel:writeVersionFile' property 'version'
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.loader_loader.version: 1.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.media_media.version: 1.4.3
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.print_print.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.profileinstaller_profileinstaller.version: 1.4.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.recyclerview_recyclerview.version: 1.2.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.room_room-runtime.version: 2.3.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.room_room-rxjava2.version: 2.3.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.savedstate_savedstate-ktx.version: 1.2.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.savedstate_savedstate.version: 1.2.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.slidingpanelayout_slidingpanelayout.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.sqlite_sqlite-framework.version: 2.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.sqlite_sqlite.version: 2.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.startup_startup-runtime.version: 1.1.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.tracing_tracing.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.transition_transition.version: 1.4.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.vectordrawable_vectordrawable-animated.version: 1.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.vectordrawable_vectordrawable.version: 1.1.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.versionedparcelable_versionedparcelable.version: 1.1.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.viewpager2_viewpager2.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.viewpager_viewpager.version: 1.0.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.work_work-runtime-ktx.version: 2.7.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.work_work-runtime.version: 2.7.1
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/com.google.android.material_material.version: 1.6.0
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/kotlinx_coroutines_android.version: 1.7.3
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/kotlinx_coroutines_core.version: 1.7.3
