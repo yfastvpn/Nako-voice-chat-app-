@@ -732,3 +732,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_ho_bg_gray_black_50dp.xml` through `dice_anim.xml`; all 30 match semantically after Android serialization normalization, including animated-selector and frame-animation resources.
 - Cumulative verified total in this continuation: 863 pairs; 837 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Drawable XML report correction — 2026-12-31
+- Corrected the filenames in the latest 30-pair Drawable entry: the batch actually reviewed was `ef_folder_placeholder.xml` through `isb_indicator_rounded_corners.xml` (30 files), not the preceding `common_ho...` through `dice_anim.xml` batch, which was already documented separately.
+- The 30 corrected filenames all matched semantically. Cumulative total remains 863 pairs: 837 semantic matches and 26 unresolved.
+- The detailed report has been corrected in place. No source resource changes and no APK build.
