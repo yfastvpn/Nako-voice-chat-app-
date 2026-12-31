@@ -440,3 +440,8 @@ All three non-base qualified color files match the original after alpha normaliz
 ## Qualified styles review (2026-12-31)
 
 Compared all eight non-base qualified styles files: all 103 style names match and no parent differences exist. Restored `values-v28/styles.xml` exactly from original APK evidence to recover 31 serialized typography/style values, including original letter-spacing precision. Remaining sampled watch/land differences are equivalent Android notation. AAPT/AAPT2 linking and runtime validation remain outstanding. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
+
+
+## Qualified drawables and public IDs (2026-12-31)
+
+Restored `values-ldrtl/drawables.xml` exactly from original APK XML to recover two original `item type="drawable"` aliases. Compared all 15,049 public resource entries: all IDs match; six generated AVD names have reconstruction suffix differences at unchanged IDs and were left unchanged pending compiled-resource confirmation. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
