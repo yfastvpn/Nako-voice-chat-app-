@@ -12,251 +12,231 @@ LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so: ELF 64-bit L
   1217: 0000000000b88920    64 FUNC    GLOBAL DEFAULT   16 Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetSdkVersion
   1412: 0000000000b9a2a0    32 FUNC    GLOBAL DEFAULT   16 Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSetVoiceConversionPreset
 ### Targeted strings
-aosl_task_create
-aosl_task_exec_args
-Java_io_agora_base_internal_voiceengine_WebRtcAudioManager_nativeNotifyPlayoutVolumeChange
-Java_io_agora_base_internal_voiceengine_WebRtcAudioManager_nativeNotifyRecordingStateChanged
-__system_property_get
-slCreateEngine
-Java_io_agora_base_internal_voiceengine_WebRtcAudioRecord_nativeCacheDirectBufferAddress
-Java_io_agora_base_internal_voiceengine_WebRtcAudioRecord_nativeDataIsRecorded
-aosl_ref_read_args
-Java_io_agora_base_internal_voiceengine_WebRtcAudioTrack_nativeCacheDirectBufferAddress
-Java_io_agora_base_internal_voiceengine_WebRtcAudioTrack_nativeGetPlayoutData
-SL_IID_ANDROIDCONFIGURATION
-SL_IID_BUFFERQUEUE
---
-Java_io_agora_musiccontentcenter_internal_MusicContentCenterImpl_nativeSearchMusic
-Java_io_agora_musiccontentcenter_internal_MusicContentCenterImpl_nativeUnregisterEventHandler
-Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioDeviceStateChanged
-Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioRoutingCallbackEvent
-Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioRoutingChanged
-Java_io_agora_rtc2_internal_AudioRoutingController_nativeAudioRoutingError
-Java_io_agora_utils2_internal_Logging_nativeLog
-Java_io_agora_utils2_internal_RtcSystemEventListener_nativeAudioRoutingPhoneChanged
---
-Java_io_agora_utils2_internal_RtcSystemEventListener_nativeNotifyGravityOriChange
-Java_io_agora_utils2_internal_RtcSystemEventListener_nativeNotifyNetworkChange
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAddVideoWatermark
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAddVideoWatermarkEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustAudioMixingPlayoutVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustAudioMixingPublishVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustAudioMixingVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustCustomAudioPlayoutVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustCustomAudioPublishVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustPlaybackSignalVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustRecordingSignalVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeAdjustUserPlaybackSignalVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeClearVideoWatermarkEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeClearVideoWatermarks
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeComplain
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeConfigRhythmPlayer
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateCustomAudioTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateCustomEncodedVideoTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateCustomVideoTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateDataStream
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateDataStream2
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateH265Transcoder
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeCreateMediaPlayer
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroy
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroyCustomAudioTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroyCustomEncodedVideoTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDestroyCustomVideoTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDisableAudioSpectrumMonitor
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeDisableVideo
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableAudio
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableAudioSpectrumMonitor
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableAudioVolumeIndication
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableContentInspect
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableCustomAudioLocalPlayback
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableDualStreamModeEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableEncryption
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableEncryptionEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableExtension
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableExtension2
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableExternalAudioSourceLocalPlayback
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableFaceDetection
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableInEarMonitoring
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableInstantMediaRendering
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableLocalAudio
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableLocalVideo
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableSoundPositionIndication
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableSpatialAudio
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVideo
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVideoImageSource
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVirtualBackground
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeEnableVoiceAITuner
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioDeviceInfo
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingCurrentPosition
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingDuration
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingPlayoutVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioMixingPublishVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetAudioTrackCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCallId
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCallIdEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraAutoFocusFaceModeSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraExposurePositionSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraExposureSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraFaceDetectSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraFocusSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraMaxZoomFactor
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraTorchSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCameraZoomSupported
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetConnectionState
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetCurrentMonotonicTimeInMs
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetEffectCurrentPosition
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetEffectDuration
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetEffectsVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetErrorDescription
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetExtensionProperty
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetExtensionProperty2
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetFaceShapeAreaOptions
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetFaceShapeBeautyOptions
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetMediaEngineVersion
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetMediaPlayer
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetNetworkType
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetNtpWallTimeInMs
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetParameter
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetParameters
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetProfile
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetRtcEngine
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetSdkVersion
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUid
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUidEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUserAccount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetUserInfoByUserAccountEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetVolumeOfEffect
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderEnableTranscode
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderQueryChannel
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderRegisterObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderTriggerTranscode
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeH265TranscoderUnregisterObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeInitMediaPlayerCacheManager
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeIsFeatureAvailableOnDevice
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeIsSpeakerphoneEnabled
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannel
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannel2
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannelEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannelWithUserAccount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeJoinChannelWithUserAccountEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLeaveChannel
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLeaveChannelEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLeaveChannelWithUserAccountEx
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeLoadExtensionProvider
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMakeQualityReportUrl
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerAdjustPlayoutVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerAdjustPublishSignalVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerChangePlaybackSpeed
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerDestroy
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerEnableAutoRemoveCache
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerEnableAutoSwitchAgoraCDN
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetAgoraCDNLineCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetCacheDir
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetCacheFileCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetCurrentAgoraCDNIndex
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetDuration
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetMaxCacheFileCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetMaxCacheFileSize
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetMute
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPlayPosition
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPlaySrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPlayoutVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetPublishSignalVolume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetState
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetStreamCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerGetStreamInfo
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerMute
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerOpen
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerOpenWithAgoraCDNSrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerOpenWithSource
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPause
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPlay
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPlayPreloadedSrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerPreloadSrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRegisterAudioFrameObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRegisterPlayerObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRegisterVideoFrameObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRemoveAllCaches
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRemoveCacheByUri
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRemoveOldCache
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerRenewAgoraCDNSrcToken
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerResume
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSeek
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSelectAudioTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSelectInternalSubtitle
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSelectMultiAudioTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetAudioDualMonoMode
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetAudioPitch
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetCacheDir
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetExternalSubtitle
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetLoopCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetMaxCacheFileCount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetMaxCacheFileSize
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetPlayerOption
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetPlayerOptionString
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetRenderMode
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetSpatialAudioParams
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSetView
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerStop
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSwitchAgoraCDNLineByIndex
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSwitchAgoraCDNSrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerSwitchSrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerTakeScreenshot
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerUnRegisterPlayerObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMediaPlayerUnloadSrc
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteAllRemoteAudioStreams
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteAllRemoteVideoStreams
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteLocalAudioStream
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteLocalVideoStream
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteRecordingSignal
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteRemoteAudioStream
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeMuteRemoteVideoStream
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeObjectInit
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAllChannelMediaRelay
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAllEffects
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAudio
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseAudioMixing
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePauseEffect
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePlayAllEffects
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePlayEffectWithFilePath
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePreloadChannel
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePreloadChannelWithUserAccount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePreloadEffect
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePullAudioFrame
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalAgoraVideoFrame
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalAudioFrameRawData
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalEncodedVideoFrame
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativePushExternalVideoFrame
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryCameraFocalLengthCapability
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryCodecCapability
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryDeviceScore
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeQueryScreenCaptureCapability
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRate
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRecordCreateEngineTimeStamp
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterAudioFrameObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterAudioSpectrumObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterExtension
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterFaceInfoObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterLocalUserAccount
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterMediaMetadataObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterMediaPlayerAudioSpectrumObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterVideoEncodedFrameObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRegisterVideoFrameObserver
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeReleaseRecorder
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeRenewToken
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAllChannelMediaRelay
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAllEffects
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAudio
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeAudioMixing
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeResumeEffect
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSelectAudioTrack
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSendAudioMetadata
-Java_io_agora_rtc2_internal_RtcEngineImpl_nativeSendCustomReportMessage
+ %p %s: GetWebrtcCodecInfo index = %d , codec %d, codec_type = %d enable_minor_stream_codec_follow_major_stream = %d
+ Initializing WebRTCSender 
+ frame since WebRTC-SpsPpsIdrIsH264Keyframe is 
+"sdkVersion":"
+%s: %s failed to replace webrtc::VideoFrame with copy buffer!
+%s: %s: do texture buffer copy with webrtc::VideoFrame
+%s: Feed new encoder_config to webrtc: codec-%d content-%d,min_bitrate-%d, max_bitrate-%d, num_streams-%zu
+%s: decode video frame  (type %d)  convert WEBRTC_VIDEO_CODEC_OK_BACKGROUND_NO_DECODE to error %d
+()Lio/agora/rtc2/IMediaExtensionObserver;
+()Lio/agora/rtc2/RtcEngineConfig$LogConfig;
+()Lio/agora/rtc2/ScreenCaptureParameters$AudioCaptureParameters;
+()Lio/agora/rtc2/ScreenCaptureParameters$VideoCaptureParameters;
+()Lio/agora/rtc2/audio/AudioParams;
+()Lio/agora/rtc2/gl/EglBaseProvider;
+()Lio/agora/rtc2/internal/SimpleMediaPlayerSource$SMPSIntervalData;
+()Lio/agora/rtc2/proxy/LocalAccessPointConfiguration$LogUploadServerInfo;
+()Lio/agora/rtc2/video/CameraCapturerConfiguration$CAMERA_DIRECTION;
+()Lio/agora/rtc2/video/CameraCapturerConfiguration$CAMERA_FOCAL_LENGTH_TYPE;
+()Lio/agora/rtc2/video/CameraCapturerConfiguration$CaptureFormat;
+()Lio/agora/rtc2/video/VideoCaptureFormat;
+(I)Lio/agora/rtc2/DirectCdnStreamingReason;
+(I)Lio/agora/rtc2/DirectCdnStreamingState;
+(IILio/agora/rtc2/video/CodecCapLevels;)V
+(IJZZIZILio/agora/base/internal/video/EglBase$Context;Lio/agora/rtc2/video/VideoCaptureParameter;)Lio/agora/rtc2/video/IVideoCapture;
+(ILio/agora/rtc2/audio/AudioSpectrumInfo;)V
+(JLjava/lang/Object;)Lio/agora/rtc2/internal/SurfaceEglRendererHelper;
+(Lio/agora/rtc2/DirectCdnStreamingState;Lio/agora/rtc2/DirectCdnStreamingReason;Ljava/lang/String;)V
+(Lio/agora/rtc2/DirectCdnStreamingStats;)V
+(Lio/agora/rtc2/ExtensionContext;)V
+(Lio/agora/rtc2/ExtensionContext;ILjava/lang/String;)V
+(Lio/agora/rtc2/ExtensionContext;Ljava/lang/String;Ljava/lang/String;)V
+(Lio/agora/rtc2/audio/AudioSpectrumInfo;)Z
+(Lio/agora/rtc2/video/AgoraMetadata;)V
+(Lio/agora/rtc2/video/VideoCaptureFormat;)Z
+(Ljava/lang/String;ILio/agora/rtc2/RecorderInfo;)V
+(Ljava/nio/ByteBuffer;Lio/agora/rtc2/video/EncodedVideoFrameInfo;)Z
+([Lio/agora/rtc2/audio/UserAudioSpectrumInfo;I)Z
+,<Lio/agora/rtc2/internal/SurfaceEglRendererHelper
+-03N5agora3rtc30ControlPanelContextPolicyChainE
+../../../media_engine2/webrtc/api/audio/audio_frame.cc
+../../../media_engine2/webrtc/api/audio_codecs/aac/audio_decoder_aac.cc
+../../../media_engine2/webrtc/api/audio_codecs/aac/audio_decoder_aac2.cc
+../../../media_engine2/webrtc/api/audio_codecs/aac/audio_decoder_aac3.cc
+../../../media_engine2/webrtc/api/audio_codecs/aac/audio_encoder_aac.cc
+../../../media_engine2/webrtc/api/audio_codecs/aac/audio_encoder_aac2.cc
+../../../media_engine2/webrtc/api/audio_codecs/audio_encoder.cc
+../../../media_engine2/webrtc/api/audio_codecs/ilbc/audio_encoder_ilbc.cc
+../../../media_engine2/webrtc/api/audio_codecs/jc1/audio_decoder_jc1.cc
+../../../media_engine2/webrtc/api/audio_codecs/jc1/audio_encoder_jc1.cc
+../../../media_engine2/webrtc/api/audio_codecs/nova/audio_decoder_nova.cc
+../../../media_engine2/webrtc/api/audio_codecs/nova/audio_encoder_nova.cc
+../../../media_engine2/webrtc/api/audio_codecs/silk/audio_decoder_silk.cc
+../../../media_engine2/webrtc/api/audio_codecs/silk/audio_encoder_silk.cc
+../../../media_engine2/webrtc/api/neteq/neteq_replay.h
+../../../media_engine2/webrtc/api/neteq/neteq_wrapper.cc
+../../../media_engine2/webrtc/api/video/external_video_frame_buffer.cpp
+../../../media_engine2/webrtc/api/video/global_buffer_pool.cc
+../../../media_engine2/webrtc/api/video/i010_buffer.cc
+../../../media_engine2/webrtc/api/video/i420_buffer.cc
+../../../media_engine2/webrtc/api/video/video_bitrate_allocation_utils.cc
+../../../media_engine2/webrtc/api/video/video_frame_buffer.cc
+../../../media_engine2/webrtc/api/video_codecs/video_decoder_software_fallback_wrapper.cc
+../../../media_engine2/webrtc/api/video_codecs/video_encoder_software_fallback_wrapper.cc
+../../../media_engine2/webrtc/audio/agora_dtx_transformer.cc
+../../../media_engine2/webrtc/audio/audio_delay_calculate_helper.cc
+../../../media_engine2/webrtc/audio/audio_fec_controller.cc
+../../../media_engine2/webrtc/audio/audio_fec_controller_aut.cc
+../../../media_engine2/webrtc/audio/audio_fec_controller_helper.cc
+../../../media_engine2/webrtc/audio/audio_receive_stream.cc
+../../../media_engine2/webrtc/audio/audio_send_stream.cc
+../../../media_engine2/webrtc/audio/audio_state.cc
+../../../media_engine2/webrtc/audio/audio_transport_impl.cc
+../../../media_engine2/webrtc/audio/channel.cc
+../../../media_engine2/webrtc/audio/channel_proxy.cc
+../../../media_engine2/webrtc/audio/downlink_audio_processing_proxy.cc
+../../../media_engine2/webrtc/audio/null_audio_poller.cc:59
+../../../media_engine2/webrtc/audio/remix_resample.cc
+../../../media_engine2/webrtc/audio/uplink_audio_processing_proxy.cc
+../../../media_engine2/webrtc/call/bitrate_allocator.cc
+../../../media_engine2/webrtc/call/call.cc
+../../../media_engine2/webrtc/call/flexfec_receive_stream_impl.cc
+../../../media_engine2/webrtc/call/receive_time_calculator.cc
+../../../media_engine2/webrtc/call/rtp_demuxer.cc
+../../../media_engine2/webrtc/call/rtp_payload_params.cc
+../../../media_engine2/webrtc/call/rtp_stream_receiver_controller.cc
+../../../media_engine2/webrtc/call/rtp_transport_controller_send.cc
+../../../media_engine2/webrtc/call/rtp_video_sender.cc
+../../../media_engine2/webrtc/common_video/frame_glitching_info.cc
+../../../media_engine2/webrtc/common_video/h264/h264_bitstream_parser.cc
+../../../media_engine2/webrtc/common_video/h264/sps_parser.cc
+../../../media_engine2/webrtc/common_video/h264/sps_vui_rewriter.cc
+../../../media_engine2/webrtc/common_video/h265/h265_common.cc
+../../../media_engine2/webrtc/common_video/h265/h265_sps_parser.cc
+../../../media_engine2/webrtc/common_video/video_render_frames.cc
+../../../media_engine2/webrtc/common_video/video_render_frames_impl.cc
+../../../media_engine2/webrtc/common_video/video_smooth_render_frames.cc
+../../../media_engine2/webrtc/media/base/videoadapter.cc
+../../../media_engine2/webrtc/media/base/videobroadcaster.cc
+../../../media_engine2/webrtc/media/engine/adm_helpers.cc
+../../../media_engine2/webrtc/media/engine/internaldecoderfactory.cc
+../../../media_engine2/webrtc/media/engine/internalencoderfactory.cc
+../../../media_engine2/webrtc/modules/audio_coding/acm2/acm_receiver.cc
+../../../media_engine2/webrtc/modules/audio_coding/acm2/acm_resampler.cc
+../../../media_engine2/webrtc/modules/audio_coding/acm2/audio_coding_module.cc
+../../../media_engine2/webrtc/modules/audio_coding/acm2/codec_manager.cc
+../../../media_engine2/webrtc/modules/audio_coding/acm2/rent_a_codec.cc
+../../../media_engine2/webrtc/modules/audio_coding/audio_rsfec/audio_rsfec_decoder.cc
+../../../media_engine2/webrtc/modules/audio_coding/audio_rsfec/audio_rsfec_encoder.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/cng/audio_encoder_cng.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/cng/webrtc_cng.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/g711/audio_encoder_pcm.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/g722/audio_encoder_g722.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/ilbc/audio_decoder_ilbc.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/ilbc/audio_encoder_ilbc.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/ilbc/encode.c
+../../../media_engine2/webrtc/modules/audio_coding/codecs/isac/audio_decoder_isac_t_impl.h
+../../../media_engine2/webrtc/modules/audio_coding/codecs/isac/audio_encoder_isac_t_impl.h
+../../../media_engine2/webrtc/modules/audio_coding/codecs/opus/audio_decoder_multi_channel_opus.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/opus/audio_decoder_opus.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/opus/audio_encoder_multi_channel_opus.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/opus/audio_encoder_opus.cc
+../../../media_engine2/webrtc/modules/audio_coding/codecs/red/audio_encoder_copy_red.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/comfort_noise.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/decision_logic.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/decoder_database.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/delay_manager.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/dtmf_buffer.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/nack_tracker.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/neteq_impl.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/packet_buffer.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq-new/red_payload_splitter.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/arrival_packet_filter.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/burst_jitter_filter.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/comfort_noise.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/decoder_database.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/delay_manager.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/dtmf_buffer.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/nack_tracker.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/neteq_impl.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/packet_buffer.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/red_payload_splitter.cc
+../../../media_engine2/webrtc/modules/audio_coding/neteq/statistics_calculator.cc
+../../../media_engine2/webrtc/modules/audio_device/android/audio_device_template.cc
+../../../media_engine2/webrtc/modules/audio_device/android/audio_device_template.h
+../../../media_engine2/webrtc/modules/audio_device/android/audio_manager.cc
+../../../media_engine2/webrtc/modules/audio_device/android/audio_record_jni.cc
+../../../media_engine2/webrtc/modules/audio_device/android/audio_track_jni.cc
+../../../media_engine2/webrtc/modules/audio_device/android/oboe_audio_stream.cc
+../../../media_engine2/webrtc/modules/audio_device/android/oboe_player.cc
+../../../media_engine2/webrtc/modules/audio_device/android/oboe_recorder.cc
+../../../media_engine2/webrtc/modules/audio_device/android/opensles_common.cc
+../../../media_engine2/webrtc/modules/audio_device/android/opensles_player.cc
+../../../media_engine2/webrtc/modules/audio_device/android/opensles_recorder.cc
+../../../media_engine2/webrtc/modules/audio_device/audio_device_buffer.cc
+../../../media_engine2/webrtc/modules/audio_device/audio_device_generic.cc
+../../../media_engine2/webrtc/modules/audio_device/audio_device_generic_task_queue_wrapper.cc
+../../../media_engine2/webrtc/modules/audio_device/audio_device_impl.cc
+../../../media_engine2/webrtc/modules/audio_device/fine_audio_buffer_ex.cc
+../../../media_engine2/webrtc/modules/audio_mixer/audio_mixer_impl.cc
+../../../media_engine2/webrtc/modules/audio_mixer/audio_mixer_impl_private.cc
+../../../media_engine2/webrtc/modules/audio_mixer/simple_audio_mixer_impl.cc
+../../../media_engine2/webrtc/modules/congestion_controller/cc_proxy/peer_bitrate_controller.cc
+../../../media_engine2/webrtc/modules/congestion_controller/cc_proxy/update_aggregator_factory.cc
+../../../media_engine2/webrtc/modules/congestion_controller/rtp/send_side_congestion_controller.cc
+../../../media_engine2/webrtc/modules/pacing/bitrate_prober.cc
+../../../media_engine2/webrtc/modules/pacing/paced_sender.cc
+../../../media_engine2/webrtc/modules/pacing/round_robin_packet_queue.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/include/rtp_rtcp_defines.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/dmfec_receiver.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/flexfec_header_reader_writer.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/flexfec_receiver.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/flexfec_sender.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/forward_error_correction.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/forward_error_correction_internal.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/receive_statistics_impl.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/remote_ntp_time_estimator.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/remote_pts_time_estimator.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/app.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/common_header.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/compound_packet.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/dlrr.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/extended_reports.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/nack.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/rapid_resync_request.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/receiver_report.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/remote_feedback_message.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/report_block.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/sender_report.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_packet/transport_feedback.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_receiver.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtcp_sender.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format_h264.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format_h265.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format_video_agora_generic.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format_video_generic.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format_vp8.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_format_vp9.cc
+../../../media_engine2/webrtc/modules/rtp_rtcp/source/rtp_header_extension_map.cc
+### Numeric version-like strings (candidates only; not proof of SDK version)
+'4.1.1.
+.0.0.1
+/0.9.9
+1.2.12
+1.2.2
+1.3.0.1-
+1.6.37
+1.7.6.4
+10.0.0.
+4.5.2
+_1.0.2
+_1.1.4.
+_3.0.3
+c59.18.100
+n1.9.0
+v1.15.0
+### getAgoraSdkVersion disassembly
+
+LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so:     file format elf64-little
+
 
 ## SQLCipher native fingerprints
 
 ## SQLCipher Java API evidence
-LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/a.java:5:import net.zetetic.database.sqlcipher.SQLiteDatabase;
 LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:5:import net.zetetic.database.sqlcipher.SQLiteConnection;
 LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:6:import net.zetetic.database.sqlcipher.SQLiteDatabaseHook;
 LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:13:    private final int sqlcipherVersion;
@@ -268,38 +248,47 @@ LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherU
 LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:13:    private final int sqlcipherVersion;
 LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:17:        this.sqlcipherVersion = i10;
 LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java:25:        return this.sqlcipherVersion;
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/database/encrypt/a.java:5:import net.zetetic.database.sqlcipher.SQLiteDatabase;
 
 ## Huawei IAP version/build metadata
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ScanRedeemCodeResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/StartIapActivityResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentWithPriceReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ConsumeOwnedPurchaseReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ConsumeOwnedPurchaseResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsEnvReadyReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfoReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsEnvReadyResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/g.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseResultInfo.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfo.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/StartIapActivityReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/e.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/InAppPurchaseData.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsSandboxActivatedResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/a.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/b.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OwnedPurchasesReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/f.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/d.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsSandboxActivatedReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfoResult.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/SignAlgorithmConstants.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/b.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/IapClientHelper.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/c.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:1:package com.huawei.hms.iap.util;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:7:import com.huawei.hms.iapfull.IapFullAPIFactory;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:16:            Class.forName("com.huawei.hms.iapfull.pay.PayActivity");
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/i.java:1:package com.huawei.hms.iap;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/RedeemCodeResultInfo.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OrderStatusCode.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/BaseReq.java:1:package com.huawei.hms.iap.entity;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/c.java:1:package com.huawei.hms.iap.entity;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OwnedPurchasesResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/g.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsSandboxActivatedResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/f.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/b.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentWithPriceReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/InAppPurchaseData.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseResultInfo.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ConsumeOwnedPurchaseResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ScanRedeemCodeResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfo.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/d.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/e.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsEnvReadyResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/c.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsEnvReadyReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/StartIapActivityReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/StartIapActivityResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfoReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/a.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/BaseReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OwnedPurchasesReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ConsumeOwnedPurchaseReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/ProductInfoResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/OrderStatusCode.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/SignAlgorithmConstants.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/IsSandboxActivatedReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentReq.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/entity/PurchaseIntentResult.java:1:package com.huawei.hms.iap.entity;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapApiException.java:1:package com.huawei.hms.iap;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:1:package com.huawei.hms.iap;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:4:import com.huawei.hms.iap.entity.ConsumeOwnedPurchaseReq;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:5:import com.huawei.hms.iap.entity.IsEnvReadyReq;
@@ -311,9 +300,6 @@ LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:10:import co
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:11:import com.huawei.hms.iap.entity.PurchaseResultInfo;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:12:import com.huawei.hms.iap.entity.RedeemCodeResultInfo;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapClient.java:13:import com.huawei.hms.iap.entity.StartIapActivityReq;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/IapApiException.java:1:package com.huawei.hms.iap;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/IapFailureTask.java:1:package com.huawei.hms.iap.task;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/IapFailureTask.java:4:import com.huawei.hms.iap.IapApiException;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:1:package com.huawei.hms.iap.task;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:5:import com.huawei.hms.iap.entity.OrderStatusCode;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:6:import com.huawei.hms.iap.entity.PurchaseIntentReq;
@@ -323,39 +309,34 @@ LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.jav
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:36:    @Override // com.huawei.hms.iap.task.BaseIapFullTask
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:44:    @Override // com.huawei.hms.iap.task.BaseIapFullTask, rb.i
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/CreatePurchaseTask.java:49:    @Override // com.huawei.hms.iap.task.BaseIapFullTask
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/IapFailureTask.java:1:package com.huawei.hms.iap.task;
+LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/IapFailureTask.java:4:import com.huawei.hms.iap.IapApiException;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:1:package com.huawei.hms.iap.task;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:6:import com.huawei.hms.iap.IapApiException;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:7:import com.huawei.hms.iap.entity.OrderStatusCode;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:8:import com.huawei.hms.iapfull.IIapFullAPIVer4;
 LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/task/BaseIapFullTask.java:9:import com.huawei.hms.iapfull.IapFullAPIFactory;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/i.java:1:package com.huawei.hms.iap;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:1:package com.huawei.hms.iap.util;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:7:import com.huawei.hms.iapfull.IapFullAPIFactory;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/a.java:16:            Class.forName("com.huawei.hms.iapfull.pay.PayActivity");
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/b.java:1:package com.huawei.hms.iap.util;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/IapClientHelper.java:1:package com.huawei.hms.iap.util;
-LaYam-Recovered/app/src/main/java/com/huawei/hms/iap/util/c.java:1:package com.huawei.hms.iap.util;
 
 ## SmartRefreshLayout version/build metadata
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$b.smali
+LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version
 LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h$a.smali
 LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$a.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$k.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$l.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$c.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$e.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$d.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h$a$a.smali
 LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$f.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$g.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$c.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$b.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$l.smali
 LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i$a.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i$b.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h.smali
-LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$j.smali
 LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$m.smali
-LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.swiperefreshlayout_swiperefreshlayout.version
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i$b.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$i$a.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$k.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$j.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$d.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$g.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h$a$a.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$h.smali
+LaYam-Recovered/apktool-smali/smali_classes4/com/scwang/smart/refresh/layout/SmartRefreshLayout$e.smali
 
 ## BaseRecyclerViewAdapterHelper version/build metadata
 LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/androidx.cursoradapter_cursoradapter.version
