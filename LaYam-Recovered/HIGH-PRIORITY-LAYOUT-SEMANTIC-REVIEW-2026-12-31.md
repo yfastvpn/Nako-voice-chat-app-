@@ -86,3 +86,12 @@ Compared 10 more high-priority layouts, including smash-egg, lucky game, game-ce
 - `item_room_smash_log.xml`: restored the original leading backslash in the sample text value; original and active text attributes now compare exactly. Commit: `cf2c439cac3a9878591282b533561592c2eb413e`.
 
 The custom/app prefix differences in smash-egg gradient attributes refer to the same auto-res namespace and were not altered. The 30 layouts reviewed in this turn now include five files with source corrections, all re-fetched after their commits. These checks remain targeted samples rather than a complete review of all 1,064 layouts.
+
+
+## Further user-info, family and room-resource layout checks (2026-12-31)
+
+Compared another 20 high-priority layouts covering user-info cosmetics, family home/member pages, game-center level rewards, room-theme selection, gift-wall and room-ranking components. Most differences were AAPT serialization aliases (generated ID syntax, theme-attribute qualification, gravity aliases, or escaped text) or known lossy original text-dump cases where literal `>` characters truncate the original dump; those ambiguous cases were left unchanged.
+
+One confirmed behavior difference was corrected in `activity_user_info.xml`: the original title view specifies `app:menuRightImg="@null"`, while active reconstruction assigned drawable ID `0x7f0803ea`. Restored `@null`, re-fetched the file, and confirmed the numeric drawable assignment is gone. Commit: `0a8296cd101ff45f9fc345ce0927f8ae91c096f6`.
+
+No APK build performed. These targeted layout checks do not replace the remaining full 1,064-file layout review or AAPT linking.
