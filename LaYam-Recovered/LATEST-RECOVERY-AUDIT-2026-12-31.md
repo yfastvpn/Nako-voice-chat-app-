@@ -1923,3 +1923,14 @@ Compared the following four original/active layout XML pairs:
 - `item_greedy_lotter_record.xml` — semantic match.
 
 Differences were Android serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. View hierarchy, IDs, dimensions, resources, text, visibility, and layout behavior matched. Updated cumulative layout audit: **564/1,064 pairs inspected; 528 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **500 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 565–568 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_greedy_prize_record_zi.xml` — semantic match.
+- `item_greedy_prize_record.xml` — semantic match.
+- `item_greedy_ranking_list.xml` — semantic match.
+- `item_guild_application_record.xml` — semantic match.
+
+Differences were Android serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. The ranking row gravity `end|center` versus `end|center_vertical` resolves to the same horizontal-end and vertical-center alignment. View hierarchy, IDs, dimensions, resources, text, visibility, weights, and layout behavior matched. Updated cumulative layout audit: **568/1,064 pairs inspected; 532 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **496 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
