@@ -1307,3 +1307,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation. `dialog_ho_not_enough.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
 - Updated cumulative sample: **264/1,064 pairs inspected; 237 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 265–268: `dialog_ho_raffle_game.xml`, `dialog_ho_raffle_game_gift.xml`, `dialog_ho_raffle_game_rank.xml`, and `dialog_ho_raffle_game_records.xml`.
+- All four pairs are equivalent after namespace-alias interpretation. Original `xmlns:custom` and active `app` prefixes both map to the same `http://schemas.android.com/apk/res-auto` URI; attributes and element content match after namespace normalization.
+- Updated cumulative sample: **268/1,064 pairs inspected; 241 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
