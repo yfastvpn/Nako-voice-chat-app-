@@ -877,9 +877,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - This is a sample-progress checkpoint, not completion of the 1,064-file layout audit. No layout source files were changed; no APK build or runtime test was performed.
 
 
-### Layout XML audit — expanded checkpoint (2027-01-01)
+### Layout XML audit — expanded checkpoint (2027-01-01; corrected sample count)
 - Inventory remains complete: 1,064/1,064 original layout paths present; no missing or active-only layout paths.
-- Compared the first 24 alphabetical original/active XML pairs with conservative canonicalization for tag structure, sorted attributes, whitespace, `@id`/`@+id`, theme-attribute shorthand, `dip`/`dp`, `fill_parent`/`match_parent`, and integral decimal dimensions.
-- 18/24 pairs normalize identically; 6/24 remain flagged for manual semantic review. This is only an initial sample (24 of 1,064), not a full semantic audit.
-- Explicit potentially material differences found in flagged files include dialog gravity token changes (`start|center|top` vs `start|top`; `start|center` vs `start|center_vertical`) and foregroundGravity token changes (`fill_horizontal|center|top` vs `top|fill_horizontal`). Other flagged files include small serialization/value differences requiring per-file inspection. No flagged pair is counted as equivalent.
+- Compared the first 28 alphabetical original/active XML pairs with conservative canonicalization for tag structure, sorted attributes, whitespace, `@id`/`@+id`, theme-attribute shorthand, `dip`/`dp`, `fill_parent`/`match_parent`, and integral decimal dimensions.
+- **18/28 pairs normalize identically; 10/28 remain flagged** for manual semantic review. This is only an initial sample (28 of 1,064), not a full semantic audit.
+- Explicit potentially material differences found in flagged files include dialog gravity token changes (`start|center|top` vs `start|top`; `start|center` vs `start|center_vertical`) and foregroundGravity token changes (`fill_horizontal|center|top` vs `top|fill_horizontal`). Other flagged files include attribute/value differences requiring per-file inspection. No flagged pair is counted as equivalent.
+- Correction: the previous report entry said 24 pairs / 6 flagged, but four additional pairs (alphabetical positions 25–28: `abc_search_dropdown_item_icons_2line.xml`, `abc_search_view.xml`, `abc_select_dialog_material.xml`, and `abc_tooltip.xml`) had already been compared. The correct cumulative sample is 28 pairs, 18 normalization matches and 10 flagged.
 - No layout source files were changed; no APK build or runtime test was performed.
