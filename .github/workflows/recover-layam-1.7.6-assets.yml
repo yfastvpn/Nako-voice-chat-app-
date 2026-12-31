@@ -1,0 +1,46 @@
+name: Recover LaYam 1.7.6 split assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/recover-layam-1.7.6-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download exact LaYam 1.7.6 versionCode 119 XAPK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovery/bundle
+          URL="https://d.apkpure.com/b/XAPK/com.bofu.chat.layam?versionCode=119"
+          curl -fL --retry 3 --retry-delay 2 --connect-timeout 30 "$URL" -o recovery/layam-1.7.6-vc119.xapk
+          echo "Downloaded bytes: $(stat -c%s recovery/layam-1.7.6-vc119.xapk)"
+          ACTUAL="$(sha256sum recovery/layam-1.7.6-vc119.xapk | awk '{print $1}')"
+          echo "Actual XAPK SHA-256: $ACTUAL" | tee recovery/download-verification.txt
+          echo "APKPure listed SHA-256: f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546" | tee -a recovery/download-verification.txt
+          if [ "$ACTUAL" = "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546" ]; then
+            echo "SHA-256 MATCH" | tee -a recovery/download-verification.txt
+          else
+            echo "SHA-256 DOES NOT MATCH LISTED VALUE; manual validation required" | tee -a recovery/download-verification.txt
+          fi
+          unzip -t recovery/layam-1.7.6-vc119.xapk | tee recovery/archive-test.txt
+          unzip -q recovery/layam-1.7.6-vc119.xapk -d recovery/bundle
+          find recovery/bundle -type f -printf '%P\t%s bytes\n' | sort > recovery/bundle-file-inventory.tsv
+          find recovery/bundle -type f -iname '*.apk' -printf '%p\n' | sort > recovery/apk-splits.txt
+          echo "APK entries:" | tee -a recovery/download-verification.txt
+          cat recovery/apk-splits.txt | tee -a recovery/download-verification.txt
+      - name: Upload original bundle and extracted split APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-1.7.6-vc119-xapk-bundle
+          path: recovery/
+          if-no-files-found: error
+          retention-days: 7
