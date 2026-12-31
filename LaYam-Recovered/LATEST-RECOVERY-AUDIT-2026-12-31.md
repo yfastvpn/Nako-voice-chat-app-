@@ -1278,3 +1278,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_fruit_machine_prize_record.xml` is newly flagged: original table-cell `android:gravity="center|left"` vs active `center`. This may change the Bet Time/table-column alignment and is retained for resource/layout validation.
 - Updated cumulative sample: **248/1,064 pairs inspected; 222 matches and 20 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 249–252: `dialog_game_center_select.xml`, `dialog_gift_cards_preview.xml`, `dialog_gift_cards_use.xml`, and `dialog_greedy_betting_tips.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. `dialog_gift_cards_use.xml` uses equivalent `end|center` / `end|center_vertical` alignment.
+- Updated cumulative sample: **252/1,064 pairs inspected; 226 matches and 20 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
