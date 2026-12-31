@@ -1413,3 +1413,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation. In `dialog_package_send.xml`, original `start|center|top` and active `start|top` resolve to the same start-top alignment because start/top override center's corresponding axes.
 - Updated cumulative sample: **324/1,064 pairs inspected; 296 matches and 22 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 325–328: `dialog_props_gift.xml`, `dialog_raffle_game_multiple_result.xml`, `dialog_raffle_game_single_result.xml`, and `dialog_rank_reward_bottom.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. `dialog_rank_reward_bottom.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
+- Updated cumulative sample: **328/1,064 pairs inspected; 300 matches and 22 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
