@@ -2599,3 +2599,10 @@ Updated cumulative layout audit: **932/1,064 pairs inspected; 846 confirmed matc
 The 20-file batch classification is **15 confirmed semantic matches and 5 flagged/unresolved pairs**. `nim_message_fragment.xml` is included among the 15 matches: the gravity change from `end|bottom|center` to `end|bottom` is equivalent in this layout context because end/bottom specify the final horizontal and vertical alignment; the color alpha shorthand is also equivalent. The five flagged pairs are `nim_media_item_normal.xml`, `nim_menu_dialog_item.xml`, `nim_message_activity_text_layout.xml`, `nim_message_item.xml`, and `nim_message_item_audio.xml`.
 
 Correct cumulative totals: **932/1,064 inspected; 847 confirmed matches, 46 flagged/unresolved, 39 classification-pending; 132 uninspected**. No source layout was changed and no APK was built.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 149–152: `activity_vpt_guild_member_details.xml`, `activity_vpt_leave_message.xml`, `activity_vpt_login.xml`, and `activity_vpt_login_phone.xml` against their preserved original APK XML variants.
+- All four pairs are semantically equivalent after canonical Android XML normalization. Differences were limited to integral layout-weight serialization (`1.0` versus `1`), `dip`/dp formatting, opaque color alpha notation, and equivalent gravity combinations: `bottom|center` versus `bottom|center_horizontal`, and `center|start` versus `center_vertical|start`.
+- Updated cumulative sample: **152/1,064 pairs inspected; 137 normalization/manual-semantic matches and 15 flagged**. The 15 earlier flagged pairs remain unresolved; this batch introduced no new flagged differences.
+- No layout source files were changed; no APK build or runtime test was performed.
