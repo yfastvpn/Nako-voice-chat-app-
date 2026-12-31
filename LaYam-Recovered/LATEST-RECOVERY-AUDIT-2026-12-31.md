@@ -1875,3 +1875,16 @@ Compared the following four original/active layout XML pairs:
 The differences are Android XML serialization/formatting equivalents only: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric unit formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` declarations. No hierarchy, view type, ID, resource reference, dimension, text, or behavior difference was found.
 
 Updated cumulative layout audit: **548/1,064 pairs inspected; 512 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **516 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 549–552 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_follows.xml` — semantic match.
+- `item_fruit_machine_historical_lottery.xml` — semantic match.
+- `item_fruit_machine_lotter_record.xml` — semantic match.
+- `item_fruit_machine_prize_record_zi.xml` — semantic match.
+
+Differences are limited to Android XML serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` declarations. Hierarchy, view types, IDs, resource references, dimensions, text, visibility, and layout behavior were preserved. The original `android:textSize="12.0dip"` in `item_follows.xml` remains `12dp` in active source, so it was not normalized to sp.
+
+Updated cumulative layout audit: **552/1,064 pairs inspected; 516 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **512 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
