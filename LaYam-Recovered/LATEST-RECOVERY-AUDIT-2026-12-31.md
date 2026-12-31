@@ -1785,3 +1785,16 @@ The running layout audit tally needs an explicit classification correction. The 
 - **Flagged discrepancy:** `include_pickerview_topbar.xml` changes the Cancel button gravity from `center|left` to `center`, and the Submit button gravity from `center|right` to `center`. These are meaningful alignment changes and are not treated as serialization-only differences. Original source was not modified.
 - Updated cumulative sample: **516/1,064 pairs inspected; 480 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **548 pairs remain uninspected**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 517–520: `item_action_sheet.xml`, `item_all_servers.xml`, `item_alter_rec_msg_top.xml`, and `item_bd_center_details.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching view hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, gravity, and layout attributes. Equivalent forms include `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, reordered `autoLink` flags, and explicit/implicit opaque alpha color notation (for example `#ff333333` / `#333333`).
+- Updated cumulative sample: **520/1,064 pairs inspected; 484 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **544 pairs remain uninspected**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+### Original artifact recovery — Firecrawl search (2027-01-01)
+- Searched for the exact package `com.bofu.chat.layam` and version `1.7.6`.
+- Found APKPure's version-matched XAPK download endpoint and published file metadata: 146.4 MB, SHA-256 `f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546`, SHA-1 `2516e7dcb3545e4096f47c7345dfd7fb12c99fb6`. Uptodown also indexes a 1.7.6 XAPK listing (reported 101.61 MB).
+- Firecrawl could not process the APKPure binary because it exceeds the 50 MiB file limit. No XAPK/APK bytes have been retrieved or added to the repository yet; these metadata records are leads, not proof of recovered files. Continue seeking a retrievable exact-version artifact and verify its hashes before extraction or repository changes.
