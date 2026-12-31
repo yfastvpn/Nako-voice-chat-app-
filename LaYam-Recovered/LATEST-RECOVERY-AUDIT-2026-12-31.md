@@ -2007,3 +2007,32 @@ Compared 20 original/active layout XML pairs.
 - `item_home_list.xml` — original `TextView#android:textStyle` is `bold|italic`; active value is `italic|bold`. The style flags are the same set in a different order; retained for explicit normalization review rather than silently treating as a source-identical attribute.
 
 Updated cumulative layout audit: **612/1,064 pairs inspected; 572 confirmed matches, 34 flagged/unresolved, and 6 classification-pending**. **452 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 613–632 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs. All 20 are confirmed semantic matches:
+- `item_invite_list.xml`
+- `item_joy_game.xml`
+- `item_kefu_question.xml`
+- `item_level_award_gift.xml`
+- `item_level_award.xml`
+- `item_lucky_enter_sku_item.xml`
+- `item_lucky_rank_record_list.xml`
+- `item_lucky_rank_record.xml`
+- `item_lucky_rank_win_or_lose.xml`
+- `item_lucky_rank.xml`
+- `item_ly_circle.xml`
+- `item_ly_contacts.xml`
+- `item_ly_ho_index_video_chat_big.xml`
+- `item_ly_ho_me.xml`
+- `item_ly_ho_search_result.xml`
+- `item_ly_ho_search_room_result.xml`
+- `item_ly_ho_video_chat_search_log.xml`
+- `item_ly_home_moment.xml`
+- `item_ly_joy_game.xml`
+- `item_ly_nine_pic.xml`
+
+Differences were limited to Android XML formatting/serialization equivalents, including attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal unit formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. The gravity flag combinations in the contact avatar indicators reduce to the same effective edge alignment. No hierarchy, view type, ID, resource reference, dimension, text, visibility, or layout behavior change requiring a flag was identified.
+
+Updated cumulative layout audit: **632/1,064 pairs inspected; 592 confirmed matches, 34 flagged/unresolved, and 6 classification-pending**. **432 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
