@@ -1,0 +1,74 @@
+name: Inspect unresolved SDK versions
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-unresolved-sdk-versions.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect recovered SDK binaries and source markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="LaYam-Recovered"
+          OUT="$RUNNER_TEMP/unresolved-sdk-audit.md"
+          {
+            echo "# Unresolved SDK version inspection"
+            echo
+            echo "Automated inspection of recovered source and native libraries. A candidate string is not treated as a confirmed SDK version unless its context clearly identifies the component."
+            echo
+            echo "## Agora native library"
+            LIB="$(find "$ROOT" -type f -name 'libagora-rtc-sdk.so' -print -quit)"
+            if [ -n "$LIB" ]; then
+              echo "- Library: `$LIB`"
+              echo "- SHA-256: `$(sha256sum "$LIB" | awk '{print $1}')`"
+              echo "- ELF metadata:"
+              readelf -h "$LIB" 2>/dev/null | grep -E 'Class:|Machine:|Type:' | sed 's/^/  - /' || true
+              echo
+              echo "Version-like strings with nearby context:"
+              strings -a "$LIB" | grep -E -i -B2 -A2 'agora.{0,30}[0-9]+\.[0-9]+|rtc.{0,30}[0-9]+\.[0-9]+|version.{0,30}[0-9]+\.[0-9]+|[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,3}([.-][0-9A-Za-z]+)?' | head -n 160 | sed 's/^/  /' || true
+            else
+              echo "- libagora-rtc-sdk.so not found."
+            fi
+            echo
+            echo "## SQLCipher"
+            find "$ROOT" -type f \( -iname '*sqlcipher*' -o -iname '*sqlite*' \) -printf '%p\n' | head -n 100 | sed 's/^/  - /' || true
+            grep -RniE --include='*.java' --include='*.smali' --include='*.xml' 'sqlcipher|net\.zetetic|SQLCIPHER_VERSION|sqlite_version' "$ROOT/app/src/main" 2>/dev/null | head -n 100 || true
+            echo
+            echo "## Huawei IAP / AppGallery"
+            grep -RniE --include='*.java' --include='*.smali' --include='*.xml' 'hms\.iap|iapfull|iap\.version|com\.huawei\.hms\.version|AppGallery' "$ROOT/app/src/main" 2>/dev/null | head -n 120 || true
+            echo
+            echo "## SmartRefreshLayout"
+            grep -RniE --include='*.java' --include='*.smali' --include='*.xml' 'SmartRefreshLayout|smart\.refresh|RefreshLayout.*VERSION|VERSION.*RefreshLayout' "$ROOT/app/src/main" 2>/dev/null | head -n 120 || true
+            echo
+            echo "## BaseRecyclerViewAdapterHelper"
+            grep -RniE --include='*.java' --include='*.smali' --include='*.xml' 'BaseRecyclerViewAdapterHelper|com\.chad\.library\.adapter\.base|BRVAH|BaseQuickAdapter.*VERSION' "$ROOT/app/src/main" 2>/dev/null | head -n 120 || true
+            echo
+            echo "## Native library inventory"
+            find "$ROOT/app/src/main/jniLibs" -type f -name '*.so' -printf '%f %s bytes\n' 2>/dev/null | sort | sed 's/^/  - /' || true
+            echo
+            echo "## Interpretation"
+            echo "- This pass is an evidence-gathering audit only; it does not change Gradle dependencies or build an APK."
+            echo "- Version strings without component-specific context remain unconfirmed."
+          } > "$OUT"
+          mkdir -p "$ROOT"
+          cp "$OUT" "$ROOT/UNRESOLVED-SDK-INSPECTION.md"
+      - name: Commit audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/UNRESOLVED-SDK-INSPECTION.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+          else
+            git commit -m "Inspect unresolved SDK version evidence"
+            git push
+          fi
