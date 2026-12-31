@@ -127,3 +127,12 @@ Compared eight more original/active layout pairs. Six had exact semantic matches
 - `item_ho_room_pic_bg.xml`: original `bottom|center`, active `bottom|center_horizontal`.
 
 These resolve to the same Android gravity bitmask because the explicit bottom vertical-gravity flag overrides the vertical-centering bit; no source changes were made. All eight element sequences match. No APK build or runtime UI validation performed.
+
+
+## Additional game-center, family and membership layout review (2026-12-31)
+
+Compared 10 more original/active layout pairs: `activity_game_center.xml`, `activity_game_center_level_reward.xml`, `activity_ho_family_home_page.xml`, `activity_ho_family_member.xml`, `activity_ho_family_search.xml`, `activity_ho_family_star.xml`, `activity_vip_level.xml`, `activity_vip_level_award.xml`, `activity_svip.xml`, and `activity_svip_sign_in.xml`. All 10 element sequences match.
+
+One confirmed precision loss was corrected in `activity_vip_level.xml`: original SeekBar `maxHeight` and `minHeight` are both `3.399994dip`; active source had rounded them to `3.4dp`. Both values restored as `3.399994dp`, committed and re-fetched for verification. Commit: `8ab9f543c8c0e261b89b6fbdb8bf15246b8412a3`.
+
+Other observations intentionally left unchanged: `activity_ho_family_home_page.xml` has the previously documented lossy original text-dump case where literal `>` truncates the original attribute; active escaped `&gt;` is preserved. `activity_ho_family_star.xml` uses `start|center` in original versus `start|center_vertical` in active for two labels; START overrides horizontal centering, so these resolve to equivalent gravity behavior. No APK build or runtime UI validation performed.
