@@ -2160,3 +2160,33 @@ Compared 20 original/active layout XML pairs.
 Differences are Android serialization/formatting equivalents: attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque ARGB color notation, and `@id`/`@+id` references. Literal text values (including the backslash-space sample in `item_room_smash_log.xml`) match. Hierarchy, dimensions, resources, visibility, and effective layout behavior match. No unresolved semantic difference was found in this batch.
 
 Updated cumulative layout audit: **712/1,064 pairs inspected; 670 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **352 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 713–732 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs. **All 20 are confirmed semantic matches.**
+
+Files:
+- `item_tarot_cards_historical_lottery.xml`
+- `item_tarot_cards_lottery_record.xml`
+- `item_tarot_cards_prize_record_zi.xml`
+- `item_tarot_cards_prize_record.xml`
+- `item_tarot_cards_ranking_list.xml`
+- `item_tarot_cards_ranking_list1.xml`
+- `item_tarot_cards_round.xml`
+- `item_trade_account_record_list.xml`
+- `item_transfer_order_record.xml`
+- `item_turntable_history_log.xml`
+- `item_turntable_record.xml`
+- `item_turntable_sku.xml`
+- `item_user_call.xml`
+- `item_user_details_pics.xml`
+- `item_user_details_videos.xml`
+- `item_user_indicator.xml`
+- `item_user_info_expired_goods.xml`
+- `item_user_info_headwear_item.xml`
+- `item_user_info_medal_item.xml`
+- `item_user_info_medal_small_item_v1.xml`
+
+Observed differences are serialization/formatting equivalents, including attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque ARGB shorthand, and ID declaration/reference notation. No unresolved semantic difference was found in this batch.
+
+Updated cumulative layout audit: **732/1,064 pairs inspected; 690 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **332 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
