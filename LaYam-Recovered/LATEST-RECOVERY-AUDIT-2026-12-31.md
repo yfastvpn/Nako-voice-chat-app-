@@ -509,3 +509,8 @@ Compared 20 additional layouts. Element sequences matched throughout; observed g
 ## Drawable density/night/RTL/watch review (2026-12-31)
 
 10 priority Arabic RTL drawables and all seven night drawables matched semantically. The four watch drawables include one clean match and three Google sign-in XMLs with unresolved @null-versus-generated-drawable-ID source representation differences; preserved both versions pending binary-level confirmation. All seven original hdpi Nine-Patch PNGs and the one original xhdpi Nine-Patch PNG are byte-identical to active files. Details: [drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md). No source changes or APK build.
+
+
+## Fourteen more locale string sets checked (2026-12-31)
+
+Compared 2,705 named strings across 14 more locale folders. All entry names/counts match. Thirteen locales have zero semantic text differences; two Spanish (Spain) entries retain an unresolved truncated-original-versus-trailing-newline ambiguity, left unchanged pending binary verification. Full notes: [locale strings audit](LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md). No APK built.
