@@ -1629,3 +1629,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation; `exo_styled_player_control_view.xml` uses equivalent `start|center` / `start|center_vertical` alignment.
 - Updated cumulative sample: **432/1,064 pairs inspected; 398 matches and 28 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 433–436: `exo_styled_settings_list_item.xml`, `exo_styled_sub_settings_list_item.xml`, `exo_track_selection_dialog.xml`, and `family_energay_view.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation; the ExoPlayer settings layouts use equivalent `start|center` / `start|center_vertical` alignment.
+- Updated cumulative sample: **436/1,064 pairs inspected; 402 matches and 28 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
