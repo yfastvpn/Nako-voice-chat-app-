@@ -28,3 +28,8 @@ No missing drawable behavior was found in this selected group. Byte differences 
 This is a representative high-priority sample, not a complete semantic audit of all drawable XML resources. Nine-patch PNG files, bitmap assets, vector resources in other qualified folders, and runtime-loaded cosmetics remain separate review items.
 
 No drawable file was overwritten or merged. No APK was built and no runtime UI test was performed.
+
+
+## Additional drawable XML semantic sample (2026-12-31)
+
+Compared 40 additional high-priority original `res/drawable/*.xml` files against the active source, including mall backgrounds, room theme backgrounds, lucky-result and package-send shapes, sign-in states, profile/gift-wall elements, game-center badges/reward headers, ranking and game-specific panels. All 40 had matching element order/count and matching attributes after canonicalizing AAPT serialization aliases (six-digit colors with implicit FF alpha, `dip`/ `dp`, and integer/decimal angle forms). No source changes were needed for these 40. This is a targeted semantic sample, not a complete comparison of all 1,034 drawable XML files.
