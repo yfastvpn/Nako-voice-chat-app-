@@ -56,3 +56,8 @@ Compared all 202 original non-`strings.xml` resource files: 200 are semantically
 - `values/public.xml`: both sides contain 15,049 public resource entries with identical IDs and types, and no missing or extra IDs. Six drawable names at IDs `0x7f080000`–`0x7f080005` differ: original `$avd_hide_password__0..2` and `$avd_show_password__0..2` versus generated active names containing `_res_0x7f080000..005`. These are unresolved generated AVD name mappings; preserve the active names and original evidence pending compiled resource-table verification.
 
 No resource source was modified and no APK was built.
+
+
+## Cumulative strings.xml path coverage
+
+Across the 67 original `values*/strings.xml` files, 53 locale folders are itemized in this report and 14 had been semantically audited in the earlier recovery pass: `values-bn`, `values-en`, `values-ar`, `values-hi`, `values-zh-rCN`, `values-ru`, `values-zh`, `values-ko-rKR`, `values-es`, `values-el`, `values-de-rDE`, `values-tr`, `values-ur-rPK`, and `values-vi`. All 14 had identical named-entry counts and no missing/extra names; all semantic text values matched after Android serialization normalization. The one earlier whitespace-only `values-tr` difference was restored and re-fetched for verification. Thus all 67 original strings resource paths are covered. Five folders retain only the previously described two-string quoted-multiline/trailing-newline decoded-dump ambiguity (`values-es-rES`, `values-ar-rAE`, `values-cs-rCZ`, `values-en-rUS`, `values-fr-rFR`); no source changes were made to guess their intended literal values.
