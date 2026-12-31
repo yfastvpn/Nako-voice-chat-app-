@@ -1,22 +1,6 @@
 name: LaYam Android Build
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'app/**'
-      - 'LaYam-Recovered/**'
-      - 'settings.gradle'
-      - 'build.gradle'
-      - 'gradle.properties'
-      - '.github/workflows/layam-android-build.yml'
-  pull_request:
-    paths:
-      - 'app/**'
-      - 'LaYam-Recovered/**'
-      - 'settings.gradle'
-      - 'build.gradle'
-      - 'gradle.properties'
   workflow_dispatch:
 
 permissions:
