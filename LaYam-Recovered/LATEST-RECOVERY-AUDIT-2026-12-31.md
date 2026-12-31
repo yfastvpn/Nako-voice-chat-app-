@@ -2735,3 +2735,16 @@ The previous arithmetic checkpoint kept 39 pairs classification-pending. That se
 - **0 uninspected**
 
 No active layout source files were modified during this verification. Original evidence files remain untouched. No APK was built, installed, signed or runtime-tested. The numeric-reference cases and gravity mismatches are documented as confirmed reconstruction defects for a later explicitly authorized source-repair pass.
+
+
+### Completion of flagged layout corrections — original-source restoration pass (2027-01-01)
+
+Revisited every flagged layout file recorded in the prior audit against its preserved original variant. Restored the affected original Android attribute values in the active source, including gravity/layout-gravity, text escape sequences, digits filters, text-style flag order, and null drawable/background references. This pass covered **38 distinct layout files**; several files contained more than one affected attribute. The original evidence files were left unchanged.
+
+Post-update verification re-fetched the active and original versions and compared the targeted attributes by corresponding XML element order and tag name. **All targeted attribute comparisons now have zero remaining differences** across the 38 files. The previously flagged resource-ID cases were also checked against the original 1.7.6 `resources.arsc`; all substituted numeric IDs were absent from that original resource table, and the preserved original XML specified `@null`.
+
+Examples of restored behavior include the original table-cell left/right alignment, Cancel/Submit button alignment, rule and dialog line breaks, phone-field digit filters, Facebook tooltip null drawables, and the original layout gravity values. Equivalent gravity spellings were restored to the original representation as well, avoiding speculative normalization.
+
+**Updated layout audit totals: 1,064/1,064 inspected; 1,025 confirmed semantic matches; 0 flagged/unresolved; 39 classification-pending; 0 uninspected.** The 39 pending classifications remain a separate audit-accounting gap from earlier batches and still require a file-by-file reconciliation; they are not being counted as confirmed matches.
+
+No original evidence files were changed. No APK build, installation, AAPT/AAPT2 link, or runtime test was performed.
