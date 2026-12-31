@@ -1,0 +1,342 @@
+{
+  "java_source_files": 12846,
+  "declared_java_packages": 1630,
+  "import_statements": 42809,
+  "unresolved_external_import_packages": 43,
+  "external_packages": [
+    {
+      "package": "android",
+      "source_file_count": 47,
+      "sample_files": [
+        "androidx/appcompat/app/ActionBarDrawerToggleHoneycomb.java",
+        "androidx/appcompat/app/AlertController.java",
+        "androidx/appcompat/widget/AppCompatProgressBarHelper.java"
+      ]
+    },
+    {
+      "package": "com.chad.library.adapter.base",
+      "source_file_count": 2,
+      "sample_files": [
+        "com/chad/library/adapter/base/diff/BrvahAsyncDiffer.java",
+        "com/netease/nimlib/push/packet/a/b/a/n.java"
+      ]
+    },
+    {
+      "package": "com.google.android.datatransport.runtime.scheduling.jobscheduling",
+      "source_file_count": 1,
+      "sample_files": [
+        "e6/d.java"
+      ]
+    },
+    {
+      "package": "com.google.devtools.build.android.desugar.runtime",
+      "source_file_count": 7,
+      "sample_files": [
+        "io/agora/base/internal/Logging.java",
+        "io/agora/base/internal/ReflectUtils.java",
+        "io/agora/base/internal/video/GlGenericDrawer.java"
+      ]
+    },
+    {
+      "package": "com.google.firebase",
+      "source_file_count": 1,
+      "sample_files": [
+        "r8/d.java"
+      ]
+    },
+    {
+      "package": "com.huawei.android.app",
+      "source_file_count": 2,
+      "sample_files": [
+        "com/huawei/updatesdk/a/a/d/i/c.java",
+        "hb/d.java"
+      ]
+    },
+    {
+      "package": "com.huawei.android.content.pm",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/updatesdk/a/a/d/e.java"
+      ]
+    },
+    {
+      "package": "com.huawei.android.os",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/hms/framework/common/EmuiUtil.java"
+      ]
+    },
+    {
+      "package": "com.huawei.appgallery.log",
+      "source_file_count": 1,
+      "sample_files": [
+        "qb/a.java"
+      ]
+    },
+    {
+      "package": "com.huawei.hianalytics.process",
+      "source_file_count": 4,
+      "sample_files": [
+        "com/huawei/hms/framework/common/hianalytics/HianalyticsHelper.java",
+        "com/huawei/hms/stats/b.java",
+        "com/huawei/hms/support/hianalytics/HiAnalyticsUtils.java"
+      ]
+    },
+    {
+      "package": "com.huawei.hianalytics.util",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/hms/support/hianalytics/HiAnalyticsUtils.java"
+      ]
+    },
+    {
+      "package": "com.huawei.hms.iapfull",
+      "source_file_count": 6,
+      "sample_files": [
+        "com/huawei/hms/iap/task/BaseIapFullTask.java",
+        "com/huawei/hms/iap/task/CreatePurchaseTask.java",
+        "com/huawei/hms/iap/util/a.java"
+      ]
+    },
+    {
+      "package": "com.huawei.hms.iapfull.bean",
+      "source_file_count": 5,
+      "sample_files": [
+        "com/huawei/hms/iap/task/CreatePurchaseTask.java",
+        "com/huawei/hms/support/api/paytask/fullsdk/BaseFullSdkTask.java",
+        "com/huawei/hms/support/api/paytask/fullsdk/FullSdkPayTask.java"
+      ]
+    },
+    {
+      "package": "com.huawei.libcore.io",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/hms/framework/common/CreateFileUtil.java"
+      ]
+    },
+    {
+      "package": "com.huawei.ohos.localability",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/updatesdk/a/a/d/e.java"
+      ]
+    },
+    {
+      "package": "com.huawei.ohos.localability.base",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/updatesdk/a/a/d/e.java"
+      ]
+    },
+    {
+      "package": "com.huawei.system",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/huawei/updatesdk/a/a/d/i/c.java"
+      ]
+    },
+    {
+      "package": "com.oracle.svm.core.annotate",
+      "source_file_count": 7,
+      "sample_files": [
+        "okhttp3/internal/graal/OkHttpFeature.java",
+        "okhttp3/internal/graal/TargetAndroid10Platform.java",
+        "okhttp3/internal/graal/TargetAndroidPlatform.java"
+      ]
+    },
+    {
+      "package": "com.oracle.svm.core.configure",
+      "source_file_count": 1,
+      "sample_files": [
+        "okhttp3/internal/graal/OkHttpFeature.java"
+      ]
+    },
+    {
+      "package": "com.scwang.smart.refresh.layout",
+      "source_file_count": 1,
+      "sample_files": [
+        "com/scwang/smart/refresh/layout/simple/SimpleComponent.java"
+      ]
+    },
+    {
+      "package": "kotlin",
+      "source_file_count": 1,
+      "sample_files": [
+        "kotlin/coroutines/jvm/internal/DebugProbesKt.java"
+      ]
+    },
+    {
+      "package": "net.zetetic.database.sqlcipher",
+      "source_file_count": 2,
+      "sample_files": [
+        "com/netease/nimlib/database/encrypt/SqlcipherUpdateHook.java",
+        "com/netease/nimlib/database/encrypt/a.java"
+      ]
+    },
+    {
+      "package": "org.apache.http.conn.ssl",
+      "source_file_count": 1,
+      "sample_files": [
+        "xb/b.java"
+      ]
+    },
+    {
+      "package": "org.bouncycastle.crypto.engines",
+      "source_file_count": 1,
+      "sample_files": [
+        "wb/b.java"
+      ]
+    },
+    {
+      "package": "org.bouncycastle.crypto.prng",
+      "source_file_count": 1,
+      "sample_files": [
+        "wb/b.java"
+      ]
+    },
+    {
+      "package": "org.bouncycastle.jsse.provider",
+      "source_file_count": 1,
+      "sample_files": [
+        "okhttp3/internal/platform/BouncyCastlePlatform.java"
+      ]
+    },
+    {
+      "package": "org.checkerframework.checker.nullness.compatqual",
+      "source_file_count": 2,
+      "sample_files": [
+        "com/google/android/gms/internal/location/n.java",
+        "com/google/android/gms/internal/location/zzbs.java"
+      ]
+    },
+    {
+      "package": "org.checkerframework.checker.nullness.qual",
+      "source_file_count": 5,
+      "sample_files": [
+        "com/google/android/exoplayer2/decoder/DecoderInputBuffer.java",
+        "com/google/android/exoplayer2/extractor/mkv/DefaultEbmlReader.java",
+        "com/google/android/exoplayer2/util/Assertions.java"
+      ]
+    },
+    {
+      "package": "org.checkerframework.dataflow.qual",
+      "source_file_count": 5,
+      "sample_files": [
+        "com/google/android/exoplayer2/extractor/ExtractorUtil.java",
+        "com/google/android/exoplayer2/text/Cue.java",
+        "com/google/android/exoplayer2/util/Assertions.java"
+      ]
+    },
+    {
+      "package": "org.codehaus.mojo.animal_sniffer",
+      "source_file_count": 4,
+      "sample_files": [
+        "okhttp3/Cookie.java",
+        "okhttp3/Headers.java",
+        "okio/DeflaterSink.java"
+      ]
+    },
+    {
+      "package": "org.conscrypt",
+      "source_file_count": 1,
+      "sample_files": [
+        "okhttp3/internal/platform/ConscryptPlatform.java"
+      ]
+    },
+    {
+      "package": "org.graalvm.nativeimage",
+      "source_file_count": 1,
+      "sample_files": [
+        "okhttp3/internal/graal/OkHttpFeature.java"
+      ]
+    },
+    {
+      "package": "org.graalvm.nativeimage.hosted",
+      "source_file_count": 1,
+      "sample_files": [
+        "okhttp3/internal/graal/OkHttpFeature.java"
+      ]
+    },
+    {
+      "package": "org.jetbrains.annotations",
+      "source_file_count": 1,
+      "sample_files": [
+        "kotlin/coroutines/jvm/internal/DebugProbesKt.java"
+      ]
+    },
+    {
+      "package": "org.jspecify.nullness",
+      "source_file_count": 2,
+      "sample_files": [
+        "com/google/android/gms/internal/common/zzag.java",
+        "com/google/android/gms/internal/common/zzai.java"
+      ]
+    },
+    {
+      "package": "org.openjsse.net.ssl",
+      "source_file_count": 1,
+      "sample_files": [
+        "okhttp3/internal/platform/OpenJSSEPlatform.java"
+      ]
+    },
+    {
+      "package": "org.w3c.dom",
+      "source_file_count": 17,
+      "sample_files": [
+        "com/netease/htprotect/O000000o/O00000Oo/O00000o0.java",
+        "com/netease/htprotect/O000000o/p001O00000oO/O000O0o.java",
+        "com/netease/nimlib/amazonaws/http/DefaultErrorResponseHandler.java"
+      ]
+    },
+    {
+      "package": "org.xml.sax",
+      "source_file_count": 7,
+      "sample_files": [
+        "com/netease/nim/uikit/business/session/emoji/EmojiManager.java",
+        "com/netease/nimlib/amazonaws/services/s3/model/transform/AbstractHandler.java",
+        "com/netease/nimlib/amazonaws/util/XmlUtils.java"
+      ]
+    },
+    {
+      "package": "org.xml.sax.helpers",
+      "source_file_count": 3,
+      "sample_files": [
+        "com/netease/nim/uikit/business/session/emoji/EmojiManager.java",
+        "com/netease/nimlib/amazonaws/services/s3/model/transform/AbstractHandler.java",
+        "com/netease/nimlib/amazonaws/util/XmlUtils.java"
+      ]
+    },
+    {
+      "package": "org.xmlpull.v1",
+      "source_file_count": 30,
+      "sample_files": [
+        "androidx/appcompat/app/LayoutIncludeDetector.java",
+        "androidx/appcompat/resources/Compatibility.java",
+        "androidx/appcompat/widget/ActivityChooserModel.java"
+      ]
+    },
+    {
+      "package": "springfox.documentation.spring.web.json",
+      "source_file_count": 1,
+      "sample_files": [
+        "g0/a.java"
+      ]
+    },
+    {
+      "package": "sun.misc",
+      "source_file_count": 19,
+      "sample_files": [
+        "com/google/android/gms/internal/auth/s.java",
+        "com/google/android/gms/internal/auth/t.java",
+        "com/google/android/gms/internal/auth/u.java"
+      ]
+    },
+    {
+      "package": "ze",
+      "source_file_count": 1,
+      "sample_files": [
+        "net/lucode/hackware/magicindicator/buildins/commonnavigator/titles/badge/BadgePagerTitleView.java"
+      ]
+    }
+  ]
+}
