@@ -1263,3 +1263,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation. `dialog_family_public.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
 - Updated cumulative sample: **240/1,064 pairs inspected; 217 matches and 19 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 241–244: `dialog_first_charge_v1.xml`, `dialog_fruit_machine_betting_tips.xml`, `dialog_fruit_machine_game.xml`, and `dialog_fruit_machine_lottery_record.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **244/1,064 pairs inspected; 221 matches and 19 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
