@@ -1,1 +1,3 @@
 Start the LaYam 1.7.6 asset recovery workflow.
+
+Start recovery run with session-cookie download.
