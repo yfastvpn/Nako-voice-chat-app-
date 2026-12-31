@@ -540,3 +540,6 @@ Compared 12 further drawable XML pairs. Nine match semantically after Android se
 ## Additional AndroidX selector drawable comparisons (2026-12-31)
 
 Compared six more drawable pairs: four are semantically equivalent after Android serialization normalization; abc_item_background_holo_dark.xml and abc_item_background_holo_light.xml retain original @null versus active generated numeric drawable-ID differences (0x7f080032, 0x7f080033, 0x7f08002c). Preserve both pending binary resource-table verification. No source changes and no APK build. Details: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
+## AndroidX list-selector and seekbar drawable follow-up (2026-12-31)
+
+Compared five more drawable pairs. All five retain original @null versus active generated numeric drawable-ID differences in transition/list selector or seekbar bitmap entries. Across the 23 AndroidX drawable pairs checked in this continuation, 13 are semantically equivalent and 10 remain unresolved pending original compiled resource-table verification. No source changes and no APK build. Details: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
