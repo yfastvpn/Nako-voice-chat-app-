@@ -501,3 +501,37 @@ LaYam-Recovered/app/src/main/java/y1/d.java:5:    public static int brvah_quick_
 ## Interpretation
 - This pass is an evidence-gathering audit only; it does not change Gradle dependencies or build an APK.
 - Version strings without component-specific context remain unconfirmed.
+
+
+## Verified AndroidX / UI dependency markers from original base APK
+
+These values were read directly from the original APK's preserved `META-INF/*.version` marker files under `LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/`. They identify the embedded AndroidX/artifact version marker, not a complete Gradle dependency graph.
+
+| Artifact marker | Embedded version |
+|---|---:|
+| androidx.activity:activity | 1.10.1 |
+| androidx.appcompat:appcompat | 1.4.1 |
+| androidx.core:core | 1.13.0 |
+| androidx.recyclerview:recyclerview | 1.2.1 |
+| androidx.room:room-runtime | 2.3.0 |
+| androidx.sqlite:sqlite | 2.1.0 |
+| androidx.sqlite:sqlite-framework | 2.1.0 |
+| com.google.android.material:material | 1.6.0 |
+| androidx.work:work-runtime | 2.7.1 |
+| androidx.fragment:fragment | 1.8.6 |
+| androidx.viewpager2:viewpager2 | 1.0.0 |
+| androidx.swiperefreshlayout:swiperefreshlayout | 1.0.0 |
+| androidx.browser:browser | 1.0.0 |
+| kotlinx-coroutines-core | 1.7.3 |
+| kotlinx-coroutines-android | 1.7.3 |
+
+### Marker caveats and unresolved components
+
+- `androidx.lifecycle_lifecycle-runtime.version` contains a Gradle task placeholder rather than a numeric version; it is not usable as a version declaration.
+- The SQLite marker version `2.1.0` is for AndroidX SQLite artifacts. It does **not** identify the separate SQLCipher Android library version (`net.zetetic.database.sqlcipher`), which remains unresolved.
+- Agora's Java API `RtcEngine.getSdkVersion()` delegates to `nativeGetSdkVersion()`. The native library contains multiple unrelated version strings, but this static strings pass did not establish the Agora RTC SDK release. Runtime invocation of the bundled native method or an original vendor artifact/POM is needed.
+- Huawei IAP/AppGallery SDK version remains unresolved. Previously recovered HMS Base Device/Common version `6.8.0.300` is not evidence that IAP has the same version.
+- SmartRefreshLayout and BaseRecyclerViewAdapterHelper source/resources are present in the recovered tree, but no component-specific version marker was found in this pass.
+- The original APK `apktool.yml` identifies the APK as package version `1.7.6`, versionCode `119`; this is app version metadata, not an SDK version.
+
+No Gradle dependencies were changed and no APK was built.
