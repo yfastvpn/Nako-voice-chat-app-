@@ -1270,3 +1270,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **244/1,064 pairs inspected; 221 matches and 19 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 245–248: `dialog_fruit_machine_prize_record.xml`, `dialog_fruit_machine_ranking_list.xml`, `dialog_fruit_machine_result.xml`, and `dialog_fruit_machine_rule.xml`.
+- Three pairs are equivalent after normalization/XML entity interpretation; `Today's` vs `Today&apos;s` represents the same text.
+- `dialog_fruit_machine_prize_record.xml` is newly flagged: original table-cell `android:gravity="center|left"` vs active `center`. This may change the Bet Time/table-column alignment and is retained for resource/layout validation.
+- Updated cumulative sample: **248/1,064 pairs inspected; 222 matches and 20 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
