@@ -6,7 +6,6 @@
     android:compileSdkVersionCodename="16"
     android:requiredSplitTypes="base__abi,base__density"
     android:splitTypes=""
-    package="com.bofu.chat.layam"
     platformBuildVersionCode="36"
     platformBuildVersionName="16">
     <uses-sdk
@@ -74,7 +73,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <permission
-        android:name="com.bofu.chat.layam.permission.RECEIVE_MSG"
+        android:name="com.yfast.nako.permission.RECEIVE_MSG"
         android:protectionLevel="signature"/>
     <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
@@ -99,7 +98,7 @@
     <uses-feature
         android:name="android.hardware.camera.autofocus"
         android:required="true"/>
-    <queries package="com.bofu.chat.layam">
+    <queries package="com.yfast.nako">
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE"/>
         </intent>
@@ -130,9 +129,9 @@
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE"/>
     <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE"/>
     <permission
-        android:name="com.bofu.chat.layam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.yfast.nako.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature"/>
-    <uses-permission android:name="com.bofu.chat.layam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <uses-permission android:name="com.yfast.nako.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
     <uses-permission android:name="com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA"/>
     <application
         android:theme="@style/Theme.LaYam"
@@ -195,7 +194,7 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
                     android:scheme="fbconnect"
-                    android:host="cct.com.bofu.chat.layam"/>
+                    android:host="cct.com.yfast.nako"/>
             </intent-filter>
         </activity>
         <meta-data
@@ -678,7 +677,7 @@
         <provider
             android:name="androidx.core.content.FileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.fileprovider"
+            android:authorities="com.yfast.nako.fileprovider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -726,11 +725,11 @@
             android:name="com.netease.nimlib.ipc.NIMContentProvider"
             android:exported="false"
             android:process=":core"
-            android:authorities="com.bofu.chat.layam.ipc.provider"/>
+            android:authorities="com.yfast.nako.ipc.provider"/>
         <provider
             android:name="com.netease.nimlib.ipc.cp.provider.PreferenceContentProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.ipc.provider.preference"/>
+            android:authorities="com.yfast.nako.ipc.provider.preference"/>
         <receiver
             android:name="com.bofu.chat.layam.receiver.NotificationClickReceiver"
             android:exported="false">
@@ -777,7 +776,7 @@
         <provider
             android:name="com.netease.nim.uikit.common.media.model.GenericFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.generic.file.provider"
+            android:authorities="com.yfast.nako.generic.file.provider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -833,7 +832,7 @@
         <provider
             android:name="com.esafirm.imagepicker.helper.ImagePickerFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.imagepicker.provider"
+            android:authorities="com.yfast.nako.imagepicker.provider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -855,7 +854,7 @@
         <provider
             android:name="com.blankj.utilcode.util.UtilsFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.utilcode.fileprovider"
+            android:authorities="com.yfast.nako.utilcode.fileprovider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -903,7 +902,7 @@
         <provider
             android:name="com.luck.picture.lib.basic.PictureFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.luckProvider"
+            android:authorities="com.yfast.nako.luckProvider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -987,7 +986,7 @@
         <provider
             android:name="com.google.firebase.provider.FirebaseInitProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.firebaseinitprovider"
+            android:authorities="com.yfast.nako.firebaseinitprovider"
             android:initOrder="100"
             android:directBootAware="true"/>
         <receiver
@@ -1012,7 +1011,7 @@
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.androidx-startup">
+            android:authorities="com.yfast.nako.androidx-startup">
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"
                 android:value="androidx.startup"/>
@@ -1119,7 +1118,7 @@
         <provider
             android:name="com.facebook.internal.FacebookInitProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.FacebookInitProvider"/>
+            android:authorities="com.yfast.nako.FacebookInitProvider"/>
         <receiver
             android:name="com.facebook.CurrentAccessTokenExpirationBroadcastReceiver"
             android:exported="false">
@@ -1175,11 +1174,11 @@
             android:name="me.jessyan.autosize.InitProvider"
             android:exported="false"
             android:multiprocess="true"
-            android:authorities="com.bofu.chat.layam.autosize-init-provider"/>
+            android:authorities="com.yfast.nako.autosize-init-provider"/>
         <provider
             android:name="com.qw.photo.CoCoFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.coco.provider"
+            android:authorities="com.yfast.nako.coco.provider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -1193,7 +1192,7 @@
         <provider
             android:name="pl.aprilapps.easyphotopicker.EasyImageFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.easyphotopicker.fileprovider"
+            android:authorities="com.yfast.nako.easyphotopicker.fileprovider"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
@@ -1217,7 +1216,7 @@
         <provider
             android:name="com.huawei.agconnect.core.provider.AGConnectInitializeProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.AGCInitializeProvider"/>
+            android:authorities="com.yfast.nako.AGCInitializeProvider"/>
         <service
             android:name="com.huawei.agconnect.core.ServiceDiscovery"
             android:exported="false"/>
@@ -1248,7 +1247,7 @@
         <provider
             android:name="com.huawei.updatesdk.fileprovider.UpdateSdkFileProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.updateSdk.fileProvider"
+            android:authorities="com.yfast.nako.updateSdk.fileProvider"
             android:grantUriPermissions="true"/>
         <activity
             android:theme="@style/Base_Translucent"
