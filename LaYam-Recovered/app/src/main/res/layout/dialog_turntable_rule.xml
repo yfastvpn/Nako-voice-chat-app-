@@ -58,7 +58,7 @@
             android:layout_height="match_parent"
             android:layout_marginLeft="30dp"
             android:layout_marginRight="30dp"
-            android:text="1、First select the quiz diamond (default 1000 diamonds) and click on &apos;Vegetable&apos; or &apos;Meat&apos; to place your bet. \10\10 2、You have 30S of betting time for each round of the game, and the results will be displayed after the game draw. \10\10 3、If you win the prize in this round of the game, you will receive a &apos;vegetable&apos; or &apos;meat multiplier reward&apos; corresponding to the bet. \10\10 4、Quiz Reward = Bet Diamond Amount X Reward Multiple for Vegetables or Meat."
+            android:text="1、First select the quiz diamond (default 1000 diamonds) and click on 'Vegetable' or 'Meat' to place your bet. \n\n 2、You have 30S of betting time for each round of the game, and the results will be displayed after the game draw. \n\n 3、If you win the prize in this round of the game, you will receive a 'vegetable' or 'meat multiplier reward' corresponding to the bet. \n\n 4、Quiz Reward = Bet Diamond Amount X Reward Multiple for Vegetables or Meat."
             android:layout_marginHorizontal="30dp"/>
     </ScrollView>
 </LinearLayout>
