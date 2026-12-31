@@ -117,3 +117,13 @@ Compared 14 further original/active layout pairs using ordered element and attri
 - `item_user_info_headwear_item.xml`
 
 No source edits were required. This is a targeted sample, not a complete layout audit; no APK build or runtime UI validation was performed.
+
+
+## Additional mall, medal, gift-wall and room-background layout sample (2026-12-31)
+
+Compared eight more original/active layout pairs. Six had exact semantic matches after AAPT serialization normalization: `item_mall_page_item.xml`, `item_medal_page_item.xml`, `item_room_gift_wall.xml`, `item_user_info_medal_small_item.xml`, `fragment_vpt_medal_page.xml`, and `fragment_vpt_my_mall_goods_page.xml`. Two retained one gravity-token spelling difference each:
+
+- `dialog_mall_gift.xml`: original `bottom|center`, active `bottom|center_horizontal`.
+- `item_ho_room_pic_bg.xml`: original `bottom|center`, active `bottom|center_horizontal`.
+
+These resolve to the same Android gravity bitmask because the explicit bottom vertical-gravity flag overrides the vertical-centering bit; no source changes were made. All eight element sequences match. No APK build or runtime UI validation performed.
