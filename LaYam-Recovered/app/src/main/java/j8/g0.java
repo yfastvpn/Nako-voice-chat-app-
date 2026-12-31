@@ -1,0 +1,11 @@
+package j8;
+
+import java.util.concurrent.Executor;
+
+/* JADX INFO: loaded from: classes3.dex */
+public final class g0 implements Executor {
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
+    }
+}

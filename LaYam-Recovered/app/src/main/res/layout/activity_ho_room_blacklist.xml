@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_ho_room_blacklist_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.bofu.common.widget.TitleView
+        android:id="@+id/tiTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:backButtonRes="@drawable/ic_back_black"
+        app:title="@string/black_list"
+        app:titleTextColor="@color/black"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout
+        android:id="@+id/ho_ranl_srl"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:srlEnableLoadMore="false">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/ho_rank_rv"
+            android:paddingLeft="7.5dp"
+            android:paddingTop="12dp"
+            android:paddingRight="7.5dp"
+            android:paddingBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:paddingHorizontal="7.5dp"
+            android:paddingVertical="12dp"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

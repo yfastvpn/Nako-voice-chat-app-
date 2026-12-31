@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "name": "举手",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 2,
+    "name": "偷笑",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 3,
+    "name": "哈哈大笑",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 4,
+    "name": "喝可乐",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 5,
+    "name": "大哭",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 6,
+    "name": "委屈",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 7,
+    "name": "害羞",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 8,
+    "name": "崇拜",
+    "duration": 83,
+    "loop": 1,
+    "type": 1,
+    "resultCount": 3
+  },
+
+  {
+    "id": 9,
+    "name": "微笑",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 10,
+    "name": "心碎",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 11,
+    "name": "惊讶",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 12,
+    "name": "抛硬币",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 13,
+    "name": "抽签",
+    "duration": 83,
+    "loop": 1,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 14,
+    "name": "拜拜",
+    "duration": 83,
+    "loop": 1,
+    "type": 1,
+    "resultCount": 8
+  },
+  {
+    "id": 15,
+    "name": "捂脸",
+    "duration": 83,
+    "loop": 1,
+    "type": 1,
+    "resultCount": 2
+  },
+  {
+    "id": 16,
+    "name": "掷骰子",
+    "duration": 83,
+    "loop": 1,
+    "type": 1,
+    "resultCount": 3
+  },
+  {
+    "id": 17,
+    "name": "摇起来",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 18,
+    "name": "无语",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 19,
+    "name": "欢迎",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 20,
+    "name": "求勾搭",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 21,
+    "name": "求带走",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+
+  {
+    "id": 22,
+    "name": "流汗",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 23,
+    "name": "爆灯",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 24,
+    "name": "猜拳",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 25,
+    "name": "生气",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 26,
+    "name": "疑问",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 27,
+    "name": "白眼",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 29,
+    "name": "瞌睡",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 30,
+    "name": "笑哭",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 31,
+    "name": "色眯眯",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  },
+  {
+    "id": 32,
+    "name": "谢谢",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  }, {
+    "id": 33,
+    "name": "鄙视",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  }, {
+    "id": 34,
+    "name": "飞吻",
+    "duration": 83,
+    "loop": 2,
+    "type": 0,
+    "resultCount": 0
+  }
+]

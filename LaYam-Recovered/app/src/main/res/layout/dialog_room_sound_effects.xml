@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:layout_gravity="bottom|center_horizontal"
+    android:orientation="vertical"
+    android:tag="layout/dialog_room_sound_effects_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:background="@drawable/bg_room_basic_tools_dialog"
+        android:layout_width="match_parent"
+        android:layout_height="309dp">
+        <TextView
+            android:textSize="15sp"
+            android:textColor="#ffffff"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:text="@string/sound_effects"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvRoomAudio"
+            android:paddingBottom="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="23dp"/>
+    </LinearLayout>
+</LinearLayout>

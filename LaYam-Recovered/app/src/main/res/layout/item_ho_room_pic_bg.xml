@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:layout_gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="15dp">
+    <FrameLayout
+        android:id="@+id/cardviewBg"
+        android:layout_width="158dp"
+        android:layout_height="208dp"
+        app:cardBackgroundColor="@color/theme_Primary"
+        app:cardCornerRadius="5dp"
+        app:cardElevation="2dp"
+        app:contentPadding="2dp">
+        <ImageView
+            android:id="@+id/ivBg"
+            android:padding="1dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitXY"/>
+        <ImageView
+            android:layout_gravity="bottom|center_horizontal"
+            android:id="@+id/ivChoose"
+            android:background="@drawable/icon_vpt_room_background_select_bg"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <TextView
+            android:textSize="15sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:layout_gravity="center_vertical"
+            android:id="@+id/tvInReview"
+            android:background="@drawable/bg_room_theme_item"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:text="@string/in_review"/>
+    </FrameLayout>
+</LinearLayout>

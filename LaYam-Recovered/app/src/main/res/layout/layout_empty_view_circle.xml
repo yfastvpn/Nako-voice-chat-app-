@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/llNormalData"
+    android:tag="layout/layout_empty_view_circle_0"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/empty_iv"
+        android:layout_width="55dp"
+        android:layout_height="74dp"
+        android:layout_marginTop="103dp"
+        android:src="@drawable/icon_vpt_list_result_empty"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="16sp"
+        android:textColor="@color/color_808080"
+        android:gravity="center"
+        android:id="@+id/empty_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="80dp"
+        android:layout_marginTop="62dp"
+        android:layout_marginRight="80dp"
+        android:text="No records found..."
+        android:lineSpacingMultiplier="1.2"
+        android:layout_marginHorizontal="80dp"/>
+</LinearLayout>

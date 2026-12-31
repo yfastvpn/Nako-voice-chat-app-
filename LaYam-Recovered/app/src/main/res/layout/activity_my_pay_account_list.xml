@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/activity_my_pay_account_list_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <com.bofu.common.widget.TitleView
+            android:id="@+id/titleview"
+            android:background="@color/white"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:backButtonRes="@drawable/ic_back_black"
+            app:menuRightImg="@drawable/icon_add_paymothod"
+            app:statusBarVisibility="visible"
+            app:title="@string/collection_information"
+            app:titleTextColor="@color/black"/>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout
+            android:id="@+id/pay_account_srl"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:srlEnableLoadMore="false">
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/pay_account_list_rv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:overScrollMode="never"/>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:id="@+id/ll_empty_view"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/icon_paymethod_empty_tips"/>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textSize="14dp"
+            android:textColor="@color/color_5C87F6"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="No collection information.."/>
+    </LinearLayout>
+</RelativeLayout>

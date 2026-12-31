@@ -1,0 +1,10 @@
+Decompilation output counts:
+- 12,861 Java source files (JADX output tree)
+- 6,180 resource/asset files total in JADX output
+- Android resources: 4,675 files, approximately 56.5 MB
+- Assets: 1,341 files, approximately 17.6 MB
+- Java source tree: approximately 35.6 MB
+
+Source was decompiled from the base APK. ABI/density split APKs were not merged into this source bundle. Native .so libraries are not included here. This bundle therefore preserves decompiled Java, Android resources, assets, and manifest, but is not a complete reproducible build input.
+
+Native libraries: arm64-v8a .so files extracted from the ABI split APK into app/src/main/jniLibs/arm64-v8a.

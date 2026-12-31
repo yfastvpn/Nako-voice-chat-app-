@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/llBg"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp">
+    <ImageView
+        android:id="@+id/ivHeadwear"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_centerInParent="true"/>
+    <TextView
+        android:textSize="10sp"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:id="@+id/tvRepurchase"
+        android:background="@drawable/bg_personal_gift_repurchase"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
+        android:layout_width="wrap_content"
+        android:layout_height="13dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/repurchase"
+        android:includeFontPadding="false"/>
+</LinearLayout>

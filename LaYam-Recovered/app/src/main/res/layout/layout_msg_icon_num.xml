@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:id="@+id/msg_icon_num_ll_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:background="@drawable/icon_ho_msg_followoes"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_centerInParent="true"/>
+        <TextView
+            android:textSize="10sp"
+            android:textColor="@color/white"
+            android:id="@+id/tvNum"
+            android:background="@drawable/common_ho_bg_icon_num"
+            android:paddingLeft="6dp"
+            android:paddingTop="1dp"
+            android:paddingRight="6dp"
+            android:paddingBottom="1dp"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="32dp"
+            android:layout_marginBottom="22dp"
+            android:text="1"
+            android:paddingHorizontal="6dp"
+            android:paddingVertical="1dp"/>
+    </RelativeLayout>
+    <TextView
+        android:textSize="12sp"
+        android:textColor="@color/white"
+        android:id="@+id/tvNickName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Followors"/>
+</LinearLayout>

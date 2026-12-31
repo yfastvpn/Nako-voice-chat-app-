@@ -1,0 +1,7 @@
+package com.netease.nimlib.amazonaws.services.s3.model;
+
+import java.io.Serializable;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class DeleteBucketAnalyticsConfigurationResult implements Serializable {
+}

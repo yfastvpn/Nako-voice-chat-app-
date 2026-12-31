@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/content"
+    android:background="#000"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include
+        android:id="@+id/top_bar"
+        android:visibility="gone"
+        layout="@layout/nim_include_top_bar_select"/>
+    <com.netease.nim.uikit.common.media.imagepicker.view.ViewPagerFixed
+        android:id="@+id/viewpager"
+        android:background="#000"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/top_bar"/>
+    <ImageView
+        android:id="@+id/retake"
+        android:layout_width="@dimen/dp_size_60"
+        android:layout_height="@dimen/dp_size_60"
+        android:layout_marginBottom="@dimen/dp_size_60"
+        android:src="@drawable/capture_preview_back"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/dp_size_60"
+        android:layout_alignParentStart="true"/>
+    <ImageView
+        android:id="@+id/btn_ok"
+        android:layout_width="@dimen/dp_size_60"
+        android:layout_height="@dimen/dp_size_60"
+        android:layout_marginBottom="@dimen/dp_size_60"
+        android:src="@drawable/capture_preview_finish"
+        android:layout_alignParentBottom="true"
+        android:layout_marginEnd="@dimen/dp_size_60"
+        android:layout_alignParentEnd="true"/>
+</RelativeLayout>

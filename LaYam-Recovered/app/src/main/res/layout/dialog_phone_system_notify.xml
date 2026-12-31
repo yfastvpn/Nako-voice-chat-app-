@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_horizontal"
+    android:layout_gravity="center"
+    android:orientation="horizontal"
+    android:tag="layout/dialog_phone_system_notify_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:background="@drawable/bg_ho_select_gender"
+        android:layout_width="300dp"
+        android:layout_height="300dp">
+        <TextView
+            android:textSize="18sp"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:layout_marginBottom="14dp"
+            android:text="Turn on anchor online notification"/>
+        <TextView
+            android:textColor="@color/white"
+            android:gravity="center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="Turn on the notification, she will tell you immediately when she is online"/>
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:textColor="@color/white_alpha_50"
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/acbNoMore"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="35dp"
+            android:button="@drawable/login_ic_agree_check_selector"
+            android:text="No more reminders"
+            android:paddingHorizontal="10dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:textColor="@color/white"
+            android:id="@+id/btnCancel"
+            android:background="@drawable/common_btn_white_just_line"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:text="@string/cancel"
+            android:textAllCaps="false"
+            android:layout_marginHorizontal="30dp"/>
+        <androidx.appcompat.widget.AppCompatButton
+            android:textColor="@color/color_8D67E8"
+            android:id="@+id/btnGoOn"
+            android:background="@drawable/bg_ho_match_btn_selector"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginLeft="30dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginRight="30dp"
+            android:layout_marginBottom="30dp"
+            android:text="Go on"
+            android:textAllCaps="false"
+            android:layout_marginHorizontal="30dp"/>
+    </LinearLayout>
+</LinearLayout>

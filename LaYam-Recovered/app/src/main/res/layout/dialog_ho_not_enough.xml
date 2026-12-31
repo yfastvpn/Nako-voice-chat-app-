@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:layout_gravity="bottom|center_horizontal"
+    android:orientation="vertical"
+    android:tag="layout/dialog_ho_not_enough_0"
+    android:background="@drawable/bg_ho_balance_no_enough_dialog"
+    android:paddingBottom="20dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <TextView
+        android:textSize="16sp"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:id="@+id/tvTips"
+        android:visibility="visible"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="95dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginRight="95dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/get_more_diamonds_and_start_chatting"
+        android:layout_marginHorizontal="95dp"/>
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="300dp"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:layout_marginHorizontal="12dp">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_charge"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"/>
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@+id/lavLoading"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_centerHorizontal="true"
+            app:lottie_autoPlay="false"
+            app:lottie_fileName="blue_loading.json"
+            app:lottie_loop="true"
+            app:lottie_speed="1"/>
+    </RelativeLayout>
+</LinearLayout>

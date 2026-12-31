@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.netease.nim.uikit.common.ui.widget.RatioImage
+        android:id="@+id/iv_thumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/icon_photo_normal"
+        android:scaleType="centerCrop"
+        app:ri_ratio_height="1"
+        app:ri_ratio_width="1"
+        app:ri_standard="width"/>
+</FrameLayout>

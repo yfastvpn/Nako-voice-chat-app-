@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:textSize="13sp"
+    android:textColor="@color/color_feedback_selector"
+    android:gravity="center"
+    android:id="@+id/feed_tv_classify"
+    android:layout_width="match_parent"
+    android:layout_height="33dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginBottom="15dp"
+    android:layout_marginStart="10dp"/>

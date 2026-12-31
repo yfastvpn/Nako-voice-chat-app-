@@ -1,0 +1,44 @@
+package com.netease.htprotect.result;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class SafeCommResult {
+    public static final int SC_ALG_ERROR = -7;
+    public static final int SC_BUFF_MALLOC_ERROR = -98;
+    public static final int SC_CLOSED = -202;
+    public static final int SC_CODE_OK = 0;
+    public static final int SC_DATA_DECRYPT_ERROR = -6;
+    public static final int SC_DATA_TAMPERED = -5;
+    public static final int SC_DEVICE = -10;
+    public static final int SC_ENV = -9;
+    public static final int SC_FILE_IS_BROKEN = -2;
+    public static final int SC_FILE_NOTEXIST = -1;
+    public static final int SC_INSIDE_ERROR = -99;
+    public static final int SC_NOT_INIT = -201;
+    public static final int SC_PARAM_ERROR = -4;
+    public static final int SC_PROTOCOL_VERSION_ERROR = -3;
+    public static final int SC_TIMEOUT = -8;
+    public byte[] decResult;
+    public byte[] encBytes;
+    public String encResult;
+    public int ret;
+    public String signResult;
+
+    public SafeCommResult() {
+        this.ret = 0;
+        this.decResult = null;
+    }
+
+    public SafeCommResult(int i10) {
+        this.ret = 0;
+        this.decResult = new byte[i10];
+    }
+
+    public SafeCommResult(int i10, boolean z10) {
+        this.ret = 0;
+        this.decResult = null;
+        if (z10) {
+            return;
+        }
+        this.encBytes = new byte[i10];
+    }
+}

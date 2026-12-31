@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:id="@+id/llItemView"
+    android:background="@drawable/bg_props_item_nor"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="13dp">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/ivPic"
+            android:layout_width="115dp"
+            android:layout_height="115dp"
+            android:layout_marginTop="27dp"
+            android:layout_marginBottom="27dp"
+            android:layout_centerInParent="true"
+            android:layout_marginVertical="27dp"/>
+        <ImageView
+            android:id="@+id/ivPlay"
+            android:background="@drawable/icon_vpt_mall_play"
+            android:layout_width="21dp"
+            android:layout_height="21dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,23 @@
+App: LaYam - Group Voice Chat
+Package: com.bofu.chat.layam
+Version: 1.7.6
+Version code: 119
+Minimum SDK: 23
+Target SDK: 36
+Compile SDK: 36
+DEX files: classes.dex, classes2.dex, classes3.dex, classes4.dex
+Source decompiler: JADX 1.5.7
+
+Observed application endpoints in DEX strings:
+https://api.layamteam.com/
+https://qk-api.layamteam.com/
+https://game.layamteam.com/
+
+Other SDK/service references observed:
+https://lbs.netease.im/lbs/chat.jsp
+https://lbs.netease.im/lbs/conf.jsp
+https://check-ipv4.netease.im/
+https://check-ipv6.netease.im/
+
+Voice/messaging SDK indicators: Netease IM; Agora RTC library references.
+These are strings extracted from the APK and are not proof that endpoints remain active or that access is authorized.

@@ -1,0 +1,10 @@
+package d0;
+
+import java.time.OffsetDateTime;
+
+/* JADX INFO: loaded from: classes.dex */
+public abstract /* synthetic */ class g0 {
+    public static /* bridge */ /* synthetic */ Class a() {
+        return OffsetDateTime.class;
+    }
+}

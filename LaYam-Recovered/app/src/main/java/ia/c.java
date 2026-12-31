@@ -1,0 +1,9 @@
+package ia;
+
+/* JADX INFO: loaded from: classes3.dex */
+public enum c {
+    AUTO,
+    TEXT,
+    BYTE,
+    NUMERIC
+}

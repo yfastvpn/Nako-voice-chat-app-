@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hms_apk_not_installed_hints">Sawetara fitur ing %1$s bisa uga ora mlaku kanthi bener tanpa HMS Core, sing durung diinstal ing piranti.</string>
+    <string name="hms_bindfaildlg_message">%1$s ora bisa nggunakake HMS Core. Luncurake Pangoptimal (Atur Ponsel) utawa bukak Setelan kanggo ngaktifake kabeh izin kanggo %2$s (kalebu luncurake otomatis lan paluncuran kaloro), banjur coba maneh.</string>
+    <string name="hms_confirm">OK</string>
+    <string name="hms_is_spoof">Kayane HMS Core (%1$s) sing diinstal ing piranti sampeyan kuwi versi bajakan. Busak instalan HMS Core saka Setelan banjur mbalika menyang apl iki kanggo nginstal versi sing resmi.</string>
+    <string name="hms_spoof_hints">Cathetan</string>
+    <string name="upsdk_app_download_info_new">Instal</string>
+    <string name="upsdk_app_download_installing">Ngundhuh %s…</string>
+    <string name="upsdk_app_size">Ukuran</string>
+    <string name="upsdk_app_version">Versi</string>
+    <string name="upsdk_appstore_install">%s dibutuhake kanggo nganyarake apl iki. Instal saiki?</string>
+    <string name="upsdk_cancel">Wurung</string>
+    <string name="upsdk_checking_update_prompt">Mriksa panganyaran...</string>
+    <string name="upsdk_choice_update">Panganyaran sumadhiya. Undhuh &amp; instal versi anyar.</string>
+    <string name="upsdk_detail">Rincian</string>
+    <string name="upsdk_getting_message_fail_prompt_toast">Ora bisa njupuk maneh info. Coba maneh mengko.</string>
+    <string name="upsdk_mobile_dld_warn">Wektu iki sampeyan kasambung karo jaringan seluler. Ngundhuh saiki bakal nggunakake %1$s data.</string>
+    <string name="upsdk_no_available_network_prompt_toast">Ora ana sambungan internet. Priksa setelan jaringan.</string>
+    <string name="upsdk_ota_app_name">Apl</string>
+    <string name="upsdk_ota_cancel">Mengko</string>
+    <string name="upsdk_ota_force_cancel_new">Metu</string>
+    <string name="upsdk_ota_notify_updatebtn">Anyarake</string>
+    <string name="upsdk_ota_title">Versi anyar</string>
+    <string name="upsdk_storage_utils">%1$s MB</string>
+    <string name="upsdk_third_app_dl_cancel_download_prompt_ex">Wurungake instalasi?</string>
+    <string name="upsdk_third_app_dl_install_failed">Instalasi gagal.</string>
+    <string name="upsdk_third_app_dl_sure_cancel_download">Ya</string>
+    <string name="upsdk_update_check_no_new_version">Versi sampeyan wis paling anyar.</string>
+</resources>

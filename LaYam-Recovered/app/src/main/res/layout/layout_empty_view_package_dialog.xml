@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:id="@+id/ll_empty"
+    android:tag="layout/layout_empty_view_package_dialog_0"
+    android:visibility="gone"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/empty_iv"
+        android:layout_width="55dp"
+        android:layout_height="74dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/icon_vpt_list_result_empty"/>
+    <androidx.appcompat.widget.AppCompatTextView
+        android:textSize="16sp"
+        android:textColor="@color/color_808080"
+        android:gravity="center"
+        android:id="@+id/empty_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="80dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginRight="80dp"
+        android:layout_marginBottom="5dp"
+        android:text="@string/no_gift_yet_click_here_to_get_it"
+        android:lineSpacingMultiplier="1.2"
+        android:layout_marginHorizontal="80dp"
+        android:layout_marginVertical="5dp"/>
+</LinearLayout>

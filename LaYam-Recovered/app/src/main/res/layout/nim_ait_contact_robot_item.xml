@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="8dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <com.netease.nim.uikit.common.ui.imageview.HeadImageView
+        android:id="@+id/imageViewHeader"
+        android:layout_width="@dimen/avatar_size_robot"
+        android:layout_height="@dimen/avatar_size_robot"/>
+    <TextView
+        android:textSize="16sp"
+        android:textColor="@color/action_bar_black_title_1f1f1f"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:id="@+id/textViewName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="1"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="@dimen/dp_14"
+        android:layout_toEndOf="@+id/imageViewHeader"/>
+</RelativeLayout>

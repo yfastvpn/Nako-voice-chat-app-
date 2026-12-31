@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:tag="layout/fragment_user_called_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:paddingLeft="15dp"
+        android:paddingTop="15dp"
+        android:paddingRight="15dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="15dp">
+        <TextView
+            android:textSize="15sp"
+            android:textColor="@color/color_333333"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="@string/call_record"
+            android:layout_weight="1"/>
+        <TextView
+            android:textSize="12sp"
+            android:textColor="@color/color_666666"
+            android:gravity="center_vertical"
+            android:id="@+id/record_tv_all"
+            android:paddingLeft="5dp"
+            android:paddingRight="5dp"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="@string/view_all"
+            android:paddingHorizontal="5dp"/>
+    </LinearLayout>
+    <com.bofu.library.widget.HorizontalRecyclerView
+        android:id="@+id/record_rv_user"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:paddingVertical="10dp"/>
+    <View style="@style/horizontal_thin_divider"/>
+</LinearLayout>

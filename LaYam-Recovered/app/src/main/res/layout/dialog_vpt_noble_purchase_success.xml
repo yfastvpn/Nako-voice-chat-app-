@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/dialog_vpt_noble_purchase_success_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:gravity="center_horizontal"
+        android:layout_gravity="center_horizontal"
+        android:orientation="vertical"
+        android:background="@drawable/icon_vpt_bg_noble_purchase_success"
+        android:layout_width="246dp"
+        android:layout_height="246dp">
+        <com.bofu.library.widget.EffectFrameLayout
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/ivEffectFrameLayout"
+            android:visibility="gone"
+            android:layout_width="108dp"
+            android:layout_height="108dp"
+            android:layout_marginTop="23dp"
+            android:layout_marginBottom="23dp"
+            android:layout_centerInParent="true"
+            android:layout_marginVertical="23dp"/>
+        <ImageView
+            android:id="@+id/ivPic"
+            android:layout_width="108dp"
+            android:layout_height="108dp"
+            android:layout_centerInParent="true"/>
+    </RelativeLayout>
+</FrameLayout>

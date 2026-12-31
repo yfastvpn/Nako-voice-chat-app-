@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <ImageView
+            android:id="@+id/ivIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+        <com.bofu.common.widget.MarqueeTextView
+            android:textSize="10sp"
+            android:textColor="#ffffff"
+            android:gravity="center"
+            android:id="@+id/tvPkSquare"
+            android:background="@drawable/bg_room_pk_time"
+            android:visibility="gone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:text="@string/room_pk_square"
+            android:maxLines="1"
+            android:includeFontPadding="false"
+            android:layout_alignParentBottom="true"/>
+    </RelativeLayout>
+</LinearLayout>

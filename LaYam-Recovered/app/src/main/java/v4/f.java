@@ -1,0 +1,53 @@
+package v4;
+
+/* JADX INFO: loaded from: classes2.dex */
+public abstract class f {
+    public static int abc_action_bar_home_description = 2131886108;
+    public static int abc_action_bar_up_description = 2131886109;
+    public static int abc_action_menu_overflow_description = 2131886110;
+    public static int abc_action_mode_done = 2131886111;
+    public static int abc_activity_chooser_view_see_all = 2131886112;
+    public static int abc_activitychooserview_choose_application = 2131886113;
+    public static int abc_capital_off = 2131886114;
+    public static int abc_capital_on = 2131886115;
+    public static int abc_menu_alt_shortcut_label = 2131886116;
+    public static int abc_menu_ctrl_shortcut_label = 2131886117;
+    public static int abc_menu_delete_shortcut_label = 2131886118;
+    public static int abc_menu_enter_shortcut_label = 2131886119;
+    public static int abc_menu_function_shortcut_label = 2131886120;
+    public static int abc_menu_meta_shortcut_label = 2131886121;
+    public static int abc_menu_shift_shortcut_label = 2131886122;
+    public static int abc_menu_space_shortcut_label = 2131886123;
+    public static int abc_menu_sym_shortcut_label = 2131886124;
+    public static int abc_prepend_shortcut_label = 2131886125;
+    public static int abc_search_hint = 2131886126;
+    public static int abc_searchview_description_clear = 2131886127;
+    public static int abc_searchview_description_query = 2131886128;
+    public static int abc_searchview_description_search = 2131886129;
+    public static int abc_searchview_description_submit = 2131886130;
+    public static int abc_searchview_description_voice = 2131886131;
+    public static int abc_shareactionprovider_share_with = 2131886132;
+    public static int abc_shareactionprovider_share_with_application = 2131886133;
+    public static int abc_toolbar_collapse_description = 2131886134;
+    public static int ef_camera = 2131886699;
+    public static int ef_content_desc_folder = 2131886700;
+    public static int ef_content_desc_image = 2131886701;
+    public static int ef_done = 2131886702;
+    public static int ef_error_create_image_file = 2131886703;
+    public static int ef_error_no_camera = 2131886704;
+    public static int ef_error_null_cursor = 2131886705;
+    public static int ef_gif = 2131886706;
+    public static int ef_ltitle_permission_denied = 2131886707;
+    public static int ef_msg_empty_images = 2131886708;
+    public static int ef_msg_limit_images = 2131886709;
+    public static int ef_msg_no_camera_permission = 2131886710;
+    public static int ef_msg_no_write_external_permission = 2131886711;
+    public static int ef_ok = 2131886712;
+    public static int ef_permission_write_external_rationale = 2131886713;
+    public static int ef_selected = 2131886714;
+    public static int ef_selected_with_limit = 2131886715;
+    public static int ef_title_folder = 2131886716;
+    public static int ef_title_select_image = 2131886717;
+    public static int search_menu_title = 2131888021;
+    public static int status_bar_notification_info_overflow = 2131888125;
+}

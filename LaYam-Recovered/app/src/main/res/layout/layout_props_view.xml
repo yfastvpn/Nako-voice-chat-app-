@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:tag="layout/layout_props_view_0"
+    android:background="@mipmap/bg_props_send_buy"
+    android:layout_width="match_parent"
+    android:layout_height="75dp">
+    <TextView
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/stage_props_tip"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"/>
+    <TextView
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="@color/color_333333"
+        android:gravity="center"
+        android:id="@+id/tvPurchase"
+        android:background="@mipmap/ic_mall_buy"
+        android:layout_width="67dp"
+        android:layout_height="38dp"
+        android:text="@string/send"
+        android:includeFontPadding="false"
+        android:layout_marginEnd="19dp"/>
+</LinearLayout>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/activity_register_status_wait_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.bofu.common.widget.TitleView
+        android:background="@drawable/ic_title_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/submit_successfully"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="190dp"
+            android:layout_height="190dp"
+            android:src="@drawable/icon_register_wait"/>
+        <androidx.appcompat.widget.AppCompatTextView
+            android:textSize="20dp"
+            android:textColor="@color/color_cccccc"
+            android:gravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:layout_marginRight="50dp"
+            android:text="@string/the_data_is_submitted_successfully_please_wait_for_the_platform_review_the_review_will_be_completed_in_1_2_working_days_please_log_in_and_view_it"
+            android:layout_marginHorizontal="50dp"/>
+    </LinearLayout>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="20dp">
+        <TextView
+            android:textColor="@color/color_653CF5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Customer service"/>
+    </LinearLayout>
+</LinearLayout>

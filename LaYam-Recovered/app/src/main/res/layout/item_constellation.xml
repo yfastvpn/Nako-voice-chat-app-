@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="10dp"
+    android:layout_marginStart="9.5dp"
+    android:layout_marginEnd="9.5dp">
+    <FrameLayout
+        android:layout_gravity="center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/constellation_iv"
+            android:layout_width="81.5dp"
+            android:layout_height="81.5dp"/>
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_gravity="end|bottom"
+            android:id="@+id/constellation_iv_check"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_constellation_check_selector"/>
+    </FrameLayout>
+</FrameLayout>

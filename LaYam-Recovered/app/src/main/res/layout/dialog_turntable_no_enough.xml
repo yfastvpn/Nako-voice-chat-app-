@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="center"
+    android:orientation="vertical"
+    android:tag="layout/dialog_turntable_no_enough_0"
+    android:background="@drawable/common_bg_radius_white"
+    android:layout_width="300dp"
+    android:layout_height="wrap_content">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:textColor="@color/black"
+            android:paddingTop="20dp"
+            android:paddingBottom="20dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Insuffcient balance"
+            android:layout_centerHorizontal="true"
+            android:paddingVertical="20dp"/>
+        <ImageView
+            android:id="@+id/ivClose"
+            android:background="@drawable/dialog_close_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginRight="20dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginEnd="20dp"
+            android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <TextView
+        android:textColor="@color/color_333333"
+        android:gravity="center"
+        android:id="@+id/tvTips"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="46dp"
+        android:layout_marginRight="46dp"
+        android:text="The current balance is insuffcient, and you can continue to work to get more balance income"
+        android:layout_marginHorizontal="46dp"/>
+    <LinearLayout
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="30dp">
+        <TextView
+            android:id="@+id/tvCancel"
+            android:background="@drawable/common_btn_bg_pure_10"
+            android:paddingLeft="30dp"
+            android:paddingTop="10dp"
+            android:paddingRight="30dp"
+            android:paddingBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginRight="30dp"
+            android:text="Cancel"
+            android:layout_marginEnd="30dp"
+            android:paddingHorizontal="30dp"
+            android:paddingVertical="10dp"/>
+        <TextView
+            android:textColor="@color/white"
+            android:id="@+id/tvConfirm"
+            android:background="@drawable/common_btn_bg_pure_50"
+            android:paddingLeft="30dp"
+            android:paddingTop="10dp"
+            android:paddingRight="30dp"
+            android:paddingBottom="10dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Go work"
+            android:paddingHorizontal="30dp"
+            android:paddingVertical="10dp"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tag_srl"
+    android:tag="layout/fragment_tag_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:srlEnableLoadMore="false">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/tag_Rv_user"
+        android:paddingLeft="7.5dp"
+        android:paddingTop="4dp"
+        android:paddingRight="7.5dp"
+        android:paddingBottom="4dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never"
+        android:paddingHorizontal="7.5dp"
+        android:paddingVertical="4dp"/>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

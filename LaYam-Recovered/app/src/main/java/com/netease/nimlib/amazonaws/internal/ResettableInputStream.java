@@ -1,0 +1,119 @@
+package com.netease.nimlib.amazonaws.internal;
+
+import com.netease.nimlib.amazonaws.AmazonClientException;
+import com.netease.nimlib.amazonaws.logging.Log;
+import com.netease.nimlib.amazonaws.logging.LogFactory;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.nio.channels.FileChannel;
+
+/* JADX INFO: loaded from: classes3.dex */
+public class ResettableInputStream extends ReleasableInputStream {
+    private static final Log log = LogFactory.getLog((Class<?>) ResettableInputStream.class);
+    private final File file;
+    private final FileChannel fileChannel;
+    private final FileInputStream fis;
+    private long markPos;
+
+    public ResettableInputStream(File file) throws IOException {
+        this(new FileInputStream(file), file);
+    }
+
+    public static ResettableInputStream newResettableInputStream(File file) {
+        return newResettableInputStream(file, (String) null);
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public int available() throws IOException {
+        abortIfNeeded();
+        return this.fis.available();
+    }
+
+    public File getFile() {
+        return this.file;
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public void mark(int i10) {
+        abortIfNeeded();
+        try {
+            this.markPos = this.fileChannel.position();
+            Log log2 = log;
+            if (log2.isTraceEnabled()) {
+                log2.trace("File input stream marked at position " + this.markPos);
+            }
+        } catch (IOException e10) {
+            throw new AmazonClientException("Failed to mark the file position", e10);
+        }
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public final boolean markSupported() {
+        return true;
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public int read() throws IOException {
+        abortIfNeeded();
+        return this.fis.read();
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public void reset() throws IOException {
+        abortIfNeeded();
+        this.fileChannel.position(this.markPos);
+        Log log2 = log;
+        if (log2.isTraceEnabled()) {
+            log2.trace("Reset to position " + this.markPos);
+        }
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public long skip(long j10) throws IOException {
+        abortIfNeeded();
+        return this.fis.skip(j10);
+    }
+
+    public ResettableInputStream(FileInputStream fileInputStream) throws IOException {
+        this(fileInputStream, null);
+    }
+
+    public static ResettableInputStream newResettableInputStream(File file, String str) {
+        try {
+            return new ResettableInputStream(file);
+        } catch (IOException e10) {
+            if (str == null) {
+                throw new AmazonClientException(e10);
+            }
+            throw new AmazonClientException(str, e10);
+        }
+    }
+
+    private ResettableInputStream(FileInputStream fileInputStream, File file) throws IOException {
+        super(fileInputStream);
+        this.file = file;
+        this.fis = fileInputStream;
+        FileChannel channel = fileInputStream.getChannel();
+        this.fileChannel = channel;
+        this.markPos = channel.position();
+    }
+
+    @Override // com.netease.nimlib.amazonaws.internal.SdkFilterInputStream, java.io.FilterInputStream, java.io.InputStream
+    public int read(byte[] bArr, int i10, int i11) throws IOException {
+        abortIfNeeded();
+        return this.fis.read(bArr, i10, i11);
+    }
+
+    public static ResettableInputStream newResettableInputStream(FileInputStream fileInputStream) {
+        return newResettableInputStream(fileInputStream, (String) null);
+    }
+
+    public static ResettableInputStream newResettableInputStream(FileInputStream fileInputStream, String str) {
+        try {
+            return new ResettableInputStream(fileInputStream);
+        } catch (IOException e10) {
+            throw new AmazonClientException(str, e10);
+        }
+    }
+}

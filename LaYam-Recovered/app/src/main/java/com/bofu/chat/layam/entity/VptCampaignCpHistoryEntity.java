@@ -1,0 +1,347 @@
+package com.bofu.chat.layam.entity;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.bofu.common.entity.HeadPictureFrameVO;
+
+/* JADX INFO: loaded from: classes.dex */
+public class VptCampaignCpHistoryEntity implements Parcelable {
+    public static final Parcelable.Creator<VptCampaignCpHistoryEntity> CREATOR = new Parcelable.Creator<VptCampaignCpHistoryEntity>() { // from class: com.bofu.chat.layam.entity.VptCampaignCpHistoryEntity.1
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public VptCampaignCpHistoryEntity createFromParcel(Parcel parcel) {
+            return new VptCampaignCpHistoryEntity(parcel);
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public VptCampaignCpHistoryEntity[] newArray(int i10) {
+            return new VptCampaignCpHistoryEntity[i10];
+        }
+    };
+    private String beginDay;
+    private String cpHeadPictureFrame;
+    private HeadPictureFrameVO cpHeadPictureFrameVO;
+    private String cpIcon;
+    private String cpLevelIcon;
+    private int cpLevelId;
+    private String cpNickname;
+    private CpNobleUserVODTO cpNobleUserVO;
+    private int cpType;
+    private long cpUserId;
+    private String endDay;
+    private int growthValue;
+    private String headPictureFrame;
+    private HeadPictureFrameVO headPictureFrameVO;
+    private String icon;
+    private String nickname;
+    private NobleUserVODTO nobleUserVO;
+    private long userCpLevelId;
+    private long userId;
+
+    public static class CpNobleUserVODTO {
+        private long expireTime;
+        private String iconUrl;
+        private int level;
+        private int nobleId;
+        private Object nobleName;
+        private long userId;
+
+        public long getExpireTime() {
+            return this.expireTime;
+        }
+
+        public String getIconUrl() {
+            return this.iconUrl;
+        }
+
+        public int getLevel() {
+            return this.level;
+        }
+
+        public int getNobleId() {
+            return this.nobleId;
+        }
+
+        public Object getNobleName() {
+            return this.nobleName;
+        }
+
+        public long getUserId() {
+            return this.userId;
+        }
+
+        public void setExpireTime(long j10) {
+            this.expireTime = j10;
+        }
+
+        public void setIconUrl(String str) {
+            this.iconUrl = str;
+        }
+
+        public void setLevel(int i10) {
+            this.level = i10;
+        }
+
+        public void setNobleId(int i10) {
+            this.nobleId = i10;
+        }
+
+        public void setNobleName(Object obj) {
+            this.nobleName = obj;
+        }
+
+        public void setUserId(long j10) {
+            this.userId = j10;
+        }
+    }
+
+    public static class NobleUserVODTO {
+        private long expireTime;
+        private String iconUrl;
+        private int level;
+        private int nobleId;
+        private Object nobleName;
+        private long userId;
+
+        public long getExpireTime() {
+            return this.expireTime;
+        }
+
+        public String getIconUrl() {
+            return this.iconUrl;
+        }
+
+        public int getLevel() {
+            return this.level;
+        }
+
+        public int getNobleId() {
+            return this.nobleId;
+        }
+
+        public Object getNobleName() {
+            return this.nobleName;
+        }
+
+        public long getUserId() {
+            return this.userId;
+        }
+
+        public void setExpireTime(long j10) {
+            this.expireTime = j10;
+        }
+
+        public void setIconUrl(String str) {
+            this.iconUrl = str;
+        }
+
+        public void setLevel(int i10) {
+            this.level = i10;
+        }
+
+        public void setNobleId(int i10) {
+            this.nobleId = i10;
+        }
+
+        public void setNobleName(Object obj) {
+            this.nobleName = obj;
+        }
+
+        public void setUserId(long j10) {
+            this.userId = j10;
+        }
+    }
+
+    public VptCampaignCpHistoryEntity(Parcel parcel) {
+        this.userCpLevelId = parcel.readLong();
+        this.userId = parcel.readLong();
+        this.nickname = parcel.readString();
+        this.icon = parcel.readString();
+        this.headPictureFrame = parcel.readString();
+        this.cpLevelIcon = parcel.readString();
+        this.cpLevelId = parcel.readInt();
+        this.cpUserId = parcel.readLong();
+        this.cpNickname = parcel.readString();
+        this.cpIcon = parcel.readString();
+        this.cpHeadPictureFrame = parcel.readString();
+        this.growthValue = parcel.readInt();
+        this.beginDay = parcel.readString();
+        this.endDay = parcel.readString();
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    public String getBeginDay() {
+        return this.beginDay;
+    }
+
+    public String getCpHeadPictureFrame() {
+        return this.cpHeadPictureFrame;
+    }
+
+    public HeadPictureFrameVO getCpHeadPictureFrameVO() {
+        return this.cpHeadPictureFrameVO;
+    }
+
+    public String getCpIcon() {
+        return this.cpIcon;
+    }
+
+    public String getCpLevelIcon() {
+        return this.cpLevelIcon;
+    }
+
+    public int getCpLevelId() {
+        return this.cpLevelId;
+    }
+
+    public String getCpNickname() {
+        return this.cpNickname;
+    }
+
+    public CpNobleUserVODTO getCpNobleUserVO() {
+        return this.cpNobleUserVO;
+    }
+
+    public int getCpType() {
+        return this.cpType;
+    }
+
+    public long getCpUserId() {
+        return this.cpUserId;
+    }
+
+    public String getEndDay() {
+        return this.endDay;
+    }
+
+    public int getGrowthValue() {
+        return this.growthValue;
+    }
+
+    public String getHeadPictureFrame() {
+        return this.headPictureFrame;
+    }
+
+    public HeadPictureFrameVO getHeadPictureFrameVO() {
+        return this.headPictureFrameVO;
+    }
+
+    public String getIcon() {
+        return this.icon;
+    }
+
+    public String getNickname() {
+        return this.nickname;
+    }
+
+    public NobleUserVODTO getNobleUserVO() {
+        return this.nobleUserVO;
+    }
+
+    public long getUserCpLevelId() {
+        return this.userCpLevelId;
+    }
+
+    public long getUserId() {
+        return this.userId;
+    }
+
+    public void setBeginDay(String str) {
+        this.beginDay = str;
+    }
+
+    public void setCpHeadPictureFrame(String str) {
+        this.cpHeadPictureFrame = str;
+    }
+
+    public void setCpHeadPictureFrameVO(HeadPictureFrameVO headPictureFrameVO) {
+        this.cpHeadPictureFrameVO = headPictureFrameVO;
+    }
+
+    public void setCpIcon(String str) {
+        this.cpIcon = str;
+    }
+
+    public void setCpLevelIcon(String str) {
+        this.cpLevelIcon = str;
+    }
+
+    public void setCpLevelId(int i10) {
+        this.cpLevelId = i10;
+    }
+
+    public void setCpNickname(String str) {
+        this.cpNickname = str;
+    }
+
+    public void setCpNobleUserVO(CpNobleUserVODTO cpNobleUserVODTO) {
+        this.cpNobleUserVO = cpNobleUserVODTO;
+    }
+
+    public void setCpType(int i10) {
+        this.cpType = i10;
+    }
+
+    public void setCpUserId(long j10) {
+        this.cpUserId = j10;
+    }
+
+    public void setEndDay(String str) {
+        this.endDay = str;
+    }
+
+    public void setGrowthValue(int i10) {
+        this.growthValue = i10;
+    }
+
+    public void setHeadPictureFrame(String str) {
+        this.headPictureFrame = str;
+    }
+
+    public void setHeadPictureFrameVO(HeadPictureFrameVO headPictureFrameVO) {
+        this.headPictureFrameVO = headPictureFrameVO;
+    }
+
+    public void setIcon(String str) {
+        this.icon = str;
+    }
+
+    public void setNickname(String str) {
+        this.nickname = str;
+    }
+
+    public void setNobleUserVO(NobleUserVODTO nobleUserVODTO) {
+        this.nobleUserVO = nobleUserVODTO;
+    }
+
+    public void setUserCpLevelId(long j10) {
+        this.userCpLevelId = j10;
+    }
+
+    public void setUserId(long j10) {
+        this.userId = j10;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i10) {
+        parcel.writeLong(this.userCpLevelId);
+        parcel.writeLong(this.userId);
+        parcel.writeString(this.nickname);
+        parcel.writeString(this.icon);
+        parcel.writeString(this.headPictureFrame);
+        parcel.writeString(this.cpLevelIcon);
+        parcel.writeInt(this.cpLevelId);
+        parcel.writeLong(this.cpUserId);
+        parcel.writeString(this.cpNickname);
+        parcel.writeString(this.cpIcon);
+        parcel.writeString(this.cpHeadPictureFrame);
+        parcel.writeInt(this.growthValue);
+        parcel.writeString(this.beginDay);
+        parcel.writeString(this.endDay);
+    }
+}

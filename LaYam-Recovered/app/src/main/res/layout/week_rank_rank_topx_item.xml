@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:id="@+id/llGift"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <FrameLayout
+            android:layout_gravity="center_horizontal"
+            android:id="@+id/flView"
+            android:background="@drawable/bg_rank_reward_topx_rich"
+            android:layout_width="80dp"
+            android:layout_height="80dp">
+            <com.bofu.library.widget.EffectFrameLayout
+                android:layout_gravity="center"
+                android:id="@+id/ivEffectFrameLayout"
+                android:layout_width="58dp"
+                android:layout_height="58dp"/>
+            <ImageView
+                android:layout_gravity="center"
+                android:id="@+id/ivPic"
+                android:layout_width="58dp"
+                android:layout_height="58dp"/>
+        </FrameLayout>
+        <TextView
+            android:textSize="12sp"
+            android:textColor="#ffd700"
+            android:id="@+id/tvContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"/>
+    </LinearLayout>
+</FrameLayout>

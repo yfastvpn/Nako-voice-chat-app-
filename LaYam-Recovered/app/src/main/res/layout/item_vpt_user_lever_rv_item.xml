@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:gravity="center_vertical"
+    android:layout_gravity="center_horizontal"
+    android:orientation="horizontal"
+    android:id="@+id/llBigBg"
+    android:layout_width="match_parent"
+    android:layout_height="42dp"
+    android:layout_marginLeft="15dp"
+    android:layout_marginRight="15dp"
+    android:layout_marginHorizontal="15dp">
+    <TextView
+        android:textSize="13sp"
+        android:textColor="#333333"
+        android:gravity="center_vertical"
+        android:id="@+id/tvLevelName"
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:text="0-9"
+        android:layout_weight="1"
+        android:layout_marginStart="48dp"/>
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="42dp"
+        android:layout_weight="1">
+        <com.bofu.chat.layam.widget.VptlevelImageTextView
+            android:layout_gravity="center_vertical"
+            android:id="@+id/vitLevel"
+            android:layout_width="46dp"
+            android:layout_height="20dp"/>
+    </LinearLayout>
+</LinearLayout>

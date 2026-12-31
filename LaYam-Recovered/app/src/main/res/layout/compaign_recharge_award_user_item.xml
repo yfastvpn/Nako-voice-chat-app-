@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@drawable/bg_recharge_activity_user_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="9dp">
+    <LinearLayout
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="37dp">
+        <TextView
+            android:textSize="13sp"
+            android:textColor="#ffc921"
+            android:id="@+id/tvTime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Date time"
+            android:layout_weight="1"/>
+        <ImageView
+            android:id="@+id/ivAva"
+            android:layout_width="34dp"
+            android:layout_height="34dp"/>
+    </LinearLayout>
+</RelativeLayout>

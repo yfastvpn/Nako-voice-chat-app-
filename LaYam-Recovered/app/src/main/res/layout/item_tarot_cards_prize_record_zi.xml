@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp"
+    android:layout_marginVertical="4dp">
+    <LinearLayout
+        android:gravity="center_vertical"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:id="@+id/ivLotteryResults"
+            android:layout_width="17dp"
+            android:layout_height="26dp"/>
+        <ImageView
+            android:background="@mipmap/ic_fruit_machine_game_coin"
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:layout_marginStart="6dp"/>
+        <TextView
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#fded5f"
+            android:gravity="center"
+            android:id="@+id/tvWinningAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:includeFontPadding="false"
+            android:layout_marginStart="4dp"/>
+    </LinearLayout>
+</LinearLayout>

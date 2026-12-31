@@ -1,0 +1,53 @@
+package od;
+
+/* JADX INFO: loaded from: classes4.dex */
+public abstract class g {
+    public static int abc_action_bar_title_item = 2131558400;
+    public static int abc_action_bar_up_container = 2131558401;
+    public static int abc_action_menu_item_layout = 2131558402;
+    public static int abc_action_menu_layout = 2131558403;
+    public static int abc_action_mode_bar = 2131558404;
+    public static int abc_action_mode_close_item_material = 2131558405;
+    public static int abc_activity_chooser_view = 2131558406;
+    public static int abc_activity_chooser_view_list_item = 2131558407;
+    public static int abc_alert_dialog_button_bar_material = 2131558408;
+    public static int abc_alert_dialog_material = 2131558409;
+    public static int abc_alert_dialog_title_material = 2131558410;
+    public static int abc_cascading_menu_item_layout = 2131558411;
+    public static int abc_dialog_title_material = 2131558412;
+    public static int abc_expanded_menu_layout = 2131558413;
+    public static int abc_list_menu_item_checkbox = 2131558414;
+    public static int abc_list_menu_item_icon = 2131558415;
+    public static int abc_list_menu_item_layout = 2131558416;
+    public static int abc_list_menu_item_radio = 2131558417;
+    public static int abc_popup_menu_header_item_layout = 2131558418;
+    public static int abc_popup_menu_item_layout = 2131558419;
+    public static int abc_screen_content_include = 2131558420;
+    public static int abc_screen_simple = 2131558421;
+    public static int abc_screen_simple_overlay_action_mode = 2131558422;
+    public static int abc_screen_toolbar = 2131558423;
+    public static int abc_search_dropdown_item_icons_2line = 2131558424;
+    public static int abc_search_view = 2131558425;
+    public static int abc_select_dialog_material = 2131558426;
+    public static int abc_tooltip = 2131558427;
+    public static int custom_dialog = 2131558585;
+    public static int notification_action = 2131559359;
+    public static int notification_action_tombstone = 2131559360;
+    public static int notification_template_custom_big = 2131559367;
+    public static int notification_template_icon_group = 2131559368;
+    public static int notification_template_part_chronometer = 2131559372;
+    public static int notification_template_part_time = 2131559373;
+    public static int select_dialog_item_material = 2131559409;
+    public static int select_dialog_multichoice_material = 2131559410;
+    public static int select_dialog_singlechoice_material = 2131559411;
+    public static int support_simple_spinner_dropdown_item = 2131559413;
+    public static int ucrop_activity_multiple = 2131559430;
+    public static int ucrop_activity_photobox = 2131559431;
+    public static int ucrop_aspect_ratio = 2131559432;
+    public static int ucrop_controls = 2131559433;
+    public static int ucrop_fragment_photobox = 2131559434;
+    public static int ucrop_gallery_adapter_item = 2131559435;
+    public static int ucrop_layout_rotate_wheel = 2131559436;
+    public static int ucrop_layout_scale_wheel = 2131559437;
+    public static int ucrop_view = 2131559438;
+}

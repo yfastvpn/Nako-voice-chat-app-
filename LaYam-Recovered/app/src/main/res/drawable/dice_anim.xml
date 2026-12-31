@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list xmlns:android="http://schemas.android.com/apk/res/android" android:oneshot="false">
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_00"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_01"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_02"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_03"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_04"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_05"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_06"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_07"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_08"/>
+    <item
+        android:duration="100"
+        android:drawable="@mipmap/ic_lucky_number_09"/>
+</animation-list>

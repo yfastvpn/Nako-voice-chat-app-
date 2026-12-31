@@ -1,0 +1,8 @@
+package kotlinx.coroutines.flow;
+
+/* JADX INFO: loaded from: classes4.dex */
+public abstract /* synthetic */ class i {
+    public static final m a(j jVar) {
+        return new k(jVar, null);
+    }
+}

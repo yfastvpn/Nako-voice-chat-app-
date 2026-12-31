@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:tag="layout/layout_send_gift_animation_0"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/ivVptGiftIcon"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:scaleType="fitXY"/>
+    <ImageView
+        android:id="@+id/ivGiftCardFrame"
+        android:background="@mipmap/ic_gift_card_frame"
+        android:visibility="gone"
+        android:layout_width="45dp"
+        android:layout_height="45dp"
+        android:scaleType="fitXY"/>
+</RelativeLayout>

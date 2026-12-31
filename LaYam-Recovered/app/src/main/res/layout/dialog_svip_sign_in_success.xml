@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:tag="layout/dialog_svip_sign_in_success_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/svip_check_in_success"/>
+        <ImageView
+            android:background="@mipmap/ic_invite_friend_big_coin"
+            android:layout_width="67dp"
+            android:layout_height="67dp"
+            android:layout_marginTop="15dp"/>
+        <TextView
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="#fded5f"
+            android:id="@+id/tvAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"/>
+        <TextView
+            android:textSize="23sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            android:gravity="center"
+            android:id="@+id/tvConfrm"
+            android:background="@drawable/bg_svip_activate_now"
+            android:layout_width="180dp"
+            android:layout_height="38dp"
+            android:layout_marginTop="15dp"
+            android:text="@string/confirm"
+            android:includeFontPadding="false"/>
+    </LinearLayout>
+</FrameLayout>

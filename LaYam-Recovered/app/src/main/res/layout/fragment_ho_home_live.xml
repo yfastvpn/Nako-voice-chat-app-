@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_ho_home_live_0"
+    android:descendantFocusability="blocksDescendants"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <RelativeLayout
+        android:background="#ffffff"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="66dp">
+        <ImageView
+            android:background="@mipmap/ic_home_top_bg"
+            android:layout_width="match_parent"
+            android:layout_height="318dp"/>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout
+            android:id="@+id/anchor_srl"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="75dp"
+            app:srlEnableLoadMore="false">
+            <RelativeLayout
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <ImageView
+                    android:id="@+id/ivNoData"
+                    android:visibility="gone"
+                    android:layout_width="208dp"
+                    android:layout_height="208dp"
+                    android:src="@drawable/icon_vpt_list_result_empty"
+                    android:layout_centerInParent="true"/>
+                <com.bofu.library.widget.CustomRecyclerView
+                    android:id="@+id/rv_anchor_big"
+                    android:scrollbars="none"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginLeft="11dp"
+                    android:layout_marginRight="11dp"
+                    android:fillViewport="true"
+                    android:overScrollMode="never"
+                    android:layout_marginHorizontal="11dp"/>
+            </RelativeLayout>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </RelativeLayout>
+</LinearLayout>

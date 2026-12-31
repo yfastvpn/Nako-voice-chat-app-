@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_gravity="bottom"
+    android:orientation="vertical"
+    android:tag="layout/dialog_turntable_rule_0"
+    android:background="@drawable/bg_select_gender_top"
+    android:layout_width="match_parent"
+    android:layout_height="380dp">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="35dp"
+            android:layout_marginBottom="28dp"
+            android:layout_centerHorizontal="true">
+            <ImageView
+                android:background="@drawable/icon_turntable_rule_title"
+                android:layout_width="17dp"
+                android:layout_height="12dp"/>
+            <TextView
+                android:textSize="15sp"
+                android:textColor="#fbe135"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:text="Game description"
+                android:layout_marginHorizontal="10dp"/>
+            <ImageView
+                android:background="@drawable/icon_turntable_rule_title"
+                android:layout_width="17dp"
+                android:layout_height="12dp"/>
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/ivClose"
+            android:background="@drawable/dialog_close_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginRight="20dp"
+            android:layout_alignParentRight="true"
+            android:layout_marginEnd="20dp"
+            android:layout_alignParentEnd="true"/>
+    </RelativeLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="270dp"
+        android:layout_marginBottom="20dp">
+        <TextView
+            android:textSize="13sp"
+            android:textColor="@color/white"
+            android:gravity="start"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:text="1、First select the quiz diamond (default 1000 diamonds) and click on &apos;Vegetable&apos; or &apos;Meat&apos; to place your bet. \10\10 2、You have 30S of betting time for each round of the game, and the results will be displayed after the game draw. \10\10 3、If you win the prize in this round of the game, you will receive a &apos;vegetable&apos; or &apos;meat multiplier reward&apos; corresponding to the bet. \10\10 4、Quiz Reward = Bet Diamond Amount X Reward Multiple for Vegetables or Meat."
+            android:layout_marginHorizontal="30dp"/>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:gravity="center_vertical"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginRight="2dp"
+    android:layout_marginEnd="2dp">
+    <ImageView
+        android:id="@+id/ivResult"
+        android:padding="1dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"/>
+    <ImageView
+        android:textSize="8dp"
+        android:gravity="center"
+        android:id="@+id/ivNew"
+        android:background="@drawable/icon_turntable_new_icon"
+        android:paddingLeft="3dp"
+        android:paddingRight="3dp"
+        android:layout_width="22dp"
+        android:layout_height="12dp"
+        android:layout_marginTop="20dp"
+        android:layout_centerHorizontal="true"
+        android:paddingHorizontal="3dp"/>
+</RelativeLayout>

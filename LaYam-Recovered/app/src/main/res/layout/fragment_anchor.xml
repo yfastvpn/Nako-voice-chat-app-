@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:tag="layout/fragment_anchor_0"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <com.bofu.common.widget.TitleView
+        android:id="@+id/tvTitleBar"
+        android:background="@drawable/ic_title_bg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:backButtonVisibility="gone"
+        app:menuRightImg="@drawable/icon_user_rank"
+        app:title="@string/user_list"/>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout
+        android:id="@+id/anchor_srl"
+        android:background="@color/background"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:srlEnableLoadMore="false">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/anchor_Rv_user"
+            android:background="@color/white"
+            android:paddingLeft="7.5dp"
+            android:paddingTop="4dp"
+            android:paddingRight="7.5dp"
+            android:paddingBottom="56dp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:overScrollMode="never"
+            android:paddingHorizontal="7.5dp"/>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/flRedPackageItem"
+    android:layout_width="48dp"
+    android:layout_height="62dp">
+    <ImageView
+        android:background="@drawable/icon_room_red_package_right_banner"
+        android:layout_width="46dp"
+        android:layout_height="60dp"/>
+    <ImageView
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/sivAva"
+        android:layout_width="27dp"
+        android:layout_height="27dp"
+        android:layout_marginTop="10dp"/>
+</FrameLayout>
