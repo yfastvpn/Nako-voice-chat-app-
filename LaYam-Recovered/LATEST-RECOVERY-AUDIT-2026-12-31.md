@@ -1512,3 +1512,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **380/1,064 pairs inspected; 350 matches and 24 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 381–384: `dialog_tarot_cards_prize_record.xml`, `dialog_tarot_cards_ranking_list.xml`, `dialog_tarot_cards_result.xml`, and `dialog_tarot_cards_rule.xml`.
+- Three pairs are equivalent after XML entity interpretation; `Today's ranking` / `Today&apos;s ranking` is identical text.
+- `dialog_tarot_cards_prize_record.xml` is newly flagged: original table-cell `android:gravity="center|left"` vs active `center`, potentially changing left alignment of the Reward Details column.
+- Updated cumulative sample: **384/1,064 pairs inspected; 353 matches and 25 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
