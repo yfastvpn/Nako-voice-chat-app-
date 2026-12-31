@@ -80,3 +80,8 @@ Compared all three non-base qualified color files (`values-night-v29`, `values-n
 ## Qualified styles semantic review
 
 Compared all eight non-base qualified style files: `values-v24`, `values-watch`, `values-land`, `values-large`, `values-night`, `values-v26`, `values-v25`, and `values-v28`. All 103 style names match with no missing/extra names and no parent-style differences. The API 28 file contained 31 serialized item differences, including rounded typography letter-spacing values; the entire file was restored from original APK XML. Remaining sampled differences in watch/land qualifiers are notation equivalents (`0.0dip` vs `0dp`, `end` vs compiled enum integer, gravity flag string vs integer). No other qualified style source was changed. AAPT/AAPT2 resource linking remains outstanding.
+
+
+## Qualified drawables and public resource IDs
+
+Restored `res/values-ldrtl/drawables.xml` exactly from original APK evidence: two RTL arrow drawable aliases were reconstructed as `<drawable>` but the original uses `<item type="drawable">`. The base `values/drawables.xml` had already been restored exactly earlier. Compared all 15,049 original and active `public.xml` resource entries: all resource IDs are unchanged; six generated AVD drawable names differ only by reconstruction suffixes (`$avd_*__N` versus `_avd_*__N_res_0x...`) at the same six IDs. These generated names were not renamed because their original compiled resource identity is not proven by a textual name substitution. No ID collisions or changed IDs were found in this comparison.
