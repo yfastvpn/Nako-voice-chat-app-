@@ -91,3 +91,15 @@ No standalone, platform-wide control panel has been identified in the recovered 
 - [Agency/family home layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/activity_bd_family_home.xml)
 - [Guild approval layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/activity_ho_guild_approval.xml)
 - [Recovered Android manifest](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/AndroidManifest.xml)
+
+
+## Third-pass WebView / remote-dashboard check (2026-12-31)
+
+- Inspected `CommonWebViewActivity.smali` and `H5Activity.smali`.
+- `H5Activity` receives a URL through the intent extra `KEY_H5_URL` and a title through `KEY_H5_TITLE`, then calls `WebView.loadUrl(...)`. This is a generic H5 container; the recovered activity itself does not identify a fixed admin-dashboard URL or prove that the WebView is used for a Super Admin console.
+- Targeted repository code searches for `admin_url`, `adminUrl`, `control_panel`, `user_management`, `withdrawal_audit`, `recharge_audit`, `system_config`, `platform_config`, and `adminManagement` returned no code matches. A `backstage` resource string exists, but a string/resource label alone does not identify a dashboard route or implementation.
+- The app therefore has a generic mechanism capable of displaying remotely supplied H5 pages, but no evidence in the inspected code establishes the URL, access route, or identity of a global admin panel.
+
+### Remaining boundary
+
+The Android repository cannot by itself establish whether a separate admin website exists. To recover that exact panel, the missing evidence is likely one of: the original admin website URL, the original server/backend source or API documentation, or an authorized account/role that exposes the dashboard route. Continue tracing the API helper and navigation only where repository evidence supports it; do not fabricate an admin URL or build a substitute panel.
