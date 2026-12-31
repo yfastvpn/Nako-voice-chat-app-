@@ -701,7 +701,7 @@
     move-result-object v3
 
     .line 159
-    const-string v4, "2ebae1de6a438"
+    const-string v4, "ARTEMIS_SIGNING_KEY_NOT_CONFIGURED"
 
     .line 160
     .line 161
@@ -717,7 +717,7 @@
 
     .line 166
     .line 167
-    const-string v6, "b167f75a566c403d8e9ac33d311a6b7c"
+    const-string v6, "ARTEMIS_AUTH_KEY_NOT_CONFIGURED"
 
     .line 168
     .line 169
