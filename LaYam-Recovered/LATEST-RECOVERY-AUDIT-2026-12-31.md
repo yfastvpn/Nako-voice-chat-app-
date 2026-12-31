@@ -523,3 +523,8 @@ Compared 2,705 named strings across 14 more locale folders. All entry names/coun
 - Inspected 2,764 original XML files; 763 match after these normalizations, 2,001 retain structural/value differences, zero active counterparts are missing, and zero XML parse errors occurred. Eight non-XML variant files were not included.
 - This is a conservative structural comparison, not proof of runtime equivalence. No app resources were changed. Do not bulk-merge remaining differences; continue with targeted layout/drawable/value diffs and binary-resource verification.
 - Workflow run succeeded: `53003408915`. Normalized report: `FULL-RESOURCE-XML-NORMALIZED-SEMANTIC-AUDIT-2026-12-31.md`.
+
+
+## Original manifest identity and semantic comparison (2026-12-31)
+
+Compared the preserved original decoded manifest against the active reconstruction using order-independent start-tag/attribute tuple matching. Major component counts match (168 activities, 21 services, 18 receivers, 17 providers; 453 original versus 454 active start tags, the one additional tag being explicit uses-sdk). Confirmed the unresolved original package `com.bofu.chat.layam` versus active Gradle applicationId `com.yfast.nako`, coordinated provider-authority/custom-permission changes, Facebook callback host change, and hardcoded Nako app label. No manifest changes made. AAPT2 merged-manifest/runtime verification remains required. Detailed report: [Original manifest identity comparison](ORIGINAL-MANIFEST-IDENTITY-SEMANTIC-COMPARISON-2026-12-31.md).
