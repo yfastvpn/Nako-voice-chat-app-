@@ -297,3 +297,13 @@ No APK build, AAPT resource link, or runtime UI test was performed.
 Compared ten app-specific room, gift, profile, medal, progress, VIP/rich-level and room-theme drawable XML pairs. All ten had matching element counts and no remaining attribute differences after normalizing Apktool serialization. No drawable file needed restoration. Detailed report: [High-priority drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md).
 
 The selected review now covers 15 high-priority layouts and ten drawable XML resources. The confirmed room entry-effects icon alignment was restored to the original value in the active source. Remaining resource work: full layout/drawable audit, qualified-folder comparison, eight PNG/nine-patch inspection, and runtime verification after build dependencies are recovered.
+
+
+## Nine-Patch PNG source restoration (2026-12-31)
+
+Inspected all eight preserved original `.9.png` variants and their active counterparts. The original source PNGs contain a one-pixel nine-patch marker border and no compiled `npTc`/`npOl` chunks; the active reconstructed files were compiled-form images with the border removed and compiled chunks present. Restored all eight exact original source PNG blobs into the corresponding active `drawable-hdpi` / `drawable-xhdpi` resource paths. Visual content appeared equivalent, but the source-format difference was material for correct Android resource reconstruction. Verified every active Git blob SHA matches its preserved original variant SHA and verified the repository root structure remains intact.
+
+Detailed report: [Nine-Patch PNG source restoration](NINE-PATCH-PNG-SOURCE-RESTORATION-2026-12-31.md).
+Commit: `e9c24f3c0d454b789f147645919198daaddcf4e5`.
+
+AAPT/AAPT2 resource compilation and runtime rendering remain outstanding. APK build remains disabled.
