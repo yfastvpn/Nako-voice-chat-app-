@@ -1,10 +1,9 @@
 name: Import recovered LaYam source
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
-  schedule:
-    - cron: '*/5 * * * *'
 
 permissions:
   contents: write
@@ -15,17 +14,47 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Download recovered source archive
+      - name: Download recovered source archive from Google Drive
         run: |
-          curl --fail --location --retry 3 \
-            'https://drive.google.com/uc?export=download&id=1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ
-          test "$(stat -c%s /tmp/LaYam-Recovered-Source.zip)" -gt 100000000
-      - name: Extract source
+          python - <<'PY'
+          import re
+          import requests
+          from pathlib import Path
+
+          file_id = "1HykI8I3B-aV185cbf2ftKh-afTQtxXuX"
+          url = "https://drive.google.com/uc"
+          session = requests.Session()
+          response = session.get(url, params={"export": "download", "id": file_id}, stream=True, timeout=60)
+          token = None
+          for key, value in response.cookies.items():
+              if key.startswith("download_warning"):
+                  token = value
+          if not token:
+              preview = response.text[:200000] if "text" in response.headers.get("content-type", "") else ""
+              match = re.search(r'[?&]confirm=([^&"\\']+)', preview)
+              if match:
+                  token = match.group(1)
+          if token:
+              response = session.get(url, params={"export": "download", "id": file_id, "confirm": token}, stream=True, timeout=120)
+          response.raise_for_status()
+          target = Path("/tmp/LaYam-Recovered-Source.zip")
+          total = 0
+          with target.open("wb") as output:
+              for chunk in response.iter_content(1024 * 1024):
+                  if chunk:
+                      output.write(chunk)
+                      total += len(chunk)
+          if total < 100_000_000 or target.read_bytes()[:2] != b"PK":
+              raise SystemExit(f"Download verification failed: {total} bytes; not a ZIP archive")
+          print(f"Verified archive: {target.name}, {total} bytes")
+          PY
+      - name: Extract recovered source
         run: |
           mkdir -p /tmp/layam
           unzip -q /tmp/LaYam-Recovered-Source.zip -d /tmp/layam
           test -d /tmp/layam/LaYam-Recovered
-          cp -a /tmp/layam/LaYam-Recovered ./LaYam-Recovered
+          mkdir -p LaYam-Recovered
+          cp -a /tmp/layam/LaYam-Recovered/. LaYam-Recovered/
       - name: Scan for exposed secrets
         uses: gitleaks/gitleaks-action@v2
         env:
@@ -35,5 +64,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add LaYam-Recovered
+          if git diff --cached --quiet; then
+            echo "Recovered source is already present; no commit needed."
+            exit 0
+          fi
           git commit -m "Import recovered LaYam Android source"
           git push origin HEAD:main
