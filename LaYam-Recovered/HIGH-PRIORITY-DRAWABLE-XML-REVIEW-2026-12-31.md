@@ -40,3 +40,18 @@ Compared 40 additional high-priority original `res/drawable/*.xml` files against
 Reviewed 10 high-priority XML files in `drawable-ar` (charm/rich levels, invite frame, room/profile, raffle gift, and four SVIP sign-in backgrounds): all 10 matched semantically with zero residual differences. Reviewed all seven original XML files in `drawable-night`: all seven matched semantically with zero residual differences. Reviewed the four original `drawable-watch` XML files: the dialog background matched; three Google sign-in button XMLs contain a potentially meaningful source representation difference. Original compiled-source dump uses `android:src="@null"` and `android:gravity="center|left"`; active reconstruction uses generated numeric drawable IDs (`0x7f0803e0/0x7f0803e1`) and `center`. These IDs are not mapped by the current public resource table excerpt. They may reflect reconstruction/AAPT resource resolution, but without the original compiled binary XML this cannot be safely normalized as equivalent. Left unchanged and flagged for binary-level verification; do not overwrite either side based on this text comparison alone.
 
 Binary density assets: all seven original `drawable-hdpi` Nine-Patch PNGs are byte-identical to their active counterparts; the single original `drawable-xhdpi` Nine-Patch PNG is also byte-identical. Original counts: 7 hdpi, 1 xhdpi; active directories contain additional reconstructed assets. No source changes made. No APK build or runtime UI validation performed.
+
+
+## Full Drawable path and RTL-density source comparison — 2026-12-31
+
+A complete Git object-tree traversal (not the 1,000-entry Contents API listing) compared the original preserved Drawable tree against the active source tree:
+
+- Original base Drawable tree: 1,034 entries; active tree: 1,047 entries.
+- All 1,034 original paths exist in active source; zero missing original paths.
+- Active source has 13 additional reconstructed files; preserved unchanged.
+- Original `drawable-hdpi`: all 7 original files are present in active source and all 7 blobs are byte-identical.
+- Original `drawable-xhdpi`: the original Nine-Patch PNG is present and byte-identical.
+- `drawable-ar` and `drawable-ur` use the same original tree object and the same active tree object (24 files each). All 24 XML files were checked against original; all match after Android serialization normalization (implicit opaque alpha `#RRGGBB` vs explicit `#ffRRGGBB`, `dp` vs `dip`, and integer vs decimal-form numeric values).
+- The full tree comparison also confirms the original night/watch Drawable path sets are preserved; their semantic review is recorded in the earlier section above.
+
+No resource source was changed. Note: this comparison establishes source-path coverage and the listed exact/semantic matches; it does not replace AAPT2 compilation or device rendering tests.
