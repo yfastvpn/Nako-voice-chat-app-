@@ -1,0 +1,190 @@
+# Latest LaYam Recovery Audit — 2026-12-31
+
+Repository: `yfastvpn/Nako-voice-chat-app-`
+Branch: `main`
+Audited main commit before this report: `f56b2f51ddf71adb569534c3b833f69646843750`
+Scope: repository inventory, source/resource recovery, APK variants, cosmetics, build scaffold, CI workflows, security and admin/backend gaps.
+Rule retained: recovery and consolidation first; do not build/package an APK yet.
+
+## Executive result
+
+The repository is a substantial **decompiled recovery**, not the original complete Android Studio source project. It contains 56,775 tracked files at the audited commit, including Java, Smali, Android resources, APK variants, DEX files and recovery reports.
+
+The 1.7.6 recovery records are present. The 1.7.6 base-APK report records 37,678 identical files and 2,773 conflicts, with no new base files imported. The split-recovery report records 156 new files, 19 identical files and one conflict preserved without overwrite.
+
+The consolidated cosmetics folder currently contains 220 original binary images and 39 supporting Android drawable XML files. The six previously pending PNG candidates are already present and were successfully re-verified by GitHub Actions.
+
+No APK build, signing or release was performed.
+
+## Exact repository inventory
+
+At the audited commit: **56,775 files**.
+
+| Area | Files | Notes |
+|---|---:|---|
+| `.github/workflows/` | 14 | Recovery, audit, import, merge and manual build workflows |
+| `LaYam-Recovered/` top-level reports/documents | 37 | Includes current recovery and audit reports |
+| `LaYam-Recovered/apktool-smali/` | 34,441 | Four Smali trees |
+| `LaYam-Recovered/app/` | 19,054 | Decompiled Java, resources, assets, native libraries and manifest |
+| `LaYam-Recovered/base-apk-variants/` | 2,944 | Differing originals, missing-from-working-tree and metadata |
+| `LaYam-Recovered/original-dex/` | 4 | classes.dex through classes4.dex |
+| `LaYam-Recovered/recovery-metadata/` | 3 | Original decoded manifest and recovery metadata |
+| `LaYam-Recovered/source-archive-variants/` | 11 | Nine PNG and two XML variant files |
+| `LaYam-Recovered/recovered-cosmetics/` | 259 | 220 binary images + 39 supporting XML |
+| Root `app/` scaffold | 1 | Minimal Gradle app module file |
+| Root-level files | 7 | Build files, README, trigger and ZIP package |
+
+### Decompiled app module breakdown
+
+`LaYam-Recovered/app/` contains:
+
+- `src/main/java/`: 12,846 Java files.
+- `src/main/res/`: 4,847 files — 2,882 XML, 1,712 PNG, 227 WebP, 16 GIF, 3 M4A, 2 WAV, 1 JPG, 1 JPEG, 1 TTF, 1 binary protobuf and 1 extensionless resource.
+- `src/main/assets/`: 1,341 files — 1,274 PNG, 28 JSON, 15 SVGA, 5 MP3, 4 SO, 4 JKS, 3 BKS, 1 XML, 1 PAG, 1 PROF, 1 PROFM and 4 extensionless files.
+- `src/main/jniLibs/`: 19 native `.so` libraries, all under `arm64-v8a/`.
+- `src/main/AndroidManifest.xml`: 1 decoded manifest.
+
+Smali breakdown:
+
+- `smali/`: 8,590 files.
+- `smali_classes2/`: 10,146 files.
+- `smali_classes3/`: 9,314 files.
+- `smali_classes4/`: 6,391 files.
+
+The recursive Git Trees API response for the entire repository is truncated by GitHub's response limit, so counts were verified independently by querying each relevant subtree. The subtree counts above are non-truncated.
+
+## 1.7.6 package recovery
+
+Recorded package identity:
+
+- Package: `com.bofu.chat.layam`
+- Version: `1.7.6`
+- Version code: `119`
+- Reported verified XAPK SHA-256: `f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546`
+
+Recorded base-APK comparison:
+
+- 37,678 identical files.
+- 2,773 conflicts preserved without overwrite.
+- Zero newly recovered base files in that comparison.
+
+Recorded split comparison:
+
+- 156 new files added to the recovered app resource tree.
+- 19 identical files.
+- One conflict preserved without overwrite.
+
+A GitHub Actions artifact named `layam-1.7.6-google-drive-xapk` exists:
+
+- Artifact ID: `18296838542`
+- Size: 217,642,247 bytes.
+- Expiry shown by GitHub: 2027-01-07.
+
+**Provenance check still required:** the current 1.7.6 retrieval workflow points to Google Drive file ID `1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ`. That is not the same Drive file ID as the separately shared 1.2.9 XAPK link. The 1.7.6 report records the checksum above, but the artifact's internal XAPK bytes should be cross-checked against that checksum before treating the artifact and report as the same exact input.
+
+## Cosmetic/resource status
+
+Current consolidated directories:
+
+- `LaYam-Recovered/recovered-cosmetics/assets/`: 220 binary images.
+- `LaYam-Recovered/recovered-cosmetics/supporting-ui-xml/`: 39 XML resources.
+
+The six candidate PNGs (test entry, four noble backgrounds and room-background selector) are all already present. GitHub Actions run #10 completed successfully and printed **Already present and verified** for all six files. No new asset commit was needed.
+
+The cosmetic import workflow previously failed eight times because one expected SHA-256 string was only 62 characters. The hash was corrected to the 64-character value recorded in the candidate report. The workflow now:
+- runs only when its workflow file or ZIP input changes (or by manual dispatch);
+- verifies each file's SHA-256;
+- refuses to overwrite a conflicting existing file;
+- succeeds when all six files already match.
+
+Important limitation: the app code confirms Mall categories for headwear, vehicles, entry animations, bubbles and room headwear, plus server-fed profile-frame and room-theme data. Those catalogue images/records are not necessarily embedded in the APK. The complete remote catalogue, user-owned inventory and admin-managed cosmetic records remain missing. The exact Anti Frame feature is not confirmed by the recovered code search.
+
+## APK and source-archive variant backlog
+
+`base-apk-variants/` contains:
+
+- `differing-originals/`: 2,774 files (2,766 XML and 8 PNG, including the differing manifest/resource tree).
+- `missing-from-working-tree/`: 167 files, including 69 `.version`, 58 `.properties`, 15 Java and SDK metadata/signature/binary entries.
+- Three top-level metadata files: README, manifest and redacted Gitleaks output.
+
+These files are preserved as comparison evidence. They must not be blindly merged; each conflict needs comparison against the verified target APK and the active recovered source tree.
+
+`source-archive-variants/` contains 11 differing files (9 PNG, 2 XML). The source-archive merge report records 18,860 identical files and zero new files. The variants still need a deliberate source-to-source comparison.
+
+## Build scaffold: confirmed blockers
+
+The root Gradle project is only a minimal scaffold. The recovered app sources are stored separately under `LaYam-Recovered/app/`.
+
+Confirmed issues:
+
+1. No Gradle wrapper directory or `gradlew` script is present.
+2. `LaYam-Recovered/app/libs/` is absent; the configured local JAR/AAR fileTree therefore has no recovered local SDK bundle.
+3. The current dependencies block contains only AndroidX multidex plus that empty local fileTree. It does not declare the original SDK dependencies.
+4. The dependency audit found 42,809 import statements and 43 external package candidates requiring classification/SDK resolution.
+5. The build scaffold uses namespace `com.bofu.chat.layam` but applicationId `com.yfast.nako`. This differs from the original package identity and must be explicitly resolved before any release build.
+6. Exact original versions remain unresolved for Agora RTC, SQLCipher, Huawei IAP/HMS, SmartRefreshLayout, BaseRecyclerViewAdapterHelper and other SDK/library candidates.
+7. Only arm64-v8a native libraries are currently present in the recovered JNI folder; other ABIs are not represented in this recovery.
+8. The decompiled Java may contain JADX reconstruction errors and does not restore original source formatting/comments or Kotlin source.
+
+The Android build workflow is manual-dispatch only. It has not been run. No APK build was started, in line with the recovery-first instruction.
+
+## Confirmed missing or unverified deliverables
+
+| Priority | Missing/unverified item | Evidence and next required action |
+|---|---|---|
+| Critical | Original complete Android Studio project | Current tree is JADX/Smali recovery plus a small Gradle scaffold. Recover original project/archive from an authorized source. |
+| Critical | Backend/server source | No backend implementation is in this repository. Recover from the authorized server owner/source repository. |
+| Critical | Backend database schema and migrations | No database dump, schema or migration set is present. Obtain an authorized export. |
+| Critical | Global Admin/Super Admin editable source | Public login page was located at https://admin.layamteam.com/login, but editable frontend project and authenticated permission scope are not recovered. |
+| High | Original build configuration and dependency lock | Original Gradle scripts, wrapper, flavors, dependency locks and exact Maven coordinates are not present/confirmed. |
+| High | Original signing private key and release credentials | No app-signing private key has been verified. JKS/BKS files are present as app assets/trust stores, not proof of a release signing key. |
+| High | Full variant reconciliation | 2,944 variant/difference files remain preserved for controlled comparison. |
+| High | 1.7.6 artifact provenance cross-check | Compare artifact's inner XAPK SHA-256 with the reported `f1912...` checksum and confirm the Drive source file ID. |
+| Medium | Exact SDK versions | Several vendor/library versions remain unresolved; the SDK audit must be completed from original artifacts or authoritative vendor metadata. |
+| Medium | Server-fed Mall/cosmetic catalogue | Requires an authorized original app/API export or admin data export; static APK recovery cannot supply all remote inventory. |
+| Medium | Room themes and user inventory | Requires authorized backend/catalogue export. |
+| Medium | Runtime H5/menu delivery configuration | Trace the app's runtime route/config source; the public admin frontend alone does not establish this. |
+| Medium | Anti Frame feature | No matching named code/resource found so far; feature existence remains unconfirmed, not proven absent. |
+| Later | Build/run and regression testing | Start only after recovery gaps and dependency/configuration work are resolved. |
+
+## Security findings
+
+- The source-archive scan reported 16 generic-api-key findings across seven Java files.
+- Two embedded Artemis authentication/signing constants were replaced in the current Java/Smali reconstruction with `*_NOT_CONFIGURED` placeholders.
+- Earlier Git history still contains the original values; if they are live credentials, the service owner/vendor should rotate or revoke them. This audit did not rewrite history.
+- Seven certificate/trust-store containers were excluded from the sanitized source review. Their presence does not establish that a private app-signing key was recovered.
+- Do not copy secrets or private credentials into the public repository.
+
+## CI/workflow status
+
+- Cosmetic ZIP import: runs #1–#8 failed on the malformed SHA-256 value; after correction, runs #9 and #10 succeeded.
+- Run #10 verified all six PNGs against both the ZIP and existing destination files; no files needed to be changed.
+- Deep SDK fingerprint audit: latest recorded runs succeeded.
+- Unresolved SDK inspection: recorded runs succeeded, but the SDK versions listed above remain unresolved.
+- Java dependency map: succeeded.
+- Component/dependency audit: latest recorded run succeeded.
+- Secret scan: a later scan succeeded; the earlier source import workflow failed at its secret-scan step and skipped the source commit.
+- Android build: manual workflow exists but has not been dispatched.
+
+## Recommended recovery order
+
+1. Preserve and checksum the existing 1.7.6 artifact; verify its inner XAPK and provenance.
+2. Reconcile all 2,773 reported base-APK conflicts and 167 missing-from-working-tree entries against the verified APK; never overwrite without a hash-based comparison.
+3. Finish the 11 source-archive variant comparisons.
+4. Recover the original Android Studio project and authoritative Gradle/dependency metadata.
+5. Resolve package/applicationId strategy, SDK artifacts and ABI coverage.
+6. Recover authorized backend source/schema and remote catalogue exports.
+7. Recover the editable Admin frontend source and trace app runtime menu/H5 configuration.
+8. Only after recovery is as complete as possible, build and test in a non-production environment.
+
+## Relevant repository records
+
+- [Complete inventory](COMPLETE-REPOSITORY-INVENTORY-2026-12-31.md)
+- [Remaining recovery gaps](REMAINING-RECOVERY-GAPS-2026-12-31.md)
+- [1.7.6 split recovery](ASSET-SPLIT-RECOVERY-1.7.6-DECODED.md)
+- [1.7.6 base APK recovery](BASE-APK-RECOVERY-1.7.6.md)
+- [Dependency map](JAVA-DEPENDENCY-MAP.md)
+- [Unresolved SDK inspection](UNRESOLVED-SDK-INSPECTION.md)
+- [Security review](SECURITY-REVIEW-2026-12-31.md)
+- [Admin panel audit](ADMIN-PANEL-RECOVERY-AUDIT-2026-12-31.md)
+- [Cosmetic asset folder](recovered-cosmetics/assets/)
