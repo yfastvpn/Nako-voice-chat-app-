@@ -14,3 +14,8 @@ Compared original versus active `strings.xml` in `values-ar-rAE` (83 named entri
 ## Further locale string audit — English, French, Croatian and Hungarian (2026-12-31)
 
 Compared original versus active `strings.xml` in `values-en-rGB` (191 entries), `values-en-rUS` (83), `values-fr-rFR` (80), `values-hr` (210), and `values-hu` (210): 774 named entries total. All five folders have identical entry counts and no missing or extra names. `values-en-rGB`, `values-hr`, and `values-hu` have zero semantic differences after normalization. `values-en-rUS` and `values-fr-rFR` each retain the same two unresolved decoded-source edge cases (`ps_empty_audio_title`, `ps_empty_title`): original quoted multiline text versus active encoded trailing newline. No source changes; preserve for compiled binary-resource verification. No APK built.
+
+
+## Further locale string audit — Indonesian, Italian, Hebrew, Japanese and Kazakh (2026-12-31)
+
+Compared original versus active `strings.xml` in `values-id` (23 entries), `values-in` (1,980), `values-it` (226), `values-iw` (210), `values-ja` (226), `values-ja-rJP` (80), and `values-kk-rKZ` (76): 2,821 named entries total. All seven folders have identical entry counts, no missing or extra names, and zero semantic text differences after normalizing quoted multiline strings, escaped newlines, XML entities, and apostrophe escaping. The original decoded dump for `values-ja-rJP` and `values-kk-rKZ` uses the same quote/newline serialization pattern already noted in other Photo Selector strings; normalized values match. No source changes and no APK built.
