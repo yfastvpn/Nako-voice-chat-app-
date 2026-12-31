@@ -114,3 +114,12 @@ Cumulative total across 83 pairs in this continuation: 66 semantically equivalen
 Compared ten more original/active Drawable XML pairs from the next alphabetical section. All ten match semantically after normalizing implicit opaque alpha in six-digit colors, `dp`/`dip`, decimal/integer gradient angles and numeric values, and XML formatting. The checked files were `bg_a_ffc850_ae6900_12dp.xml`, `bg_a_ffc850_ae6900_8dp.xml`, `bg_a_ffc85d_f_12d.xml`, `bg_a_ffd448_32d.xml`, `bg_a_ffda53_or_fcf0b2_270_0d.xml`, `bg_a_ffe3a2_or_00000000_left_top_12d.xml`, `bg_a_ffe59c_936f0d_ffe59c_left_23dp.xml`, `bg_a_fff6ee_or_ffffff_270_12d.xml`, `bg_a_ffffff_12dp.xml`, and `bg_a_ffffff_9dp.xml`. No source changes were made.
 
 Cumulative verified total in this continuation: 93 pairs; 76 semantic matches, 15 unresolved `@null`/generated numeric-ID substitutions, and two unresolved generated AVD resource-name mappings. The next 20 candidate files have not yet been compared.
+
+
+## Next 20 Drawable XML comparisons (2026-12-31)
+
+Compared the next 20 alphabetically ordered original/active Drawable XML pairs, from `bg_a_ffffff_top_23dp.xml` through `bg_charm_exchange_top_bg.xml`. All 20 are semantically equivalent after normalizing Android serialization: `dp`/`dip`, decimal/integer numeric values, implicit opaque alpha in six-digit colors, and XML formatting/attribute layout. Gradient definitions, corner radii, solid colors, stroke widths/colors, shape types, and resource references were preserved. One filename contains a radius suffix that differs from its actual XML radius, but original and active XML both specify the same 15dp value; no change was made.
+
+Files checked: `bg_a_ffffff_top_23dp.xml`, `bg_a_ffv850_ae6900_but_12dp.xml`, `bg_account_login.xml`, `bg_account_login_01.xml`, `bg_account_login_02.xml`, `bg_bill_type.xml`, `bg_bill_type_bottom.xml`, `bg_btn_40cfff_orange_radius50.xml`, `bg_btn_ffae40_orange_radius50.xml`, `bg_btn_turntable_orange_yellow.xml`, `bg_btn_white20_radius50.xml`, `bg_btn_white_radius15.xml`, `bg_btn_white_radius50.xml`, `bg_btn_white_radius8.xml`, `bg_btn_withdraw.xml`, `bg_but_agent_nor.xml`, `bg_but_agent_sel.xml`, `bg_card_corner_white.xml`, `bg_charm_exchange_bottom_bg.xml`, and `bg_charm_exchange_top_bg.xml`.
+
+Cumulative verified total in this continuation: 113 pairs; 96 semantically equivalent, 15 unresolved `@null` versus generated numeric-ID substitutions, and two unresolved generated AVD resource-name mappings. No resource source was modified and no APK was built.
