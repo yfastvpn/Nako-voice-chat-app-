@@ -1901,3 +1901,14 @@ Compared the following four original/active layout XML pairs:
 Differences are Android XML serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` declarations. Layout hierarchy, view types, resource references, dimensions, text, weights, visibility, and behavior are preserved. In the ranking row, the original `end|center` gravity is represented as `end|center_vertical` in active source; these are equivalent for the horizontal-end/vertical-center alignment used here.
 
 Updated cumulative layout audit: **556/1,064 pairs inspected; 520 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **508 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 557–560 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_game_center_level_reward_gift.xml` — semantic match.
+- `item_game_center_level_reward.xml` — semantic match.
+- `item_game_center_select.xml` — semantic match.
+- `item_gift_float_flag_view.xml` — semantic match.
+
+Differences were Android serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. View hierarchy, IDs, dimensions, resources, text, visibility, constraints, and layout behavior matched. Updated cumulative layout audit: **560/1,064 pairs inspected; 524 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **504 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
