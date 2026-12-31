@@ -59,11 +59,11 @@ jobs:
               dest.parent.mkdir(parents=True,exist_ok=True)
               shutil.copy2(source,dest)
               manifest.append({"path":str(rel),"sha256":digest,"classification":"missing" if not target.exists() else "different"})
-          report={"new_missing_files":added,"differing_original_variants":variants,"byte_identical":identical,"excluded_keystore_containers":skipped,"files":manifest}
+          report={"new_missing_files":added,"differing_original_variants":variants,"byte_identical":identical,"excluded_sensitive_files":skipped,"files":manifest}
           Path("variant-review/manifest.json").write_text(json.dumps(report,indent=2))
           Path("variant-review/README.txt").write_text(
               "Private review bundle for original LaYam 1.7.6 base APK. Existing repository files were not overwritten. "
-              "Key-store containers were excluded. Compare variants before any merge. No APK build was run.\n")
+              "Key-store containers and the SDK verification-token properties file flagged by Gitleaks were excluded. Compare variants before any merge. No APK build was run.\n")
           print(json.dumps({k:v for k,v in report.items() if k!="files"},indent=2))
           PY
           tar -czf base-apk-variant-review.tar.gz -C variant-review .
