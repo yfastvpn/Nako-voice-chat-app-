@@ -1134,3 +1134,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_vpt_total_income.xml`, `start|center` and `start|center_vertical` resolve to the same start-aligned, vertically centered placement.
 - Updated cumulative sample: **168/1,064 pairs inspected; 152 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 169–172: `activity_wallet_common_list.xml`, `activity_welcome_ho.xml`, `activity_yya_lucky_record.xml`, and `alerter_alert_default_layout.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **172/1,064 pairs inspected; 156 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
