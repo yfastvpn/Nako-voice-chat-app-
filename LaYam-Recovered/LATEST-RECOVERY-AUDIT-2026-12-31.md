@@ -2065,3 +2065,36 @@ Compared 20 original/active layout XML pairs. All 20 are confirmed semantic matc
 The reviewed differences are Android serialization/formatting equivalents: attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque color notation, and `@id`/`@+id` references. The gravity expression `start|center` maps to the same horizontal-start and vertical-center alignment as `start|center_vertical`. View hierarchy, dimensions, resource references, visibility, text, and effective layout behavior are retained. No unresolved semantic difference was found in this batch.
 
 Updated cumulative layout audit: **652/1,064 pairs inspected; 612 confirmed matches, 34 flagged/unresolved, and 6 classification-pending**. **412 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 653–672 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs.
+
+**Confirmed semantic matches (18):**
+- `item_new_rank_list.xml`
+- `item_new_sign.xml`
+- `item_newcomer_recharge_reward_zi.xml`
+- `item_newcomer_recharge_reward.xml`
+- `item_news_room_activity.xml`
+- `item_nine_pic.xml`
+- `item_noble_page_item.xml`
+- `item_official_withdrawal_record.xml`
+- `item_package_prize.xml`
+- `item_package.xml`
+- `item_pk_all_seat_item.xml`
+- `item_pk_enter_sku_item.xml`
+- `item_pk_red_blue_pick_item.xml`
+- `item_popup_country.xml`
+- `item_props_indicator.xml`
+- `item_props_page_item.xml`
+- `item_raffle_game_gift.xml`
+- `item_raffle_game_rank.xml`
+
+**Flagged for review (2):**
+- `item_purse_bill_type_item.xml` — original `android:text` contains a leading backslash followed by a space before `123123123`; active version contains only `123123123`. This is a literal text-content change, not formatting.
+- `item_purse_small_type_item.xml` — same leading backslash-and-space removal in `android:text`. Preserve/verify the original literal before considering a correction.
+
+Other reviewed changes in this batch are serialization/formatting equivalents: attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, color alpha notation, `@id`/`@+id`, and equivalent gravity flags. No additional hierarchy, dimensions, resource, visibility, or behavior difference requiring a flag was identified.
+
+Updated cumulative layout audit: **672/1,064 pairs inspected; 630 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **392 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
