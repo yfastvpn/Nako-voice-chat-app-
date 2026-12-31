@@ -16,7 +16,7 @@ jobs:
       - name: Download and verify original source archive
         run: |
           python - <<'PY'
-          import hashlib, re, requests
+          import hashlib,re,requests
           from html import unescape
           from pathlib import Path
           file_id="1HykI8I3B-aV185cbf2ftKh-afTQtxXuX"
@@ -39,28 +39,59 @@ jobs:
           expected="e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d"
           if size!=110475240 or digest.hexdigest()!=expected or path.read_bytes()[:2]!=b"PK":
               raise SystemExit(f"Archive verification failed: {size} bytes, {digest.hexdigest()}")
-          print(f"Verified original source archive: {size} bytes")
+          Path("source-archive-verification.txt").write_text(f"SHA256 verified; bytes={size}; sha256={digest.hexdigest()}\n")
+          print("Original source archive checksum verified.")
           PY
-      - name: Extract and inventory source
+      - name: Extract source and inventory
         run: |
           mkdir extracted
           unzip -q LaYam-original-source.zip -d extracted
           test -d extracted/LaYam-Recovered
           find extracted/LaYam-Recovered -type f | wc -l > source-file-count.txt
-          tar -czf recovered-source-extracted.tar.gz -C extracted LaYam-Recovered
       - name: Run redacted secret scan
         continue-on-error: true
         run: |
           docker run --rm -v "$PWD/extracted/LaYam-Recovered:/scan" -v "$PWD:/out" zricethezav/gitleaks:latest detect --source=/scan --no-git --redact --report-format=json --report-path=/out/gitleaks-redacted.json || true
           test -f gitleaks-redacted.json || printf '[]\n' > gitleaks-redacted.json
-      - name: Upload private-review bundle
+      - name: Build sanitized source review bundle
+        run: |
+          python - <<'PY'
+          import json,shutil
+          from pathlib import Path
+          source=Path("extracted/LaYam-Recovered")
+          dest=Path("sanitized/LaYam-Recovered")
+          findings=json.loads(Path("gitleaks-redacted.json").read_text())
+          flagged=set()
+          for item in findings:
+              raw=item.get("File","")
+              marker="/LaYam-Recovered/"
+              if marker in raw: flagged.add(raw.split(marker,1)[1])
+              elif raw.startswith("/scan/"): flagged.add(raw[len("/scan/"):])
+          excluded=[]
+          for path in source.rglob("*"):
+              if not path.is_file(): continue
+              rel=path.relative_to(source)
+              low=str(rel).lower()
+              if str(rel) in flagged or path.suffix.lower() in {".jks",".bks",".keystore",".p12",".pfx"} or low.endswith("meta-inf/com/netease/nimlib/basesdk/verification.properties"):
+                  excluded.append(str(rel)); continue
+              target=dest/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copy2(path,target)
+          Path("sanitized-exclusions.txt").write_text(
+              "Excluded from this review copy for security review; originals remain in the supplied Drive archive and existing repository where applicable:\n"+
+              "\n".join(sorted(set(excluded)))+"\n")
+          print(f"Sanitized source files: {sum(1 for p in dest.rglob('*') if p.is_file())}; excluded paths: {len(set(excluded))}")
+          PY
+          tar -czf recovered-source-sanitized.tar.gz -C sanitized LaYam-Recovered
+      - name: Upload sanitized source review bundle
         uses: actions/upload-artifact@v4
         with:
-          name: layam-original-source-review
+          name: layam-sanitized-source-review
           path: |
-            LaYam-original-source.zip
-            recovered-source-extracted.tar.gz
+            recovered-source-sanitized.tar.gz
             source-file-count.txt
+            source-archive-verification.txt
             gitleaks-redacted.json
+            sanitized-exclusions.txt
           if-no-files-found: error
           retention-days: 90
