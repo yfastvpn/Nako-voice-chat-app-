@@ -32,7 +32,11 @@ jobs:
               file "$LIB"
               readelf -Ws "$LIB" 2>/dev/null | grep -Ei 'nativeGetSdkVersion|GetSdkVersion|sdk.?version|version' | head -80 || true
               echo '### Targeted strings'
-              strings -a "$LIB" | grep -Ei -C 2 'agora.?rtc|rtc.?sdk|sdk.?version|version[ :=_-]+[0-9]+\.[0-9]+|AgoraCC|webrtc' | head -240 || true
+              strings -a "$LIB" | grep -Ei 'agora.?rtc|rtc.?sdk|sdk.?version|AgoraCC|webrtc' | sort -u | head -200 || true
+              echo '### Numeric version-like strings (candidates only; not proof of SDK version)'
+              strings -a "$LIB" | grep -Eo '(^|[^0-9])[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,3}([.-][0-9]{1,4})?([^0-9]|$)' | sort -u | head -120 || true
+              echo '### getAgoraSdkVersion disassembly'
+              objdump -d --disassemble=getAgoraSdkVersion "$LIB" 2>/dev/null | head -100 || true
             else
               echo 'Agora native library missing.'
             fi
