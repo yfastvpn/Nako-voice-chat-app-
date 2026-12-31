@@ -2098,3 +2098,34 @@ Compared 20 original/active layout XML pairs.
 Other reviewed changes in this batch are serialization/formatting equivalents: attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, color alpha notation, `@id`/`@+id`, and equivalent gravity flags. No additional hierarchy, dimensions, resource, visibility, or behavior difference requiring a flag was identified.
 
 Updated cumulative layout audit: **672/1,064 pairs inspected; 630 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **392 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 673–692 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs.
+
+**Confirmed semantic matches (20):**
+- `item_raffle_game_records.xml`
+- `item_raffle_game_result.xml`
+- `item_rank_anchor.xml`
+- `item_rank_user.xml`
+- `item_recharge.xml`
+- `item_recommend_game.xml`
+- `item_recommend_room.xml`
+- `item_red_package_coin.xml`
+- `item_red_package_person.xml`
+- `item_red_package.xml`
+- `item_reward.xml`
+- `item_room_act.xml`
+- `item_room_audio.xml`
+- `item_room_banner.xml`
+- `item_room_bot_basic.xml`
+- `item_room_chat_choose_gift.xml`
+- `item_room_chat_gift_user.xml`
+- `item_room_egg_gift.xml`
+- `item_room_egg_hammer.xml`
+- `item_room_game_list.xml`
+
+Reviewed differences are serialization/formatting equivalents: attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque ARGB color notation, and `@id`/`@+id` references. Text, hierarchy, dimensions, resource references, visibility, and effective layout behavior match. No unresolved semantic difference was found in this batch.
+
+Updated cumulative layout audit: **692/1,064 pairs inspected; 650 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **372 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
