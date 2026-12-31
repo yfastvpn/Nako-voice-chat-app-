@@ -777,3 +777,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `ps_view_press.xml` through `ucrop_ic_rotate.xml`; all 30 match semantically after Android serialization normalization.
 - Cumulative verified total in this continuation: 1,013 pairs; 975 semantic matches and 38 unresolved (36 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Drawable XML tree — complete
+- Completed the final 21 alphabetically ordered original/active Drawable XML pairs, from `ucrop_ic_rotate_unselected.xml` through `withdraw_ball_orange.xml`; all 21 match semantically after Android serialization normalization.
+- **All 1,034 original base Drawable XML entries have now been paired and semantically reviewed.** Cumulative result: 1,034 pairs; 996 semantic matches and 38 unresolved (36 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings).
+- The 38 unresolved pairs remain preserved pending binary resource-table verification. No source resource was modified, no APK was built, and no runtime test was run.
+- Detailed filenames and full comparison history: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
