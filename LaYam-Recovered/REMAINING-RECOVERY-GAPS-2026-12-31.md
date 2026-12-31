@@ -25,7 +25,7 @@ Important: this is a large decompiled recovery, **not** the original complete An
 
 | Priority | Missing item | Current evidence/status |
 |---|---|---|
-| Critical | Global Admin / Super Admin web panel | No verified admin URL, login page, frontend source, or global dashboard route found. Room admin, BD/guild, recharge and withdrawal screens are scoped workflows only. |
+| Critical | Global Admin / Super Admin web panel | **Public login URL found:** https://admin.layamteam.com/login. Public Vue/Element UI frontend bundles and global system/user/role/menu/config plus LaYam business modules identified. Authenticated role scope and editable source project still unverified. |
 | Critical | Backend/server source | Not present in the repository inventory. API hostnames and client routes are known, but server implementation is not recovered. |
 | Critical | Backend database/schema/data migrations | No backend database dump, schema, or migration set is included in the inventory. |
 | High | Complete original Android Studio project | Current source is decompiled Java/Smali plus a Gradle scaffold; original project structure, original comments and complete build metadata are not established. |
@@ -33,7 +33,7 @@ Important: this is a large decompiled recovery, **not** the original complete An
 | High | Original build configuration/dependency lock | Complete original Gradle files, exact dependency versions, build flavors, signing setup and CI release configuration are not confirmed. |
 | High | Original signing key / release credentials | Certificate/trust-store files are present, but no private app-signing key or authorized release credentials have been verified. |
 | Medium | Exact SDK versions | Agora native version, SQLCipher native version, Huawei IAP, SmartRefreshLayout and BRVAH exact versions remain unproven in the current SDK audit. |
-| Medium | Remote H5/admin route configuration | App has a generic WebView that accepts a runtime URL; the server-delivered URL/menu configuration that could point to an admin page has not been recovered. |
+| Medium | Remote H5/admin route configuration | Admin frontend is now independently located at https://admin.layamteam.com/login. The app's exact runtime H5/menu delivery path still needs recovery. |
 | Medium | Complete variant reconciliation | 2,944 APK variant/difference files remain preserved; they still need source-to-source comparison and safe reconciliation against the verified target APK. |
 | Medium | Build/run regression verification | No APK build has been started, by design. Runtime tests and regression verification remain after recovery is complete. |
 
@@ -55,7 +55,7 @@ Important: this is a large decompiled recovery, **not** the original complete An
 3. Extract it into a separate comparison directory; do not overwrite the current recovery.
 4. Diff all files against current Java, Smali, resources, assets, libraries, manifest and configuration. Identify and import only missing original files.
 5. Reconcile the 2,944 variant files against the verified package and document each conflict.
-6. Continue searching the runtime H5/menu configuration and separate backend/admin source for the Global Admin URL and frontend.
+6. Recover the editable source repository for the located Admin frontend and trace the app's runtime H5/menu configuration to determine whether the app links to it.
 7. Recover backend source/schema and original build configuration from the authorized source owner or repository.
 8. Only after the above recovery is as complete as possible, proceed to build and test.
 
@@ -77,3 +77,17 @@ Important: this is a large decompiled recovery, **not** the original complete An
 - APKPure listing: https://apkpure.net/layam-group-voice-chat/com.bofu.chat.layam
 - APKPure latest download page: https://apkpure.net/layam-group-voice-chat/com.bofu.chat.layam/download
 - LaYam privacy policy: https://www.layamteam.com/#/privacyAgreement
+
+
+## Correction — Global Admin URL now located (2026-12-31)
+
+The earlier gap stating that the Global Admin URL was unknown is superseded. Firecrawl's alternate `Kk` account (959 credits available at the time checked) enabled DNS and public frontend inspection.
+
+- Admin login: https://admin.layamteam.com/login
+- Page title: `LaYam Admin`; visible app heading: `DreamChat Admin`.
+- Public frontend bundles reveal Vue/Webpack + Element UI, RuoYi-derived layout, `VUE_APP_TITLE="LaYam Admin"`, and API prefix `/api`.
+- Identified global system modules: users, roles, menus, system config and router permissions.
+- Identified app business modules: users, rooms, guild/family, recharge/refunds, diamond-order review, gift/crystal, games, activities, app version, multilingual/navigation, feedback, risk-device and operations logs.
+- Full evidence and asset list: see [ADMIN-PANEL-RECOVERY-AUDIT-2026-12-31.md](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/ADMIN-PANEL-RECOVERY-AUDIT-2026-12-31.md).
+
+Still missing: authenticated account permission confirmation, editable frontend source project, backend source, database schema/migrations, and verification of every business endpoint. No login or protected API access was attempted.
