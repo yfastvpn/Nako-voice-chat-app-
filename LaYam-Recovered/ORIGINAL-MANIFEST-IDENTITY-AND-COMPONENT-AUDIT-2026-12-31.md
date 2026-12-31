@@ -95,3 +95,19 @@ Manifest correction commit: `b3fc8406cb0b8bc6f019f8bcce262fb259fcbe5a`.
 ## Qualified values resource coverage spot-check
 
 Compared original and active file inventories in nine representative configuration folders: `values-en`, `values-bn`, `values-night`, `values-v24`, `values-ar`, `values-de`, `values-zh-rCN`, `values-sw600dp`, and `values-watch`. Every original file in these folders exists in the active source. Active-only reconstructed files were found in `values-night/drawables.xml`, `values-ar/drawables.xml`, `values-sw600dp/integers.xml`, `values-sw600dp/styles.xml`, and `values-watch/colors.xml` plus `drawables.xml`. These additions were left untouched. This was an inventory/path-coverage pass, not a semantic comparison of all localized strings or configuration values.
+
+
+## Follow-up: canonical component and attribute comparison (2026-12-31)
+
+Compared the original and active manifests by component tag/name and by nested metadata/intent-filter keys, rather than raw line order. This confirms the following:
+
+- Application components match by name: 168 activities, 21 services, 18 receivers, and 16 providers under `<application>`. The seventeenth provider in the overall manifest is the unchanged Facebook PlatformProvider under `<queries>`. No component class names are missing or extra after the eight nested-class names were corrected to JVM `$` binary names.
+- There are 42 `android:configChanges` differences, all token-order-only: every original and active token set is identical. One `android:windowSoftInputMode` difference is also token-order-only (`stateAlwaysHidden|adjustResize` versus `adjustResize|stateAlwaysHidden`). No true flag-set difference was found.
+- 61 components declare `android:exported` on each side (61 original, 61 active); all values match. The direct component attribute comparison found no changes to `android:permission`, `android:process`, or other component flags apart from the items listed below.
+- Fifteen of the sixteen application provider authorities change from the `com.bofu.chat.layam` prefix to `com.yfast.nako`. One authority remains unchanged: `com.github.razerdp.com.bofu.chat.layam.BasePopupInitializer`. The 15 changed providers are FileProvider, both NIM IPC providers, GenericFileProvider, ImagePickerFileProvider, UtilsFileProvider, PictureFileProvider, FirebaseInitProvider, AndroidX Startup, FacebookInitProvider, AutoSize InitProvider, CoCoFileProvider, EasyImageFileProvider, Huawei AGConnect provider, and Huawei UpdateSDK provider.
+- Two custom permission declarations change namespace: `com.bofu.chat.layam.permission.RECEIVE_MSG` and `com.bofu.chat.layam.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` become `com.yfast.nako.permission.RECEIVE_MSG` and `com.yfast.nako.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. The matching dynamic-receiver `uses-permission` name changes to the new namespace as well.
+- All `<queries>` children match exactly. All 27 intent filters remain present; the only URI data difference is the Facebook CustomTab callback host `cct.com.bofu.chat.layam` versus `cct.com.yfast.nako`. The two other Facebook CustomTab filters are unchanged.
+- The GLES feature remains `required=true`; `0x00020000` and `0x20000` are numerically identical. The active manifest's explicit `uses-sdk` element (min 23 / target 36) and root versionCode/versionName (119 / 1.7.6) are additional decoded-source attributes absent from the original text.
+- Remaining product identity changes are the missing original root `package="com.bofu.chat.layam"`, Gradle applicationId `com.yfast.nako`, hardcoded scaffold app label in the application and Facebook metadata/activity, and Facebook callback host. These remain release-critical and intentionally unchanged pending a coordinated package decision.
+
+This is a source-manifest comparison only. No AAPT2 merged-manifest check or runtime validation was run; no source files were changed and no APK was built.
