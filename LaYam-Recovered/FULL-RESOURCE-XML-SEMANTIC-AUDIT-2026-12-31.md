@@ -1,0 +1,171 @@
+# Full Resource XML Semantic Audit — 2026-12-31
+
+Repository: yfastvpn/Nako-voice-chat-app-
+Branch: main
+Original evidence: LaYam-Recovered/base-apk-variants/differing-originals/res
+Active source: LaYam-Recovered/app/src/main/res
+
+## Method
+Parsed every preserved original XML resource with Python ElementTree and compared recursive element structure, text, and sorted attributes. XML entity encoding and attribute order are therefore normalized by parsing. Order of child elements is preserved. Pipe-delimited gravity/layout_gravity/textStyle flags are sorted only as commutative flag sets. No source resource was modified.
+
+- Original XML files inspected: 2764
+- Non-XML files in original variant tree (not assessed by this report): 8
+- Semantically identical: 325
+- Semantic differences: 2439
+- Missing active counterparts: 0
+- XML parse errors: 0
+
+## Differences / errors (first 150)
+- `anim/abc_fade_in.xml` — semantic difference
+- `anim/abc_fade_out.xml` — semantic difference
+- `anim/abc_grow_fade_in_from_bottom.xml` — semantic difference
+- `anim/abc_popup_enter.xml` — semantic difference
+- `anim/abc_popup_exit.xml` — semantic difference
+- `anim/abc_shrink_fade_out_from_bottom.xml` — semantic difference
+- `anim/abc_slide_in_bottom.xml` — semantic difference
+- `anim/abc_slide_in_top.xml` — semantic difference
+- `anim/abc_slide_out_bottom.xml` — semantic difference
+- `anim/abc_slide_out_top.xml` — semantic difference
+- `anim/abc_tooltip_enter.xml` — semantic difference
+- `anim/abc_tooltip_exit.xml` — semantic difference
+- `anim/activity_enter_anim.xml` — semantic difference
+- `anim/activity_exit_anim.xml` — semantic difference
+- `anim/alerter_pulse.xml` — semantic difference
+- `anim/alerter_slide_in_from_bottom.xml` — semantic difference
+- `anim/alerter_slide_in_from_left.xml` — semantic difference
+- `anim/alerter_slide_in_from_top.xml` — semantic difference
+- `anim/alerter_slide_out_to_bottom.xml` — semantic difference
+- `anim/alerter_slide_out_to_right.xml` — semantic difference
+- `anim/alerter_slide_out_to_top.xml` — semantic difference
+- `anim/btn_checkbox_to_checked_box_inner_merged_animation.xml` — semantic difference
+- `anim/btn_checkbox_to_checked_box_outer_merged_animation.xml` — semantic difference
+- `anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml` — semantic difference
+- `anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml` — semantic difference
+- `anim/btn_radio_to_off_mtrl_dot_group_animation.xml` — semantic difference
+- `anim/btn_radio_to_off_mtrl_ring_outer_animation.xml` — semantic difference
+- `anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml` — semantic difference
+- `anim/btn_radio_to_on_mtrl_dot_group_animation.xml` — semantic difference
+- `anim/btn_radio_to_on_mtrl_ring_outer_animation.xml` — semantic difference
+- `anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml` — semantic difference
+- `anim/design_bottom_sheet_slide_in.xml` — semantic difference
+- `anim/design_bottom_sheet_slide_out.xml` — semantic difference
+- `anim/design_snackbar_in.xml` — semantic difference
+- `anim/design_snackbar_out.xml` — semantic difference
+- `anim/dialog_enter_anim.xml` — semantic difference
+- `anim/dialog_enter_anim_alpha.xml` — semantic difference
+- `anim/dialog_exit_anim.xml` — semantic difference
+- `anim/dialog_exit_anim_alpha.xml` — semantic difference
+- `anim/gift_clicked_scale.xml` — semantic difference
+- `anim/gift_float_flag_view_combo.xml` — semantic difference
+- `anim/gift_float_flag_view_in.xml` — semantic difference
+- `anim/gift_float_flag_view_num.xml` — semantic difference
+- `anim/interpolator_slight_anticipate.xml` — semantic difference
+- `anim/interpolator_slight_overshoot.xml` — semantic difference
+- `anim/mtrl_bottom_sheet_slide_in.xml` — semantic difference
+- `anim/mtrl_bottom_sheet_slide_out.xml` — semantic difference
+- `anim/mtrl_card_lowers_interpolator.xml` — semantic difference
+- `anim/pickerview_dialog_scale_in.xml` — semantic difference
+- `anim/pickerview_dialog_scale_out.xml` — semantic difference
+- `anim/pickerview_slide_in_bottom.xml` — semantic difference
+- `anim/pickerview_slide_out_bottom.xml` — semantic difference
+- `anim/popup_enter.xml` — semantic difference
+- `anim/popup_exit.xml` — semantic difference
+- `anim/ps_anim_album_dismiss.xml` — semantic difference
+- `anim/ps_anim_album_show.xml` — semantic difference
+- `anim/ps_anim_alpha_enter.xml` — semantic difference
+- `anim/ps_anim_alpha_exit.xml` — semantic difference
+- `anim/ps_anim_anticipate_interpolator.xml` — semantic difference
+- `anim/ps_anim_down_out.xml` — semantic difference
+- `anim/ps_anim_enter.xml` — semantic difference
+- `anim/ps_anim_exit.xml` — semantic difference
+- `anim/ps_anim_fade_in.xml` — semantic difference
+- `anim/ps_anim_fade_out.xml` — semantic difference
+- `anim/ps_anim_fall_enter.xml` — semantic difference
+- `anim/ps_anim_layout_fall_enter.xml` — semantic difference
+- `anim/ps_anim_modal_in.xml` — semantic difference
+- `anim/ps_anim_modal_out.xml` — semantic difference
+- `anim/ps_anim_overshoot_interpolator.xml` — semantic difference
+- `anim/ps_anim_up_in.xml` — semantic difference
+- `anim/scale_with_alpha.xml` — semantic difference
+- `anim/slide_in_right.xml` — semantic difference
+- `anim/slide_out_right.xml` — semantic difference
+- `anim/ucrop_item_animation_fall_down.xml` — semantic difference
+- `anim/ucrop_layout_animation_fall_down.xml` — semantic difference
+- `anim/ucrop_loader_circle_scale.xml` — semantic difference
+- `animator/design_appbar_state_list_animator.xml` — semantic difference
+- `animator/fragment_close_enter.xml` — semantic difference
+- `animator/fragment_close_exit.xml` — semantic difference
+- `animator/fragment_fade_enter.xml` — semantic difference
+- `animator/fragment_fade_exit.xml` — semantic difference
+- `animator/fragment_open_enter.xml` — semantic difference
+- `animator/fragment_open_exit.xml` — semantic difference
+- `animator/linear_indeterminate_line1_head_interpolator.xml` — semantic difference
+- `animator/linear_indeterminate_line1_tail_interpolator.xml` — semantic difference
+- `animator/linear_indeterminate_line2_head_interpolator.xml` — semantic difference
+- `animator/linear_indeterminate_line2_tail_interpolator.xml` — semantic difference
+- `animator/m3_card_elevated_state_list_anim.xml` — semantic difference
+- `animator/m3_card_state_list_anim.xml` — semantic difference
+- `animator/mtrl_card_state_list_anim.xml` — semantic difference
+- `animator/mtrl_extended_fab_hide_motion_spec.xml` — semantic difference
+- `animator/mtrl_extended_fab_show_motion_spec.xml` — semantic difference
+- `animator/scale_with_alpha.xml` — semantic difference
+- `color/abc_btn_colored_borderless_text_material.xml` — semantic difference
+- `color/abc_btn_colored_text_material.xml` — semantic difference
+- `color/abc_color_highlight_material.xml` — semantic difference
+- `color/abc_tint_btn_checkable.xml` — semantic difference
+- `color/abc_tint_default.xml` — semantic difference
+- `color/abc_tint_edittext.xml` — semantic difference
+- `color/abc_tint_seek_thumb.xml` — semantic difference
+- `color/abc_tint_spinner.xml` — semantic difference
+- `color/abc_tint_switch_track.xml` — semantic difference
+- `color/checkbox_themeable_attribute_color.xml` — semantic difference
+- `color/color_feedback_selector.xml` — semantic difference
+- `color/com_facebook_send_button_text_color.xml` — semantic difference
+- `color/design_error.xml` — semantic difference
+- `color/design_icon_tint.xml` — semantic difference
+- `color/isb_selector_tick_texts_color.xml` — semantic difference
+- `color/ksw_md_back_color.xml` — semantic difference
+- `color/m3_appbar_overlay_color.xml` — semantic difference
+- `color/m3_assist_chip_icon_tint_color.xml` — semantic difference
+- `color/m3_button_background_color_selector.xml` — semantic difference
+- `color/m3_button_foreground_color_selector.xml` — semantic difference
+- `color/m3_button_outline_color_selector.xml` — semantic difference
+- `color/m3_button_ripple_color_selector.xml` — semantic difference
+- `color/m3_calendar_item_disabled_text.xml` — semantic difference
+- `color/m3_calendar_item_stroke_color.xml` — semantic difference
+- `color/m3_card_foreground_color.xml` — semantic difference
+- `color/m3_card_ripple_color.xml` — semantic difference
+- `color/m3_card_stroke_color.xml` — semantic difference
+- `color/m3_chip_assist_text_color.xml` — semantic difference
+- `color/m3_chip_background_color.xml` — semantic difference
+- `color/m3_chip_ripple_color.xml` — semantic difference
+- `color/m3_chip_stroke_color.xml` — semantic difference
+- `color/m3_chip_text_color.xml` — semantic difference
+- `color/m3_elevated_chip_background_color.xml` — semantic difference
+- `color/m3_navigation_bar_item_with_indicator_icon_tint.xml` — semantic difference
+- `color/m3_navigation_bar_item_with_indicator_label_tint.xml` — semantic difference
+- `color/m3_navigation_bar_ripple_color_selector.xml` — semantic difference
+- `color/m3_navigation_item_background_color.xml` — semantic difference
+- `color/m3_navigation_item_icon_tint.xml` — semantic difference
+- `color/m3_navigation_item_ripple_color.xml` — semantic difference
+- `color/m3_navigation_item_text_color.xml` — semantic difference
+- `color/m3_popupmenu_overlay_color.xml` — semantic difference
+- `color/m3_radiobutton_ripple_tint.xml` — semantic difference
+- `color/m3_selection_control_button_tint.xml` — semantic difference
+- `color/m3_selection_control_ripple_color_selector.xml` — semantic difference
+- `color/m3_slider_active_track_color.xml` — semantic difference
+- `color/m3_slider_halo_color.xml` — semantic difference
+- `color/m3_slider_inactive_track_color.xml` — semantic difference
+- `color/m3_slider_thumb_color.xml` — semantic difference
+- `color/m3_switch_thumb_tint.xml` — semantic difference
+- `color/m3_switch_track_tint.xml` — semantic difference
+- `color/m3_tabs_icon_color.xml` — semantic difference
+- `color/m3_tabs_ripple_color.xml` — semantic difference
+- `color/m3_text_button_background_color_selector.xml` — semantic difference
+- `color/m3_text_button_foreground_color_selector.xml` — semantic difference
+- `color/m3_text_button_ripple_color_selector.xml` — semantic difference
+- `color/m3_textfield_filled_background_color.xml` — semantic difference
+- `color/m3_textfield_indicator_text_color.xml` — semantic difference
+
+## Interpretation
+This is a structural XML comparison, not an Android resource-linker or runtime equivalence test. Differences are retained as evidence and must be reviewed before any merge. Binary assets and XML files outside the preserved differing-originals tree are not covered.
