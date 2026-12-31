@@ -796,3 +796,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared `values-ar-rAE` (83 entries) and `values-cs-rCZ` (76 entries); both have identical original/active entry counts and no missing or extra names.
 - Both retain the same two unresolved source-dump edge cases: `ps_empty_audio_title` and `ps_empty_title` (quoted multiline original dump versus active trailing `\\n`). No resource changed; preserve pending compiled-resource verification.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`. No APK build.
+
+
+### Locale strings continuation — five additional folders
+- Compared `values-en-rGB` (191), `values-en-rUS` (83), `values-fr-rFR` (80), `values-hr` (210), and `values-hu` (210): 774 entries total, identical original/active counts, no missing or extra names.
+- `values-en-rGB`, `values-hr`, and `values-hu` match semantically. `values-en-rUS` and `values-fr-rFR` retain only the known two quoted-multiline/trailing-`\\n` dump edge cases; preserved pending compiled-resource verification.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`. No APK build.
