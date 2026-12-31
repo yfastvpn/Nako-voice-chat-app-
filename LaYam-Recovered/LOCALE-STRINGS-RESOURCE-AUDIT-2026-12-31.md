@@ -9,3 +9,8 @@ Compared original versus active `strings.xml` in 14 additional locale folders: `
 ## Further locale string audit (2026-12-31)
 
 Compared original versus active `strings.xml` in `values-ar-rAE` (83 named entries) and `values-cs-rCZ` (76 named entries). Both folders have identical entry counts and no missing or extra names. All entries match except `ps_empty_audio_title` and `ps_empty_title`, where the original decoded dump contains a quoted string split by a literal line break, while the active reconstruction encodes a trailing newline (`\n`). This is the same unresolved decoded-source edge case seen in `values-es-rES`; the original dump does not establish whether the quote characters are part of the runtime value. No changes made; preserve for compiled binary-resource verification. No source changes and no APK built.
+
+
+## Further locale string audit — English, French, Croatian and Hungarian (2026-12-31)
+
+Compared original versus active `strings.xml` in `values-en-rGB` (191 entries), `values-en-rUS` (83), `values-fr-rFR` (80), `values-hr` (210), and `values-hu` (210): 774 named entries total. All five folders have identical entry counts and no missing or extra names. `values-en-rGB`, `values-hr`, and `values-hu` have zero semantic differences after normalization. `values-en-rUS` and `values-fr-rFR` each retain the same two unresolved decoded-source edge cases (`ps_empty_audio_title`, `ps_empty_title`): original quoted multiline text versus active encoded trailing newline. No source changes; preserve for compiled binary-resource verification. No APK built.
