@@ -95,3 +95,25 @@ Compared another 20 high-priority layouts covering user-info cosmetics, family h
 One confirmed behavior difference was corrected in `activity_user_info.xml`: the original title view specifies `app:menuRightImg="@null"`, while active reconstruction assigned drawable ID `0x7f0803ea`. Restored `@null`, re-fetched the file, and confirmed the numeric drawable assignment is gone. Commit: `0a8296cd101ff45f9fc345ce0927f8ae91c096f6`.
 
 No APK build performed. These targeted layout checks do not replace the remaining full 1,064-file layout review or AAPT linking.
+
+
+## Additional room-theme, mall, medal and profile layout sample (2026-12-31)
+
+Compared 14 further original/active layout pairs using ordered element and attribute comparison, normalizing AAPT-only serialization changes (generated-ID notation, `fill_parent`/ `match_parent`, `dip`/ `dp`, integral decimal notation, color alpha shorthand, and equivalent Android theme-attribute notation). All 14 retained matching element sequences and had zero residual semantic attribute differences:
+
+- `activity_add_room_theme.xml`
+- `activity_ho_room_setting.xml`
+- `activity_vpt_mall.xml`
+- `activity_vpt_medal.xml`
+- `activity_vpt_my_mall_goods.xml`
+- `activity_vpt_user_level.xml`
+- `activity_ho_room_pic_setting.xml`
+- `dialog_vpt_mall_preview_confirm.xml`
+- `dialog_vpt_medal_details.xml`
+- `fragment_room_theme_server.xml`
+- `fragment_vpt_mall_page.xml`
+- `fragment_userinfo_gift_wall.xml`
+- `item_user_info_vehicle_item.xml`
+- `item_user_info_headwear_item.xml`
+
+No source edits were required. This is a targeted sample, not a complete layout audit; no APK build or runtime UI validation was performed.
