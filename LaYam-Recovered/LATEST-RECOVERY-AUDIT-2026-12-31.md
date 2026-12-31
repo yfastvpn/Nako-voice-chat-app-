@@ -2656,3 +2656,27 @@ The remaining apparent differences in this pass were reviewed as serialization o
 **Final cumulative layout audit: 1,064/1,064 inspected; 974 confirmed semantic matches; 51 flagged/unresolved; 39 classification-pending; 0 uninspected.**
 
 No active layout source files were modified. No APK build, installation, or runtime test was performed. The five resource differences above remain unresolved pending authoritative mapping against the exact original APK resource table; the 39 classification-pending cases also remain open.
+
+
+### Original APK resource-table reconciliation — ten layout corrections (2027-01-01)
+
+Retrieved the still-valid GitHub Actions artifact `layam-1.7.6-complete-original-apk-recovery` (artifact ID `18297523875`, run `52888855270`). Verified the ZIP SHA-256 against GitHub's artifact digest: `013d1909f3c9dc1a7550f93dd7b73097570cfd8099ec303a790a0f8eba787f11`. Extracted the original base APK and inspected its `resources.arsc` (SHA-256: `4490ee9e0aac09121306d74438c29f6b2ad7ca8ef29735f6e73f4f9f9613ebd3`). The ten literal resource IDs below have no corresponding entry in this exact original 1.7.6 resource table; the preserved original decoded layouts specify `@null` for each affected attribute.
+
+Restored the active reconstructed layouts to the exact original `@null` semantics and re-fetched every updated file from `main` to verify the saved content:
+
+- `nim_media_item_normal.xml` — `play_image` background: `0x7f08072b` → `@null`.
+- `nim_menu_dialog_item.xml` — `menu_select_icon` background: `0x7f08070c` → `@null`.
+- `nim_message_activity_text_layout.xml` — `buttonTextMessage` background: `0x7f0806f7` → `@null`.
+- `nim_message_item.xml` — `src` and `drawableStart`: `0x7f080726` and `0x7f080727` → `@null`.
+- `nim_message_item_audio.xml` — unread-indicator background: `0x7f08070a` → `@null`.
+- `nim_text_trans_layout.xml` — `trans_fail_icon` background: `0x7f0806e5` → `@null`.
+- `nim_voice_trans_layout.xml` — `trans_fail_icon` background: `0x7f0806e5` → `@null`.
+- `ucrop_layout_rotate_wheel.xml` — rotate-angle image `src`: `0x7f0807b2` → `@null`.
+- `upsdk_app_dl_progress_dialog.xml` — `cancel_imageview` background: `0x7f0807c7` → `@null`.
+- `view_choose_avatar.xml` — `iv_avatar` background: `0x7f080652` → `@null`.
+
+All ten corrections are committed on `main`; the original variant evidence and APK artifact were not modified. These ten cases move from flagged/unresolved to confirmed semantic matches.
+
+**Updated layout audit totals: 1,064/1,064 inspected; 984 confirmed semantic matches; 41 flagged/unresolved; 39 classification-pending; 0 uninspected.** The 39 classification-pending items remain open because their earlier batch records do not yet identify a reliable per-file classification; they have not been silently counted as matches.
+
+No APK build, installation, AAPT/AAPT2 link, or runtime test was performed. The 41 remaining flagged cases and 39 classification-pending cases still require review.
