@@ -1700,3 +1700,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalizing Android resource-ID serialization (`@id` / `@+id`), dimensions (`dip` / `dp`), `fill_parent` / `match_parent`, numeric formatting, attribute ordering, and equivalent gravity flags. The three multi-microphone layouts retain matching view hierarchy, constraints, and values.
 - Updated cumulative sample: **472/1,064 pairs inspected; 437 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 473–476: `fragment_my_visitor.xml`, `fragment_new_rank_list.xml`, `fragment_news.xml`, and `fragment_rank.xml`.
+- All four pairs are equivalent after Android serialization normalization. This includes implicit opaque alpha (`#fff7f6f8` / `#f7f6f8`), `@id` / `@+id`, `fill_parent` / `match_parent`, and decimal dimension formatting. No hierarchy or functional attribute differences remained.
+- Updated cumulative sample: **476/1,064 pairs inspected; 441 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
