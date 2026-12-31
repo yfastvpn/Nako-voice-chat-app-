@@ -1829,3 +1829,14 @@ The running layout audit tally needs an explicit classification correction. The 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, dimensions, weights, margins, padding, gravity, visibility, text, and resource references. Equivalent forms include `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, explicit/implicit opaque alpha colors, and shorthand/full Android theme-attribute notation for the horizontal progress-bar style.
 - Updated cumulative sample: **532/1,064 pairs inspected; 496 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **532 pairs remain uninspected**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML semantic comparison continuation — positions 533–536 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_crystal_explosion_my_record.xml` — semantic match.
+- `item_crystal_explosion_result_reward_list.xml` — semantic match; only Android serialization differences (dimension/unit formatting, ID declaration notation, and equivalent opaque-alpha color notation) were found.
+- `item_crystal_explosion_result_reward.xml` — semantic match.
+- `item_crystal_explosion_reward.xml` — semantic match.
+
+Updated cumulative layout audit: **536/1,064 pairs inspected; 500 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **528 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
