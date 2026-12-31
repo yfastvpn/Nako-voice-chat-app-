@@ -1728,3 +1728,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, and layout attributes. Normalized equivalent forms including `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, attribute ordering, and explicit/implicit opaque alpha color notation.
 - Updated cumulative sample: **488/1,064 pairs inspected; 453 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 489–492: `fragment_user_level.xml`, `fragment_user_video.xml`, `fragment_user_vip.xml`, and `fragment_userinfo_circle.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, text/resource references, dimensions, margins, padding, and layout attributes. In `fragment_user_vip.xml`, the progress-bar style reference forms and `@id` / `@+id` references are equivalent; the serialized max-height value `3.399994dip` corresponds to the active rounded `3.4dp` value.
+- Updated cumulative sample: **492/1,064 pairs inspected; 457 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
