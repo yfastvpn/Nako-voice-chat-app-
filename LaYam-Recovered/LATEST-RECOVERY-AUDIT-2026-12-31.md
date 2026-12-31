@@ -494,3 +494,8 @@ Compared eight additional mall, medal, gift-wall and room-background layouts. Si
 ## Further game-center, family and VIP layout review (2026-12-31)
 
 Compared 10 additional layouts; restored and re-verified the original `3.399994dp` max/min SeekBar height precision in `activity_vip_level.xml` (commit `8ab9f543c8c0e261b89b6fbdb8bf15246b8412a3`). Remaining differences were documented as known lossy original text-dump or equivalent gravity serialization. Detailed notes are in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
+
+
+## Further room administration and game-dialog layout review (2026-12-31)
+
+Compared 10 additional room administration, ranking, region-room and game-dialog layouts. Ordered element sequences matched in all 10; residual differences in the smash-egg dialog were verified as equivalent namespace-prefix, color-alpha and numeric serialization. No further source edits. Details in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
