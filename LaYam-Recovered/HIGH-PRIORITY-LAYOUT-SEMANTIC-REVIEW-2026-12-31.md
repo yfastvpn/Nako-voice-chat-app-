@@ -76,3 +76,13 @@ Compared another 20 high-priority layouts covering VIP rewards, room game dialog
 - `dialog_tarot_cards_ranking_list.xml`: Profile Name and revenue labels used `gravity="center"` instead of original `gravity="center|left"`. Restored both; re-fetched and verified exactly two original gravity values. Commit: `acd20544cb7bc37f427290c129a68daaf9b52a0d`.
 
 The custom/app XML prefix changes in Lottie and GradientTextView layouts resolve to the same `http://schemas.android.com/apk/res-auto` namespace and were not treated as behavior differences. No APK build performed.
+
+
+## Further room and game layout comparison (2026-12-31)
+
+Compared 10 more high-priority layouts, including smash-egg, lucky game, game-center bill, family settlement, in-room rank and room activity. Eight were equivalent after resource serialization normalization. Two additional reconstruction differences were restored and verified against original XML:
+
+- `activity_ho_room.xml`: restored the exact original precision for the combo-gift icon dimensions: width/height `44.569977dp` and top margin `41.70999dp` (original decoded values `44.569977dip` and `41.70999dip`). Commit: `e96441a390b754e56f69a9480cbd2b54630f0d5e`.
+- `item_room_smash_log.xml`: restored the original leading backslash in the sample text value; original and active text attributes now compare exactly. Commit: `cf2c439cac3a9878591282b533561592c2eb413e`.
+
+The custom/app prefix differences in smash-egg gradient attributes refer to the same auto-res namespace and were not altered. The 30 layouts reviewed in this turn now include five files with source corrections, all re-fetched after their commits. These checks remain targeted samples rather than a complete review of all 1,064 layouts.
