@@ -26,8 +26,8 @@ jobs:
           active = Path("LaYam-Recovered/app/src/main/res")
           report = Path("LaYam-Recovered/FULL-RESOURCE-XML-NORMALIZED-SEMANTIC-AUDIT-2026-12-31.md")
 
-          numeric = re.compile(r"^[+-]?(?:\d+(?:\\.\d*)?|\\.\d+)$")
-          dimension = re.compile(r"^([+-]?(?:\d+(?:\\.\d*)?|\\.\d+))(dip|dp|sp|px)$")
+          numeric = re.compile(r"^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$")
+          dimension = re.compile(r"^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(dip|dp|sp|px)$")
 
           def norm_value(key, value):
               local = key.rsplit("}", 1)[-1]
