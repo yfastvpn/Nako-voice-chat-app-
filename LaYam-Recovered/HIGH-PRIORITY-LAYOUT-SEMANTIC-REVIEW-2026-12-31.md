@@ -66,3 +66,13 @@ No APK was built. No production service or admin account was accessed.
 ## Additional game-center and mall layout semantic sample (2026-12-31)
 
 Compared 10 original and active layout XML files for game-center bill/select/rewards, mall preview and goods, medal page, medal/profile header, greedy ranking, and home ranking. Nine matched after canonicalizing generated-ID syntax (`@id`/`@+id`), `fill_parent`/`match_parent`, color alpha serialization, escaped apostrophes, and equivalent gravity aliases. One genuine alignment difference was found in `dialog_greedy_ranking_list.xml`: the Profile and Name labels had active `gravity="center"` instead of original `gravity="center|left"`. Restored both attributes to `center|left` and re-fetched the file; both are verified present. Commit: `07438d5b756446ab8e14d4561a8e30e47ff84236`. No APK build performed.
+
+
+## Additional room/game layouts and two source corrections (2026-12-31)
+
+Compared another 20 high-priority layouts covering VIP rewards, room game dialogs, family rank/member, video-room user details/search, sign tasks, medal lists, smash-egg, raffle rank, tarot rank and related room UI. After normalization of AAPT ID syntax, dimensions, colors and namespace aliases, 18 were semantically equivalent. Two real differences were restored from the original decoded APK XML:
+
+- `dialog_room_lucky_rule.xml`: active text used `\\10\\10` sequences instead of original `\\n\\n` line breaks. Restored the original line-break escapes and re-fetched the file; the complete text attribute now matches the original exactly. Commit: `476db53400f4bb031ccea47fa92f5ad4e8ed89e1`.
+- `dialog_tarot_cards_ranking_list.xml`: Profile Name and revenue labels used `gravity="center"` instead of original `gravity="center|left"`. Restored both; re-fetched and verified exactly two original gravity values. Commit: `acd20544cb7bc37f427290c129a68daaf9b52a0d`.
+
+The custom/app XML prefix changes in Lottie and GradientTextView layouts resolve to the same `http://schemas.android.com/apk/res-auto` namespace and were not treated as behavior differences. No APK build performed.
