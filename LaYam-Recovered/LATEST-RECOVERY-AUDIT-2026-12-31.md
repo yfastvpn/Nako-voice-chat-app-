@@ -1768,3 +1768,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 ## Layout audit count reconciliation note (2027-01-01)
 
 The running layout audit tally needs an explicit classification correction. The latest batch record states **508 inspected**, **473 confirmed semantic matches**, and **29 flagged/unresolved**. These categories sum to 502, not 508. Therefore **6 inspected pairs are currently not reconciled into either category** and must not be silently counted as matches. The verified count is: 508 inspected, 556 not yet inspected, 473 confirmed matches, 29 flagged, and 6 classification-pending. The 1,064 denominator is the original `differing-originals/res/layout/` file count. Future batches must preserve this separate pending category until the earlier records can be re-audited and reconciled.
+
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 509–512: `fragment_vpt_room_music_default_frag.xml`, `fragment_vpt_room_music_local_frag.xml`, `fragment_vpt_room_rank_frag.xml`, and `fragment_vpt_room_recharge_rank_frag.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching view hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, colors, and layout attributes. In the recharge-rank layout, explicit opaque color values such as `#fffefd67` and active shorthand `#fefd67` are equivalent; `dip` / `dp` and decimal weight formatting are also equivalent.
+- Updated cumulative sample: **512/1,064 pairs inspected; 477 confirmed matches, 29 flagged/unresolved, and 6 classification-pending**. **552 pairs remain uninspected**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
