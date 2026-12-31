@@ -420,3 +420,8 @@ Compared five base arrays and three plural resources. All array values/types mat
 ## All original locale strings verified (2026-12-31)
 
 Compared all 67 original APK locale `strings.xml` files against active source. All resource names are present with no extras. Restored source entries from the original APK for Turkish (77 raw-different entries; 12 meaningful whitespace corrections), Urdu Pakistan (4), Vietnamese (11), and Indonesian (13; 12 whitespace corrections plus one escaped replacement-character representation). Re-fetched all four updated files: each has zero missing names, zero extra names and zero semantic text differences. All remaining locale files also have zero semantic differences after canonical normalization. Detailed report: [Complete original locale string semantic comparison](BENGALI-AND-ENGLISH-STRING-SEMANTIC-COMPARISON-2026-12-31.md). No APK built.
+
+
+## Locale strings comparison completed (2026-12-31)
+
+Compared all 61 original locale/base `values*/strings.xml` files in the manifest (six previously checked plus the remaining 55). Resource names/counts match and canonical decoded text has zero residual differences. Exact original whitespace/line breaks were restored in Turkish, Urdu (Pakistan), and Vietnamese locale files and all three re-fetched/re-verified. Other resource types in qualified values folders remain to be audited. Detailed results: [Base values and locale strings audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
