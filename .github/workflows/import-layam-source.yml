@@ -14,17 +14,48 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Download recovered source archive
+      - name: Download recovered source archive from Google Drive
         run: |
           python - <<'PY'
           import hashlib
+          import re
           import requests
+          from html import unescape
           from pathlib import Path
 
-          url = "https://store-eu-par-6.gofile.io/download/web/d7f1ce55-8959-4b86-9235-144694ddcd7f/LaYam-Recovered-Source.zip"
-          target = Path("/tmp/LaYam-Recovered-Source.zip")
-          response = requests.get(url, stream=True, timeout=(30, 300), headers={"User-Agent": "Mozilla/5.0"})
+          file_id = "1HykI8I3B-aV185cbf2ftKh-afTQtxXuX"
+          session = requests.Session()
+          headers = {"User-Agent": "Mozilla/5.0"}
+          response = session.get(
+              "https://drive.google.com/uc",
+              params={"export": "download", "id": file_id},
+              headers=headers,
+              timeout=60,
+          )
           response.raise_for_status()
+          content_type = response.headers.get("Content-Type", "")
+          if "text/html" in content_type:
+              html = response.text
+              action_match = re.search(r'<form[^>]+action="([^"]+)"', html, re.I)
+              fields = dict(re.findall(
+                  r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"',
+                  html,
+                  re.I,
+              ))
+              if not action_match or fields.get("id") != file_id or not fields.get("uuid"):
+                  raise SystemExit("Google Drive confirmation form not found; refusing an unverified download")
+              action = unescape(action_match.group(1))
+              response = session.get(action, params=fields, headers=headers, stream=True, timeout=300)
+          else:
+              response = session.get(
+                  "https://drive.google.com/uc",
+                  params={"export": "download", "id": file_id},
+                  headers=headers,
+                  stream=True,
+                  timeout=300,
+              )
+          response.raise_for_status()
+          target = Path("/tmp/LaYam-Recovered-Source.zip")
           total = 0
           digest = hashlib.sha256()
           with target.open("wb") as output:
