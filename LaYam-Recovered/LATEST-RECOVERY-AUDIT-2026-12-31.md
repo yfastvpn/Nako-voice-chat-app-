@@ -1888,3 +1888,16 @@ Compared the following four original/active layout XML pairs:
 Differences are limited to Android XML serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` declarations. Hierarchy, view types, IDs, resource references, dimensions, text, visibility, and layout behavior were preserved. The original `android:textSize="12.0dip"` in `item_follows.xml` remains `12dp` in active source, so it was not normalized to sp.
 
 Updated cumulative layout audit: **552/1,064 pairs inspected; 516 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **512 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 553–556 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_fruit_machine_prize_record.xml` — semantic match.
+- `item_fruit_machine_ranking_list.xml` — semantic match.
+- `item_fruit_machine_round.xml` — semantic match.
+- `item_game_center_bill.xml` — semantic match.
+
+Differences are Android XML serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` declarations. Layout hierarchy, view types, resource references, dimensions, text, weights, visibility, and behavior are preserved. In the ranking row, the original `end|center` gravity is represented as `end|center_vertical` in active source; these are equivalent for the horizontal-end/vertical-center alignment used here.
+
+Updated cumulative layout audit: **556/1,064 pairs inspected; 520 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **508 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
