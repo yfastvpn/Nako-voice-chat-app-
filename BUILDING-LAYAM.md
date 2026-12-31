@@ -4,7 +4,7 @@ This repository contains a JADX-decompiled recovery of LaYam 1.7.6, not the orig
 
 ## Current setup
 - Android application module: `:app`
-- Application ID: `com.bofu.chat.layam`
+- Application ID: `com.yfast.nako`
 - Compile/target SDK: 36
 - Minimum SDK: 23
 - Java: 17
