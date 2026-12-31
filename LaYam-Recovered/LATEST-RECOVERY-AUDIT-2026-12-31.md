@@ -1391,3 +1391,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit and theme-attribute shorthand interpretation. The apparent differences were `bottom|center` / `bottom|center_horizontal` and `?android:progressBarStyleHorizontal` / `?android:attr/progressBarStyleHorizontal`.
 - Updated cumulative sample: **312/1,064 pairs inspected; 285 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 313–316: `dialog_may_policy.xml`, `dialog_move_up_room.xml`, `dialog_msg_operate.xml`, and `dialog_mystery.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **316/1,064 pairs inspected; 289 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
