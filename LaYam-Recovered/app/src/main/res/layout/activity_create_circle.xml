@@ -59,7 +59,7 @@
         android:textSize="17sp"
         android:textColor="@color/ly_on_surface"
         android:textColorHint="@color/ly_on_surface_secondary"
-        android:gravity="start|top"
+        android:gravity="start|center|top"
         android:id="@+id/etContent"
         android:background="@drawable/bg_create_circle_input"
         android:padding="10dp"
