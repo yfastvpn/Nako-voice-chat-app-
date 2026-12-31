@@ -356,3 +356,17 @@ A nine-folder values resource inventory spot-check (`values-en`, `values-bn`, `v
 ## Complete values-folder path coverage (2026-12-31)
 
 Compared the complete original resource-variant Git tree with the complete active `res` subtree. All 126 original `values*` folders and all 269 original file paths are represented in active source: zero missing folders and zero missing file paths. Active source contains 148 `values*` folders and 338 files, including 22 active-only folders and 69 active-only file paths. No active-only paths were deleted. This establishes path coverage only; XML semantics, translations, resource types/references and runtime behavior still require canonical comparison. Detailed report: [Complete values-folder path coverage](COMPLETE-VALUES-FOLDER-PATH-COVERAGE-2026-12-31.md).
+
+
+## Full original values-folder file-path coverage — 2026-12-31
+
+Compared the original APK variant inventory in `base-apk-variants/manifest.json` against the active reconstructed resource tree under `app/src/main/res`.
+
+- Original APK values configuration folders: **126**.
+- Matching active folder names: **126/126**.
+- Original files under those folders: **269**.
+- Each original file path was checked against its corresponding active folder using the GitHub Contents API.
+- Missing original values file paths: **0**.
+- The active tree contains additional reconstructed values folders/files; these were not removed.
+
+This confirms path coverage only. It does **not** prove semantic equality of localized strings, styles, dimensions, attributes, colors, plurals, or other resource values. Canonical semantic comparison remains a separate task. No source resources were changed and no APK was built.
