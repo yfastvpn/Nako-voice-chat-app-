@@ -40,7 +40,8 @@ The 118-file count difference is concentrated in the current tree's additional v
   - `hi_i_m_using_dreamchat_my_id_is`: original ends with a space after `is`; current does not.
   - `is_in_the_red_envelope_and_got_a_golds`: original begins with a space; current does not.
   - `minimum_quantity_is_at_least`, `maximum_quantity_does_not_exceed`, and related quantity labels also lost a trailing space.
-- These whitespace differences may be intentional concatenation boundaries in UI code. They are genuine text differences and should not be silently normalized away. Restore only after checking each string's call sites.
+- Call-site inspection confirmed concatenation behavior: `is_in_the_red_envelope_and_got_a_golds` is appended directly after a user/gift string, and `agency_id` is concatenated with a guild ID. The original leading/trailing spaces are therefore functional separators.
+- Restored the exact original XML entries for all 12 affected base-language strings into the active `values/strings.xml`. The preserved original variant remains untouched. Post-edit validation confirmed each of the 12 active entries now exactly matches its original variant text.
 
 ### Values: colors.xml
 
