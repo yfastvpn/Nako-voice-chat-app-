@@ -1042,3 +1042,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_photo_album.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same bottom-centered placement.
 - Updated cumulative sample: **116/1,064 pairs inspected; 101 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 117–120: `activity_recharge_bill_list.xml`, `activity_recommend.xml`, `activity_region_list.xml`, and `activity_region_room_list.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_recommend.xml`, original `end|bottom|center` and active `end|bottom` resolve to the same end-bottom placement because the end and bottom bits override center's corresponding axes.
+- Updated cumulative sample: **120/1,064 pairs inspected; 105 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
