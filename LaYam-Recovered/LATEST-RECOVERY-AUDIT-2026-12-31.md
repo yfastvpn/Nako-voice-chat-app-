@@ -868,3 +868,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All `queries` children and all 27 intent filters are retained; only the Facebook callback host changes from `cct.com.bofu.chat.layam` to `cct.com.yfast.nako`. GLES version values are numerically equivalent.
 - Release identity remains unresolved: original root package `com.bofu.chat.layam`, active Gradle applicationId `com.yfast.nako`, scaffold labels, authorities and Facebook callback must be decided together. No identity fields changed; no AAPT2 merge/runtime test or APK build.
 - Detailed report: `ORIGINAL-MANIFEST-IDENTITY-AND-COMPONENT-AUDIT-2026-12-31.md`.
+
+
+### Layout XML audit — in progress (2027-01-01)
+- Path inventory is complete: all 1,064 original `res/layout/*.xml` paths exist in the active app source; no missing original paths and no active-only layout paths.
+- First 12 alphabetical file pairs have been compared with conservative XML normalization for attribute order, whitespace, `@id`/`@+id`, theme-attribute shorthand, `dip`/`dp`, and `fill_parent`/`match_parent` serialization.
+- Eight of the first 12 pairs normalize identically. Four pairs remain flagged for manual semantic review; differences include gravity/attribute values or numeric serialization and are not being counted as matches until verified.
+- This is a sample-progress checkpoint, not completion of the 1,064-file layout audit. No layout source files were changed; no APK build or runtime test was performed.
