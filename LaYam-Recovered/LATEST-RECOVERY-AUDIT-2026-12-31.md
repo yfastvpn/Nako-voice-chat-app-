@@ -464,3 +464,8 @@ Completed the `res/values*` XML pass across all 269 original files: 81 arrays, 1
 - Re-verified Urdu Pakistan and Vietnamese locale strings: both have zero missing/extra names and zero semantic text differences after handling Android quote/newline escaping. No source changes required.
 
 Remaining resource work is still substantial; this is a targeted sample, not full drawable/layout coverage. No APK built.
+
+
+## Further room/game layout recovery checks (2026-12-31)
+
+Compared another 20 high-priority room, VIP, family, video-chat, game, sign-task, medal and ranking layouts. Two genuine reconstruction errors were fixed and verified against original XML: `dialog_room_lucky_rule.xml` line-break escapes restored (`\\n\\n` instead of `\\10\\10`), commit `476db53400f4bb031ccea47fa92f5ad4e8ed89e1`; `dialog_tarot_cards_ranking_list.xml` two ranking labels restored to `gravity="center|left"`, commit `acd20544cb7bc37f427290c129a68daaf9b52a0d`. Other observed differences were normalized resource serialization or equivalent namespace prefixes. Detailed results in [High-priority layout semantic review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
