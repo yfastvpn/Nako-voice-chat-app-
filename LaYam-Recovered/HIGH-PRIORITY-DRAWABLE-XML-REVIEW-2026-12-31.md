@@ -412,3 +412,10 @@ Compared the final 21 alphabetically ordered original/active Drawable XML pairs,
 Files checked: `ucrop_ic_rotate_unselected.xml`, `ucrop_ic_scale.xml`, `ucrop_ic_scale_unselected.xml`, `ucrop_rotate.xml`, `ucrop_scale.xml`, `ucrop_shadow_upside.xml`, `ucrop_vector_ic_crop.xml`, `ucrop_vector_loader.xml`, `ucrop_vector_loader_animated.xml`, `ucrop_wrapper_controls_shape.xml`, `upsdk_cancel_bg.xml`, `upsdk_third_download_bg.xml`, `user_list_item_lv.xml`, `user_list_item_vip.xml`, `user_list_item_zuanshi.xml`, `utils_toast_bg.xml`, `vpt_bg_guild_list_01.xml`, `vpt_bg_guild_list_header.xml`, `white_radius.xml`, `withdraw_ball_blue.xml`, `withdraw_ball_orange.xml`.
 
 <escape>COMPLETE ORIGINAL BASE DRAWABLE XML TREE:</escape> all 1,034 original Drawable XML entries have now been paired with active source files and semantically reviewed. Cumulative result: 1,034 pairs; 996 semantically equivalent and 38 unresolved (36 original `@null` versus active generated numeric-ID substitutions, plus two generated AVD resource-name mappings). The 38 unresolved pairs are retained for compiled resource-table verification; none were overwritten or assumed equivalent. No resource source was modified and no APK was built.
+
+
+## Final tree inventory cross-check (2026-12-31)
+
+Refreshed the repository tree at the latest `main` commit after the final batch. The original base Drawable directory contains exactly 1,034 XML files; the active Drawable directory contains 1,046 XML files and 1,047 total entries. All 1,034 original XML paths exist in the active directory (zero missing). The 12 active-only XML files are the six generated hide-password/show-password AVD frames and their six generated resource-ID copies; they are retained as additional reconstructed resources and are not counted as original-path matches.
+
+This confirms full original Drawable path coverage, not runtime equivalence for the 38 unresolved decoded-source pairs. No source resource files were modified.
