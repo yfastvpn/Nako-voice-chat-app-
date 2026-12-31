@@ -290,3 +290,10 @@ Reviewed 15 high-impact layout files across login, room, profile, recharge, Game
 The selected login layouts, room settings, charging list, edit profile, Game Center, gift chooser, headwear item and medal item show no remaining attribute differences after common normalization. Profile-detail and family layouts contain literal `>` text that is truncated in the preserved textual XML dump; the current reconstructed copies escape it as `&gt;`, so these were not overwritten. Detailed report: [High-priority layout semantic review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md).
 
 No APK build, AAPT resource link, or runtime UI test was performed.
+
+
+## High-priority drawable XML review (2026-12-31)
+
+Compared ten app-specific room, gift, profile, medal, progress, VIP/rich-level and room-theme drawable XML pairs. All ten had matching element counts and no remaining attribute differences after normalizing Apktool serialization. No drawable file needed restoration. Detailed report: [High-priority drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md).
+
+The selected review now covers 15 high-priority layouts and ten drawable XML resources. The confirmed room entry-effects icon alignment was restored to the original value in the active source. Remaining resource work: full layout/drawable audit, qualified-folder comparison, eight PNG/nine-patch inspection, and runtime verification after build dependencies are recovered.
