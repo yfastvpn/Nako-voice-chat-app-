@@ -1821,3 +1821,11 @@ The running layout audit tally needs an explicit classification correction. The 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, dimensions, weights, margins, padding, gravity, visibility, text, and resource references. Normalized equivalents include `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal numeric formatting, explicit/implicit opaque alpha colors, and redundant gravity flags (e.g. `bottom|center` / `bottom|center_horizontal`; `end|bottom|center` / `end|bottom`).
 - Updated cumulative sample: **528/1,064 pairs inspected; 492 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **536 pairs remain uninspected**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 529–532: `item_contacts.xml`, `item_cp_index_page_item.xml`, `item_cp_rank_page_item.xml`, and `item_crystal_bill.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, dimensions, weights, margins, padding, gravity, visibility, text, and resource references. Equivalent forms include `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, explicit/implicit opaque alpha colors, and shorthand/full Android theme-attribute notation for the horizontal progress-bar style.
+- Updated cumulative sample: **532/1,064 pairs inspected; 496 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **532 pairs remain uninspected**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
