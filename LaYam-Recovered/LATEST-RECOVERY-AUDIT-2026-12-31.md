@@ -1658,3 +1658,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **448/1,064 pairs inspected; 413 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 449–452: `fragment_ho_home_hot_v1.xml`, `fragment_ho_home_live.xml`, `fragment_ho_home_room_rank.xml`, and `fragment_ho_my_guild_charm_list.xml`.
+- All four pairs are equivalent after Android theme-attribute and flag-order interpretation. `?actionBarSize` / `?attr/actionBarSize` is the same theme reference; `bold|italic` / `italic|bold` is the same text-style flag set.
+- Updated cumulative sample: **452/1,064 pairs inspected; 417 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
