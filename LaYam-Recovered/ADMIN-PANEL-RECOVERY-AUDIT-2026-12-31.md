@@ -185,3 +185,35 @@ The APK contains configurable app API hosts and generic H5/game URL loading, but
 - `LaYam-Recovered/apktool-smali/smali_classes2/q1/c$a.smali`
 - `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c$a.smali`
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/H5Activity.smali`
+
+## Fifth pass — API base hosts, WebView routes, and repository-wide admin-host search
+
+Date: 2026-12-31
+
+### Confirmed service host constants
+Inspected `LaYam-Recovered/app/src/main/java/m1/a.java` and the Retrofit service builder:
+
+- `https://api.layamteam.com/` — primary application API host constant (getter `f()`).
+- `https://qk-api.layamteam.com/` — secondary/QK API host constant (getter `g()`).
+- `https://game.layamteam.com/` — game API host used by the game Retrofit service builder in `com/bofu/chat/layam/http/b$a.smali`.
+- `http://8.134.216.253:8000/` — additional legacy/test host constant (getter `e()`).
+- `http://h1.dreamchatofficial.com/` — Base64-decoded H5 host constant.
+- `https://joysdk.com/00hall/?appKey=` — game hall SDK URL prefix.
+
+These are app/service endpoints, not evidence of a Global Admin Dashboard. No admin hostname was established.
+
+### WebView and H5 findings
+- `H5Activity` reads a URL from the `KEY_H5_URL` intent extra and calls WebView `loadUrl`; it is a generic URL container, not a fixed admin page.
+- `CommonWebViewV1Activity` also loads a supplied URL; no fixed global admin route was identified.
+- The manifest includes the `www.layamteam.com` host for an app link, but this does not establish an admin console.
+
+### Targeted repository code-search results
+No matches were found for:
+- `admin.layamteam.com`, `backstage.layamteam.com`, `console.layamteam.com`, `manage.layamteam.com`
+- `admin_url`, `adminUrl`, `api/voicechat/admin`, `platformAdmin`, `systemAdmin`
+
+### Current conclusion
+The recovered Android repository exposes room-level administration and guild/BD operational features already documented above. It does not currently contain verifiable evidence of the original platform-wide Global Admin/Super Admin web panel, its URL, or its frontend source. The likely missing artifact is a separate web-admin/backend project or a remote admin URL/config not present in this APK repository. Do not guess a URL or create a replacement panel as if it were recovered.
+
+### Next recovery requirement
+To continue beyond the Android client evidence, the source artifact needed is the original admin website repository/archive, its exact URL/domain, or backend/API documentation. Preserve the current Android source and do not build an APK as part of this investigation.
