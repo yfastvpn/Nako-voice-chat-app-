@@ -1170,3 +1170,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity and theme-attribute interpretation. `design_bottom_sheet_dialog.xml` uses equivalent `center|top` / `top|center_horizontal` gravity and `?bottomSheetStyle` / `?attr/bottomSheetStyle` theme-attribute shorthand.
 - Updated cumulative sample: **188/1,064 pairs inspected; 167 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 189–192: `design_layout_snackbar.xml`, `design_layout_snackbar_include.xml`, `design_layout_tab_icon.xml`, and `design_layout_tab_text.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. `design_layout_snackbar_include.xml` uses equivalent `start|center` / `start|center_vertical` gravity.
+- Updated cumulative sample: **192/1,064 pairs inspected; 171 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
