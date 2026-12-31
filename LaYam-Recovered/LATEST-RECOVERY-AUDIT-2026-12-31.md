@@ -333,3 +333,14 @@ Two confirmed resource-type/reference reconstruction issues were corrected by re
 Both active file blob SHAs were verified equal to their original variant blobs. Detailed report: [Qualified layout and values resource review](QUALIFIED-LAYOUT-AND-VALUES-RESOURCE-REVIEW-2026-12-31.md).
 
 No APK build. No backend/admin access.
+
+
+## Original manifest identity and component audit (2026-12-31)
+
+Compared the preserved original manifest with the active reconstruction. Major component counts match: 168 activities, 21 services, 18 receivers, 17 providers, 36 permission declarations, 57 metadata entries, 27 intent filters, 12 intents, 46 actions, 11 categories and seven data entries. The reconstructed text has one additional explicit `uses-sdk` element.
+
+A critical identity divergence is confirmed: original package is `com.bofu.chat.layam`; current Gradle namespace remains `com.bofu.chat.layam`, but applicationId is `com.yfast.nako`, the active manifest omits its package attribute, and provider authorities/custom permission names/Facebook callback host use the new ID. App label also differs. Do not restore only one package field: the final application ID must be chosen and coordinated across manifest, Gradle, authorities, callbacks and SDK configuration.
+
+Eleven component/permission keys differ from original and twelve reconstructed keys replace them; several involve Java nested-class names where original uses `$` and reconstruction uses dots. These need DEX/Smali class-descriptor and dependency verification before any edit. Attribute order changes in configChanges/windowSoftInputMode were treated as serialization-only.
+
+No manifest changes were made. Detailed report: [Original manifest identity and component audit](ORIGINAL-MANIFEST-IDENTITY-AND-COMPONENT-AUDIT-2026-12-31.md).
