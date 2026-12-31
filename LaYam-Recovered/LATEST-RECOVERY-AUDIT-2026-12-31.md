@@ -1155,3 +1155,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization and XML namespace-scope interpretation. In `com_facebook_device_auth_dialog_fragment.xml`, the original repeats the Android namespace declaration on a nested LinearLayout while the active file correctly inherits the root declaration; this is not a content or hierarchy change.
 - Updated cumulative sample: **180/1,064 pairs inspected; 160 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 181–184: `com_facebook_smart_device_dialog_fragment.xml`, `com_facebook_tooltip_bubble.xml`, `compaign_cp_cumulative_item.xml`, and `compaign_cp_rule_form_item.xml`.
+- Three pairs are equivalent after normalization/Android gravity-bit interpretation; `compaign_cp_cumulative_item.xml` uses equivalent `start|center` / `start|center_vertical` gravity.
+- `com_facebook_tooltip_bubble.xml` is newly flagged: original `android:background="@null"` vs active `android:background="0x7f080300"`. This may reference a concrete drawable instead of null; resolve the numeric ID against the active resource table before treating it as equivalent.
+- Updated cumulative sample: **184/1,064 pairs inspected; 163 matches and 17 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
