@@ -884,3 +884,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Explicit potentially material differences found in flagged files include dialog gravity token changes (`start|center|top` vs `start|top`; `start|center` vs `start|center_vertical`) and foregroundGravity token changes (`fill_horizontal|center|top` vs `top|fill_horizontal`). Other flagged files include attribute/value differences requiring per-file inspection. No flagged pair is counted as equivalent.
 - Correction: the previous report entry said 24 pairs / 6 flagged, but four additional pairs (alphabetical positions 25–28: `abc_search_dropdown_item_icons_2line.xml`, `abc_search_view.xml`, `abc_select_dialog_material.xml`, and `abc_tooltip.xml`) had already been compared. The correct cumulative sample is 28 pairs, 18 normalization matches and 10 flagged.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 29–32: `activity_add_room_theme.xml`, `activity_bd_center.xml`, `activity_bd_center_details.xml`, and `activity_bd_family_home.xml`.
+- Three pairs (`activity_add_room_theme.xml`, `activity_bd_center.xml`, `activity_bd_center_details.xml`) normalize identically under the same conservative attribute/value normalization. `activity_bd_family_home.xml` remains flagged because the lightweight token comparison did not converge; it requires focused XML-level inspection.
+- Corrected cumulative sample: **32/1,064 pairs inspected; 21 normalization matches and 11 flagged**. These are comparison outcomes, not a complete Android semantic validation.
+- No layout source files were changed; no APK build or runtime test was performed.
