@@ -55,3 +55,13 @@ A complete Git object-tree traversal (not the 1,000-entry Contents API listing) 
 - The full tree comparison also confirms the original night/watch Drawable path sets are preserved; their semantic review is recorded in the earlier section above.
 
 No resource source was changed. Note: this comparison establishes source-path coverage and the listed exact/semantic matches; it does not replace AAPT2 compilation or device rendering tests.
+
+## Additional AndroidX drawable source comparison (2026-12-31)
+
+Compared 12 more original/active drawable XML pairs from the preserved APK-variant evidence:
+
+- abc_dialog_material_background.xml, abc_ic_ab_back_material.xml, abc_ic_arrow_drop_right_black_24dp.xml, abc_ic_clear_material.xml, abc_ic_go_search_api_material.xml, abc_ic_menu_copy_mtrl_am_alpha.xml, abc_ic_menu_cut_mtrl_alpha.xml, abc_ic_menu_overflow_material.xml, and abc_ic_menu_paste_mtrl_am_alpha.xml match semantically after normalizing dp/dip, numeric decimal notation, alpha color shorthand, and implicit/explicit ?attr/ qualification.
+- abc_btn_check_material.xml and abc_btn_radio_material.xml retain unresolved source differences: original decoded XML uses android:drawable="@null" for both selector items, while the active reconstruction uses generated numeric drawable IDs (0x7f08000b–0x7f08000c and 0x7f080011–0x7f080012). These IDs do not appear in the active public.xml mapping, so their exact compiled-resource identity is not established by the public symbol table.
+- abc_edit_text_material.xml has the same unresolved class of difference: original decoded <nine-patch> entries use android:src="@null", while the active reconstruction uses numeric IDs 0x7f08004f and 0x7f080050. No source replacement was made.
+
+The nine semantic matches are source-level comparisons only. The three unresolved numeric-ID versus @null cases are preserved for later binary-resource-table verification. No source files were changed and no APK was built.
