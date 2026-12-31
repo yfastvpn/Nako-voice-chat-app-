@@ -1721,3 +1721,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching view hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, and layout attributes. Normalized only equivalent serialization forms including `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, attribute ordering, and implicit opaque alpha color.
 - Updated cumulative sample: **484/1,064 pairs inspected; 449 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 485–488: `fragment_trade_account_list.xml`, `fragment_transfer_order_record.xml`, `fragment_user_album.xml`, and `fragment_user_called.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, and layout attributes. Normalized equivalent forms including `@id` / `@+id`, `fill_parent` / `match_parent`, `dip` / `dp`, decimal formatting, attribute ordering, and explicit/implicit opaque alpha color notation.
+- Updated cumulative sample: **488/1,064 pairs inspected; 453 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
