@@ -1098,3 +1098,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **148/1,064 pairs inspected; 133 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 149–152: `activity_vpt_guild_member_details.xml`, `activity_vpt_leave_message.xml`, `activity_vpt_login.xml`, and `activity_vpt_login_phone.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. `activity_vpt_login.xml` uses equivalent `bottom|center` / `bottom|center_horizontal`; `activity_vpt_login_phone.xml` uses equivalent `start|center` / `start|center_vertical`.
+- Updated cumulative sample: **152/1,064 pairs inspected; 137 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
