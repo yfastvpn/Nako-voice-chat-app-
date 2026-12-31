@@ -1763,3 +1763,8 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. The final file's literal `>` text attribute is serialized as `&gt;` in the active XML; this is equivalent XML text, not a UI change.
 - Updated cumulative sample: **508/1,064 pairs inspected; 473 matches and 29 flagged**. **556 pairs remain**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+## Layout audit count reconciliation note (2027-01-01)
+
+The running layout audit tally needs an explicit classification correction. The latest batch record states **508 inspected**, **473 confirmed semantic matches**, and **29 flagged/unresolved**. These categories sum to 502, not 508. Therefore **6 inspected pairs are currently not reconciled into either category** and must not be silently counted as matches. The verified count is: 508 inspected, 556 not yet inspected, 473 confirmed matches, 29 flagged, and 6 classification-pending. The 1,064 denominator is the original `differing-originals/res/layout/` file count. Future batches must preserve this separate pending category until the earlier records can be re-audited and reconciled.
