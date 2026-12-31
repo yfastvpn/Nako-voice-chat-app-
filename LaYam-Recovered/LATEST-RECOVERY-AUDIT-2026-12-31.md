@@ -700,3 +700,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Cumulative verified total in this continuation: 683 pairs; 666 semantic matches, 15 unresolved numeric-ID substitutions, and two unresolved generated AVD resource-name mappings.
 - Detailed filenames and findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
 - No resource source was modified; no APK build or runtime test performed.
+
+
+### Drawable XML continuation — next 30 files
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `btn_noble_purchase.xml` through `common_btn_bg_pure_50_line.xml`; 29 match semantically after Android serialization normalization.
+- `com_facebook_send_button_icon.xml` remains unresolved: original uses `@null` for both selector drawables; active source uses generated IDs `0x7f0802f5` and `0x7f0802f6`. Preserve both pending binary resource-table verification.
+- Cumulative verified total in this continuation: 713 pairs; 695 semantic matches and 18 unresolved (16 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
