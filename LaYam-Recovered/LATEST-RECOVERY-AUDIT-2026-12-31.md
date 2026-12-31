@@ -858,3 +858,13 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 ### Cumulative strings resource coverage
 - All 67 original `values*/strings.xml` paths have been semantically audited: 53 folders itemized in the locale report plus 14 earlier verified folders (`bn`, `en`, `ar`, `hi`, `zh-rCN`, `ru`, `zh`, `ko-rKR`, `es`, `el`, `de-rDE`, `tr`, `ur-rPK`, `vi`). No missing/extra named entries; earlier `values-tr` whitespace-only source difference was restored and reverified.
 - Five folders retain the same two-string quoted-multiline/trailing-newline decoded-dump ambiguity: `values-es-rES`, `values-ar-rAE`, `values-cs-rCZ`, `values-en-rUS`, `values-fr-rFR`. No guessed source changes.
+
+
+### Manifest canonical component comparison
+- Component identity counts match by class name: 168 activities, 21 services, 18 receivers, 16 application providers (plus one unchanged queries provider). No missing/extra application component class names after the eight nested-class `$` corrections.
+- 42 `configChanges` values differ only by token order; token sets are identical. One `windowSoftInputMode` value differs only by token order. No bit-set difference found.
+- All 61 declared `android:exported` values match (61 per side).
+- Fifteen of 16 application provider authorities use the new `com.yfast.nako` namespace; one Razerdp authority remains original. Two custom permission declarations and the matching dynamic-receiver uses-permission change namespace.
+- All `queries` children and all 27 intent filters are retained; only the Facebook callback host changes from `cct.com.bofu.chat.layam` to `cct.com.yfast.nako`. GLES version values are numerically equivalent.
+- Release identity remains unresolved: original root package `com.bofu.chat.layam`, active Gradle applicationId `com.yfast.nako`, scaffold labels, authorities and Facebook callback must be decided together. No identity fields changed; no AAPT2 merge/runtime test or APK build.
+- Detailed report: `ORIGINAL-MANIFEST-IDENTITY-AND-COMPONENT-AUDIT-2026-12-31.md`.
