@@ -450,3 +450,8 @@ Restored `values-ldrtl/drawables.xml` exactly from original APK XML to recover t
 ## Qualified plurals comparison completed (2026-12-31)
 
 Compared all 85 original and active `values*/plurals.xml` files. Every plural name and quantity/value pair matches; zero missing, extra or semantic differences. Earlier apparent differences were only the order of `one` and `other` items. No plural source changes required. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
+
+
+## Complete values XML audit coverage (2026-12-31)
+
+Completed the `res/values*` XML pass across all 269 original files: 81 arrays, 1 attrs, 4 colors, 19 dimens, 2 drawable aliases, 85 plurals, 1 public.xml, 67 strings, and 9 styles. Exact-original restorations are documented in the detailed report. Remaining major recovery/audit work is outside this resource category: 1,064 layout XML, 1,034 drawable XML, other XML resource directories, binary assets, full manifest/dependency resolution, and eventual AAPT/AAPT2/build validation. No APK built.
