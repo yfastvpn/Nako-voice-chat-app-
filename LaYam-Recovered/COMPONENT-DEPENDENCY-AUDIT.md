@@ -1,1 +1,209 @@
-# Recovered component and dependency audit\n\n- Java source files scanned: 12861\n- Original APK splits inspected: 3\n- Local JAR/AAR dependencies: 0\n- Native library names in original splits: 19\n- Native library names missing from repository: 0\n- Native library hash mismatches against decoded base: 0\n- SDK metadata markers: 0\n\n## Missing native libraries\n- None by filename\n\n## Local JAR/AAR dependencies\n- None recovered\n\n## SDK metadata markers\n\nBinary contents, certificate data and credential values are not included in this report. APK builds remain disabled.\n
+# Recovered component and dependency audit
+
+- Java source files scanned: 12861
+- Original APK splits inspected: 3
+- Local JAR/AAR dependencies: 0
+- Native library names in original splits: 19
+- Native library names missing from repository: 0
+- Native library hash mismatches against original splits: 0
+- SDK metadata markers: 3
+- Top-level Java import namespaces found: 181
+
+## Missing native libraries
+- None by filename
+
+## Native hash mismatches
+- None
+
+## Local JAR/AAR dependencies
+- None recovered
+
+## SDK metadata markers
+- app-metadata.properties
+- native-image.properties
+- verification.properties
+
+## Top-level Java import namespaces
+- a2
+- a5
+- a8
+- a9
+- ab
+- ae
+- android
+- androidx
+- b2
+- b5
+- b7
+- b8
+- ba
+- bb
+- bc
+- bd
+- c0
+- c7
+- c8
+- c9
+- ca
+- cd
+- cf
+- com
+- d
+- d0
+- d7
+- dalvik
+- dc
+- de
+- e0
+- e4
+- e6
+- e7
+- ec
+- ed
+- ef
+- f2
+- f3
+- f7
+- f8
+- fa
+- fc
+- fe
+- g
+- g7
+- gb
+- gd
+- ge
+- h7
+- h8
+- hb
+- hf
+- i2
+- ia
+- ic
+- io
+- j3
+- j4
+- j7
+- j8
+- java
+- javax
+- je
+- jf
+- k7
+- k8
+- kc
+- kd
+- kf
+- kotlin
+- kotlinx
+- l6
+- l7
+- l8
+- l9
+- la
+- le
+- libcore
+- m
+- m1
+- m7
+- m8
+- ma
+- me
+- n2
+- n6
+- n7
+- n8
+- nd
+- net
+- o
+- o2
+- o5
+- o6
+- o7
+- o9
+- oa
+- od
+- okhttp3
+- okio
+- org
+- p
+- p5
+- p6
+- p7
+- p8
+- p9
+- pb
+- pd
+- q0
+- q2
+- q6
+- q7
+- qb
+- qd
+- r
+- r2
+- r3
+- r6
+- r8
+- razerdp
+- rb
+- re
+- retrofit2
+- rf
+- s0
+- s4
+- s5
+- s7
+- s9
+- sa
+- springfox
+- sun
+- t
+- t5
+- t6
+- ta
+- td
+- te
+- u0
+- u2
+- u5
+- u6
+- u7
+- ua
+- ue
+- v4
+- v6
+- v7
+- v8
+- va
+- ve
+- w2
+- w6
+- wa
+- wb
+- wd
+- we
+- x2
+- x5
+- x6
+- x7
+- x8
+- xb
+- xe
+- y
+- y1
+- y5
+- y6
+- y7
+- y9
+- yd
+- ye
+- z2
+- z3
+- z7
+- z9
+- zb
+- zd
+- ze
+
+Binary contents, certificate data and credential values are not included in this report. APK builds remain disabled.
