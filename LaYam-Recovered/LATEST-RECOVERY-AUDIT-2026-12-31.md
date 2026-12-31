@@ -395,3 +395,8 @@ The localized string semantic review now covers six folders: Bengali (1,860), En
 - Styles: all 1,145 names match; 264 styles still have at least one serialized parent/item difference and require deeper semantic review. No source values were modified.
 
 Detailed report: [Base values colors, dimensions, attrs and styles audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md). No APK built.
+
+
+## Canonical base styles comparison and verified corrections (2026-12-31)
+
+Recompared all 1,145 original and active base styles. All style names match, with no parent-style differences. Canonical normalization resolved Android attribute-reference aliases and compiled enum/flag values. Restored 46 exact style entries from preserved original APK XML: 28 letter-spacing precision values, 17 `@null` values previously reconstructed as `?unknown_ref` placeholders, and one original `#44000000` inset foreground color. Active styles blob verified as `04c80f80c599954df4a12b8cad7753db955ced5b`. Seven serialized differences remain: five are `textAlignment=center` versus integer `4` (equivalent); two are unresolved `@empty` versus absent-item representations and were left unchanged. No APK built. Detailed report: [Base values colors, dimensions, attrs and styles audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
