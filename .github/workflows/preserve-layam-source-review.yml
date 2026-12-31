@@ -2,10 +2,12 @@ name: Preserve recovered LaYam source for review
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/preserve-layam-source-review.yml"
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   preserve-source:
@@ -17,58 +19,48 @@ jobs:
           import hashlib, re, requests
           from html import unescape
           from pathlib import Path
-          file_id = "1HykI8I3B-aV185cbf2ftKh-afTQtxXuX"
-          session = requests.Session()
-          headers = {"User-Agent": "Mozilla/5.0"}
-          response = session.get("https://drive.google.com/uc", params={"export":"download","id":file_id}, headers=headers, timeout=60)
+          file_id="1HykI8I3B-aV185cbf2ftKh-afTQtxXuX"
+          session=requests.Session(); headers={"User-Agent":"Mozilla/5.0"}
+          response=session.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=headers,timeout=60)
           response.raise_for_status()
           if "text/html" in response.headers.get("Content-Type",""):
-              html = response.text
-              match = re.search(r'<form[^>]+action="([^"]+)"', html, re.I)
-              fields = dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"', html, re.I))
-              if not match or fields.get("id") != file_id or not fields.get("uuid"):
-                  raise SystemExit("Unverified Google Drive confirmation form")
-              response = session.get(unescape(match.group(1)), params=fields, headers=headers, stream=True, timeout=300)
+              html=response.text
+              match=re.search(r'<form[^>]+action="([^"]+)"',html,re.I)
+              fields=dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"',html,re.I))
+              if not match or fields.get("id")!=file_id or not fields.get("uuid"): raise SystemExit("Unverified Drive confirmation form")
+              response=session.get(unescape(match.group(1)),params=fields,headers=headers,stream=True,timeout=300)
           else:
-              response = session.get("https://drive.google.com/uc", params={"export":"download","id":file_id}, headers=headers, stream=True, timeout=300)
+              response=session.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=headers,stream=True,timeout=300)
           response.raise_for_status()
-          path = Path("LaYam-original-source.zip")
-          digest = hashlib.sha256(); size = 0
+          path=Path("LaYam-original-source.zip"); digest=hashlib.sha256(); size=0
           with path.open("wb") as out:
               for chunk in response.iter_content(1024*1024):
-                  if chunk:
-                      out.write(chunk); digest.update(chunk); size += len(chunk)
-          expected = "e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d"
-          if size != 110475240 or digest.hexdigest() != expected or path.read_bytes()[:2] != b"PK":
+                  if chunk: out.write(chunk); digest.update(chunk); size+=len(chunk)
+          expected="e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d"
+          if size!=110475240 or digest.hexdigest()!=expected or path.read_bytes()[:2]!=b"PK":
               raise SystemExit(f"Archive verification failed: {size} bytes, {digest.hexdigest()}")
-          print(f"Verified source archive: {size} bytes; SHA256 {digest.hexdigest()}")
+          print(f"Verified original source archive: {size} bytes")
           PY
-      - name: Extract source without modifying repository
+      - name: Extract and inventory source
         run: |
           mkdir extracted
           unzip -q LaYam-original-source.zip -d extracted
           test -d extracted/LaYam-Recovered
-          find extracted/LaYam-Recovered -type f | wc -l | tee source-file-count.txt
-      - name: Run secret scan and retain machine-readable report
+          find extracted/LaYam-Recovered -type f | wc -l > source-file-count.txt
+          tar -czf recovered-source-extracted.tar.gz -C extracted LaYam-Recovered
+      - name: Run redacted secret scan
         continue-on-error: true
         run: |
-          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:latest detect --source=/repo/extracted/LaYam-Recovered --no-git --report-format=json --report-path=/repo/gitleaks-review.json || true
-      - name: Create review bundle
-        run: |
-          mkdir -p review
-          cp LaYam-original-source.zip source-file-count.txt review/
-          cp gitleaks-review.json review/ 2>/dev/null || printf '[]\n' > review/gitleaks-review.json
-          tar -czf recovered-source-extracted.tar.gz -C extracted LaYam-Recovered
-          cp recovered-source-extracted.tar.gz review/
-          cat > review/README.txt <<'EOF'
-          Original source archive was SHA256-verified before extraction.
-          Extracted source and Gitleaks JSON are retained for manual classification.
-          Nothing from this bundle is committed into the application repository.
-          EOF
-      - name: Upload immutable review artifact
+          docker run --rm -v "$PWD/extracted/LaYam-Recovered:/scan" -v "$PWD:/out" zricethezav/gitleaks:latest detect --source=/scan --no-git --redact --report-format=json --report-path=/out/gitleaks-redacted.json || true
+          test -f gitleaks-redacted.json || printf '[]\n' > gitleaks-redacted.json
+      - name: Upload private-review bundle
         uses: actions/upload-artifact@v4
         with:
           name: layam-original-source-review
-          path: review/
+          path: |
+            LaYam-original-source.zip
+            recovered-source-extracted.tar.gz
+            source-file-count.txt
+            gitleaks-redacted.json
           if-no-files-found: error
           retention-days: 90
