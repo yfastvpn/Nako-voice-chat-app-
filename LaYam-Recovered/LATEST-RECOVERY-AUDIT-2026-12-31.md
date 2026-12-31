@@ -1384,3 +1384,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation. `dialog_is_camera_or_album.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
 - Updated cumulative sample: **308/1,064 pairs inspected; 281 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 309–312: `dialog_ludo_webview.xml`, `dialog_mall_gift.xml`, `dialog_mango_half_game_bottom.xml`, and `dialog_master_see_room_info.xml`.
+- All four pairs are equivalent after Android gravity-bit and theme-attribute shorthand interpretation. The apparent differences were `bottom|center` / `bottom|center_horizontal` and `?android:progressBarStyleHorizontal` / `?android:attr/progressBarStyleHorizontal`.
+- Updated cumulative sample: **312/1,064 pairs inspected; 285 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
