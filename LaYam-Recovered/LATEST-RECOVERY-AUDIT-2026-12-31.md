@@ -919,3 +919,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically under the current conservative comparison rules; differences are formatting/serialization forms already covered by the normalization rules (including dimension units, color alpha shorthand, and generated ID declaration form).
 - Updated cumulative sample: **48/1,064 pairs inspected; 36 normalization matches and 12 flagged**. These are source-text comparison results, not full Android semantic validation.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 49–52: `activity_game_center.xml`, `activity_game_center_bill.xml`, `activity_game_center_level_reward.xml`, and `activity_h5.xml`.
+- All four pairs normalize identically under the current conservative comparison rules, including the color-alpha, dimension-unit, generated-ID, and Android theme-attribute serialization forms.
+- Updated cumulative sample: **52/1,064 pairs inspected; 40 normalization matches and 12 flagged**. This remains a source-text normalization audit, not a full Android resource compiler or runtime validation.
+- No layout source files were changed; no APK build or runtime test was performed.
