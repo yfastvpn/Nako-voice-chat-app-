@@ -2619,3 +2619,16 @@ Confirmed semantic matches:
 - `nim_message_item_thumb_progress_bar_text.xml` — same hierarchy and attributes; the explicit `android:attr/` qualification of the framework style and resource-ID declaration notation are equivalent.
 
 Updated cumulative layout audit: **936/1,064 pairs inspected; 851 confirmed matches, 46 flagged/unresolved, and 39 classification-pending**. **128 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 937–940 (2027-01-01; 4-file batch)
+
+Fetched and compared all four original/active XML pairs from the complete alphabetically sorted 1,064-file layout inventory. **4 pairs confirmed semantic matches; 0 new flagged; 0 new classification-pending.**
+
+Confirmed semantic matches:
+- `nim_message_item_unknown.xml` — same RelativeLayout, unsupported-message image, text hierarchy, dimensions, margins, strings, and drawables; ID declaration/reference notation and dp/dip serialization are equivalent.
+- `nim_message_item_video.xml` — same FrameLayout hierarchy, thumbnail view, centered play overlay, image attributes, and progress include; ID notation and zero-padding serialization are equivalent.
+- `nim_message_robot_image.xml` — same FrameLayout, robot image dimensions, thumbnail attributes, and progress include; `fill_parent` and `match_parent` are equivalent.
+- `nim_message_robot_link.xml` — same FrameLayout and child LinearLayout attributes, dimensions, margins, padding, background, and gravity; ID notation and dp/dip serialization are equivalent.
+
+Updated cumulative layout audit: **940/1,064 pairs inspected; 855 confirmed matches, 46 flagged/unresolved, and 39 classification-pending**. **124 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
