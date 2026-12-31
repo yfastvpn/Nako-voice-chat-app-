@@ -1141,3 +1141,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **172/1,064 pairs inspected; 156 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 173–176: `alerter_alert_view.xml`, `browser_actions_context_menu_page.xml`, `browser_actions_context_menu_row.xml`, and `brvah_quick_view_load_more.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **176/1,064 pairs inspected; 160 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
