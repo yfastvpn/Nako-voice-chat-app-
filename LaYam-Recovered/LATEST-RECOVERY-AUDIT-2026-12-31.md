@@ -344,3 +344,10 @@ A critical identity divergence is confirmed: original package is `com.bofu.chat.
 Eleven component/permission keys differ from original and twelve reconstructed keys replace them; several involve Java nested-class names where original uses `$` and reconstruction uses dots. These need DEX/Smali class-descriptor and dependency verification before any edit. Attribute order changes in configChanges/windowSoftInputMode were treated as serialization-only.
 
 No manifest changes were made. Detailed report: [Original manifest identity and component audit](ORIGINAL-MANIFEST-IDENTITY-AND-COMPONENT-AUDIT-2026-12-31.md).
+
+
+## Manifest nested-class correction and qualified-values spot-check
+
+Recovered Smali descriptors confirmed eight nested component binary names use the JVM `$` separator. Corrected the active manifest from dot-separated names to the exact recovered binary names for NIM Aux service, MessengerUtils ServerService, WorkManager ForceStopRunnable receiver, four WorkManager ConstraintProxy receivers, and Facebook AuthenticationTokenManager receiver. Re-fetched manifest verification confirms all eight corrected names occur once and old forms zero times. Commit: `b3fc8406cb0b8bc6f019f8bcce262fb259fcbe5a`.
+
+A nine-folder values resource inventory spot-check (`values-en`, `values-bn`, `values-night`, `values-v24`, `values-ar`, `values-de`, `values-zh-rCN`, `values-sw600dp`, `values-watch`) found every original file path in active source. Several active-only reconstructed XML files exist in night, Arabic, sw600dp and watch folders; they were not removed. Localized text and configuration semantics remain to be compared. Detailed follow-up is appended to `ORIGINAL-MANIFEST-IDENTITY-AND-COMPONENT-AUDIT-2026-12-31.md`.
