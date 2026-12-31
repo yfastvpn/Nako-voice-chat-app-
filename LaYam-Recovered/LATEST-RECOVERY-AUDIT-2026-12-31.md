@@ -281,3 +281,12 @@ No original/current resource files were overwritten or merged. No AAPT/AAPT2 lin
 
 
 Follow-up: inspected original Smali call sites for the affected strings. `is_in_the_red_envelope_and_got_a_golds` is appended directly after user/gift text, and `agency_id` is concatenated with a guild ID; the removed leading/trailing spaces were functional separators. Restored all 12 affected base-language string entries exactly from the preserved original XML into the active `values/strings.xml`. Each restored entry was validated against its original variant. The original variant evidence was not changed. No other resources were modified.
+
+
+## High-priority layout semantic review (2026-12-31)
+
+Reviewed 15 high-impact layout files across login, room, profile, recharge, Game Center, family, gifts, headwear and medals. Element counts and most attributes match after normalizing Apktool serialization (`@id`/`@+id`, `fill_parent`/`match_parent`, decimal dp/sp formatting, alpha shorthand). Confirmed and corrected one functional layout regression: `activity_ho_room.xml` had changed `ivEntryEffectsIcon` gravity from original `center|right` to `center`; restored the original right alignment in the active reconstructed layout. Commit: `94258a1a2cfdfbe430c126062da10eed0a1e4eac`.
+
+The selected login layouts, room settings, charging list, edit profile, Game Center, gift chooser, headwear item and medal item show no remaining attribute differences after common normalization. Profile-detail and family layouts contain literal `>` text that is truncated in the preserved textual XML dump; the current reconstructed copies escape it as `&gt;`, so these were not overwritten. Detailed report: [High-priority layout semantic review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md).
+
+No APK build, AAPT resource link, or runtime UI test was performed.
