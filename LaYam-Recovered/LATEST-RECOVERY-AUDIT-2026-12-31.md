@@ -375,3 +375,10 @@ This confirms path coverage only. It does **not** prove semantic equality of loc
 ## Bengali arrays resource type correction (2026-12-31)
 
 During the first Bengali/English values semantic spot-check, found `values-bn/arrays.xml` had reconstructed the original `<string-array name="exo_controls_playback_speeds">` as generic `<array>`. Restored the exact original file content. Verified the active Git blob SHA now exactly matches the preserved original blob SHA `70e68946ee548ae505d89ce50754aef5a5b51607`. Commit: `a669761ee1b1fc183330b76cb1ca2753faad3614`. This was a targeted resource-type correction; the broader locale semantic review remains in progress. No APK built.
+
+
+## Bengali and English string semantic comparison (2026-12-31)
+
+Compared original preserved and active `strings.xml` for `values-bn` (1,860 entries) and `values-en` (15 entries). Both have zero missing/extra resource names and zero residual text differences after canonical normalization of decoded XML quoting, escaped/literal newlines, apostrophes, XML entities and horizontal whitespace. The raw differences were serialization variants; no source files were changed. Other locales and values resource types remain to be checked. No APK built.
+
+Detailed report: [Bengali and English string semantic comparison](BENGALI-AND-ENGLISH-STRING-SEMANTIC-COMPARISON-2026-12-31.md).
