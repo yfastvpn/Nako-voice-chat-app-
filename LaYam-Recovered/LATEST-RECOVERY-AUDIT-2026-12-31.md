@@ -1427,3 +1427,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **332/1,064 pairs inspected; 304 matches and 22 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 333–336: `dialog_room_bot_red_package.xml`, `dialog_room_chat_choose_gift.xml`, `dialog_room_emoji.xml`, and `dialog_room_game.xml`.
+- All four pairs are equivalent after Android gravity-bit and theme-attribute shorthand interpretation. `dialog_room_chat_choose_gift.xml` uses equivalent `end|center` / `end|center_vertical`; `dialog_room_game.xml` uses equivalent Android progress-bar theme-attribute shorthand.
+- Updated cumulative sample: **336/1,064 pairs inspected; 308 matches and 22 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
