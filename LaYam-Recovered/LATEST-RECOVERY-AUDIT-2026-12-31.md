@@ -1686,3 +1686,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **464/1,064 pairs inspected; 429 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 465–468: `fragment_inside_room_frag.xml`, `fragment_invite_friend_reward_record.xml`, `fragment_like.xml`, and `fragment_mic_10_type.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **468/1,064 pairs inspected; 433 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
