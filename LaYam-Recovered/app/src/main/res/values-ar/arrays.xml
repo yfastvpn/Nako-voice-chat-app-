@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <array name="exo_controls_playback_speeds">
+    <string-array name="exo_controls_playback_speeds">
         <item>أسرع بـ 0.25 مرة</item>
         <item>أسرع بـ 0.5 مرات</item>
         <item>أسرع بـ 0.75 مرة</item>
@@ -8,5 +8,5 @@
         <item>أسرع بـ 1.25 مرة</item>
         <item>أسرع بـ 1.5 مرة</item>
         <item>أسرع بمرتين</item>
-    </array>
+    </string-array>
 </resources>
