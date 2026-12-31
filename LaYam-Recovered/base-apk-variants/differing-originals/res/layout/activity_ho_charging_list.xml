@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/activity_ho_charging_list_0" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@mipmap/ic_home_me_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/charging_list" android:layout_weight="1.0" />
+            <ImageView android:id="@id/ivRecord" android:paddingLeft="11.0dip" android:paddingTop="11.0dip" android:paddingRight="11.0dip" android:paddingBottom="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_refill_record_grey_v2" android:paddingHorizontal="11.0dip" android:paddingVertical="11.0dip" />
+        </LinearLayout>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:background="#fff7f6f8" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <ImageView android:layout_gravity="center" android:id="@id/ivNoData" android:background="@mipmap/ic_no_data" android:visibility="gone" android:layout_width="55.0dip" android:layout_height="74.0dip" android:layout_marginTop="50.0dip" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/rvSearchLog" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="13.0dip" android:layout_marginBottom="20.0dip" android:overScrollMode="always" />
+            </LinearLayout>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+</RelativeLayout>

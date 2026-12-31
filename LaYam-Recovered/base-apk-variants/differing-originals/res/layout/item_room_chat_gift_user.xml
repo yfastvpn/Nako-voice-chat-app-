@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="33.0dip" android:layout_height="33.0dip" android:layout_marginEnd="6.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ivUserIcon" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_centerInParent="true" />
+    <ImageView android:id="@id/ivBg" android:background="@drawable/bg_gift_user" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageView android:id="@id/tvUserNum" android:background="@drawable/icon_flag_flag_normal" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginBottom="1.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+</RelativeLayout>

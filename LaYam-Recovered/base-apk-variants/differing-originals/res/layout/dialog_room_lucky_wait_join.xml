@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:tag="layout/dialog_room_lucky_wait_join_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/icon_vpt_lucky_dialog_bg1" android:layout_width="360.0dip" android:layout_height="460.0dip">
+        <RelativeLayout android:id="@id/rlTop" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:background="@drawable/icon_vpt_top_bg" android:layout_width="256.0dip" android:layout_height="55.0dip" android:layout_marginTop="15.0dip" android:layout_marginStart="15.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="JackPot" android:layout_centerHorizontal="true" />
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llTopProgress" android:background="@drawable/icon_vpt_lucky_progress_bg" android:layout_width="225.0dip" android:layout_height="20.0dip" android:layout_marginTop="26.0dip" android:layout_marginStart="16.0dip">
+                    <ImageView android:id="@id/ivProgressBlue" android:background="@drawable/icon_vpt_lucky_blue_progress" android:layout_width="100.0dip" android:layout_height="12.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip" />
+                    <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                    <ImageView android:background="@drawable/icon_vpt_lucky_gold_icon" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginEnd="1.0dip" />
+                    <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvProgressValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="16.0sp" />
+                </LinearLayout>
+            </RelativeLayout>
+            <ImageView android:id="@id/ivMini" android:background="@drawable/icon_room_game_min_icon" android:layout_width="25.0dip" android:layout_height="25.0dip" android:layout_marginTop="25.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17.0dip" android:layout_marginStart="17.0dip">
+                <ImageView android:background="@drawable/icon_vpt_lucky_gold_icon" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvLeftNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:layout_marginStart="5.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:layout_marginStart="17.0dip">
+                <ImageView android:background="@drawable/icon_vpt_lucky_person" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvJoinPerson" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:layout_marginStart="5.0dip" />
+            </LinearLayout>
+            <ImageView android:id="@id/ivRank" android:background="@drawable/icon_vpt_lucky_rank" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginTop="23.0dip" android:layout_marginEnd="17.0dip" android:layout_alignParentEnd="true" />
+            <ImageView android:id="@id/ivRule" android:background="@drawable/icon_vpt_lucky_rule" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginTop="23.0dip" android:layout_marginEnd="55.0dip" android:layout_alignParentEnd="true" />
+            <TextView android:textColor="@color/white" android:id="@id/tvMasterManaJoin" android:background="@drawable/btn_bg_luckly_join" android:paddingLeft="18.0dip" android:paddingTop="5.0dip" android:paddingRight="18.0dip" android:paddingBottom="5.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="65.0dip" android:text="@string/join" android:layout_marginEnd="17.0dip" android:layout_alignParentEnd="true" android:paddingHorizontal="18.0dip" android:paddingVertical="5.0dip" />
+            <RelativeLayout android:layout_width="240.0dip" android:layout_height="240.0dip" android:layout_marginTop="75.0dip" android:layout_centerHorizontal="true">
+                <com.bofu.chat.layam.widget.VptLuckTurntableView android:id="@id/turntableView" android:layout_width="240.0dip" android:layout_height="240.0dip" />
+                <TextView android:textColor="#ff8a340b" android:gravity="center" android:id="@id/tvJoinOrStart" android:background="@drawable/icon_vpt_lucky_join_bg" android:layout_width="52.0dip" android:layout_height="52.0dip" android:text="Join" android:layout_centerInParent="true" />
+            </RelativeLayout>
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="17.0dip" android:layout_marginRight="17.0dip" android:layout_marginBottom="30.0dip" android:text="@string/at_least_two_people_are_required_to_start_the_game_after_starting_others_cannot_join_the_game" android:layout_alignParentBottom="true" android:layout_marginHorizontal="17.0dip" />
+            <TextView android:textColor="@color/white" android:id="@id/tvMasterManaClose" android:background="@drawable/btn_bg_lucky_close" android:paddingLeft="10.0dip" android:paddingTop="5.0dip" android:paddingRight="10.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Close" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" android:paddingHorizontal="10.0dip" android:paddingVertical="5.0dip" />
+        </RelativeLayout>
+    </LinearLayout>
+</RelativeLayout>

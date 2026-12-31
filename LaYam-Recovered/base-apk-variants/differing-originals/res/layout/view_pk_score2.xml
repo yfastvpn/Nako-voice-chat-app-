@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/llBigBg" android:layout_width="fill_parent" android:layout_height="100.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/red_team_layout" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="9.0">
+        <LinearLayout android:orientation="horizontal" android:id="@id/red_team_score_layout" android:background="@drawable/pk_team_red_half_circie" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerInParent="true">
+            <ImageView android:id="@id/red_team_score_left" android:background="@drawable/pk_team_red" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="80.0" />
+            <ImageView android:id="@id/red_team_score_right" android:background="@drawable/pk_team_red_nice" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="20.0" />
+        </LinearLayout>
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/red_team_score_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="10.0dip" />
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/blue_team_layout" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <LinearLayout android:orientation="horizontal" android:id="@id/blue_team_score_layout" android:background="@drawable/pk_team_blue_half_circle" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerInParent="true">
+            <ImageView android:id="@id/blue_team_score_left" android:background="@drawable/pk_team_blue_nice" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="20.0" />
+            <ImageView android:id="@id/blue_team_score_right" android:background="@drawable/pk_team_blue" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="80.0" />
+        </LinearLayout>
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/blue_team_score_text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_centerVertical="true" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</LinearLayout>

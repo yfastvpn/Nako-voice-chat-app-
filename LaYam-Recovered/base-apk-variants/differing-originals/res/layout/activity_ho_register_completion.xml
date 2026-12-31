@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rl_root" android:tag="layout/activity_ho_register_completion_0" android:background="@drawable/icon_vtp_bg_login2" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:paddingTop="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+                <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/ic_back_white" />
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            </LinearLayout>
+            <TextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="67.0dip" android:text="@string/welcome_to_yiya" android:includeFontPadding="false" />
+            <RelativeLayout android:layout_gravity="center_horizontal" android:layout_width="113.0dip" android:layout_height="113.0dip" android:layout_marginTop="34.0dip">
+                <ImageView android:id="@id/savSelf" android:layout_width="113.0dip" android:layout_height="113.0dip" android:src="@mipmap/ic_complete_material_head" android:scaleType="centerCrop" android:layout_centerInParent="true" />
+                <ImageView android:background="@drawable/bg_complete_material_01" android:layout_width="113.0dip" android:layout_height="113.0dip" android:layout_centerInParent="true" />
+                <ImageView android:background="@mipmap/ic_complete_material_camera" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_alignParentBottom="true" android:layout_marginEnd="7.0dip" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <RelativeLayout android:background="@drawable/bg_complete_material" android:layout_width="fill_parent" android:layout_height="36.0dip" android:layout_marginLeft="40.0dip" android:layout_marginTop="48.0dip" android:layout_marginRight="40.0dip" android:layout_marginHorizontal="40.0dip">
+                <androidx.appcompat.widget.AppCompatEditText android:textSize="12.0sp" android:textColor="@color/white" android:textColorHint="#ff999999" android:gravity="center_vertical" android:id="@id/registerEtNickname" android:background="#00000000" android:paddingLeft="18.0dip" android:paddingRight="18.0dip" android:layout_width="fill_parent" android:layout_height="36.0dip" android:hint="@string/enter_a_username" android:maxLines="1" android:maxLength="30" android:inputType="text" android:paddingHorizontal="18.0dip" />
+                <TextView android:textColor="@color/white" android:id="@id/tvTextNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0/30" android:layout_centerVertical="true" android:layout_marginEnd="16.0dip" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="40.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="40.0dip" android:layout_marginHorizontal="40.0dip">
+                <RelativeLayout android:id="@id/llMale" android:layout_width="0.0dip" android:layout_height="36.0dip" android:layout_weight="1.0">
+                    <TextView android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/ivMale" android:background="@drawable/bg_complete_material" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/sex_male" />
+                    <ImageView android:id="@id/ivMaleSelected" android:background="@drawable/ic_complete_material_mf" android:visibility="gone" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginTop="5.0dip" android:layout_marginEnd="7.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llFemale" android:layout_width="0.0dip" android:layout_height="36.0dip" android:layout_weight="1.0" android:layout_marginStart="20.0dip">
+                    <TextView android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/ivFemale" android:background="@drawable/bg_complete_material" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/sex_female" />
+                    <ImageView android:id="@id/ivFemaleSelected" android:background="@drawable/ic_complete_material_mf" android:visibility="gone" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginTop="5.0dip" android:layout_marginEnd="7.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llCountry" android:background="@drawable/bg_complete_material" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="40.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="40.0dip" android:layout_marginHorizontal="40.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:textColorHint="@color/white" android:gravity="start|center" android:id="@id/registerTvCountry" android:paddingLeft="18.0dip" android:paddingRight="18.0dip" android:layout_width="0.0dip" android:layout_height="36.0dip" android:hint="@string/please_select_country" android:maxLines="1" android:layout_weight="1.0" android:inputType="text" android:textAlignment="viewStart" android:paddingHorizontal="18.0dip" />
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatEditText android:textSize="12.0sp" android:textColor="@color/white" android:textColorHint="@color/white" android:gravity="center_vertical" android:id="@id/register_et_invite" android:background="@drawable/bg_complete_material" android:paddingLeft="18.0dip" android:paddingRight="18.0dip" android:layout_width="fill_parent" android:layout_height="36.0dip" android:layout_marginLeft="40.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="40.0dip" android:hint="@string/invitation_code_optional" android:maxLines="1" android:maxLength="10" android:digits="\ 1234567890" android:inputType="phone" android:layout_marginHorizontal="40.0dip" android:paddingHorizontal="18.0dip" />
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="109.0dip">
+                <androidx.appcompat.widget.AppCompatButton android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/registerBtnNext" android:background="@drawable/bg_next_01" android:layout_width="fill_parent" android:layout_height="36.0dip" android:layout_marginLeft="31.0dip" android:layout_marginRight="31.0dip" android:text="@string/sign_up" android:textAllCaps="false" android:layout_marginHorizontal="31.0dip" style="@style/Widget.AppCompat.Button.Borderless" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

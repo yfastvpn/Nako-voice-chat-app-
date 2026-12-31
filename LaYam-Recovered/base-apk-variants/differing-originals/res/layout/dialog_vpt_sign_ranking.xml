@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_vpt_sign_ranking_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/ic_sign_ranking" android:layout_width="360.0dip" android:layout_height="661.0dip">
+        <ImageView android:id="@id/ivCancel" android:background="@drawable/ic_sign_close" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="152.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ff913225" android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="157.0dip" android:text="@string/sign_check_in_rank" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="18.0dip" android:layout_marginTop="27.0dip" android:layout_marginRight="18.0dip" android:layout_below="@id/tvTitle" android:overScrollMode="never" android:layout_marginHorizontal="18.0dip">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rRanking" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </RelativeLayout>
+</FrameLayout>

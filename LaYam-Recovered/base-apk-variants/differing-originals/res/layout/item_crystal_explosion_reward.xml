@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rlRoot" android:layout_width="wrap_content" android:layout_height="112.0dip" android:layout_marginStart="12.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llBig" android:layout_width="88.0dip" android:layout_height="fill_parent">
+        <ImageView android:id="@id/ivRewardType" android:layout_width="64.0dip" android:layout_height="64.0dip" android:layout_marginTop="12.0dip" />
+        <LinearLayout android:gravity="center" android:background="#ffffeb34" android:layout_width="fill_parent" android:layout_height="24.0dip" android:layout_marginLeft="4.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/ivGold" android:background="@drawable/icon_vpt_gold_coins_big" android:visibility="gone" android:layout_width="16.0dip" android:layout_height="16.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="#ff592401" android:id="@id/tvGold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="1.0dip" android:textFontWeight="500" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:textSize="10.0sp" android:textColor="#ff1f0b04" android:gravity="center" android:id="@id/tvProportion" android:background="@drawable/bg_a_ffda53_or_fcf0b2_270_0d" android:visibility="gone" android:layout_width="31.0dip" android:layout_height="16.0dip" android:textFontWeight="500" />
+</RelativeLayout>

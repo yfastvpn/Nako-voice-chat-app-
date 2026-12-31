@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/fragment_user_called_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:paddingLeft="15.0dip" android:paddingTop="15.0dip" android:paddingRight="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="15.0dip">
+        <TextView android:textSize="15.0sp" android:textColor="@color/color_333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/call_record" android:layout_weight="1.0" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_666666" android:gravity="center_vertical" android:id="@id/record_tv_all" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/view_all" android:paddingHorizontal="5.0dip" />
+    </LinearLayout>
+    <com.bofu.library.widget.HorizontalRecyclerView android:id="@id/record_rv_user" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="10.0dip" android:paddingVertical="10.0dip" />
+    <View style="@style/horizontal_thin_divider" />
+</LinearLayout>

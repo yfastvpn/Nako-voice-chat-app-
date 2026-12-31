@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="files_root" path="Android/data/com.bofu.chat.layam/" />
+    <external-path name="external_files" path="." />
+    <root-path name="camera_photos" path="." />
+    <files-path name="public_images" path="images" />
+    <files-path name="public_download" path="download" />
+</paths>

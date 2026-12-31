@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="12.0dip" android:layout_marginHorizontal="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:id="@id/llBigBg" android:background="@drawable/bg_my_family14" android:layout_width="fill_parent" android:layout_height="73.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@id/tvRanking" android:layout_width="wrap_content" android:layout_height="40.0dip" android:text="@string/family_diamond_distribution" android:layout_marginStart="14.0dip" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="end" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+" android:layout_marginEnd="2.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:id="@id/tvTotalNum1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="2.0dip" />
+                <TextView android:textSize="12.0sp" android:background="@drawable/ic_vpt_blue_diamond" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginTop="1.0dip" android:layout_marginEnd="15.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#80333333" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2.0dip" android:layout_marginEnd="15.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

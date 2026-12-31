@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_gravity="bottom" android:orientation="horizontal" android:tag="layout/dialog_ho_room_smash_egg_rule_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:custom="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/icon_ho_bg_room_egg_rule" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffff61" android:gravity="start" android:id="@id/mTvRule" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="24.0dip" android:layout_marginTop="66.0dip" android:layout_marginRight="24.0dip" android:text="@string/_1_100_reward_for_smashing_eggs_n_n2_the_gifts_obtained_can_be_viewed_in_the_backpack_interface_n_n3_the_ranking_list_is_sorted_according_to_the_total_value_of_gifts_received_n_n4_bonus_pool_mode_there_is_a_probability_to_trigger_the_lucky_time_when_smashing_eggs_which_can_divide_the_gold_coins_in_the_bonus_pool" android:layout_marginHorizontal="24.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <FrameLayout android:layout_width="260.0dip" android:layout_height="20.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="16.0dip" android:layout_centerHorizontal="true">
+        <com.flyjingfish.gradienttextviewlib.GradientTextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minWidth="22.0dip" android:text="@string/smashing_egg_rule" android:includeFontPadding="false" custom:gradient_centerColor="#fffeff75" custom:gradient_endColor="#ffffa802" custom:gradient_startColor="#ffffa800" />
+    </FrameLayout>
+</RelativeLayout>

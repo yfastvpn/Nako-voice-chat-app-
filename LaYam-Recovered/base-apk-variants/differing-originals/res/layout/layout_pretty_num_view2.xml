@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@id/prettyNumView" android:layout_width="90.0dip" android:layout_height="30.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:id="@id/viewDiy" android:visibility="gone" android:layout_width="30.0dip" android:layout_height="0.0dip" />
+    <TextView android:textSize="10.0sp" android:textColor="@color/black" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvIdNum" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+</LinearLayout>

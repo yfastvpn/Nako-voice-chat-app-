@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/llItemView" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:id="@id/llFirst" android:background="@drawable/vpt_bg_guild_list_header" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginBottom="5.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="start|center" android:layout_width="159.0dip" android:layout_height="fill_parent" android:text="@string/guild_members" android:paddingStart="16.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/days" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:visibility="gone" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/income" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/family_hours" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/income" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:layout_width="143.0dip" android:layout_height="fill_parent" android:text="@string/lucky_income" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/family_host_salary" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:id="@id/llHostDayReward" android:layout_width="143.0dip" android:layout_height="fill_parent" android:text="@string/family_host_day_reward" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:layout_width="143.0dip" android:layout_height="fill_parent" android:text="@string/family_agent_salary" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/color_666666" android:gravity="center" android:id="@id/llBDSalary" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/family_bd_salary" />
+    </LinearLayout>
+    <LinearLayout android:id="@id/llInfo" android:layout_width="fill_parent" android:layout_height="48.0dip">
+        <LinearLayout android:layout_width="159.0dip" android:layout_height="fill_parent">
+            <RelativeLayout android:layout_width="48.0dip" android:layout_height="fill_parent" android:layout_marginStart="16.0dip">
+                <ImageView android:id="@id/ivAva" android:background="@drawable/ic_default_circular_avatar" android:layout_width="48.0dip" android:layout_height="48.0dip" />
+                <ImageView android:id="@id/ivKickOut" android:background="@mipmap/ic_guild_kick_out" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="6.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:ellipsize="end" android:gravity="start|center" android:id="@id/tvUserName" android:layout_width="fill_parent" android:layout_height="16.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="start|center" android:id="@id/tvID" android:layout_width="fill_parent" android:layout_height="16.0dip" android:layout_marginTop="8.0dip" android:includeFontPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvDay" android:layout_width="80.0dip" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvIncome" android:visibility="gone" android:layout_width="80.0dip" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvHours" android:layout_width="80.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvTarget" android:layout_width="80.0dip" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvLuckyIncome" android:layout_width="143.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvHostSalary" android:layout_width="80.0dip" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvHostDayReward" android:layout_width="143.0dip" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvAgentSalary" android:layout_width="143.0dip" android:layout_height="wrap_content" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvBDSalary" android:layout_width="80.0dip" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <View android:id="@id/vLine" android:background="#ff999999" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:layout_marginVertical="5.0dip" />
+</LinearLayout>

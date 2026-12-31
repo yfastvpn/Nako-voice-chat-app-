@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llMaLLItembg" android:layout_width="fill_parent" android:layout_height="41.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="41.0dip" android:layout_height="41.0dip">
+        <ImageView android:id="@id/iv_room_tow" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_centerInParent="true" />
+        <ImageView android:background="@mipmap/ic_home_week_top2" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="41.0dip" android:layout_height="41.0dip" android:layout_marginStart="2.0dip" android:layout_alignParentEnd="true">
+        <ImageView android:id="@id/iv_room_three" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_centerInParent="true" />
+        <ImageView android:background="@mipmap/ic_home_week_top1" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+    </RelativeLayout>
+    <RelativeLayout android:layout_width="41.0dip" android:layout_height="41.0dip" android:layout_centerHorizontal="true" android:layout_marginStart="2.0dip">
+        <ImageView android:id="@id/iv_room_one" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_centerInParent="true" />
+        <ImageView android:background="@mipmap/ic_home_week_top3" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+    </RelativeLayout>
+</RelativeLayout>

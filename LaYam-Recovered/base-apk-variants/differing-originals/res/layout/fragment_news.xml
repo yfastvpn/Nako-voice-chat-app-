@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/fragment_news_0" android:background="@color/ly_search_page_bg" android:paddingBottom="68.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:background="@drawable/bg_home_me_header" android:layout_width="fill_parent" android:layout_height="156.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/llTitle" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginEnd="16.0dip">
+                <net.lucode.hackware.magicindicator.MagicIndicator android:id="@id/newsTab" android:layout_width="wrap_content" android:layout_height="46.0dip" />
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llClearMsg" android:layout_width="wrap_content" android:layout_height="fill_parent">
+                    <ImageView android:background="@mipmap/icon_circle_report1" android:layout_width="23.0dip" android:layout_height="5.0dip" android:backgroundTint="@color/ly_on_surface" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.viewpager.widget.ViewPager android:id="@id/newsViewPager" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="-10.0dip" />
+    </LinearLayout>
+</RelativeLayout>

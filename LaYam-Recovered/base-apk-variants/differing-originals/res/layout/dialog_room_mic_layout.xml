@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="bottom|center" android:orientation="vertical" android:tag="layout/dialog_room_mic_layout_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_room_basic_tools_dialog" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+            <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/mic_layout" android:layout_centerInParent="true" android:textFontWeight="500" />
+            <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textColor="#ffffffff" android:id="@id/tvSave" android:background="@drawable/bg_mic_layout_save" android:paddingLeft="10.0dip" android:paddingTop="4.0dip" android:paddingRight="10.0dip" android:paddingBottom="4.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/save" android:layout_marginEnd="22.0dip" android:layout_alignParentEnd="true" android:paddingHorizontal="10.0dip" android:paddingVertical="4.0dip" android:textFontWeight="500" />
+        </RelativeLayout>
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="22.0dip" android:layout_marginTop="24.0dip" android:layout_marginRight="22.0dip" android:layout_marginHorizontal="22.0dip">
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/rlLayout10" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:background="@mipmap/ic_room_mic_layout_10" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+                <ImageView android:id="@id/ivLayout10" android:background="@mipmap/ic_room_mic_layout_select" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/rlLayout12" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="23.0dip">
+                <ImageView android:background="@mipmap/ic_room_mic_layout_12" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+                <ImageView android:id="@id/ivLayout12" android:background="@mipmap/ic_room_mic_layout_select" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+            </RelativeLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="22.0dip" android:layout_marginTop="40.0dip" android:layout_marginRight="22.0dip" android:layout_marginBottom="43.0dip" android:layout_marginHorizontal="22.0dip">
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/rlLayout15" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:background="@mipmap/ic_room_mic_layout_15" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+                <ImageView android:id="@id/ivLayout15" android:background="@mipmap/ic_room_mic_layout_select" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/rlLayout20" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="23.0dip">
+                <ImageView android:background="@mipmap/ic_room_mic_layout_20" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+                <ImageView android:id="@id/ivLayout20" android:background="@mipmap/ic_room_mic_layout_select" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="126.0dip" />
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="fill_parent" android:layout_height="58.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="12.0dip" android:layout_marginHorizontal="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:id="@id/llWin" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_lucky_star_win_list" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvWinNum" android:layout_width="15.0dip" android:layout_height="wrap_content" android:text="30" android:layout_marginStart="6.0dip" />
+            <ImageView android:id="@id/ivWinAvatar" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginStart="6.0dip" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="7.0dip">
+                <TextView android:textSize="10.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvWinName" android:layout_width="fill_parent" android:layout_height="14.0dip" android:maxLines="1" android:includeFontPadding="false" android:layout_marginEnd="15.0dip" />
+                <com.bofu.common.widget.VptPrettyIdViewV1 android:id="@id/tvWinId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" app:vpiv_imageHeight="20.0dip" app:vpiv_imageWidth="20.0dip" app:vpiv_textMarginStart="20.0dip" app:vpiv_textMarginTop="1.0dip" app:vpiv_textNormalColor="#80ffffff" app:vpiv_textSizeWithImage="12.0dip" app:vpiv_textSizeWithoutImage="12.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip">
+                    <ImageView android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                    <TextView android:textSize="10.0sp" android:textColor="#fffded5f" android:id="@id/tvWinGold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@id/llLose" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="14.0dip">
+        <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_lucky_star_lose_list" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvLoseNum" android:layout_width="15.0dip" android:layout_height="wrap_content" android:text="1" android:layout_marginStart="6.0dip" />
+            <ImageView android:id="@id/ivLoseAvatar" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginStart="6.0dip" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="7.0dip">
+                <TextView android:textSize="10.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvLoseName" android:layout_width="fill_parent" android:layout_height="14.0dip" android:maxLines="1" android:includeFontPadding="false" android:layout_marginEnd="15.0dip" />
+                <com.bofu.common.widget.VptPrettyIdViewV1 android:id="@id/tvLoseId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" app:vpiv_imageHeight="20.0dip" app:vpiv_imageWidth="20.0dip" app:vpiv_textMarginStart="20.0dip" app:vpiv_textMarginTop="1.0dip" app:vpiv_textNormalColor="#80ffffff" app:vpiv_textSizeWithImage="12.0dip" app:vpiv_textSizeWithoutImage="12.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip">
+                    <ImageView android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                    <TextView android:textSize="10.0sp" android:textColor="#fffded5f" android:id="@id/tvLoseGold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

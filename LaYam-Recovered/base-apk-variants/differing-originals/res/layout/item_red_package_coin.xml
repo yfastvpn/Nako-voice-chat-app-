@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/flBg" android:background="@drawable/shape_red_package_coin_choose" android:layout_width="60.0dip" android:layout_height="58.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="60.0dip" android:layout_height="58.0dip">
+        <ImageView android:id="@id/ivOptionIcon" android:layout_width="34.0dip" android:layout_height="34.0dip" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:background="@drawable/icon_vpt_lucky_gold_icon" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginEnd="2.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvCoinNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

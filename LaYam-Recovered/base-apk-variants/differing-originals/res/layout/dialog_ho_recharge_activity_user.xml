@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:tag="layout/dialog_ho_recharge_activity_user_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/icon_vpt_compaign_recharge_user" android:layout_width="298.0dip" android:layout_height="435.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="#ff752602" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="74.0dip" android:text="Admission bonus" />
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="37.0dip" android:layout_marginTop="39.0dip" android:layout_marginRight="37.0dip" android:layout_marginHorizontal="37.0dip">
+            <TextView android:textSize="13.0sp" android:textColor="#ffffc921" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Date time" android:layout_weight="1.0" />
+            <TextView android:textSize="13.0sp" android:textColor="#ffffc921" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Avatar" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="37.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="37.0dip" android:layout_marginBottom="22.0dip" android:layout_marginHorizontal="37.0dip" />
+    </LinearLayout>
+</LinearLayout>

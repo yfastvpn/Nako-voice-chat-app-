@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_invite_friend_reward_record_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_a_ffffff_top_23dp" android:layout_width="fill_parent" android:layout_height="456.0dip">
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff121212" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="@string/reward_record" />
+        <TextView android:textSize="10.0sp" android:textColor="#ff9e9e9e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/only_display_records_from_the_last_30_days" />
+        <net.lucode.hackware.magicindicator.MagicIndicator android:id="@id/indicator" android:layout_width="wrap_content" android:layout_height="38.0dip" />
+        <androidx.viewpager2.widget.ViewPager2 android:id="@id/viewPager2" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+</FrameLayout>

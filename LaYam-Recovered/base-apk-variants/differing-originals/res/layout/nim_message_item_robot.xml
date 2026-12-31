@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <include android:id="@id/robot_in" android:visibility="gone" layout="@layout/nim_message_item_text" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.netease.nim.uikit.business.session.viewholder.robot.RobotContentLinearLayout android:orientation="vertical" android:id="@id/robot_out" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="64.0dip" android:paddingStart="15.0dip" android:paddingEnd="10.0dip" />
+        <TextView android:textSize="@dimen/text_size_15" android:textColor="@color/color_blue_0888ff" android:id="@id/tv_robot_session_continue" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="继续对话" android:layout_below="@id/robot_out" android:layout_alignEnd="@id/robot_out" />
+    </RelativeLayout>
+</FrameLayout>

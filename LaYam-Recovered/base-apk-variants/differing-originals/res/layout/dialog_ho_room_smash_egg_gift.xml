@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:tag="layout/dialog_ho_room_smash_egg_gift_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/icon_ho_bg_room_egg_gifts" android:layout_width="260.0dip" android:layout_height="392.0dip">
+        <FrameLayout android:layout_width="240.0dip" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="16.0dip">
+            <com.flyjingfish.gradienttextviewlib.GradientTextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minWidth="22.0dip" android:text="@string/gift_show" android:includeFontPadding="false" app:gradient_centerColor="#fffeff75" app:gradient_endColor="#ffffa802" app:gradient_startColor="#ffffa800" />
+        </FrameLayout>
+        <TextView android:textSize="8.0sp" android:textColor="#ffffff61" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="52.0dip" android:layout_marginTop="4.0dip" android:layout_marginRight="52.0dip" android:text="@string/each_time_you_smash_an_egg_you_can_get_the_following_random_rewards" android:includeFontPadding="false" android:layout_marginHorizontal="52.0dip" />
+        <FrameLayout android:layout_width="fill_parent" android:layout_height="258.0dip" android:layout_marginLeft="31.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="31.0dip" android:layout_marginHorizontal="31.0dip">
+            <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center_horizontal" android:id="@id/rvRoomEggGift" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="80.0dip" android:paddingStart="15.0dip" android:paddingEnd="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="45.0dip" android:layout_height="45.0dip">
+        <ImageView android:id="@id/follow_iv_avatar" android:layout_width="45.0dip" android:layout_height="45.0dip" />
+        <ImageView android:id="@id/ivDot" android:layout_width="10.0dip" android:layout_height="10.0dip" android:layout_marginTop="2.0dip" android:layout_marginRight="2.0dip" android:layout_alignParentRight="true" />
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="16.0dip">
+        <LinearLayout android:gravity="bottom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="10.0dip">
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/follow_tv_name" android:layout_width="0.0dip" android:layout_height="wrap_content" android:maxLines="1" android:layout_weight="1.0" />
+            <TextView android:textSize="10.0sp" android:textColor="@color/color_763AFF" android:gravity="center" android:id="@id/follow_tv_status" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="wrap_content" android:layout_height="20.0dip" android:layout_marginStart="8.0dip" android:paddingHorizontal="10.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="12.0dip" android:id="@id/tv_call_time" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/ll_normal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7.0dip">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_gender_bg" android:background="@drawable/bg_register_gender_female" android:paddingLeft="6.0dip" android:paddingRight="6.0dip" android:layout_width="wrap_content" android:layout_height="22.0dip" android:paddingHorizontal="6.0dip">
+                <androidx.appcompat.widget.AppCompatImageView android:layout_gravity="center" android:id="@id/info_iv_gender" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                <TextView android:textColor="@color/white" android:id="@id/tv_age" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" />
+            </LinearLayout>
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_b3b3b3" android:id="@id/tvCountryName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:text="America" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:textColor="@color/color_cccccc" android:id="@id/tvIsFollow" android:background="@drawable/common_btn_gray_bg" android:paddingLeft="15.0dip" android:paddingTop="6.0dip" android:paddingRight="15.0dip" android:paddingBottom="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Unfollow" android:paddingHorizontal="15.0dip" android:paddingVertical="6.0dip" />
+</LinearLayout>

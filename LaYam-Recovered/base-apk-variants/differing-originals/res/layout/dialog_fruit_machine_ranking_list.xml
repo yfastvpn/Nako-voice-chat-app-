@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_fruit_machine_ranking_list_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:layout_width="278.0dip" android:layout_height="551.0dip">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_fruit_machine_game_ranking_list" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="142.0dip">
+                <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Today's Revenue Rank" android:shadowColor="#ff3e065f" android:shadowDx="0.0" android:shadowDy="0.0" android:shadowRadius="3.0" android:layout_centerHorizontal="true" />
+                <ImageView android:id="@id/ivClose" android:layout_width="23.0dip" android:layout_height="23.0dip" android:src="@mipmap/ic_fruit_machine_game_close" android:layout_marginEnd="4.0dip" android:layout_alignParentEnd="true" />
+            </RelativeLayout>
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffcf99ff" android:gravity="start" android:id="@id/tvTime" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="23.0dip" android:text="Reset at 23:59 everyday GMT+3" android:layout_marginStart="8.0dip" />
+            <LinearLayout android:gravity="center_horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                <LinearLayout android:background="@drawable/bg_fruit_machine_today_ranking_award" android:layout_width="44.0dip" android:layout_height="51.0dip">
+                    <RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTop1" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <ImageView android:layout_width="40.0dip" android:layout_height="31.0dip" android:src="@mipmap/ic_fruit_machine_king_ranking_top1" android:layout_centerInParent="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No.1" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvTop1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10000" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                </LinearLayout>
+                <LinearLayout android:background="@drawable/bg_fruit_machine_today_ranking_award" android:layout_width="44.0dip" android:layout_height="51.0dip" android:layout_marginStart="8.0dip">
+                    <RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTop2" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No.2" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                        <ImageView android:layout_width="40.0dip" android:layout_height="31.0dip" android:src="@mipmap/ic_fruit_machine_king_ranking_top2" android:layout_centerInParent="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvTop2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="10000" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                </LinearLayout>
+                <LinearLayout android:background="@drawable/bg_fruit_machine_today_ranking_award" android:layout_width="44.0dip" android:layout_height="51.0dip" android:layout_marginStart="8.0dip">
+                    <RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTop3" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No.3" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                        <ImageView android:layout_width="40.0dip" android:layout_height="31.0dip" android:src="@mipmap/ic_fruit_machine_king_ranking_top3" android:layout_centerInParent="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvTop3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                </LinearLayout>
+                <LinearLayout android:background="@drawable/bg_fruit_machine_today_ranking_award" android:layout_width="44.0dip" android:layout_height="51.0dip" android:layout_marginStart="8.0dip">
+                    <RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTop4" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No.4" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                        <ImageView android:layout_width="40.0dip" android:layout_height="31.0dip" android:src="@mipmap/ic_fruit_machine_king_ranking_top4" android:layout_centerInParent="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvTop4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                </LinearLayout>
+                <LinearLayout android:background="@drawable/bg_fruit_machine_today_ranking_award" android:layout_width="44.0dip" android:layout_height="51.0dip" android:layout_marginStart="8.0dip">
+                    <RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTop5" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No.5" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                        <ImageView android:layout_width="40.0dip" android:layout_height="31.0dip" android:src="@mipmap/ic_fruit_machine_king_ranking_top5" android:layout_centerInParent="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvTop5" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="18.0dip" android:layout_marginLeft="12.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="12.0dip" android:layoutDirection="ltr" android:layout_marginHorizontal="12.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="Ranking" android:layout_weight="1.0" />
+                <LinearLayout android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.7">
+                    <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:gravity="center|left" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Profile" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:gravity="center|left" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="Name" android:layout_marginStart="5.0dip" />
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:gravity="end" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="Revenue" android:layout_weight="1.2" />
+            </LinearLayout>
+            <TextView android:background="#ffcf99ff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="10.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="10.0dip" android:layout_marginHorizontal="10.0dip" />
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <ImageView android:background="@mipmap/ic_fruit_machine_game_no_date" android:layout_width="135.0dip" android:layout_height="119.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffcf99ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No records yet！" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="12.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="12.0dip" android:layout_marginBottom="5.0dip" android:overScrollMode="never" android:layout_marginHorizontal="12.0dip" />
+        </LinearLayout>
+    </RelativeLayout>
+</FrameLayout>

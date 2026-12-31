@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_ho_bind_account_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginStart="4.0dip" android:layout_marginEnd="15.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textColor="#ff333333" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/account_management" android:layout_weight="1.0" />
+            <ImageView android:layout_width="16.0dip" android:layout_height="19.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginTop="24.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="40.0dip">
+                <ImageView android:background="@mipmap/ic_bind_account" android:layout_width="35.0dip" android:layout_height="35.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account" android:layout_marginStart="10.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#8c333333" android:id="@id/tvAccountName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dip" />
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvAccount" android:background="@drawable/bg_report_submit" android:layout_width="60.0dip" android:layout_height="24.0dip" android:text="@string/bind" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="17.0dip">
+                <ImageView android:background="@mipmap/ic_bind_fb" android:layout_width="35.0dip" android:layout_height="35.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Facebook" android:layout_marginStart="10.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#8c333333" android:id="@id/tvFbName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dip" />
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvFb" android:background="@drawable/bg_report_submit" android:layout_width="60.0dip" android:layout_height="24.0dip" android:text="@string/bind" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="17.0dip">
+                <ImageView android:background="@mipmap/ic_bind_google" android:layout_width="35.0dip" android:layout_height="35.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Google" android:layout_marginStart="10.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#8c333333" android:id="@id/tvGoogleName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10.0dip" />
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvGoogle" android:background="@drawable/bg_report_submit" android:layout_width="60.0dip" android:layout_height="24.0dip" android:text="@string/bind" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

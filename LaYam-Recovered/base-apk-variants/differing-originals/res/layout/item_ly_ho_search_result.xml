@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_ly_home_search_item" android:layout_width="fill_parent" android:layout_height="77.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivIcon" android:layout_width="61.0dip" android:layout_height="61.0dip" android:layout_marginStart="10.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="13.0sp" android:textColor="@color/ly_on_surface" android:ellipsize="end" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" />
+            <TextView android:textColor="@color/ly_on_surface" android:id="@id/tvCountryIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_marginHorizontal="10.0dip" app:shapeAppearanceOverlay="@style/circleImageStyle" />
+            <ImageView android:id="@id/ivGender" android:layout_width="16.0dip" android:layout_height="16.0dip" />
+        </LinearLayout>
+        <com.bofu.common.widget.VptPrettyIdViewV1 android:id="@id/prettyId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:textDirection="ltr" app:vpiv_imageHeight="20.0dip" app:vpiv_imageWidth="20.0dip" app:vpiv_textMarginStart="20.0dip" app:vpiv_textMarginTop="2.0dip" app:vpiv_textNormalColor="@color/ly_search_secondary" app:vpiv_textSizeWithImage="12.0dip" app:vpiv_textSizeWithoutImage="12.0dip" />
+    </LinearLayout>
+    <ImageView android:id="@id/ivEnterRoom" android:background="@drawable/icon_vpt_user_enterroom" android:visibility="gone" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginEnd="23.0dip" />
+</LinearLayout>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rl_root" android:tag="layout/activity_vpt_create_act_room_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.bofu.common.widget.TitleView android:id="@id/tv_title_bar" android:layout_width="fill_parent" android:layout_height="wrap_content" app:backButtonRes="@drawable/ic_back_black" app:menuRightTextColor="@color/theme_Primary" app:title="@string/my_activities" app:titleTextColor="@color/black" />
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingStart="20.0dip" android:paddingEnd="20.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:layout_marginBottom="10.0dip">
+                    <ImageView android:background="@drawable/common_btn_theme_create_my_act" android:layout_width="3.0dip" android:layout_height="8.0dip" android:layout_marginRight="8.0dip" />
+                    <TextView android:textSize="14.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/activity_cover" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivPic" android:background="@drawable/icon_vpt_my_room_act_create_pic" android:layout_width="100.0dip" android:layout_height="100.0dip" android:scaleType="centerCrop" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                    <ImageView android:background="@drawable/common_btn_theme_create_my_act" android:layout_width="3.0dip" android:layout_height="8.0dip" android:layout_marginRight="8.0dip" />
+                    <TextView android:textSize="14.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/activity_theme" />
+                </LinearLayout>
+                <androidx.appcompat.widget.AppCompatEditText android:textSize="12.0sp" android:textColor="@color/black" android:textColorHint="@color/color_DCDCE4" android:gravity="center_vertical" android:id="@id/etThemeName" android:background="@drawable/selector_vdp_login_edittext2" android:paddingLeft="18.0dip" android:paddingRight="18.0dip" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginTop="10.0dip" android:hint="@string/please_enter_the_activity_theme" android:maxLines="1" android:maxLength="20" android:inputType="text" android:paddingHorizontal="18.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                    <ImageView android:background="@drawable/common_btn_theme_create_my_act" android:layout_width="3.0dip" android:layout_height="8.0dip" android:layout_marginRight="8.0dip" />
+                    <TextView android:textSize="14.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/activity_description" />
+                </LinearLayout>
+                <androidx.appcompat.widget.AppCompatEditText android:textSize="12.0sp" android:textColor="@color/black" android:textColorHint="@color/color_DCDCE4" android:gravity="top" android:id="@id/etActivityDesc" android:background="@drawable/selector_vdp_login_edittext2" android:padding="18.0dip" android:layout_width="fill_parent" android:layout_height="150.0dip" android:layout_marginTop="10.0dip" android:hint="@string/describe_the_purpose_form_type_etc_of_the_activity" android:maxLines="1" android:maxLength="20" android:inputType="text" />
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                    <ImageView android:background="@drawable/common_btn_theme_create_my_act" android:layout_width="3.0dip" android:layout_height="8.0dip" android:layout_marginRight="8.0dip" />
+                    <TextView android:textSize="14.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/activity_time" />
+                </LinearLayout>
+                <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginTop="5.0dip">
+                    <TextView android:textColorHint="@color/color_999999" android:id="@id/tvStartTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="@string/start_time" />
+                    <ImageView android:id="@id/ivStartArrow" android:background="@drawable/icon_next_right_arrow_gray" android:layout_width="25.0dip" android:layout_height="25.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <View android:background="@color/gray7" android:layout_width="fill_parent" android:layout_height="0.5dip" />
+                <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="42.0dip">
+                    <TextView android:textColorHint="@color/color_999999" android:id="@id/tvActivityDuration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:hint="@string/activity_duration" />
+                    <ImageView android:id="@id/ivtvDurationIcon" android:background="@drawable/icon_next_right_arrow_gray" android:layout_width="25.0dip" android:layout_height="25.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <View android:background="@color/gray7" android:layout_width="fill_parent" android:layout_height="0.5dip" />
+            </LinearLayout>
+            <TextView android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tvSubmit" android:background="@drawable/common_btn_theme3_bg_50dp" android:layout_width="300.0dip" android:layout_height="46.0dip" android:layout_marginTop="40.0dip" android:text="@string/submit" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</RelativeLayout>

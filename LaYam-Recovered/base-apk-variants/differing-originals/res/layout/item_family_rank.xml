@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:layout_marginBottom="@dimen/dp_10" android:layout_marginHorizontal="10.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:id="@id/llBigBg" android:background="@drawable/bg_my_family_member" android:layout_width="fill_parent" android:layout_height="60.0dip">
+        <TextView android:textSize="19.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvRanking" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginStart="14.0dip" />
+        <ImageView android:id="@id/ivAva" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginStart="4.0dip" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dip">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="19.0dip">
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvFamilyName" android:layout_width="wrap_content" android:layout_height="19.0dip" android:maxWidth="120.0dip" android:singleLine="true" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:padding="0.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="ID:" android:includeFontPadding="false" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvId" android:padding="0.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0sp" android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginTop="1.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/white" android:id="@id/tvTotalNum1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2.0dip" android:layout_marginEnd="15.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

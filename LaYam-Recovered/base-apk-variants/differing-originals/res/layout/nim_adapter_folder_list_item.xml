@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="@dimen/dp_size_68"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/iv_cover" android:layout_width="@dimen/dp_size_50" android:layout_height="@dimen/dp_size_50" android:layout_marginLeft="@dimen/dp_size_15" android:layout_marginRight="@dimen/dp_size_15" android:src="@drawable/nim_placeholder_normal_impl" android:scaleType="centerCrop" android:layout_centerVertical="true" />
+    <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_toEndOf="@id/iv_cover">
+        <TextView android:textSize="16.0sp" android:textColor="@color/color_222222" android:ellipsize="end" android:id="@id/tv_folder_name" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/all_images" android:singleLine="true" android:layout_weight="1.0" />
+        <TextView android:textSize="16.0sp" android:textColor="@color/color_999999" android:id="@id/tv_image_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="(12222)" android:layout_marginStart="@dimen/dp_size_2" />
+    </LinearLayout>
+    <View android:background="@color/color_grey_eaeaea" android:layout_width="fill_parent" android:layout_height="@dimen/px_size_1" android:layout_alignParentBottom="true" android:layout_marginStart="@dimen/dp_size_80" />
+</RelativeLayout>

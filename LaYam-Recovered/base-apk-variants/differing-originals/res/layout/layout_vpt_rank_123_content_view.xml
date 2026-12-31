@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/vbv_root" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/frTopHeader" android:visibility="gone" android:layout_width="70.0dip" android:layout_height="75.0dip">
+        <ImageView android:layout_gravity="center" android:id="@id/ivTopIcon" android:layout_width="52.0dip" android:layout_height="52.0dip" android:scaleType="fitXY" />
+        <ImageView android:id="@id/ivTopIconBg" android:layout_width="70.0dip" android:layout_height="70.0dip" />
+        <ImageView android:layout_gravity="bottom" android:id="@id/ivTopNoble" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginLeft="6.0dip" android:layout_marginBottom="6.0dip" />
+    </FrameLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/llTopGenderAndCountry" android:layout_width="wrap_content" android:layout_height="19.0dip" android:layout_marginTop="3.0dip">
+        <com.bofu.common.widget.MarqueeTextView android:textSize="13.0sp" android:textColor="@color/white" android:ellipsize="end" android:layout_gravity="center_horizontal" android:id="@id/tvTopNickName" android:layout_width="wrap_content" android:layout_height="19.0dip" android:maxWidth="50.0dip" android:maxLines="1" />
+        <ImageView android:id="@id/ivTopGenderIcon" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginStart="7.0dip" />
+        <TextView android:textColor="#ff000000" android:id="@id/ivTopCountryIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_marginStart="5.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="20.0dip" android:layout_marginTop="1.0dip">
+        <com.bofu.common.widget.VptPrettyIdViewV1 android:id="@id/vptPrettyIdView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" app:vpiv_imageHeight="20.0dip" app:vpiv_imageWidth="20.0dip" app:vpiv_textMarginStart="20.0dip" app:vpiv_textMarginTop="1.0dip" app:vpiv_textNormalColor="#80ffffff" app:vpiv_textSizeWithImage="12.0dip" app:vpiv_textSizeWithoutImage="12.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/llTopLevelAndMedal" android:layout_width="wrap_content" android:layout_height="23.0dip">
+        <ImageView android:id="@id/ivSVipIcon" android:visibility="gone" android:layout_width="32.0dip" android:layout_height="15.0dip" android:layout_marginEnd="2.0dip" />
+        <FrameLayout android:layout_width="32.0dip" android:layout_height="15.0dip">
+            <ImageView android:id="@id/ivLevelBg" android:layout_width="32.0dip" android:layout_height="15.0dip" android:scaleType="fitXY" />
+            <TextView android:textSize="10.0sp" android:textColor="@color/white" android:layout_gravity="center|right" android:id="@id/tvTopTopLevel" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="4.0dip" />
+        </FrameLayout>
+        <ImageView android:id="@id/ivGameLevelIcon" android:visibility="gone" android:layout_width="32.0dip" android:layout_height="15.0dip" android:scaleType="fitXY" android:layout_marginStart="2.0dip" />
+        <LinearLayout android:id="@id/llMedal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2.0dip">
+            <ImageView android:id="@id/ivTopIconMedal" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginEnd="2.0dip" />
+            <ImageView android:id="@id/ivTopIconMedal2" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+            <ImageView android:id="@id/ivTopIconMedal3" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:id="@id/llDiaNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+        <ImageView android:id="@id/ivValueIcon" android:background="@drawable/icon_vpt_gold_coins" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvTopDiaNums" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:textLocale="en" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/circleSrl" android:tag="layout/fragment_circle_friends_0" android:layout_width="fill_parent" android:layout_height="fill_parent" app:srlEnableLoadMore="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <ImageView android:background="@mipmap/ic_no_circle_of_friends" android:layout_width="55.0dip" android:layout_height="74.0dip" android:layout_marginTop="218.0dip" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/ly_on_surface_secondary" android:id="@id/tvNoData" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="21.0dip" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/circleRv" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginBottom="10.0dip" android:overScrollMode="never" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llCommentInput" android:background="@color/black_opacity_80" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="50.0dip" android:layout_marginBottom="50.0dip" android:layout_alignParentBottom="true" android:paddingHorizontal="10.0dip">
+            <EditText android:textSize="12.0sp" android:gravity="center_vertical" android:id="@id/etComment" android:background="@drawable/login_bg_edit_selector" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="0.0dip" android:layout_height="35.0dip" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:maxLength="300" android:layout_weight="1.0" android:layout_marginHorizontal="10.0dip" android:paddingHorizontal="8.0dip" />
+            <TextView android:textColor="@color/white" android:id="@id/tvSendComment" android:background="@drawable/common_btn_theme2_bg_8dp" android:paddingLeft="10.0dip" android:paddingTop="5.0dip" android:paddingRight="10.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Send" android:paddingHorizontal="10.0dip" android:paddingVertical="5.0dip" />
+        </LinearLayout>
+    </RelativeLayout>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

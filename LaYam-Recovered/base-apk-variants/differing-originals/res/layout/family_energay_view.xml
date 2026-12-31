@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="fill_parent" android:layout_height="15.0dip" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:clipChildren="false" android:layout_width="142.0dip" android:layout_height="15.0dip" android:layout_centerHorizontal="true">
+        <androidx.cardview.widget.CardView android:layout_gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerVertical="true" app:cardBackgroundColor="@android:color/transparent" app:cardCornerRadius="8.0dip" app:cardElevation="0.0dip" app:cardMaxElevation="0.0dip">
+            <ImageView android:layout_gravity="center_vertical" android:background="@mipmap/ic_family_progress_bar1" android:layout_width="fill_parent" android:layout_height="15.0dip" />
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/img" android:layout_width="wrap_content" android:layout_height="15.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:src="@mipmap/ic_family_progress_bar" android:layout_marginHorizontal="1.0dip" />
+            <ImageView android:layout_gravity="center_vertical" android:background="@mipmap/ic_family_progress_bar2" android:layout_width="fill_parent" android:layout_height="15.0dip" />
+        </androidx.cardview.widget.CardView>
+    </RelativeLayout>
+</RelativeLayout>

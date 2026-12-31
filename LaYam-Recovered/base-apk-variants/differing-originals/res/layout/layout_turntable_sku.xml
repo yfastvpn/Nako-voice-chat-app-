@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/skuRl" android:background="@drawable/icon_turntable_sku_bg_blue" android:layout_width="80.0dip" android:layout_height="80.0dip" android:layout_centerHorizontal="true">
+        <ImageView android:id="@id/skuBgRed" android:background="@drawable/icon_turntable_sku_bg_red" android:visibility="gone" android:layout_width="80.0dip" android:layout_height="80.0dip" />
+        <ImageView android:id="@id/skuBgGray" android:background="@drawable/common_btn_theme_grayd9d9d9_bg" android:visibility="gone" android:layout_width="70.0dip" android:layout_height="70.0dip" android:layout_centerInParent="true" />
+        <ImageView android:id="@id/skuIcon" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginTop="6.0dip" android:layout_centerHorizontal="true" />
+        <TextView android:typeface="serif" android:textStyle="bold" android:textColor="@color/color_red_ccfa3c55" android:id="@id/skuNum" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25.0dip" android:layout_marginRight="8.0dip" android:text="X1" android:layout_alignParentRight="true" />
+        <TextView android:textSize="9.0sp" android:textColor="@color/black" android:id="@id/skuStr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</FrameLayout>

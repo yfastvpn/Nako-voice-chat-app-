@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/activity_vip_level_award_0" android:background="#ff370063" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_white" />
+            <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/vip_rewards" android:layout_weight="1.0" />
+            <ImageView android:paddingTop="7.0dip" android:paddingBottom="7.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:paddingVertical="7.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:background="@mipmap/ic_vip_level_award_head" android:paddingLeft="14.0dip" android:paddingRight="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip" android:paddingHorizontal="14.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="#fff8f9c9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="52.0dip" android:text="@string/vip_rewards_description_01" />
+        <TextView android:textSize="12.0sp" android:textColor="#fff8f9c9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:layout_marginBottom="6.0dip" android:text="@string/vip_rewards_description_02" android:layout_marginVertical="6.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="#fff8f9c9" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/vip_rewards_description_03" />
+    </LinearLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginTop="23.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="31.0dip" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:background="@drawable/bg_vip_level_01" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginLeft="1.0dip" android:layout_marginTop="1.0dip" android:layout_marginRight="1.0dip" android:layout_marginHorizontal="1.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/level" android:layout_weight="2.0" />
+                <View android:background="#3dffffff" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                <LinearLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="8.0">
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/rewards" android:layout_marginStart="60.0dip" />
+                </LinearLayout>
+            </LinearLayout>
+            <View android:background="#fffbf2dc" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:background="@drawable/bg_vip_level_02" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_marginHorizontal="1.0dip" />
+        </LinearLayout>
+        <ImageView android:background="@mipmap/ic_vip_level_award_list" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </RelativeLayout>
+</LinearLayout>

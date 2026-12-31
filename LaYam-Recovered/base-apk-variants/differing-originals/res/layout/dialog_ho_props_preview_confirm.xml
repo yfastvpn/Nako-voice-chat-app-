@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/dialog_ho_props_preview_confirm_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="vertical" android:tag="binding_1" android:background="@mipmap/bg_props_preview" android:layout_width="fill_parent" android:layout_height="393.0dip">
+        <ImageView android:layout_gravity="end" android:id="@id/ivClose" android:background="@mipmap/ic_close_white" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginTop="10.0dip" android:layout_marginEnd="12.0dip" android:layout_alignParentEnd="true" />
+        <RelativeLayout android:layout_gravity="center_horizontal" android:id="@id/frTopHeader" android:layout_width="282.0dip" android:layout_height="282.0dip" android:layout_marginTop="25.0dip" android:layout_centerHorizontal="true">
+            <ImageView android:layout_gravity="center" android:id="@id/ivTopIcon" android:visibility="gone" android:layout_width="204.0dip" android:layout_height="204.0dip" android:scaleType="centerCrop" android:layout_centerInParent="true" />
+            <com.bofu.library.widget.EffectFrameLayout android:id="@id/ivEffectFrameLayout" android:layout_width="282.0dip" android:layout_height="282.0dip" />
+        </RelativeLayout>
+        <include android:gravity="center" android:id="@id/includeView" android:layout_width="fill_parent" android:layout_height="75.0dip" android:layout_alignParentBottom="true" layout="@layout/layout_props_view" />
+    </RelativeLayout>
+</RelativeLayout>

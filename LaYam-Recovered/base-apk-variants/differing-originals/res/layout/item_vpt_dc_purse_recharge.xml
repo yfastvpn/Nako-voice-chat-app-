@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_charge_item" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llBg" android:background="@drawable/bg_a_fbfaf5_12d" android:layout_width="fill_parent" android:layout_height="118.0dip">
+        <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginTop="19.0dip" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff864708" android:id="@id/tvNickName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" />
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvPrice" android:background="@drawable/bg_a_ffv850_ae6900_but_12dp" android:layout_width="fill_parent" android:layout_height="33.0dip" />
+    </LinearLayout>
+</LinearLayout>

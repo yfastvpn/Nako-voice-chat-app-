@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_add_room_theme_0" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:id="@id/llTitle" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textColor="#ff333333" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/upload_theme" android:layout_weight="1.0" />
+            <ImageView android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivBg" android:background="@mipmap/ic_add_room_theme" android:layout_width="134.0dip" android:layout_height="221.0dip" android:layout_marginTop="38.0dip" android:scaleType="fitXY" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUploaded01" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="33.0dip" android:layout_marginRight="15.0dip" android:text="@string/the_uploaded_background_image_cannot_exceed_3mb" android:layout_marginHorizontal="15.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUploaded02" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:text="@string/the_uploaded_background_02" android:layout_marginHorizontal="15.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUploaded03" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:text="@string/the_uploaded_background_03" android:layout_marginHorizontal="15.0dip" />
+    </LinearLayout>
+    <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="bottom" android:id="@id/tvConfirm" android:background="@drawable/common_white_dialog_confirm" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="29.0dip" android:layout_marginRight="29.0dip" android:layout_marginBottom="67.0dip" android:text="500 Coins/30days" android:layout_marginHorizontal="29.0dip" />
+</LinearLayout>

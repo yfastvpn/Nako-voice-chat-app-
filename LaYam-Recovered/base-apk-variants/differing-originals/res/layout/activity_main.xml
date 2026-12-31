@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:tag="layout/activity_main_0" android:background="@color/ly_window_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/main_view_pager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <RelativeLayout android:id="@id/llTab" android:layout_width="fill_parent" android:layout_height="84.0dip" android:layout_alignParentBottom="true" app:layout_constraintBottom_toBottomOf="parent">
+        <ImageView android:id="@id/ivIcon" android:layout_width="fill_parent" android:layout_height="fill_parent" android:src="@drawable/bg_main_bottom_tab" android:scaleType="fitXY" />
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_alignParentBottom="true">
+            <RelativeLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llHomeRoom" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:id="@id/ivHomeRoomNormal" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" android:src="@mipmap/ic_main_tab_home_nor" />
+                    <ImageView android:id="@id/ivHomeRoomSelected" android:visibility="gone" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffae6900" android:id="@id/tvHomeRoom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/main_tab_rooms" android:includeFontPadding="false" />
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llHomeCircle" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:id="@id/ivHomeCircle" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" android:src="@mipmap/ic_main_tab_circle_nor" />
+                    <ImageView android:id="@id/ivHomeCircleSelected" android:visibility="gone" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:id="@id/tvHomeCircle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/main_tab_circle" android:includeFontPadding="false" />
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llHomeMessages" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:id="@id/ivHomeMessages" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" android:src="@mipmap/ic_main_tab_msg_nor" />
+                    <ImageView android:id="@id/ivHomeMessagesSelected" android:visibility="gone" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:id="@id/tvHomeMessages" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/main_tab_messages" android:includeFontPadding="false" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_centerHorizontal="true">
+                    <TextView android:textSize="9.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvMsgUnread" android:background="@drawable/bg_home_tab_msg_red" android:padding="2.0dip" android:visibility="gone" android:layout_width="20.0dip" android:layout_height="20.0dip" android:includeFontPadding="false" android:layout_marginStart="30.0dip" />
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llHomeMe" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <ImageView android:id="@id/ivHomeMe" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" android:src="@mipmap/ic_main_tab_me_nor" />
+                    <ImageView android:id="@id/ivHomeMeSelected" android:visibility="gone" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="16.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:id="@id/tvHomeMe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/main_tab_me" android:includeFontPadding="false" />
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

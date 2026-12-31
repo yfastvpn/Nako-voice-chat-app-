@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="center" android:tag="layout/dialog_invite_red_envelope_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:id="@id/llBigBg" android:background="@mipmap/ic_invite_friend_red_envelope" android:layout_width="272.0dip" android:layout_height="369.0dip">
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tv_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="@string/invite_reward_congratulations" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="13.0sp" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tvContent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.0dip" android:text="@string/invite_reward_getting_new_user_red_envelope" />
+        <LinearLayout android:gravity="center" android:id="@id/llOpen" android:background="@mipmap/ic_invite_friend_red_envelope_open" android:layout_width="88.0dip" android:layout_height="88.0dip" android:layout_marginTop="19.0dip">
+            <TextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="#ff9913f6" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/invite_reward_open" android:includeFontPadding="false" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="29.0dip">
+            <TextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Up to " android:includeFontPadding="false" />
+            <TextView android:textSize="19.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tvContent1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/invite_reward_up_to_coins" android:includeFontPadding="false" />
+            <TextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" Coins" android:includeFontPadding="false" />
+        </LinearLayout>
+        <View android:layout_width="wrap_content" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textColor="#fffcf99f" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16.0dip" android:text="@string/invite_reward_can_be_withdraw_to_wallet" android:includeFontPadding="false" />
+    </LinearLayout>
+</FrameLayout>

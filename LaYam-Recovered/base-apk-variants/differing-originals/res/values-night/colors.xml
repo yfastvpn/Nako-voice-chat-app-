@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ly_chat_input_box_bg">#ff2a2a2a</color>
+    <color name="ly_chat_input_hint">#ffaaaaaa</color>
+    <color name="ly_chat_input_panel_bg">#ff000000</color>
+    <color name="ly_chat_input_text">#fff5f5f5</color>
+    <color name="ly_chat_msg_left_text">#fff5f5f5</color>
+    <color name="ly_chat_nickname_text">#fff5f5f5</color>
+    <color name="ly_chat_page_bg">#ff000000</color>
+    <color name="ly_chat_time_text">#ffaaaaaa</color>
+    <color name="ly_chat_title_bg">#ff000000</color>
+    <color name="ly_divider">#ff333333</color>
+    <color name="ly_edit_profile_label">#ff999999</color>
+    <color name="ly_edit_profile_page_bg">#ff111111</color>
+    <color name="ly_edit_profile_row_bg">#ff141414</color>
+    <color name="ly_edit_profile_row_border">#ff333333</color>
+    <color name="ly_edit_profile_title">#ffffffff</color>
+    <color name="ly_edit_profile_value">#ffffffff</color>
+    <color name="ly_main_bottom_tab_bg">#ff222222</color>
+    <color name="ly_msg_shortcut_label">#fff5f5f5</color>
+    <color name="ly_on_surface">#fff5f5f5</color>
+    <color name="ly_on_surface_secondary">#ffaaaaaa</color>
+    <color name="ly_overlay_chip">#66333333</color>
+    <color name="ly_room_info_dialog_bg">#ff1a1a1a</color>
+    <color name="ly_room_info_section_mark">#ffffffff</color>
+    <color name="ly_search_field_bg">#ff2a2a2a</color>
+    <color name="ly_search_item_bg">#ff1b1b1b</color>
+    <color name="ly_search_log_chip_bg">#33ffffff</color>
+    <color name="ly_search_page_bg">#ff111111</color>
+    <color name="ly_surface">#ff1e1e1e</color>
+    <color name="ly_surface_variant">#ff2a2a2a</color>
+    <color name="ly_window_bg">#ff111111</color>
+</resources>

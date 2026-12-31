@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="center" android:tag="layout/dialog_invite_friend_activity_record_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_invite_friend_rule_big" android:layout_width="336.0dip" android:layout_height="311.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:background="@mipmap/ic_invite_friend_no_data" android:layout_width="93.0dip" android:layout_height="95.0dip" />
+        </LinearLayout>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="26.0dip" android:layout_marginTop="41.0dip" android:layout_marginRight="26.0dip" android:layout_marginBottom="10.0dip" android:layout_marginHorizontal="26.0dip">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivClose" android:background="@mipmap/ic_invite_friend_close" android:layout_width="19.0dip" android:layout_height="19.0dip" android:layout_marginTop="322.0dip" />
+</FrameLayout>

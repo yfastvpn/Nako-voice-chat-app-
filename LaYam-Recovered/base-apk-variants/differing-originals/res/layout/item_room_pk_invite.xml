@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:id="@id/llBig" android:background="@drawable/bg_room_pk_invite" android:layout_width="fill_parent" android:layout_height="52.0dip" android:layout_marginBottom="12.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivUserIcon" android:background="@drawable/ic_default_circular_avatar" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginStart="12.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="8.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0sp" android:textColor="#ff121212" android:ellipsize="end" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="100.0dip" android:singleLine="true" />
+            <ImageView android:id="@id/ivGender" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginStart="5.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <TextView android:textSize="12.0sp" android:textColor="#ff121212" android:gravity="center" android:id="@id/tvId" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:textSize="13.0sp" android:gravity="center" android:id="@id/tvInvite" android:layout_width="68.0dip" android:layout_height="29.0dip" android:text="@string/family_invite" android:includeFontPadding="false" android:layout_marginEnd="26.0dip" />
+</LinearLayout>

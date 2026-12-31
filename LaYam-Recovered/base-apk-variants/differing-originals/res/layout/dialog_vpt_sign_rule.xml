@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_vpt_sign_rule_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/ic_sign_rule" android:layout_width="255.0dip" android:layout_height="411.0dip">
+        <ImageView android:id="@id/ivCancel" android:background="@drawable/ic_sign_close" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="19.0dip" android:layout_alignParentEnd="true" />
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ff913225" android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/rules" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+        <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="20.0dip" android:layout_marginTop="68.0dip" android:layout_marginRight="20.0dip" android:layout_marginBottom="26.0dip" android:layout_marginHorizontal="20.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="#ff913225" android:gravity="start" android:id="@id/tvContent" android:layout_width="fill_parent" android:layout_height="fill_parent" android:includeFontPadding="false" />
+        </androidx.core.widget.NestedScrollView>
+    </RelativeLayout>
+</FrameLayout>

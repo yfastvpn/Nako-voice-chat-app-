@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:theme="@style/MyEditText" android:textSize="16.0sp" android:textColor="@color/color_black_b3000000" android:gravity="start|center" android:id="@id/nim_message_item_text_body" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/max_text_bubble_width" android:includeFontPadding="false" android:lineSpacingExtra="3.0dip" android:textIsSelectable="true" android:textCursorDrawable="@drawable/chat_edittext_focus_color" />
+    <View android:id="@id/divLine" android:background="@color/gray_f5f5f5" android:layout_width="fill_parent" android:layout_height="0.5dip" android:layout_marginTop="2.0dip" android:layout_marginBottom="2.0dip" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/color_black_b3000000" android:gravity="start|center" android:autoLink="email|phone|web" android:id="@id/nim_message_item_text_body_tran" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/max_text_bubble_width" android:text="456456" android:includeFontPadding="false" android:lineSpacingExtra="3.0dip" />
+    <TextView android:textSize="13.0sp" android:textColor="#ff1677ff" android:layout_gravity="end" android:id="@id/tvOrder" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:layout_marginEnd="10.0dip" />
+</LinearLayout>

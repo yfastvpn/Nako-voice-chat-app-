@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="133.0dip" android:layout_height="156.0dip" android:layout_marginBottom="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:background="@mipmap/ic_medal_page" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/ivPic" android:layout_width="117.0dip" android:layout_height="117.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_FFC850" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="17.0dip" android:includeFontPadding="false" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_cancel_room_mic_pk_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/bg_ffffffff_12dp" android:layout_width="323.0dip" android:layout_height="200.0dip">
+        <TextView android:textSize="16.0sp" android:textColor="#ff121212" android:gravity="center_horizontal" android:id="@id/tvContent" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginLeft="24.0dip" android:layout_marginTop="42.0dip" android:layout_marginRight="24.0dip" android:text="@string/cancel_room_mic_pk" android:layout_weight="1.0" android:layout_marginHorizontal="24.0dip" />
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="23.0dip" android:layout_marginTop="24.0dip" android:layout_marginRight="23.0dip" android:layout_marginBottom="24.0dip" android:layout_marginHorizontal="23.0dip" android:layout_marginVertical="24.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvCancel" android:background="@drawable/bg_4d000000_20dp" android:layout_width="0.0dip" android:layout_height="39.0dip" android:text="@string/cancel" android:layout_weight="1.0" android:layout_marginEnd="40.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvConfirm" android:background="@drawable/bg_room_mic_pk" android:layout_width="0.0dip" android:layout_height="39.0dip" android:text="@string/confirm" android:layout_weight="1.0" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

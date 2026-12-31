@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_tarot_cards_lottery_record_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="vertical" android:layout_width="284.0dip" android:layout_height="574.0dip">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_tlp_ranking_bg" android:layout_width="fill_parent" android:layout_height="561.0dip">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <com.coorchice.library.SuperTextView android:textSize="19.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="92.0dip" android:text="Regular" android:includeFontPadding="false" app:stv_text_fill_color="#ff25003a" app:stv_text_stroke="true" app:stv_text_stroke_color="#ffffffff" app:stv_text_stroke_width="1.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginTop="18.0dip" android:layout_marginRight="11.0dip" android:layoutDirection="ltr" android:layout_marginHorizontal="11.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:layout_width="36.0dip" android:layout_height="wrap_content" android:text="Round" android:includeFontPadding="false" />
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/roundRecyclerView" android:layout_width="fill_parent" android:layout_height="25.0dip" />
+                </LinearLayout>
+                <View android:background="#80cf99ff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="11.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="11.0dip" android:layout_marginHorizontal="11.0dip" />
+                <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="8.0dip" android:layout_marginTop="6.0dip" android:layout_marginRight="8.0dip" android:layout_marginBottom="18.0dip" android:layout_marginHorizontal="8.0dip">
+                    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                            <ImageView android:background="@mipmap/ic_fruit_machine_game_no_date" android:layout_width="135.0dip" android:layout_height="119.0dip" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffcf99ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No records yet！" />
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" android:layout_marginStart="2.0dip" />
+                    </LinearLayout>
+                </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:id="@id/ivClose" android:layout_width="29.0dip" android:layout_height="29.0dip" android:src="@mipmap/ic_tlp_colse" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</FrameLayout>

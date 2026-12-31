@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_gravity="bottom|center" android:orientation="vertical" android:tag="layout/dialog_master_see_room_info_0" android:background="@drawable/bg_ly_room_info_bottom" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="36.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <RelativeLayout android:layout_width="77.0dip" android:layout_height="77.0dip">
+                <ImageView android:id="@id/ivAva" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="4.0dip" />
+                <com.bofu.library.widget.EffectFrameLayout android:id="@id/ivRoomHeadwear" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+            </RelativeLayout>
+            <LinearLayout android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15.0dip">
+                <TextView android:textColor="@color/ly_on_surface" android:ellipsize="end" android:id="@id/tvRoonName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="100.0dip" android:lines="1" android:maxEms="15" />
+                <TextView android:textColor="@color/ly_on_surface_secondary" android:id="@id/tvRoomId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" />
+                <ImageView android:id="@id/ivHonorIcon" android:layout_width="114.0dip" android:layout_height="15.0dip" android:scaleType="fitStart" />
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:id="@id/ivReport" android:background="@mipmap/ic_room_report" android:layout_width="20.0dip" android:layout_height="20.0dip" />
+    </LinearLayout>
+    <LinearLayout android:background="@drawable/bg_ly_room_info_stats" android:layout_width="fill_parent" android:layout_height="70.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="22.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textColor="@color/ly_room_info_stats_num" android:id="@id/tvFollowNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:textColor="@color/ly_room_info_stats_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/follow" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textColor="@color/ly_room_info_stats_num" android:id="@id/tvNumberGiftsNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:textColor="@color/ly_room_info_stats_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/number_of_gifts" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textColor="@color/ly_room_info_stats_num" android:id="@id/tvRoomHotNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <TextView android:textColor="@color/ly_room_info_stats_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/room_hot" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:layout_gravity="start" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginStart="15.0dip">
+        <ImageView android:background="@drawable/bg_ly_room_info_section_mark" android:layout_width="4.0dip" android:layout_height="13.0dip" />
+        <TextView android:textColor="@color/ly_on_surface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Room introduction" android:layout_marginStart="5.0dip" />
+    </LinearLayout>
+    <TextView android:textColor="@color/ly_on_surface_secondary" android:layout_gravity="start" android:id="@id/tvInfo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="30.0dip" android:text="@string/info" android:layout_marginStart="15.0dip" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llSetting" android:background="@color/color_FF3D76" android:layout_width="fill_parent" android:layout_height="54.0dip">
+        <ImageView android:background="@drawable/icon_vpt_room_setting_white" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+        <TextView android:textSize="16.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="54.0dip" android:text="@string/setting" android:layout_marginStart="10.0dip" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="end" android:orientation="horizontal" android:tag="layout/dialog_ho_room_close_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/view" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+    <LinearLayout android:orientation="vertical" android:background="#cc010101" android:layout_width="180.0dip" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="57.0dip">
+            <ImageView android:id="@id/ivClose" android:background="@mipmap/ic_leave_room" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+            <View android:layout_width="33.0dip" android:layout_height="1.0dip" />
+            <ImageView android:id="@id/ivMin" android:background="@mipmap/ic_minimize" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:orientation="vertical" android:id="@id/llGame" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="21.0dip" android:layout_marginRight="21.0dip" android:text="@string/fun_game" android:layout_marginHorizontal="21.0dip" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerViewGame" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="12.0dip" android:overScrollMode="never" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:id="@id/llRecommendRoom" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="9.0dip" android:layout_weight="1.0">
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:id="@id/tvRecommendRoom" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="21.0dip" android:layout_marginRight="21.0dip" android:text="@string/recommend_room" android:layout_marginHorizontal="21.0dip" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/rvRecommendRoom" android:paddingBottom="38.0dip" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="12.0dip" android:overScrollMode="never" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

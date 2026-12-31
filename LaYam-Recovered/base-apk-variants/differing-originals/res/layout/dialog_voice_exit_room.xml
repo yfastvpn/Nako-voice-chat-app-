@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/dialog_voice_exit_room_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="329.0dip" android:layout_height="wrap_content" android:layout_centerInParent="true">
+        <RelativeLayout android:background="@drawable/bg_voice_exit_room" android:layout_width="fill_parent" android:layout_height="224.0dip">
+            <TextView android:textSize="15.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="@string/room_live_are_you_sure_you_want_exit" android:layout_centerHorizontal="true" />
+            <ImageView android:id="@id/ivCancel" android:background="@mipmap/ic_cancel_voice_exit_room" android:layout_width="19.0dip" android:layout_height="19.0dip" android:layout_marginTop="12.0dip" android:layout_marginEnd="12.0dip" android:layout_alignParentEnd="true" />
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="56.0dip">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <com.bofu.common.widget.VptPrettyIdViewV1 android:id="@id/vptPrettyIdView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" app:vpiv_imageHeight="20.0dip" app:vpiv_imageWidth="20.0dip" app:vpiv_textMarginStart="20.0dip" app:vpiv_textMarginTop="2.0dip" app:vpiv_textNormalColor="#ffffc850" app:vpiv_textSizeWithImage="12.0dip" app:vpiv_textSizeWithoutImage="12.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffc850" android:id="@id/tvDate" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="95.0dip">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:id="@id/tvDuration" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <ImageView android:background="@mipmap/ic_up_mic_duration" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/duration" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:id="@id/tvNewFans" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="23.0dip" android:includeFontPadding="false" />
+                    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <ImageView android:background="@mipmap/ic_new_fans" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/room_live_new_fans" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:id="@id/tvTarget" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <ImageView android:background="@mipmap/ic_target" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/family_target" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:id="@id/tvAudience" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="23.0dip" android:includeFontPadding="false" />
+                    <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                        <ImageView android:background="@mipmap/ic_audience" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/room_live_audience" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="40.0dip">
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/llClose" android:layout_width="70.0dip" android:layout_height="70.0dip">
+                <ImageView android:background="@mipmap/ic_leave_room" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+                <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="center" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:text="@string/leave_room" android:layout_centerInParent="true" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/llMin" android:layout_width="70.0dip" android:layout_height="70.0dip" android:layout_marginStart="77.0dip">
+                <ImageView android:background="@mipmap/ic_minimize" android:layout_width="70.0dip" android:layout_height="70.0dip" />
+                <TextView android:textSize="10.0sp" android:textColor="@color/white" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:text="@string/minimize" android:layout_centerInParent="true" />
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

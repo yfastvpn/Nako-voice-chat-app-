@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:id="@id/llBigBg" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@id/tvLevelName" android:layout_width="0.0dip" android:layout_height="42.0dip" android:text="0-9" android:layout_weight="1.0" android:layout_marginStart="48.0dip" />
+    <LinearLayout android:layout_width="0.0dip" android:layout_height="42.0dip" android:layout_weight="1.0">
+        <com.bofu.chat.layam.widget.VptlevelImageTextView android:layout_gravity="center_vertical" android:id="@id/vitLevel" android:layout_width="46.0dip" android:layout_height="20.0dip" />
+    </LinearLayout>
+</LinearLayout>

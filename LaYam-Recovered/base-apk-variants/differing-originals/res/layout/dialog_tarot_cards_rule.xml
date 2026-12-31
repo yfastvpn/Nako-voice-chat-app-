@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_tarot_cards_rule_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="vertical" android:layout_width="284.0dip" android:layout_height="455.0dip">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_tlp_rule_bg" android:layout_width="fill_parent" android:layout_height="442.0dip">
+            <com.coorchice.library.SuperTextView android:textSize="19.0sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="92.0dip" android:text="Game rules" app:stv_text_fill_color="#ff25003a" app:stv_text_stroke="true" app:stv_text_stroke_color="#ffffffff" app:stv_text_stroke_width="1.0dip" />
+            <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="22.0dip" android:layout_marginBottom="33.0dip" android:overScrollMode="never">
+                <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffcf99ff" android:id="@id/tvContent" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:layout_marginHorizontal="16.0dip" />
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+        <ImageView android:layout_gravity="end" android:id="@id/ivClose" android:layout_width="29.0dip" android:layout_height="29.0dip" android:src="@mipmap/ic_tlp_colse" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</FrameLayout>

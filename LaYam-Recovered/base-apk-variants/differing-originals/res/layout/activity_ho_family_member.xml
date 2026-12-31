@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/activity_ho_family_member_0" android:background="#ff170e00" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_white" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/family_view_members" android:layout_weight="1.0" />
+            <ImageView android:layout_width="44.0dip" android:layout_height="44.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:layout_gravity="center" android:id="@id/ivNoData" android:background="@mipmap/ic_no_data1" android:visibility="gone" android:layout_width="55.0dip" android:layout_height="74.0dip" android:layout_marginTop="80.0dip" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="22.0dip" android:layout_marginBottom="10.0dip" android:layout_weight="1.0" android:overScrollMode="never" />
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@id/tvExit" android:background="@drawable/bg_log_out" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="132.0dip" android:layout_height="35.0dip" android:layout_marginBottom="24.0dip" android:text="@string/family_exit" android:includeFontPadding="false" android:paddingHorizontal="5.0dip" />
+        </LinearLayout>
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+</LinearLayout>

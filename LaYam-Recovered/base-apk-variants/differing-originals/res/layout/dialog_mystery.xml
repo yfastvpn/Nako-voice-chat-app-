@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_mystery_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_gravity="center" android:orientation="vertical" android:background="@mipmap/bg_mystery_dialog" android:layout_width="300.0dip" android:layout_height="157.0dip">
+        <com.bofu.library.widget.FancyGradientTextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center_vertical" android:id="@id/tvMysteryMan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="75.0dip" android:text="@string/mystery_man" android:layout_centerHorizontal="true" app:fgv_gradientAngle="180" app:fgv_gradientColorsArray="@array/mystery_man" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvOk" android:layout_width="wrap_content" android:layout_height="29.0dip" android:layout_marginTop="96.0dip" android:text="@string/using_autokrator_privileges_more_details" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</FrameLayout>

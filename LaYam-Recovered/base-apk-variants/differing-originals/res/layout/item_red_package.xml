@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/flRedPackageItem" android:layout_width="48.0dip" android:layout_height="62.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@drawable/icon_room_red_package_right_banner" android:layout_width="46.0dip" android:layout_height="60.0dip" />
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/sivAva" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginTop="10.0dip" />
+</FrameLayout>

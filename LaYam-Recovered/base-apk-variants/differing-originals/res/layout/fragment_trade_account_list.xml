@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/tradeRecordSrl" android:tag="layout/fragment_trade_account_list_0" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/ivNoData" android:background="@mipmap/ic_no_data" android:visibility="gone" android:layout_width="55.0dip" android:layout_height="74.0dip" android:layout_centerInParent="true" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/trade_record_rv" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+    </RelativeLayout>
+</com.scwang.smart.refresh.layout.SmartRefreshLayout>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/mine_ll_statistics" android:tag="layout/layout_statistics_0" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/ll_various_data" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="12.0dip" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Daily data" android:layout_marginStart="20.0dip" />
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_total_coins" android:background="@drawable/bg_mine_total_coins" android:layout_width="0.0dip" android:layout_height="65.0dip" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold|italic" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/mine_tv_estimated" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/mine_estimated_income" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_call_income" android:background="@drawable/bg_mine_call_income" android:layout_width="0.0dip" android:layout_height="65.0dip" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold|italic" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvCallIncome" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/mine_estimated_call_income" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_gift_income" android:background="@drawable/bg_mine_gift_income" android:layout_width="0.0dip" android:layout_height="65.0dip" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold|italic" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvGiftIncome" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/mine_estimated_gift_income" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@id/lyIncome2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_task_reward" android:background="@drawable/bg_mine_task_reward" android:layout_width="0.0dip" android:layout_height="65.0dip" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold|italic" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvTaskIncome" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Task reward" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_online_reward" android:background="@drawable/bg_mine_online_reward" android:layout_width="0.0dip" android:layout_height="65.0dip" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold|italic" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvOnlineIncome" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/mine_estimated_online_reward" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/ll_invitation_reward" android:background="@drawable/bg_mine_invitation_reward" android:layout_width="0.0dip" android:layout_height="65.0dip" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold|italic" android:textColor="@color/white" android:gravity="center_vertical" android:id="@id/tvInvitationIncome" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:textSize="11.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Invitation reward" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@id/ll_rank" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/lyRanking" android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:layout_marginVertical="5.0dip" android:paddingHorizontal="20.0dip">
+            <TextView android:textSize="12.0dip" android:textColor="@color/color_999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Globle Ranking" android:layout_alignParentStart="true" />
+            <TextView android:textSize="14.0dip" android:textStyle="bold" android:textColor="#ffed57cf" android:gravity="center" android:id="@id/tvRank" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="199" android:drawablePadding="5.0dip" android:drawableStart="@drawable/icon_mine_rank" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="7.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_statistics" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:background="@drawable/bg_statistics_title" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="@string/total_call_time_line_feed_day" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/colorPrimary" android:gravity="center_vertical" android:id="@id/mine_tv_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="42.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_statistics" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:background="@drawable/bg_statistics_title" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="@string/Matching_times_line_feed_day" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/colorPrimary" android:gravity="center_vertical" android:id="@id/mine_tv_match_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="42.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="7.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_statistics" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:background="@drawable/bg_statistics_title" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="@string/Average_call_duration_line_feed_week" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/colorPrimary" android:gravity="center_vertical" android:id="@id/mine_tv_average_call_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="42.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_statistics" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="4.0dip" android:layout_marginEnd="4.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:background="@drawable/bg_statistics_title" android:layout_width="fill_parent" android:layout_height="40.0dip" android:text="@string/average_connection_rate_line_feed_week" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/colorPrimary" android:gravity="center_vertical" android:id="@id/mine_tv_average" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="42.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

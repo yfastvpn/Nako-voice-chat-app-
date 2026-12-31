@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="6.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip">
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvExchangeGoldCoins" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+" android:layout_marginEnd="2.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvExchangeCoinNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="700" android:layout_marginEnd="2.0dip" />
+        <ImageView android:background="@mipmap/ic_invite_friend_coin" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip">
+        <TextView android:textSize="10.0sp" android:textColor="@color/white" android:id="@id/tvExchangeTime" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvConsumeBeansNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="2.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvBeans" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="beans" android:layout_marginEnd="2.0dip" />
+    </LinearLayout>
+    <View android:background="#ffd972ff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginTop="6.0dip" />
+</LinearLayout>

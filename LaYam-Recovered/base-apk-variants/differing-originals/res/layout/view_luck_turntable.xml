@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="horizontal" android:id="@id/llBigBg" android:layout_width="240.0dip" android:layout_height="240.0dip" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:id="@id/rlTurn" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.bofu.chat.layam.widget.VptLuckGameWheel1View android:id="@id/luckResult1" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel2View android:id="@id/luckResult2" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel3View android:id="@id/luckResult3" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel4View android:id="@id/luckResult4" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel5View android:id="@id/luckResult5" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel6View android:id="@id/luckResult6" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel7View android:id="@id/luckResult7" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel8View android:id="@id/luckResult8" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+        <com.bofu.chat.layam.widget.VptLuckGameWheel9View android:id="@id/luckResult9" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </RelativeLayout>
+    <ImageView android:background="@drawable/icon_vpt_lucky_big_circle_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</RelativeLayout>

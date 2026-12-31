@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="bottom" android:layout_gravity="center" android:orientation="vertical" android:tag="layout/dialog_common_confirm_white_0" android:background="@drawable/common_white_dialog_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:minHeight="182.0dip" android:layout_marginHorizontal="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textSize="15.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvContent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="47.0dip" android:layout_marginTop="47.0dip" android:layout_marginRight="47.0dip" android:layout_marginHorizontal="47.0dip" />
+    <LinearLayout android:layout_gravity="bottom" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="41.0dip" android:layout_marginTop="41.0dip" android:layout_marginRight="41.0dip" android:layout_marginBottom="34.0dip" android:layout_marginHorizontal="41.0dip">
+        <TextView android:textSize="15.0sp" android:textColor="#ffb3b3b3" android:gravity="center" android:id="@id/tvCancel" android:background="@drawable/common_white_dialog_cancel" android:layout_width="0.0dip" android:layout_height="38.0dip" android:text="@string/cancel" android:layout_weight="1.0" />
+        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvConfirm" android:background="@drawable/common_white_dialog_confirm" android:layout_width="0.0dip" android:layout_height="38.0dip" android:text="@string/confirm" android:layout_weight="1.0" android:layout_marginStart="15.0dip" />
+    </LinearLayout>
+</LinearLayout>

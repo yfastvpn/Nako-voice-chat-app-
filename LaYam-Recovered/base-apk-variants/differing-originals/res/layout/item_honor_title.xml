@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rlBig" android:background="@drawable/bg_a_f2f2f2_8dp" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginBottom="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ivIcon" android:layout_width="196.0dip" android:layout_height="23.0dip" android:scaleType="fitStart" android:layout_centerVertical="true" android:layout_marginStart="12.0dip" />
+    <LinearLayout android:gravity="center" android:id="@id/llTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_marginStart="16.0dip" android:layout_alignParentEnd="true">
+        <ImageView android:id="@id/ivTime" android:background="@mipmap/icon_time" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffd70e0e" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvSelect" android:layout_width="19.0dip" android:layout_height="19.0dip" android:layout_marginStart="22.0dip" android:layout_marginEnd="15.0dip" />
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_ho_substitut_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:id="@id/llBigBg" android:background="@drawable/bg_withdraw_01" android:layout_width="fill_parent" android:layout_height="272.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+        <EditText android:textSize="12.0sp" android:gravity="center_vertical" android:id="@id/etAmount" android:background="@drawable/bg_withdraw_02" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginLeft="23.0dip" android:layout_marginTop="34.0dip" android:layout_marginRight="23.0dip" android:hint="Enter the number of transferred diamonds" android:inputType="number" android:paddingStart="14.0dip" android:layout_marginHorizontal="23.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="#fffe2b52" android:id="@id/tvTip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="23.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="23.0dip" android:layout_marginHorizontal="23.0dip" />
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="21.0dip" android:layout_marginLeft="23.0dip" android:layout_marginTop="17.0dip" android:layout_marginRight="23.0dip" android:layout_marginHorizontal="23.0dip">
+            <ImageView android:layout_width="21.0dip" android:layout_height="21.0dip" android:src="@mipmap/ic_crystal_icon" />
+            <TextView android:textSize="15.0sp" android:textColor="#ff333333" android:gravity="center_vertical" android:id="@id/tvCharm" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginStart="6.0dip" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="41.0dip" android:layout_marginTop="35.0dip" android:layout_marginRight="41.0dip" android:layout_marginHorizontal="41.0dip">
+            <TextView android:textSize="15.0sp" android:textColor="#ffb3b3b3" android:gravity="center" android:id="@id/tvCancel" android:background="@drawable/bg_mall_cancel" android:layout_width="0.0dip" android:layout_height="38.0dip" android:text="@string/cancel" android:layout_weight="1.0" />
+            <TextView android:textSize="15.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvConfirm" android:background="@drawable/bg_mall_confirm" android:layout_width="0.0dip" android:layout_height="38.0dip" android:text="@string/confirm" android:layout_weight="1.0" android:layout_marginStart="15.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

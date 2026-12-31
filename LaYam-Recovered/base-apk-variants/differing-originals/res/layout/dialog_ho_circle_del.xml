@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/dialog_ho_circle_del_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="bottom|center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvDelete" android:background="@drawable/common_bg_radius_white_12dp" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="@string/delete" />
+        </LinearLayout>
+        <View android:layout_width="fill_parent" android:layout_height="10.0dip" />
+        <TextView android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/btn_cancel" android:background="@drawable/common_bg_radius_white_12dp" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="20.0dip" android:text="@string/cancel" />
+    </LinearLayout>
+</RelativeLayout>

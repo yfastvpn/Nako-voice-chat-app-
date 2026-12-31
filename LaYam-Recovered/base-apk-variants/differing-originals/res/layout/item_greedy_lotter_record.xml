@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="19.0dip" android:layout_marginBottom="4.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvRound" android:layout_width="36.0dip" android:layout_height="fill_parent" android:includeFontPadding="false" />
+        <ImageView android:id="@id/ivIcon1" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="12.0dip" />
+        <ImageView android:id="@id/ivIcon2" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon3" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon4" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon5" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon6" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon7" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon8" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon9" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+        <ImageView android:id="@id/ivIcon10" android:padding="3.0dip" android:layout_width="19.0dip" android:layout_height="19.0dip" android:src="@mipmap/ic_greedy_gold" android:layout_marginStart="2.0dip" />
+    </LinearLayout>
+    <View android:background="#80fefe82" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="11.0dip" android:layout_marginRight="11.0dip" android:layout_marginBottom="4.0dip" android:layout_marginHorizontal="11.0dip" />
+</LinearLayout>

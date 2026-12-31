@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rlRoot" android:tag="layout/activity_ho_video_chat_search_room_0" android:background="@color/ly_search_page_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_ly_home_search" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:paddingHorizontal="16.0dip">
+                    <ImageView android:background="@drawable/icon_ho_video_chat_search" android:layout_width="16.0dip" android:layout_height="16.0dip" android:backgroundTint="@color/ly_search_secondary" />
+                    <EditText android:theme="@style/MyEditText" android:textSize="13.0sp" android:textColor="@color/ly_on_surface" android:textColorHint="@color/ly_search_secondary" android:id="@id/etSearch" android:background="@null" android:layout_width="0.0dip" android:layout_height="wrap_content" android:hint="@string/search_for_room_id_or_user_id" android:maxLines="1" android:maxLength="20" android:layout_weight="1.0" android:inputType="phone" android:imeOptions="actionSearch" android:textIsSelectable="true" android:textCursorDrawable="@drawable/chat_edittext_focus_color" android:layout_marginStart="8.0dip" />
+                    <ImageView android:id="@id/tvClear" android:background="@drawable/icon_ho_search_close_clear" android:visibility="gone" android:layout_width="16.0dip" android:layout_height="16.0dip" android:layout_marginStart="10.0dip" android:backgroundTint="@color/ly_search_secondary" />
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textColor="@color/ly_search_secondary" android:gravity="center" android:id="@id/tvCancel" android:layout_width="wrap_content" android:layout_height="fill_parent" android:minWidth="45.0dip" android:text="@string/cancel" android:layout_marginStart="23.0dip" />
+            </LinearLayout>
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                <LinearLayout android:orientation="vertical" android:id="@id/llSearchLogPart" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="19.0dip" android:layout_marginBottom="12.0dip">
+                        <TextView android:id="@id/tvDelete" android:background="@mipmap/ic_search_delete" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_alignParentEnd="true" />
+                    </RelativeLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/rvSearchLog" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="19.0dip" android:layout_marginBottom="20.0dip" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/llRoomAndUserPart" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <com.flyco.tablayout.CommonTabLayout android:id="@id/search_tab" android:layout_width="fill_parent" android:layout_height="26.0dip" android:layout_marginLeft="95.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="95.0dip" android:layout_marginHorizontal="95.0dip" app:tl_iconVisible="false" app:tl_indicator_color="@color/ly_search_accent" app:tl_indicator_corner_radius="2.0dip" app:tl_indicator_height="2.0dip" app:tl_indicator_width="19.0dip" app:tl_textBold="BOTH" app:tl_textSelectColor="@color/ly_search_accent" app:tl_textUnselectColor="@color/ly_search_secondary" app:tl_textsize="13.0sp" app:tl_underline_color="@color/ly_window_bg" app:tl_underline_height="0.0dip" />
+                    <androidx.viewpager2.widget.ViewPager2 android:id="@id/search_view_pager" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="19.0dip" android:layout_marginBottom="20.0dip" android:overScrollMode="never" />
+                </LinearLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

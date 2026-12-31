@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="89.0dip" android:layout_height="106.0dip">
+        <RelativeLayout android:id="@id/item_bg" android:layout_width="70.0dip" android:layout_height="fill_parent">
+            <ImageView android:id="@id/ivGift" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <com.coorchice.library.SuperTextView android:textSize="15.0sp" android:textStyle="bold" android:id="@id/tvMagnification" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" app:stv_text_fill_color="#ffffffff" app:stv_text_stroke="true" app:stv_text_stroke_color="#ffb859eb" app:stv_text_stroke_width="1.0dip" />
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" android:layout_alignParentBottom="true">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:id="@id/llGold" android:background="@drawable/bg_tarot_cards_game_item" android:visibility="gone" android:layout_width="54.0dip" android:layout_height="17.0dip" android:layout_centerHorizontal="true">
+                    <ImageView android:id="@id/ivGold" android:background="@mipmap/ic_fruit_machine_game_coin" android:visibility="visible" android:layout_width="14.0dip" android:layout_height="14.0dip" android:layout_marginTop="1.0dip" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="1.0dip" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+                </LinearLayout>
+            </RelativeLayout>
+        </RelativeLayout>
+        <View android:id="@id/vHand" android:background="@mipmap/ic_tlp_hand" android:visibility="gone" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</FrameLayout>

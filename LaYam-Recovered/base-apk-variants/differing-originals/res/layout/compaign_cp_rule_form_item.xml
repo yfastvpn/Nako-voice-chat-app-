@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/llItem" android:layout_width="fill_parent" android:layout_height="80.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="@color/white" android:gravity="center" android:id="@id/tvRankNum" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.5" />
+        <View android:background="@color/white" android:layout_width="0.5dip" android:layout_height="fill_parent" />
+        <TextView android:textColor="@color/white" android:gravity="center" android:id="@id/tvRankRange" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="3.0" />
+        <View android:background="@color/white" android:layout_width="0.5dip" android:layout_height="fill_parent" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="2.0">
+            <ImageView android:id="@id/ivLevelIcon" android:layout_width="25.0dip" android:layout_height="21.0dip" />
+        </LinearLayout>
+        <View android:background="@color/white" android:layout_width="0.5dip" android:layout_height="fill_parent" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="2.0">
+            <ImageView android:id="@id/ivLevelOriginator" android:layout_width="25.0dip" android:layout_height="21.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvOriginator" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:maxEms="10" />
+        </LinearLayout>
+        <View android:background="@color/white" android:layout_width="0.5dip" android:layout_height="fill_parent" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="2.0">
+            <ImageView android:id="@id/ivLevelRecipient" android:layout_width="25.0dip" android:layout_height="21.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvRecipient" android:layout_width="wrap_content" android:layout_height="wrap_content" android:lines="1" android:maxEms="10" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:id="@id/viewLineBot" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="0.5dip" />
+</LinearLayout>

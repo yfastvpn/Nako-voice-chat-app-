@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="center" android:tag="layout/dialog_invite_red_envelope_result_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:background="@mipmap/ic_invite_friend_red_envelope_result" android:layout_width="272.0dip" android:layout_height="369.0dip">
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tv_message" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="@string/invite_reward_congratulations" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="13.0sp" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tv_confirm" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.0dip" android:text="@string/invite_reward_you_getting_beans_reward" />
+        <LinearLayout android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="51.0dip">
+            <ImageView android:background="@mipmap/ic_invite_friend_golden_beans" android:layout_width="30.0dip" android:layout_height="31.0dip" />
+            <TextView android:textSize="27.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1300" android:includeFontPadding="false" android:layout_marginStart="13.0dip" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:includeFontPadding="false" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/invite_reward_beans" android:includeFontPadding="false" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="45.0dip">
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#fffffb5d" android:gravity="center" android:id="@id/tvExplain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/invite_reward_beans_gold_coin" android:includeFontPadding="false" android:layout_marginStart="13.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="13.0sp" android:textColor="#ff9913f6" android:gravity="center" android:id="@id/tvGet" android:background="@drawable/bg_invite_friend_frame_15" android:layout_width="160.0dip" android:layout_height="38.0dip" android:layout_marginTop="64.0dip" android:text="@string/invite_reward_click_to_get_coin" android:includeFontPadding="false" />
+    </LinearLayout>
+</FrameLayout>

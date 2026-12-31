@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_room_music_list_0" android:background="@drawable/icon_vpt_music_list_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+        <ImageView android:id="@id/ivBack" android:background="@drawable/ic_back_white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" />
+        <TextView android:textSize="17.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:text="@string/music_list" android:layout_centerInParent="true" android:layout_marginVertical="10.0dip" />
+        <ImageView android:id="@id/ivAdd" android:background="@drawable/icon_music_add" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <com.flyco.tablayout.SlidingTabLayout android:id="@id/stlTabMusicDefault" android:layout_width="fill_parent" android:layout_height="42.0dip" app:tl_iconVisible="false" app:tl_indicator_color="@color/white" app:tl_indicator_height="4.0dip" app:tl_indicator_width="10.0dip" app:tl_tab_space_equal="true" app:tl_textBold="BOTH" app:tl_textSelectColor="@color/white" app:tl_textUnselectColor="@color/white_alpha_80" app:tl_textsize="15.0dip" app:tl_underline_color="@color/white" app:tl_underline_height="0.0dip" />
+    <androidx.viewpager.widget.ViewPager android:id="@id/vpMusicDefault" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+</LinearLayout>

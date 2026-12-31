@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_gravity="center" android:tag="layout/dialog_invite_friend_activity_exchange_gold_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="vertical" android:background="@mipmap/ic_invite_friend_rule_big" android:layout_width="336.0dip" android:layout_height="311.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="52.0dip" android:text="@string/invite_reward_exchangeable_gold_coins" android:layout_marginStart="34.0dip" />
+        <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="87.0dip" android:layout_marginStart="33.0dip">
+            <ImageView android:background="@mipmap/ic_invite_friend_golden_beans" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+            <TextView android:textSize="23.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:includeFontPadding="false" android:layout_marginStart="10.0dip" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="104.0dip" android:layout_marginLeft="34.0dip" android:layout_marginTop="132.0dip" android:layout_marginRight="34.0dip" android:layout_marginHorizontal="34.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvExchange" android:background="@drawable/bg_invite_friend_frame_05" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="34.0dip" android:layout_marginTop="252.0dip" android:layout_marginRight="34.0dip" android:text="@string/invite_reward_confirm_exchange" android:layout_marginHorizontal="34.0dip" />
+    </RelativeLayout>
+    <ImageView android:layout_gravity="center_horizontal" android:id="@id/ivClose" android:background="@mipmap/ic_invite_friend_close" android:layout_width="19.0dip" android:layout_height="19.0dip" android:layout_marginTop="322.0dip" />
+</FrameLayout>

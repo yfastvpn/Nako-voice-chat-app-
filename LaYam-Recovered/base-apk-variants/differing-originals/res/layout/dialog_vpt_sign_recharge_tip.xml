@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_vpt_sign_recharge_tip_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/bg_sign_recharge_tip" android:layout_width="224.0dip" android:layout_height="wrap_content" android:minHeight="169.0dip">
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@id/tvTitle" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginLeft="12.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="12.0dip" android:includeFontPadding="false" android:layout_weight="1.0" android:layout_marginHorizontal="12.0dip" />
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff835321" android:gravity="center" android:id="@id/tvOk" android:background="@drawable/bg_sign_task_ok" android:layout_width="85.0dip" android:layout_height="31.0dip" android:layout_marginTop="15.0dip" android:layout_marginBottom="21.0dip" android:text="OK" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center" android:orientation="vertical" android:tag="layout/dialog_vpt_room_music_0" android:background="@drawable/icon_bg_room_play_dialog" android:layout_width="320.0dip" android:layout_height="270.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="25.0dip" android:layout_marginTop="25.0dip" android:layout_marginRight="25.0dip" android:layout_marginHorizontal="25.0dip">
+        <ImageView android:id="@id/ivIcon" android:background="@drawable/icon_vpt_music_icon_def" android:layout_width="60.0dip" android:layout_height="60.0dip" />
+        <TextView android:textSize="17.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvSongTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:maxLines="1" android:layout_marginStart="15.0dip" />
+    </LinearLayout>
+    <SeekBar android:id="@id/seekSong" android:paddingTop="3.0dip" android:paddingBottom="3.0dip" android:clickable="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="25.0dip" android:layout_marginTop="28.0dip" android:layout_marginRight="25.0dip" android:layout_marginBottom="7.0dip" android:shadowColor="#ffff72b6" android:layout_marginHorizontal="25.0dip" android:paddingVertical="3.0dip" />
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="25.0dip" android:layout_marginRight="25.0dip" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="25.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvSongStart" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvSongEnd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:layout_alignParentRight="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="23.0dip" android:layout_marginLeft="36.0dip" android:layout_marginRight="36.0dip" android:layout_marginHorizontal="36.0dip">
+        <ImageView android:id="@id/ivMode" android:background="@drawable/icon_vpt_music_mode_list_loop" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <ImageView android:id="@id/ivPrevSong" android:background="@drawable/icon_vpt_music_left_pre_song" android:layout_width="18.0dip" android:layout_height="18.0dip" />
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <ImageView android:id="@id/ivPlayPause" android:background="@drawable/icon_vpt_music_play" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <ImageView android:id="@id/ivNextSong" android:background="@drawable/icon_vpt_music_right_next_song" android:layout_width="18.0dip" android:layout_height="18.0dip" />
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <ImageView android:id="@id/ivMusicList" android:background="@drawable/icon_vpt_music_list" android:layout_width="18.0dip" android:layout_height="21.0dip" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="28.0dip" android:layout_marginTop="38.0dip" android:layout_marginRight="28.0dip" android:layout_marginHorizontal="28.0dip">
+        <ImageView android:layout_width="15.0dip" android:layout_height="15.0dip" android:src="@drawable/icon_vpt_music_vol_min" />
+        <SeekBar android:id="@id/volSeekBar" android:paddingTop="3.0dip" android:paddingBottom="3.0dip" android:clickable="false" android:layout_width="220.0dip" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip" android:paddingVertical="3.0dip" />
+        <ImageView android:layout_width="15.0dip" android:layout_height="15.0dip" android:src="@drawable/icon_vpt_music_vol_max" />
+    </LinearLayout>
+</LinearLayout>

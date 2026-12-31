@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:tag="layout/dialog_room_lucky_rule_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="vertical" android:background="@mipmap/icon_lucky_rule_bg" android:layout_width="322.0dip" android:layout_height="290.0dip">
+        <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="30.0dip" android:layout_marginRight="15.0dip" android:text="1.100% reward for smashing eggs \n\n2. The gifts obtained can be viewed in the backpack interface \n\n3. The ranking list is sorted according to the total value of gifts received \n\n4. Bonus pool mode: there is a probability to trigger the lucky time when smashing eggs, which can divide the gold coins in the bonus pool" android:layout_marginHorizontal="15.0dip" />
+    </RelativeLayout>
+</RelativeLayout>

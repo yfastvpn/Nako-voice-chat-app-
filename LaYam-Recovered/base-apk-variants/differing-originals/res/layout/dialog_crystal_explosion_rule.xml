@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_crystal_explosion_rule_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_gravity="center" android:background="@mipmap/icon_room_crystal_explosion_big_rule" android:layout_width="375.0dip" android:layout_height="474.0dip">
+        <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvRule" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:text="@string/rule" android:layout_centerHorizontal="true" android:textFontWeight="600" />
+        <ImageView android:id="@id/ivClose" android:background="@mipmap/icon_room_crystal_explosion_close" android:layout_width="24.0dip" android:layout_height="24.0dip" android:layout_marginTop="32.0dip" android:layout_marginEnd="56.0dip" android:layout_alignParentEnd="true" />
+        <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="64.0dip" android:layout_marginTop="77.0dip" android:layout_marginRight="64.0dip" android:layout_marginBottom="40.0dip" android:overScrollMode="never" android:layout_marginHorizontal="64.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/crystal_explosion_rule" android:textFontWeight="500" />
+        </androidx.core.widget.NestedScrollView>
+    </RelativeLayout>
+</FrameLayout>

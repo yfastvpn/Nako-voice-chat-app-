@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/dialog_choose_language_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="bottom|center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_alignParentBottom="true" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvEnglish" android:background="@drawable/bg_dialog_title_topleft_topright" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="English" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvArabicTraditional" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="عربية" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvPakistan" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Pakistan" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvHindi" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Hindi" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvTurkey" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Turkish" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvIndonesian" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Indonesian" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvBengali" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Bengali" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvRussian" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Русский" />
+            <View android:background="#ffe5e5e5" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.appcompat.widget.AppCompatButton android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/tvVietnamese" android:background="@drawable/bg_dialog_title_botleft_botright" android:layout_width="fill_parent" android:layout_height="46.0dip" android:text="Vietnamese" />
+        </LinearLayout>
+        <View android:layout_width="fill_parent" android:layout_height="8.0dip" />
+        <TextView android:textSize="15.0sp" android:textColor="#ff3064f2" android:gravity="center" android:id="@id/btn_cancel" android:background="@drawable/common_bg_radius_white_12dp" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="20.0dip" android:text="@string/cancel" />
+    </LinearLayout>
+</RelativeLayout>

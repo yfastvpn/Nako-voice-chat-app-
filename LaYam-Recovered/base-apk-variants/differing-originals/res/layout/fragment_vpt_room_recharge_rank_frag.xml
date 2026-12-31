@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llBigBg" android:tag="layout/fragment_vpt_room_recharge_rank_frag_0" android:descendantFocusability="blocksDescendants" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivTitleBg" android:layout_width="fill_parent" android:layout_height="84.0dip" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="#ff3f1971" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <ImageView android:id="@id/ivBigBg" android:background="@mipmap/ic_recharge_rank_bg" android:layout_width="fill_parent" android:layout_height="592.0dip" />
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <RelativeLayout android:id="@id/rl_tab" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                    <LinearLayout android:orientation="horizontal" android:id="@id/llTimeSimpleTab" android:background="@drawable/bg_home_rank_rich_dwm_item" android:layout_width="wrap_content" android:layout_height="31.0dip" android:layout_centerHorizontal="true">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvTabDay" android:background="@drawable/bg_home_rank_recharge_selected" android:layout_width="75.0dip" android:layout_height="fill_parent" android:layout_marginLeft="3.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginBottom="3.0dip" android:text="@string/daily" android:layout_marginHorizontal="3.0dip" android:layout_marginVertical="3.0dip" />
+                        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvTabWeek" android:layout_width="75.0dip" android:layout_height="fill_parent" android:layout_marginLeft="3.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginBottom="3.0dip" android:text="@string/weekly" android:layout_marginHorizontal="3.0dip" android:layout_marginVertical="3.0dip" />
+                        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvTabMonth" android:layout_width="75.0dip" android:layout_height="fill_parent" android:layout_marginLeft="3.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginBottom="3.0dip" android:text="@string/monthly" android:layout_marginHorizontal="3.0dip" android:layout_marginVertical="3.0dip" />
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivRightIcon" android:background="@mipmap/ic_home_rank_play_recharge" android:visibility="visible" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_centerVertical="true" android:layout_marginStart="10.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <LinearLayout android:gravity="center" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <ImageView android:background="@mipmap/ic_recharge_rank_left" android:layout_width="37.0dip" android:layout_height="24.0dip" />
+                    <TextView android:textSize="13.0sp" android:textColor="#fffefd67" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="Honorary Titles" android:layout_marginHorizontal="10.0dip" />
+                    <ImageView android:background="@mipmap/ic_recharge_rank_right" android:layout_width="37.0dip" android:layout_height="24.0dip" />
+                </LinearLayout>
+                <RelativeLayout android:layout_width="332.0dip" android:layout_height="395.0dip" android:layout_marginTop="16.0dip" android:layoutDirection="ltr">
+                    <ImageView android:id="@id/ivTop1" android:layout_width="64.0dip" android:layout_height="64.0dip" android:layout_marginTop="72.0dip" android:layout_marginStart="137.0dip" />
+                    <ImageView android:id="@id/ivTop2" android:layout_width="64.0dip" android:layout_height="64.0dip" android:layout_marginTop="175.0dip" android:layout_marginStart="43.0dip" />
+                    <ImageView android:id="@id/ivTop3" android:layout_width="64.0dip" android:layout_height="64.0dip" android:layout_marginTop="175.0dip" android:layout_marginEnd="36.0dip" android:layout_alignParentEnd="true" />
+                    <ImageView android:id="@id/ivTop4" android:layout_width="64.0dip" android:layout_height="64.0dip" android:layout_marginTop="292.0dip" android:layout_marginStart="87.0dip" />
+                    <ImageView android:id="@id/ivTop5" android:layout_width="64.0dip" android:layout_height="64.0dip" android:layout_marginTop="292.0dip" android:layout_marginEnd="88.0dip" android:layout_alignParentEnd="true" />
+                    <ImageView android:id="@id/ivTopBg" android:background="@mipmap/ic_recharge_rank_day_top" android:layout_width="fill_parent" android:layout_height="370.0dip" />
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_recharge_rank_name_id" android:layout_width="58.0dip" android:layout_height="25.0dip" android:layout_marginTop="154.0dip" android:layout_marginStart="142.0dip">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop1UserName" android:layout_width="wrap_content" android:layout_height="12.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop1UserId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_recharge_rank_name_id" android:layout_width="58.0dip" android:layout_height="25.0dip" android:layout_marginTop="253.0dip" android:layout_marginStart="45.0dip">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop2UserName" android:layout_width="wrap_content" android:layout_height="12.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop2UserId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_recharge_rank_name_id" android:layout_width="58.0dip" android:layout_height="25.0dip" android:layout_marginTop="253.0dip" android:layout_marginEnd="37.0dip" android:layout_alignParentEnd="true">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop3UserName" android:layout_width="wrap_content" android:layout_height="12.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop3UserId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_recharge_rank_name_id" android:layout_width="58.0dip" android:layout_height="25.0dip" android:layout_marginTop="365.0dip" android:layout_marginStart="90.0dip">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop4UserName" android:layout_width="wrap_content" android:layout_height="12.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop4UserId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/bg_recharge_rank_name_id" android:layout_width="58.0dip" android:layout_height="25.0dip" android:layout_marginTop="365.0dip" android:layout_marginEnd="88.0dip" android:layout_alignParentEnd="true">
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop5UserName" android:layout_width="wrap_content" android:layout_height="12.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop5UserId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                    </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="27.0dip">
+                    <ImageView android:background="@mipmap/ic_recharge_rank_left" android:layout_width="37.0dip" android:layout_height="24.0dip" />
+                    <TextView android:textSize="13.0sp" android:textColor="#fffefd67" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="@string/room_mossages" android:layout_marginHorizontal="10.0dip" />
+                    <ImageView android:background="@mipmap/ic_recharge_rank_right" android:layout_width="37.0dip" android:layout_height="24.0dip" />
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textColor="#fffefd67" android:gravity="center" android:id="@id/tvContent" android:layout_width="205.0dip" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginTop="18.0dip" android:layout_marginRight="10.0dip" android:layout_marginHorizontal="10.0dip" />
+                <ImageView android:id="@id/ivExplanation" android:layout_width="307.0dip" android:layout_height="163.0dip" android:layout_marginTop="10.0dip" android:scaleType="fitXY" />
+                <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="17.0dip">
+                    <ImageView android:background="@mipmap/ic_recharge_rank_left" android:layout_width="37.0dip" android:layout_height="24.0dip" />
+                    <TextView android:textSize="13.0sp" android:textColor="#fffefd67" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginRight="10.0dip" android:text="@string/personal_homepage" android:layout_marginHorizontal="10.0dip" />
+                    <ImageView android:background="@mipmap/ic_recharge_rank_right" android:layout_width="37.0dip" android:layout_height="24.0dip" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivExplanation1" android:layout_width="307.0dip" android:layout_height="163.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="80.0dip" android:scaleType="fitXY" />
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

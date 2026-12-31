@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_vpt_room_activelist_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.common.widget.TitleView android:id="@id/tiTitle" android:layout_width="fill_parent" android:layout_height="wrap_content" app:backButtonRes="@drawable/ic_back_black" app:title="@string/active_user" app:titleTextColor="@color/black" />
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:orientation="horizontal" android:id="@id/llMaster" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip" android:layout_marginStart="15.0dip" android:layout_marginVertical="16.0dip">
+                <ImageView android:background="@drawable/icon_vpt_room_type_master" android:layout_width="20.0dip" android:layout_height="20.0dip" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/room_owner" android:layout_marginStart="6.0dip" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rvMaster" android:paddingLeft="7.5dip" android:paddingRight="7.5dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:paddingHorizontal="7.5dip" />
+            <LinearLayout android:orientation="horizontal" android:id="@id/llAdmin" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip" android:layout_marginStart="15.0dip" android:layout_marginVertical="16.0dip">
+                <ImageView android:background="@drawable/icon_vpt_room_type_admin" android:layout_width="20.0dip" android:layout_height="20.0dip" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/room_admin" android:layout_marginStart="6.0dip" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rvAdmin" android:paddingLeft="7.5dip" android:paddingRight="7.5dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:paddingHorizontal="7.5dip" />
+            <LinearLayout android:orientation="horizontal" android:id="@id/llNormal" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip" android:layout_marginStart="15.0dip" android:layout_marginVertical="16.0dip">
+                <ImageView android:background="@drawable/icon_vpt_room_type_normal" android:layout_width="20.0dip" android:layout_height="20.0dip" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/online_user" android:layout_marginStart="6.0dip" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rvOther" android:paddingLeft="7.5dip" android:paddingRight="7.5dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:paddingHorizontal="7.5dip" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

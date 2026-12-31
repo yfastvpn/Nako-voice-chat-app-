@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rlRoot" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/input_Layout" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="58.0dip" android:layout_marginTop="50.0dip">
+        <ImageView android:textColor="@color/white" android:id="@id/ivSendImage" android:background="@mipmap/ic_room_send_image" android:visibility="gone" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="12.0dip" />
+        <RelativeLayout android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+            <com.bofu.library.widget.NoMemoryLeakEditText android:theme="@style/MyEditText" android:textSize="13.0sp" android:textColor="#ff333333" android:textColorHint="#ffc8c8c8" android:layout_gravity="start|center" android:id="@id/input_edit" android:background="@drawable/shape_room_input_bg" android:paddingTop="10.0dip" android:paddingBottom="10.0dip" android:layout_width="fill_parent" android:layout_height="40.0dip" android:hint="@string/please_input" android:inputType="text" android:textIsSelectable="true" android:textCursorDrawable="@drawable/chat_edittext_focus_color" android:textAlignment="textStart" android:paddingStart="20.0dip" android:paddingEnd="42.0dip" />
+            <ImageView android:textColor="@color/white" android:id="@id/ivEmoji" android:background="@drawable/icon_vpt_room_emoji" android:layout_width="24.0dip" android:layout_height="24.0dip" android:layout_centerVertical="true" android:layout_marginEnd="9.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <ImageView android:textColor="@color/white" android:id="@id/input_send" android:background="@drawable/icon_vpt_room_send" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="12.0dip" android:layout_marginEnd="15.0dip" />
+    </LinearLayout>
+    <com.netease.nim.uikit.business.session.emoji.EmoticonPickerView android:id="@id/emoticonPickerView" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/input_Layout" />
+</RelativeLayout>

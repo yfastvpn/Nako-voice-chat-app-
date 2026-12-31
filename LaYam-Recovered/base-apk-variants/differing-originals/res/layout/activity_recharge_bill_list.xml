@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:tag="layout/activity_recharge_bill_list_0" android:background="#fff3f3f3" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@mipmap/ic_home_me_bg" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <RelativeLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip">
+            <ImageView android:id="@id/ivBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/bill" />
+        </RelativeLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llTime" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginTop="84.0dip" android:layout_marginBottom="10.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_EE9400" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvStarDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15.0dip" />
+        <ImageView android:id="@id/ivStarDate" android:background="@mipmap/ic_bill_time_v2" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginStart="3.0dip" />
+        <ImageView android:background="@mipmap/ic_bill_time_arrow" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:layout_marginHorizontal="12.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_EE9400" android:gravity="center" android:layout_gravity="center_vertical" android:id="@id/tvEndDate" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <ImageView android:id="@id/ivEndDate" android:background="@mipmap/ic_bill_time_v2" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginStart="3.0dip" />
+    </LinearLayout>
+    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/record_srl" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/llTime" app:srlEnableLoadMore="false">
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/record_rv_call" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="83.0dip" android:layout_marginTop="27.0dip">
+        <RelativeLayout android:layout_gravity="end" android:orientation="vertical" android:id="@id/llType" android:background="@drawable/bg_bill_type_bottom" android:visibility="gone" android:layout_width="75.0dip" android:layout_height="54.0dip" android:layout_alignParentBottom="true" android:layout_centerVertical="true" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true">
+            <TextView android:textSize="12.0sp" android:textColor="@color/color_EE9400" android:gravity="center" android:id="@id/tvType" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/other" android:includeFontPadding="false" android:layout_alignParentBottom="true" />
+        </RelativeLayout>
+        <RelativeLayout android:gravity="center" android:id="@id/llBillType" android:background="@drawable/bg_bill_type" android:layout_width="75.0dip" android:layout_height="23.0dip" android:layout_marginTop="25.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/color_EE9400" android:gravity="center_vertical" android:id="@id/tvTypeChoose" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/Game" android:layout_marginStart="9.0dip" />
+            <ImageView android:background="@mipmap/ic_bill_type_arrow_v2" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_centerVertical="true" android:layout_marginEnd="9.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

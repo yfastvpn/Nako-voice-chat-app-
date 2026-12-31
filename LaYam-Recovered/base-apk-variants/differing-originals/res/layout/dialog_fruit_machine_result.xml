@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_fruit_machine_result_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_fruit_machine_game_result" android:layout_width="278.0dip" android:layout_height="342.0dip" android:layout_marginBottom="35.0dip">
+        <androidx.appcompat.widget.LinearLayoutCompat android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="75.0dip">
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvRoundResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:shadowColor="#ff3e065f" android:shadowDx="0.0" android:shadowDy="0.0" android:shadowRadius="3.0" />
+            <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="21.0dip">
+                <ImageView android:id="@id/ivIcon" android:layout_width="77.0dip" android:layout_height="77.0dip" android:layout_centerHorizontal="true" />
+                <ImageView android:id="@id/ivBigIcon" android:layout_width="177.0dip" android:layout_height="77.0dip" android:layout_centerHorizontal="true" />
+            </RelativeLayout>
+            <TextView android:textSize="12.0sp" android:textColor="#fffded5f" android:id="@id/tvTip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="You won this round" />
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="11.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="11.0dip" android:layout_marginHorizontal="11.0dip">
+                <LinearLayout android:id="@id/llTopText" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <ImageView android:background="@mipmap/ic_greedy_lin" android:layout_width="47.0dip" android:layout_height="4.0dip" />
+                        <TextView android:textSize="10.0sp" android:textColor="#fff9e900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="9.0dip" android:layout_marginRight="9.0dip" android:text="Biggest winner of this round" android:layout_marginHorizontal="9.0dip" />
+                        <ImageView android:background="@mipmap/ic_greedy_lin" android:layout_width="47.0dip" android:layout_height="4.0dip" android:rotation="180.0" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@id/llTop" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+                    <RelativeLayout android:layout_width="76.0dip" android:layout_height="wrap_content" android:layout_marginLeft="6.0dip" android:layout_marginRight="6.0dip" android:layout_marginHorizontal="6.0dip">
+                        <ImageView android:id="@id/ivTop1Ava" android:layout_width="36.0dip" android:layout_height="37.0dip" android:layout_marginTop="5.0dip" android:scaleType="fitXY" android:layout_centerHorizontal="true" />
+                        <ImageView android:id="@id/ivTop1F" android:background="@mipmap/ic_fruit_machine_game_result_top1" android:visibility="invisible" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/tvName1" android:layout_width="76.0dip" android:layout_height="12.0dip" android:layout_marginTop="4.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_below="@id/ivTop1F" android:layout_centerHorizontal="true" />
+                        <LinearLayout android:gravity="center" android:id="@id/llTop1Diamond" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_below="@id/tvName1" android:layout_centerHorizontal="true">
+                            <ImageView android:background="@mipmap/ic_fruit_machine_game_coin" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop1Diamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <RelativeLayout android:layout_width="76.0dip" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/ivTop2Ava" android:layout_width="34.0dip" android:layout_height="34.0dip" android:layout_marginTop="7.0dip" android:scaleType="fitXY" android:layout_centerHorizontal="true" />
+                        <ImageView android:id="@id/ivTop2F" android:background="@mipmap/ic_fruit_machine_game_result_top2" android:visibility="invisible" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/tvName2" android:layout_width="76.0dip" android:layout_height="12.0dip" android:layout_marginTop="4.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_below="@id/ivTop2F" android:layout_centerHorizontal="true" />
+                        <LinearLayout android:gravity="center" android:id="@id/llTop2Diamond" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_below="@id/tvName2" android:layout_centerHorizontal="true">
+                            <ImageView android:background="@mipmap/ic_fruit_machine_game_coin" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop2Diamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <RelativeLayout android:layout_width="76.0dip" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/ivTop3Ava" android:layout_width="34.0dip" android:layout_height="34.0dip" android:layout_marginTop="7.0dip" android:scaleType="fitXY" android:layout_centerHorizontal="true" android:layout_marginStart="1.0dip" />
+                        <ImageView android:id="@id/ivTop3F" android:background="@mipmap/ic_fruit_machine_game_result_top3" android:visibility="invisible" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/tvName3" android:layout_width="76.0dip" android:layout_height="12.0dip" android:layout_marginTop="4.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_below="@id/ivTop3F" android:layout_centerHorizontal="true" />
+                        <LinearLayout android:gravity="center" android:id="@id/llTop3Diamond" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_below="@id/tvName3" android:layout_centerHorizontal="true">
+                            <ImageView android:background="@mipmap/ic_fruit_machine_game_coin" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTop3Diamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.appcompat.widget.LinearLayoutCompat>
+        <TextView android:textSize="13.0sp" android:textColor="#ffcf99ff" android:gravity="center" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="111.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</FrameLayout>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginStart="15.0dip">
+        <com.bofu.library.widget.VerticalDashedLineView android:id="@id/line1" android:layout_width="1.0dip" android:layout_height="36.0dip" />
+        <ImageView android:layout_width="12.0dip" android:layout_height="12.0dip" android:src="@mipmap/ic_time_point" />
+        <com.bofu.library.widget.VerticalDashedLineView android:id="@id/line2" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="34.0dip">
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff333333" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="15.0dip" />
+        <org.sufficientlysecure.htmltextview.HtmlTextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff333333" android:id="@id/tvContent" android:background="@drawable/bg_feedback_record_text" android:paddingLeft="14.0dip" android:paddingTop="12.0dip" android:paddingRight="14.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="14.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="14.0dip" android:layout_marginStart="15.0dip" android:layout_marginHorizontal="14.0dip" android:paddingHorizontal="14.0dip" android:paddingVertical="12.0dip" />
+    </LinearLayout>
+</LinearLayout>

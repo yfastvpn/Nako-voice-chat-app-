@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/fragment_ho_my_guild_charm_list_0" android:background="@drawable/bg_my_guild_list_bottom_bg" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/ho_ranl_srl" android:layout_width="fill_parent" android:layout_height="fill_parent" app:srlEnableLoadMore="false">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/ho_rank_rv" android:paddingLeft="7.5dip" android:paddingTop="12.0dip" android:paddingRight="7.5dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" android:paddingHorizontal="7.5dip" android:paddingVertical="12.0dip" />
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+</RelativeLayout>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_invite_code_guild_0" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textColor="#ff333333" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/my_invitetion_code" android:layout_weight="1.0" />
+            <ImageView android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:paddingVertical="14.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:background="@mipmap/ic_invite_friends_big" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="308.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/invite_friends_blue_purple" android:layout_width="fill_parent" android:layout_height="92.0dip">
+                    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                        <TextView android:textSize="21.0sp" android:textColor="#fff2410a" android:id="@id/tvCodeNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <ImageView android:id="@id/ivCopy" android:background="@mipmap/ic_invite_friends_copy" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginStart="7.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="15.0sp" android:textColor="#fff2410a" android:paddingLeft="35.0dip" android:paddingRight="35.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Invitation code fill in ID" android:paddingHorizontal="35.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_invite_friends_rules" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:minHeight="192.0dip">
+                    <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:id="@id/tvRule" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:layout_marginTop="52.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="17.0dip" android:text="1. Share the invitation code with your friends, who can successfully register for the app and fill in the 6-digit invitation code when entering the app to get the invitation reward" android:layout_marginHorizontal="16.0dip" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@drawable/common_btn_bg_white_8" android:layout_width="fill_parent" android:layout_height="166.0dip" android:layout_marginTop="16.0dip">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/invite_friends_blue_purple1" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="53.0dip" android:layout_marginTop="16.0dip" android:layout_marginRight="53.0dip" android:layout_marginBottom="21.0dip" android:layout_marginHorizontal="53.0dip" android:paddingVertical="12.0dip">
+                        <TextView android:textColor="#ff353334" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/today_invited_reward" />
+                        <LinearLayout android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="19.0dip" android:layout_height="19.0dip" />
+                            <TextView android:textSize="15.0sp" android:textColor="#fff2410a" android:gravity="center" android:id="@id/tvTodayRewardNum" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0" android:layout_marginStart="4.0dip" android:fallbackLineSpacing="false" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llRewards" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textColor="#ff353334" android:gravity="center" android:id="@id/tvTotalReward" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/total_invitation_rewards" />
+                            <TextView android:textColor="#ff353334" android:gravity="center" android:id="@id/tvTotalRewardNum" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginTop="5.0dip" android:text="0" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llInviteNum" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textColor="#ff353334" android:gravity="center" android:id="@id/tvCumulativeInvite" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="@string/cumulative_number_of_invitations_mao" />
+                            <TextView android:textColor="#ff353334" android:gravity="center" android:id="@id/tvCumulativeInviteNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:text="0" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:background="@mipmap/ic_invite_friends_detail" android:layout_width="fill_parent" android:layout_height="409.0dip" android:layout_marginTop="16.0dip">
+                    <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/memberRewardSrl" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="60.0dip" app:srlEnableLoadMore="false">
+                        <androidx.recyclerview.widget.RecyclerView android:id="@id/rvGuildRewardList" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+                    </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+    <androidx.legacy.widget.Space android:layout_width="0.0dip" android:layout_height="20.0dip" />
+</LinearLayout>

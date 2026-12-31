@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_width="fill_parent" android:layout_height="38.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvLv" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="LV" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvDays" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/days" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvHour" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/hour" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvTarget" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/may_policy_target" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvPolicyHostTargetSalary" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/may_policy_host_target_salary" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvPolicyHostDayReward" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/may_policy_host_day_reward" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvPolicyAgent" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/may_policy_agent" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvBd" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="BD" />
+        <View android:background="#fffded5f" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+        <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvPolicyTotal" android:layout_width="80.0dip" android:layout_height="fill_parent" android:text="@string/may_policy_total" />
+    </LinearLayout>
+    <View android:id="@id/vLine" android:background="#fffded5f" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+</LinearLayout>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_family_room" android:layout_width="fill_parent" android:layout_height="77.0dip">
+        <ImageView android:id="@id/ivAva" android:layout_width="61.0dip" android:layout_height="61.0dip" android:layout_marginStart="8.0dip" />
+        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="10.0dip">
+            <TextView android:textSize="13.0sp" android:textColor="@color/white" android:id="@id/tvRoomName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="100.0dip" android:singleLine="true" android:includeFontPadding="false" />
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="9.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:padding="0.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="ID:" android:includeFontPadding="false" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvID" android:padding="0.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:padding="0.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/family_homeowner" android:includeFontPadding="false" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvHomeownerNickname" android:padding="0.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:maxWidth="100.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="15.0dip">
+            <ImageView android:id="@id/ivOnline" android:layout_width="14.0dip" android:layout_height="13.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvStar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:maxWidth="50.0dip" android:minWidth="22.0dip" android:singleLine="true" android:layout_marginHorizontal="3.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

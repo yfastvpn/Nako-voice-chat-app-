@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="@drawable/bg_f2f2f2_8dp" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginBottom="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/ivCountryIcon" android:layout_width="26.0dip" android:layout_height="17.0dip" android:scaleType="fitXY" android:includeFontPadding="false" android:layout_marginStart="15.0dip" />
+        <TextView android:textSize="13.0sp" android:textColor="@color/black" android:gravity="start" android:id="@id/tvCountryName" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:layout_weight="1.0" android:textAlignment="viewStart" android:layout_marginHorizontal="8.0dip" />
+        <ImageView android:id="@id/ivButton" android:layout_width="21.0dip" android:layout_height="21.0dip" android:layout_marginEnd="15.0dip" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="horizontal" android:tag="layout/dialog_ho_room_smash_egg_bingo1_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:custom="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:background="@mipmap/icon_ho_bg_room_egg_bingo1" android:layout_width="260.0dip" android:layout_height="392.0dip">
+        <com.flyjingfish.gradienttextviewlib.GradientTextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvCongratulation" android:layout_width="182.0dip" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:textScaleX="1.1" android:layout_centerHorizontal="true" custom:gradient_centerColor="#fffeff75" custom:gradient_endColor="#ffffa802" custom:gradient_startColor="#ffffa800" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <ImageView android:layout_gravity="center" android:id="@id/ivIcon" android:layout_width="169.0dip" android:layout_height="189.0dip" android:layout_marginTop="96.0dip" />
+            <TextView android:textSize="38.0sp" android:textStyle="bold" android:textColor="#ffffff61" android:id="@id/tvNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" />
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

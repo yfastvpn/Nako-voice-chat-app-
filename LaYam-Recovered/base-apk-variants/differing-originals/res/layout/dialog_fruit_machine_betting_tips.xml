@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_fruit_machine_betting_tips_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:background="@mipmap/ic_fruit_machine_game_betting_tips" android:layout_width="278.0dip" android:layout_height="247.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="75.0dip">
+                    <TextView android:textSize="17.0sp" android:textColor="#fff9e900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginRight="11.0dip" android:text="Game Description" android:layout_marginHorizontal="11.0dip" />
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:gravity="center" android:id="@id/tvContent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="46.0dip" android:layout_marginTop="20.0dip" android:layout_marginRight="46.0dip" android:layout_marginHorizontal="46.0dip" />
+                <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                    <ImageView android:id="@id/ivAgree" android:layout_width="12.0dip" android:layout_height="12.0dip" android:src="@drawable/bg_fruit_machine_not_agreed" />
+                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/smk_game_prompt_again" android:layout_marginStart="3.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="34.0dip" android:layout_marginTop="22.0dip">
+                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff3c065b" android:gravity="center" android:id="@id/tvCancel" android:background="@drawable/bg_fruit_machine_game_cancel" android:layout_width="77.0dip" android:layout_height="28.0dip" android:text="@string/cancel" />
+                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff3c065b" android:gravity="center" android:id="@id/tvConfirm" android:background="@drawable/bg_fruit_machine_game_confirm" android:layout_width="77.0dip" android:layout_height="28.0dip" android:text="@string/confirm" android:layout_marginStart="29.0dip" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </RelativeLayout>
+</FrameLayout>

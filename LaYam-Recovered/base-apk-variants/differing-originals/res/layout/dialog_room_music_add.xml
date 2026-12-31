@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center" android:tag="layout/dialog_room_music_add_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/icon_music_add_dialog_bg" android:layout_width="322.0dip" android:layout_height="228.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llLocalMusic" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:background="@drawable/icon_music_add_local" android:layout_width="52.0dip" android:layout_height="52.0dip" />
+            <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="@string/local_music" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llShareMusic" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="50.0dip">
+            <ImageView android:background="@drawable/icon_music_add_share" android:layout_width="52.0dip" android:layout_height="52.0dip" />
+            <TextView android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="@string/share_music" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

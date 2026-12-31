@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/activity_bd_family_home_0" android:background="#fff7f6f8" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@mipmap/ic_guild_top_bg2_v2" android:layout_width="fill_parent" android:layout_height="202.0dip" />
+    <ImageView android:background="#80000000" android:layout_width="fill_parent" android:layout_height="202.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+                <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_white" />
+                <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/agency1" android:layout_weight="1.0" />
+                <RelativeLayout android:visibility="invisible" android:layout_width="44.0dip" android:layout_height="44.0dip">
+                    <ImageView android:id="@id/ivApproval" android:paddingLeft="14.0dip" android:paddingRight="14.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_guild_examine_approve_v2" android:paddingHorizontal="14.0dip" />
+                    <TextView android:layout_gravity="end" android:id="@id/tvRedDot" android:background="@drawable/common_ho_bg_icon_num" android:paddingLeft="6.0dip" android:paddingTop="1.0dip" android:paddingRight="6.0dip" android:paddingBottom="1.0dip" android:visibility="gone" android:layout_width="5.0dip" android:layout_height="5.0dip" android:layout_marginTop="14.0dip" android:layout_marginEnd="14.0dip" android:layout_alignParentEnd="true" android:paddingHorizontal="6.0dip" android:paddingVertical="1.0dip" />
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+            <ImageView android:id="@id/ivGuildIcon" android:layout_width="61.0dip" android:layout_height="76.0dip" android:scaleType="fitXY" android:layout_marginStart="14.0dip" />
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingEnd="10.0dip" android:layout_marginStart="10.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="start" android:id="@id/tvFamilyName" android:layout_width="fill_parent" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/family_id" android:includeFontPadding="false" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:id="@id/tvFamilyId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/family_patriarch" android:includeFontPadding="false" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/creation_time_mao" android:includeFontPadding="false" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.cardview.widget.CardView android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip" app:cardBackgroundColor="@color/white" app:cardCornerRadius="6.0dip" app:cardElevation="4.0dip">
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="38.0dip">
+                <ImageView android:background="@mipmap/icon_vpt_date" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                <TextView android:textSize="15.0sp" android:textColor="#ff999999" android:id="@id/tvTimeStart" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2022-01-01" android:layout_marginStart="6.0dip" />
+                <TextView android:textSize="15.0sp" android:textColor="#ff999999" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:text="/" android:layout_marginHorizontal="3.0dip" />
+                <TextView android:textSize="15.0sp" android:textColor="#ff999999" android:id="@id/tvTimeEnd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2022-01-01" android:layout_marginStart="3.0dip" />
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="86.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/llTotalIncome" android:background="@drawable/bg_family_left" android:paddingLeft="13.0dip" android:paddingRight="13.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:paddingHorizontal="13.0dip">
+                        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvAgencyTotalIncome" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0" android:layout_marginStart="9.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="@string/agency_total_income" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:background="@drawable/bg_family_right" android:paddingLeft="13.0dip" android:paddingRight="13.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="14.0dip" android:paddingHorizontal="13.0dip">
+                        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvAgencyTotalMembers" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="0" android:layout_marginStart="9.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="@string/agency_total_members" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/llCount" android:background="@drawable/bg_btn_white_radius8" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="149.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="3.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_AE6900" android:id="@id/tvTotalAgentSalary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="0" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/color_AE6900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/family_total_agent_salary" />
+                        </LinearLayout>
+                        <View android:background="@color/color_AE6900" android:layout_width="1.0dip" android:layout_height="25.0dip" />
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_AE6900" android:id="@id/tvNewHost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="0" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/color_AE6900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/family_new_host" />
+                        </LinearLayout>
+                        <View android:background="@color/color_AE6900" android:layout_width="1.0dip" android:layout_height="25.0dip" />
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_AE6900" android:id="@id/tvTargetHost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="0" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/color_AE6900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/family_target_host" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <View android:background="@color/color_AE6900" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="23.0dip" android:layout_marginRight="23.0dip" android:layout_marginHorizontal="23.0dip" />
+                    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_AE6900" android:id="@id/tvTotalHostSalary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="0" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/color_AE6900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/family_total_host_salary" />
+                        </LinearLayout>
+                        <View android:id="@id/vTotalDayReward" android:background="@color/color_AE6900" android:layout_width="1.0dip" android:layout_height="25.0dip" />
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTotalDayReward" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_AE6900" android:id="@id/tvTotalDayReward" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="0" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/color_AE6900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/family_total_day_reward" />
+                        </LinearLayout>
+                        <View android:id="@id/vTotalBDSalary" android:background="@color/color_AE6900" android:layout_width="1.0dip" android:layout_height="25.0dip" />
+                        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llTotalBDSalary" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_AE6900" android:id="@id/tvTotalBDSalary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="0" />
+                            <TextView android:textSize="12.0sp" android:textColor="@color/color_AE6900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/family_total_bd_salary" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:background="@drawable/vpt_bg_guild_list_header" android:layout_width="fill_parent" android:layout_height="42.0dip">
+                        <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="start|center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/guild_members" android:layout_weight="7.0" android:layout_marginStart="19.0dip" />
+                        <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="start" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="@string/income" android:layout_weight="3.0" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <LinearLayout android:gravity="center_horizontal" android:id="@id/llNoData" android:background="@color/white" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                            <ImageView android:background="@mipmap/ic_no_data" android:layout_width="55.0dip" android:layout_height="74.0dip" android:layout_marginTop="50.0dip" />
+                        </LinearLayout>
+                        <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="10.0dip" android:layout_weight="1.0" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+</RelativeLayout>

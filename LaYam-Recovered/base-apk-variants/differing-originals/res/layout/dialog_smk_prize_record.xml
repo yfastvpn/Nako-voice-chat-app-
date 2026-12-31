@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_smk_prize_record_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="342.0dip" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="end" android:id="@id/ivClose" android:layout_width="23.0dip" android:layout_height="23.0dip" android:src="@mipmap/ic_close_white" />
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_smk_rule_d" android:layout_width="fill_parent" android:layout_height="366.0dip" android:layout_marginTop="8.0dip">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="25.0dip" android:text="@string/smk_game_winning_record" />
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="33.0dip" android:layout_marginLeft="12.0dip" android:layout_marginTop="28.0dip" android:layout_marginRight="12.0dip" android:layoutDirection="ltr" android:layout_marginHorizontal="12.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center|left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/smk_game_bet_time" android:includeFontPadding="false" android:layout_weight="1.0" android:paddingStart="10.0dip" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center|left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/smk_game_bet_details" android:includeFontPadding="false" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center|left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/smk_game_reward_details" android:includeFontPadding="false" android:layout_weight="1.0" />
+            </LinearLayout>
+            <View android:background="#ffdcdee0" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginStart="14.0dip" android:layout_marginEnd="13.0dip" />
+            <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="12.0dip" android:layout_marginTop="13.0dip" android:layout_marginRight="12.0dip" android:layout_marginBottom="18.0dip" android:layout_marginHorizontal="12.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <ImageView android:background="@mipmap/ic_no_date" android:layout_width="96.0dip" android:layout_height="96.0dip" />
+                        <TextView android:textSize="14.0sp" android:textColor="#80333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18.0dip" android:text="@string/official_no_data" />
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" android:layout_marginStart="2.0dip" />
+                </LinearLayout>
+            </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

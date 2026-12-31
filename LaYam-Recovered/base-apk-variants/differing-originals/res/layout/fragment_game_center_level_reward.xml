@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView android:id="@id/scrollView" android:tag="layout/fragment_game_center_level_reward_0" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true" android:overScrollMode="never"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:paddingBottom="24.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <FrameLayout android:background="@mipmap/ic_game_center_1" android:layout_width="fill_parent" android:layout_height="122.0dip" android:layout_marginLeft="19.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="19.0dip" android:layout_marginHorizontal="19.0dip">
+            <LinearLayout android:orientation="vertical" android:paddingLeft="22.0dip" android:paddingRight="22.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="22.0dip">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ffffe391" android:gravity="center" android:layout_width="fill_parent" android:layout_height="30.0dip" android:text="@string/level_description" android:shadowColor="#4d3c1a06" android:shadowDx="0.0" android:shadowDy="2.0" android:shadowRadius="3.0" />
+                <TextView android:textSize="11.0sp" android:textColor="#ffffffff" android:id="@id/tvDesc1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/game_center_level_desc_1" />
+                <TextView android:textSize="11.0sp" android:textColor="#ffffffff" android:id="@id/tvDesc2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/game_center_level_desc_2" />
+                <TextView android:textSize="11.0sp" android:textColor="#ffffffff" android:id="@id/tvDesc3" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/game_center_level_desc_3" />
+            </LinearLayout>
+        </FrameLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_game_center_reward_table" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="23.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="40.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/level" android:layout_weight="2.2" />
+                <View android:background="#ff563723" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/reward" android:layout_weight="7.8" />
+            </LinearLayout>
+            <View android:background="#ff563723" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:clipChildren="false" android:clipToPadding="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:overScrollMode="never" android:nestedScrollingEnabled="false" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

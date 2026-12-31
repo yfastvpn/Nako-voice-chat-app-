@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_register_status_failed_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.common.widget.TitleView android:background="@drawable/ic_title_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title="@string/review_failed" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.appcompat.widget.AppCompatImageView android:layout_width="190.0dip" android:layout_height="190.0dip" android:src="@drawable/icon_register_failed" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="20.0dip" android:textColor="@color/color_cccccc" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="50.0dip" android:layout_marginRight="50.0dip" android:text="Sorry, the review failed" android:layout_marginHorizontal="50.0dip" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" app:cardBackgroundColor="#ffffffff" app:cardCornerRadius="8.0dip" app:cardElevation="0.0dip" app:cardUseCompatPadding="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_item_transfer_order_record" android:layout_width="fill_parent" android:layout_height="38.0dip">
+            <ImageView android:background="@mipmap/ic_record_bill" android:layout_width="10.0dip" android:layout_height="11.0dip" android:layout_marginTop="2.0dip" android:layout_marginStart="20.0dip" />
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/order_number1" android:layout_marginStart="4.0dip" />
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/tvId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="17.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginStart="22.0dip" android:layout_marginEnd="17.0dip">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/charge_id" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#80333333" android:id="@id/tvBillID" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/charge_name" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#80333333" android:ellipsize="end" android:id="@id/tvBillName" android:layout_width="wrap_content" android:layout_height="19.0dip" android:singleLine="true" android:maxLength="15" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dimonds_quantity" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#80333333" android:id="@id/tvBillQuantity" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/transfer_time" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="#80333333" android:id="@id/tvBillTime" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/llPaymentVoucher" android:layout_width="fill_parent" android:layout_height="57.0dip" android:layout_marginTop="2.0dip" android:layout_marginBottom="10.0dip">
+                <TextView android:textSize="14.0sp" android:textColor="#ffde0000" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="35.0dip" android:text="@string/payment_voucher" />
+                <TextView android:textSize="14.0sp" android:textColor="#ffde0000" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="35.0dip" android:text="*" />
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <RelativeLayout android:id="@id/rlImage" android:layout_width="51.0dip" android:layout_height="wrap_content">
+                    <ImageView android:id="@id/ivImage" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="9.0dip" />
+                    <ImageView android:id="@id/ivDelete" android:background="@mipmap/ic_close_7" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginTop="3.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llCancelOrConfirm" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="24.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="24.0dip" android:layout_marginBottom="13.0dip" android:layout_marginHorizontal="24.0dip">
+                <TextView android:textSize="15.0sp" android:textColor="#ff1a1a1a" android:gravity="center" android:id="@id/tvCancel" android:background="@drawable/bg_a_e6e6e6_12dp" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/cancel" android:layout_weight="1.0" />
+                <TextView android:layout_width="22.0dip" android:layout_height="wrap_content" />
+                <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvConfirm" android:background="@drawable/bg_a_ffc850_ae6900_12dp" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/confirm" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/llWaiting" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ff1a1a1a" android:gravity="center" android:background="@drawable/bg_a_e6e6e6_12dp" android:layout_width="168.0dip" android:layout_height="fill_parent" android:text="@string/waiting" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/llWaitingReview" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ff1a1a1a" android:gravity="center" android:background="@drawable/bg_a_e6e6e6_12dp" android:layout_width="168.0dip" android:layout_height="fill_parent" android:text="@string/waiting_review" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/llAccepted" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:gravity="center" android:background="@drawable/bg_a_3dacfe_12dp" android:layout_width="168.0dip" android:layout_height="fill_parent" android:text="@string/approved" android:layout_weight="1.0" android:layout_centerHorizontal="true" />
+            <ImageView android:id="@id/ivReport" android:background="@mipmap/bg_bill_report" android:layout_width="30.0dip" android:layout_height="15.0dip" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/llRejected" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="39.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:gravity="center" android:background="@drawable/bg_a_f33535_12dp" android:layout_width="168.0dip" android:layout_height="fill_parent" android:text="@string/rejected" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/llTimeout" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="39.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:gravity="center" android:background="@drawable/bg_a_ffb92e_12dp" android:layout_width="168.0dip" android:layout_height="fill_parent" android:text="@string/timeout" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+        <RelativeLayout android:orientation="horizontal" android:id="@id/llCanceled" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="39.0dip" android:layout_marginTop="8.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="#ff1a1a1a" android:gravity="center" android:background="@drawable/bg_a_e6e6e6_12dp" android:layout_width="168.0dip" android:layout_height="fill_parent" android:text="@string/canceled" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

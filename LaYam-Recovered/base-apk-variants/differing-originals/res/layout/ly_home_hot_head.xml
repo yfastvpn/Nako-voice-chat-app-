@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/llNormalData" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:visibility="gone" android:layout_width="fill_parent" android:layout_height="108.0dip">
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <ImageView android:id="@id/ll_rich" android:background="@mipmap/ic_home_ranking" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.08" />
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.08" />
+                <RelativeLayout android:id="@id/ll_charm" android:background="@mipmap/ic_home_cp" android:layout_width="0.0dip" android:layout_height="56.0dip" android:layout_weight="1.0">
+                    <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:background="@mipmap/ic_home_cp_name" android:layout_width="34.0dip" android:layout_height="18.0dip" android:layout_marginTop="1.0dip" android:text="CP" android:includeFontPadding="false" android:layout_marginStart="7.0dip" />
+                </RelativeLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true">
+                <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                <RelativeLayout android:id="@id/ll_room" android:background="@mipmap/ic_home_week" android:layout_width="0.0dip" android:layout_height="51.0dip" android:layout_weight="1.08">
+                    <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:background="@mipmap/ic_home_week_name" android:layout_width="51.0dip" android:layout_height="18.0dip" android:layout_marginTop="1.0dip" android:text="Week" android:includeFontPadding="false" android:layout_marginStart="7.0dip" />
+                </RelativeLayout>
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textColor="@color/white" android:background="@mipmap/ic_home_ranking_name" android:layout_width="61.0dip" android:layout_height="18.0dip" android:layout_marginTop="1.0dip" android:text="Ranking" android:includeFontPadding="false" android:paddingStart="2.0dip" android:layout_marginStart="1.0dip" />
+            <com.youth.banner.Banner android:id="@id/rankingListBanner" android:layout_width="147.0dip" android:layout_height="70.0dip" android:layout_marginTop="26.0dip" android:layout_marginStart="5.0dip" app:banner_orientation="vertical" />
+            <com.youth.banner.Banner android:id="@id/cpBanner" android:layout_width="121.0dip" android:layout_height="51.0dip" android:layout_marginTop="1.0dip" android:layout_marginEnd="3.0dip" android:layout_alignParentEnd="true" app:banner_orientation="vertical" />
+            <LinearLayout android:layout_width="116.0dip" android:layout_height="wrap_content" android:layout_marginBottom="6.0dip" android:layout_alignParentBottom="true" android:layout_alignParentEnd="true">
+                <com.youth.banner.Banner android:id="@id/weekBanner" android:layout_width="wrap_content" android:layout_height="36.0dip" android:layout_marginTop="1.0dip" android:layout_marginEnd="3.0dip" android:layout_alignParentEnd="true" app:banner_orientation="vertical" />
+                <RelativeLayout android:visibility="gone" android:layout_width="36.0dip" android:layout_height="36.0dip">
+                    <ImageView android:id="@id/iv_room_tow" android:layout_width="31.0dip" android:layout_height="34.0dip" android:layout_centerInParent="true" />
+                    <ImageView android:background="@mipmap/ic_home_week_top2" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+                </RelativeLayout>
+                <RelativeLayout android:visibility="gone" android:layout_width="36.0dip" android:layout_height="36.0dip" android:layout_marginStart="2.0dip">
+                    <ImageView android:id="@id/iv_room_three" android:layout_width="31.0dip" android:layout_height="34.0dip" android:layout_centerInParent="true" />
+                    <ImageView android:background="@mipmap/ic_home_week_top1" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+                </RelativeLayout>
+                <RelativeLayout android:visibility="gone" android:layout_width="36.0dip" android:layout_height="36.0dip" android:layout_marginStart="2.0dip">
+                    <ImageView android:id="@id/iv_room_one" android:layout_width="31.0dip" android:layout_height="34.0dip" android:layout_centerInParent="true" />
+                    <ImageView android:background="@mipmap/ic_home_week_top3" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+        <LinearLayout android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:orientation="vertical" android:background="@drawable/ic_bg_home_rich" android:layout_width="0.0dip" android:layout_height="72.0dip" android:layout_weight="1.0">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/home_ranking_list" android:singleLine="true" />
+                <RelativeLayout android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:paddingHorizontal="8.0dip">
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/iv_rich_tow" android:layout_width="24.0dip" android:layout_height="23.0dip" android:layout_marginTop="7.5dip" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/ic_bg_home_rich_tow" android:layout_width="40.0dip" android:layout_height="31.0dip" />
+                    </RelativeLayout>
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+                        <ImageView android:id="@id/iv_rich_three" android:layout_width="24.0dip" android:layout_height="23.0dip" android:layout_marginTop="7.5dip" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/ic_bg_home_rich_three" android:layout_width="40.0dip" android:layout_height="31.0dip" />
+                    </RelativeLayout>
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+                        <ImageView android:id="@id/iv_rich_one" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginTop="9.0dip" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/ic_bg_home_rich_one" android:layout_width="46.0dip" android:layout_height="36.0dip" />
+                    </RelativeLayout>
+                </RelativeLayout>
+            </LinearLayout>
+            <View android:layout_width="12.0dip" android:layout_height="0.0dip" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/ic_bg_home_charm" android:layout_width="0.0dip" android:layout_height="72.0dip" android:layout_weight="1.0">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/home_cp_list" />
+                <RelativeLayout android:paddingLeft="25.0dip" android:paddingRight="25.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:paddingHorizontal="25.0dip">
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <ImageView android:id="@id/iv_charm_tow" android:layout_width="34.0dip" android:layout_height="34.0dip" android:layout_marginTop="2.5dip" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/ic_bg_home_charm_three" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+                    </RelativeLayout>
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+                        <ImageView android:id="@id/iv_charm_three" android:layout_width="34.0dip" android:layout_height="34.0dip" android:layout_marginTop="2.0dip" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/ic_bg_home_charm_three" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+                    </RelativeLayout>
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_centerHorizontal="true">
+                        <ImageView android:background="@drawable/ic_home_cp" android:layout_width="37.0dip" android:layout_height="37.0dip" />
+                    </RelativeLayout>
+                </RelativeLayout>
+            </LinearLayout>
+            <View android:layout_width="12.0dip" android:layout_height="0.0dip" />
+            <LinearLayout android:orientation="vertical" android:background="@drawable/ic_bg_home_room" android:layout_width="0.0dip" android:layout_height="72.0dip" android:layout_weight="1.0">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/home_activity_list" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.youth.banner.Banner android:id="@id/bannerHome" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="110.0dip" app:banner_radius="8.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip">
+            <TextView android:textSize="17.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Countries" />
+            <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+            <TextView android:textSize="13.0sp" android:textColor="#ffb3b3b3" android:id="@id/tvMore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/more" />
+            <ImageView android:layout_width="13.0dip" android:layout_height="13.0dip" android:src="@mipmap/ic_personal_center_item_arrow" />
+        </LinearLayout>
+        <androidx.recyclerview.widget.RecyclerView android:id="@id/rvCountries" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" />
+        <LinearLayout android:orientation="horizontal" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="19.0dip" android:layout_marginBottom="12.0dip">
+            <TextView android:textColor="@color/white" android:id="@id/tvHotPopular" android:background="@drawable/bg_home_top_popular" android:paddingLeft="16.0dip" android:paddingTop="5.0dip" android:paddingRight="16.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_popular" android:paddingHorizontal="16.0dip" android:paddingVertical="5.0dip" />
+            <TextView android:textColor="@color/black_alpha_30" android:id="@id/tvHotRecommend" android:background="@drawable/common_ho_bg_gray_black_50dp" android:paddingLeft="16.0dip" android:paddingTop="5.0dip" android:paddingRight="16.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_recommend" android:layout_marginStart="12.0dip" android:paddingHorizontal="16.0dip" android:paddingVertical="5.0dip" />
+        </LinearLayout>
+        <LinearLayout android:visibility="gone" android:layout_width="fill_parent" android:layout_height="238.0dip">
+            <LinearLayout android:orientation="vertical" android:id="@id/allView_one" android:background="@mipmap/ic_home_list_top1" android:visibility="invisible" android:layout_width="212.0dip" android:layout_height="fill_parent">
+                <RelativeLayout android:id="@id/rlView_one" android:layout_width="fill_parent" android:layout_height="212.0dip" android:layout_centerInParent="true">
+                    <ImageView android:background="@drawable/bg_home_list_top_v1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                    <ImageView android:id="@id/iv_pic_one" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                    <ImageView android:id="@id/iv_frame_one" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llPopularity1" android:background="@drawable/bg_vpt_home_index_popular_gray" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9.0dip" android:layout_alignParentBottom="true" android:layout_marginEnd="6.0dip" android:layout_alignParentEnd="true">
+                        <FrameLayout android:layout_width="15.0dip" android:layout_height="15.0dip">
+                            <ImageView android:background="@drawable/common_btn_theme2_bg_5dp" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+                            <ImageView android:layout_gravity="center" android:id="@id/ivOnlineOne" android:layout_width="11.0dip" android:layout_height="11.0dip" />
+                            <com.airbnb.lottie.LottieAnimationView android:id="@id/smashEgg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" app:lottie_autoPlay="true" app:lottie_fileName="white_wava_sound.json" app:lottie_loop="true" app:lottie_speed="2.0" />
+                        </FrameLayout>
+                        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvStar_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:minWidth="22.0dip" android:layout_marginHorizontal="3.0dip" />
+                    </LinearLayout>
+                    <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvLabel_one" android:background="@drawable/bg_vtp_home_list_label_orange" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:paddingBottom="1.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:minWidth="41.0dip" android:minHeight="13.0dip" android:layout_marginEnd="3.0dip" android:layout_alignParentEnd="true" android:paddingHorizontal="5.0dip" />
+                    <ImageView android:id="@id/iv1to3Icon_one" android:layout_width="62.0dip" android:layout_height="62.0dip" />
+                    <TextView android:textColor="#ff000000" android:id="@id/tvCountryIcon_one" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="11.0dip" android:scaleType="fitXY" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_marginStart="4.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" android:layout_marginEnd="5.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:id="@id/ivTurn_one" android:background="@drawable/icon_vpt_flag_index_turn" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="5.0dip" />
+                        <ImageView android:id="@id/ivPk_one" android:background="@drawable/icon_vpt_flag_index_pk" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="5.0dip" />
+                    </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip">
+                    <com.bofu.common.widget.MarqueeTextView android:textSize="13.0sp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/tvName_one" android:layout_width="wrap_content" android:layout_height="19.0dip" android:maxWidth="80.0dip" android:maxLines="1" android:includeFontPadding="false" />
+                    <ImageView android:id="@id/ivOfficialAccount_one" android:background="@drawable/icon_vpt_official_account" android:visibility="gone" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginStart="5.0dip" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginStart="12.0dip">
+                <LinearLayout android:orientation="vertical" android:id="@id/allView_tow" android:background="@mipmap/ic_home_list_top2" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="119.0dip">
+                    <RelativeLayout android:id="@id/rlView_tow" android:layout_width="fill_parent" android:layout_height="98.0dip">
+                        <ImageView android:background="@drawable/bg_home_list_top_v1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                        <ImageView android:id="@id/iv_pic_tow" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                        <ImageView android:id="@id/iv_frame_tow" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="98.0dip" android:scaleType="fitXY" />
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llPopularity2" android:background="@drawable/bg_vpt_home_index_popular_gray" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9.0dip" android:layout_alignParentBottom="true" android:layout_marginEnd="6.0dip" android:layout_alignParentEnd="true">
+                            <FrameLayout android:layout_width="15.0dip" android:layout_height="15.0dip">
+                                <ImageView android:background="@drawable/common_btn_theme2_bg_5dp" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+                                <ImageView android:layout_gravity="center" android:id="@id/ivOnlineTow" android:layout_width="11.0dip" android:layout_height="11.0dip" />
+                                <com.airbnb.lottie.LottieAnimationView android:id="@id/smashEgg_tow" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" app:lottie_autoPlay="true" app:lottie_fileName="white_wava_sound.json" app:lottie_loop="true" app:lottie_speed="2.0" />
+                            </FrameLayout>
+                            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvStar_tow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:minWidth="22.0dip" android:layout_marginHorizontal="3.0dip" />
+                        </LinearLayout>
+                        <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvLabel_tow" android:background="@drawable/bg_vtp_home_list_label_orange" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:paddingBottom="1.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:minWidth="41.0dip" android:minHeight="13.0dip" android:layout_marginEnd="3.0dip" android:layout_alignParentEnd="true" android:paddingHorizontal="5.0dip" />
+                        <ImageView android:id="@id/iv1to3Icon_tow" android:layout_width="30.0dip" android:layout_height="28.0dip" android:layout_marginTop="4.0dip" android:layout_marginStart="4.0dip" />
+                        <TextView android:textColor="#ff000000" android:id="@id/tvCountryIcon_tow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="11.0dip" android:scaleType="fitXY" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_marginStart="4.0dip" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" android:layout_marginEnd="5.0dip" android:layout_alignParentEnd="true">
+                            <ImageView android:id="@id/ivTurn_tow" android:background="@drawable/icon_vpt_flag_index_turn" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="5.0dip" />
+                            <ImageView android:id="@id/ivPk_tow" android:background="@drawable/icon_vpt_flag_index_pk" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="5.0dip" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip">
+                        <com.bofu.common.widget.MarqueeTextView android:textSize="12.0sp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/tvName_tow" android:layout_width="wrap_content" android:layout_height="15.0dip" android:maxWidth="80.0dip" android:maxLines="1" android:includeFontPadding="false" />
+                        <ImageView android:id="@id/ivOfficialAccount_tow" android:background="@drawable/icon_vpt_official_account" android:visibility="gone" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginStart="5.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:id="@id/allView_three" android:background="@mipmap/ic_home_list_top3" android:visibility="invisible" android:layout_width="fill_parent" android:layout_height="119.0dip">
+                    <RelativeLayout android:id="@id/rlView_three" android:layout_width="fill_parent" android:layout_height="98.0dip">
+                        <ImageView android:background="@drawable/bg_home_list_top_v1" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                        <ImageView android:id="@id/iv_pic_three" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" />
+                        <ImageView android:id="@id/iv_frame_three" android:layout_width="fill_parent" android:layout_height="98.0dip" android:scaleType="fitXY" />
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llPopularity3" android:background="@drawable/bg_vpt_home_index_popular_gray" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="9.0dip" android:layout_alignParentBottom="true" android:layout_marginEnd="6.0dip" android:layout_alignParentEnd="true">
+                            <FrameLayout android:layout_width="15.0dip" android:layout_height="15.0dip">
+                                <ImageView android:background="@drawable/common_btn_theme2_bg_5dp" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+                                <ImageView android:layout_gravity="center" android:id="@id/ivOnlineThree" android:layout_width="11.0dip" android:layout_height="11.0dip" />
+                                <com.airbnb.lottie.LottieAnimationView android:id="@id/smashEgg_three" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" app:lottie_autoPlay="true" app:lottie_fileName="white_wava_sound.json" app:lottie_loop="true" app:lottie_speed="2.0" />
+                            </FrameLayout>
+                            <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvStar_three" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:minWidth="22.0dip" android:layout_marginHorizontal="3.0dip" />
+                        </LinearLayout>
+                        <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvLabel_three" android:background="@drawable/bg_vtp_home_list_label_orange" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:paddingBottom="1.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:minWidth="41.0dip" android:minHeight="13.0dip" android:layout_marginEnd="3.0dip" android:layout_alignParentEnd="true" android:paddingHorizontal="5.0dip" />
+                        <ImageView android:id="@id/iv1to3Icon_three" android:layout_width="28.0dip" android:layout_height="27.0dip" android:layout_marginTop="4.0dip" android:layout_marginStart="4.0dip" />
+                        <TextView android:textColor="#ff000000" android:id="@id/tvCountryIcon_three" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="11.0dip" android:scaleType="fitXY" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_alignParentBottom="true" android:layout_marginStart="4.0dip" />
+                        <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" android:layout_marginEnd="5.0dip" android:layout_alignParentEnd="true">
+                            <ImageView android:id="@id/ivTurn_three" android:background="@drawable/icon_vpt_flag_index_turn" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="5.0dip" />
+                            <ImageView android:id="@id/ivPk_three" android:background="@drawable/icon_vpt_flag_index_pk" android:visibility="gone" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="5.0dip" />
+                        </LinearLayout>
+                    </RelativeLayout>
+                    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginHorizontal="5.0dip">
+                        <com.bofu.common.widget.MarqueeTextView android:textSize="12.0sp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/tvName_three" android:layout_width="wrap_content" android:layout_height="15.0dip" android:maxWidth="80.0dip" android:maxLines="1" android:includeFontPadding="false" />
+                        <ImageView android:id="@id/ivOfficialAccount_three" android:background="@drawable/icon_vpt_official_account" android:visibility="gone" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginStart="5.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>

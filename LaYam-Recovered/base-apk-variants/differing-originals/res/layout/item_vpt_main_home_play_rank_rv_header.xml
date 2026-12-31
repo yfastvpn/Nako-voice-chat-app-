@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="18.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:background="#ff250000" android:layout_width="fill_parent" android:layout_height="42.0dip">
+        <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/llTabDay" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:id="@id/llTabDayBg" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <View android:background="#fffce040" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <View android:background="#fffda209" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+            </LinearLayout>
+            <TextView android:textSize="16.0sp" android:textColor="#ff722500" android:gravity="center" android:id="@id/tvTabDay" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/home_rank_play_roll_honour" />
+            <View android:id="@id/vTabDay" android:background="@drawable/bg_a_722500_2dp" android:layout_width="16.0dip" android:layout_height="4.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+        <RelativeLayout android:gravity="center" android:orientation="vertical" android:id="@id/llTabWeek" android:background="@drawable/bg_a_3a1807" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <LinearLayout android:orientation="vertical" android:id="@id/llTabWeekBg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <View android:background="#fffce040" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <View android:background="#fffda209" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff723b1f" android:gravity="center" android:id="@id/tvTabWeek" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/home_rank_play_glamour_chart" />
+            <View android:id="@id/vTabWeek" android:background="@drawable/bg_a_722500_2dp" android:visibility="invisible" android:layout_width="16.0dip" android:layout_height="4.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </LinearLayout>
+    <RelativeLayout android:layout_gravity="center_horizontal" android:background="@mipmap/ic_home_rank_play_bg" android:layout_width="fill_parent" android:layout_height="384.0dip">
+        <RelativeLayout android:id="@id/rl_tab" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+            <LinearLayout android:orientation="horizontal" android:id="@id/llTimeSimpleTab" android:background="@drawable/bg_home_rank_play_dwm_item" android:layout_width="248.0dip" android:layout_height="31.0dip" android:layout_centerHorizontal="true">
+                <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvDay" android:background="@drawable/bg_home_rank_play_selected" android:layout_width="117.0dip" android:layout_height="fill_parent" android:layout_marginLeft="3.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginBottom="3.0dip" android:text="@string/daily" android:layout_marginHorizontal="3.0dip" android:layout_marginVertical="3.0dip" />
+                <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvWeek" android:layout_width="117.0dip" android:layout_height="fill_parent" android:layout_marginLeft="3.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginBottom="3.0dip" android:text="@string/weekly" android:layout_marginHorizontal="3.0dip" android:layout_marginVertical="3.0dip" />
+            </LinearLayout>
+            <ImageView android:id="@id/ivRightIcon" android:background="@mipmap/ic_home_rank_play" android:visibility="visible" android:layout_width="35.0dip" android:layout_height="35.0dip" android:layout_centerVertical="true" android:layout_marginStart="10.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <RelativeLayout android:id="@id/ll_first" android:layout_width="304.0dip" android:layout_height="127.0dip" android:layout_marginTop="11.0dip" android:layout_below="@id/rl_tab" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/ivNum1Icon" android:layout_width="65.0dip" android:layout_height="65.0dip" android:layout_marginTop="30.0dip" android:scaleType="fitXY" android:layout_marginStart="120.0dip" />
+            <ImageView android:id="@id/ivNum1IconBg" android:background="@mipmap/ic_home_play_rank_first_bg" android:layout_width="304.0dip" android:layout_height="127.0dip" />
+            <ImageView android:id="@id/ivNum1Noble" android:layout_width="31.0dip" android:layout_height="31.0dip" android:layout_marginTop="63.0dip" android:layout_marginStart="97.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="96.0dip" android:layout_height="wrap_content" android:layout_below="@id/rl_tab" android:layout_marginStart="19.0dip">
+            <RelativeLayout android:id="@id/ll_second" android:layout_width="79.0dip" android:layout_height="79.0dip" android:layout_marginTop="132.0dip" android:layout_marginStart="9.0dip">
+                <ImageView android:id="@id/ivSecondIcon" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="11.0dip" android:scaleType="fitXY" android:layout_centerHorizontal="true" />
+                <ImageView android:id="@id/ivSecondNum1IconBg" android:background="@mipmap/ic_home_play_rank_second" android:layout_width="79.0dip" android:layout_height="79.0dip" />
+                <ImageView android:id="@id/ivSecondNum1Noble" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginTop="43.0dip" />
+            </RelativeLayout>
+            <com.bofu.chat.layam.widget.VptRank123ContentView android:id="@id/rankTop2" android:layout_width="96.0dip" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_below="@id/ll_second" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="96.0dip" android:layout_height="wrap_content" android:layout_below="@id/rl_tab" android:layout_marginEnd="19.0dip" android:layout_alignParentEnd="true">
+            <RelativeLayout android:id="@id/ll_third" android:layout_width="79.0dip" android:layout_height="79.0dip" android:layout_marginTop="132.0dip" android:layout_marginStart="9.0dip">
+                <ImageView android:id="@id/ivThirdIcon" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_marginTop="11.0dip" android:scaleType="fitXY" android:layout_centerHorizontal="true" />
+                <ImageView android:id="@id/ivThirdNum1IconBg" android:background="@mipmap/ic_home_play_rank_third" android:layout_width="79.0dip" android:layout_height="79.0dip" />
+                <ImageView android:id="@id/ivThirdNum1Noble" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginTop="43.0dip" />
+            </RelativeLayout>
+            <com.bofu.chat.layam.widget.VptRank123ContentView android:id="@id/rankTop3" android:layout_width="96.0dip" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_below="@id/ll_third" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <com.bofu.chat.layam.widget.VptRank123ContentView android:id="@id/rankTop1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_below="@id/ll_first" android:layout_centerHorizontal="true" />
+    </RelativeLayout>
+</LinearLayout>

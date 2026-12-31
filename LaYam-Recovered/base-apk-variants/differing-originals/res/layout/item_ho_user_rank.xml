@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:paddingRight="12.0dip" android:layout_width="fill_parent" android:layout_height="56.0dip" android:paddingEnd="12.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:layout_width="62.0dip" android:layout_height="fill_parent">
+            <TextView android:textSize="16.0sp" android:textColor="@color/color_808080" android:gravity="center" android:id="@id/tv_num" android:visibility="gone" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="5.0dip" android:layout_centerVertical="true" android:layout_marginStart="5.0dip" />
+            <ImageView android:id="@id/iv_nice_num_icon" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="5.0dip" android:layout_centerVertical="true" android:layout_marginStart="5.0dip" />
+        </RelativeLayout>
+        <LinearLayout android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:id="@id/iv_ava" android:layout_width="30.0dip" android:layout_height="30.0dip" />
+                <ImageView android:id="@id/iv_ava_two" android:visibility="gone" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginLeft="20.0dip" android:layout_marginStart="20.0dip" />
+            </RelativeLayout>
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="10.0dip" android:layout_marginStart="10.0dip">
+                <TextView android:textSize="14.0sp" android:textColor="@color/color_808080" android:ellipsize="end" android:id="@id/tv_nickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="10" />
+                <ImageView android:layout_gravity="center" android:id="@id/iv_ce_icon" android:background="@drawable/icon_rank_ce_mode" android:visibility="gone" android:layout_width="24.0dip" android:layout_height="16.0dip" android:layout_marginLeft="3.0dip" android:layout_marginRight="3.0dip" android:layout_marginHorizontal="3.0dip" />
+                <TextView android:textSize="14.0sp" android:textColor="@color/color_808080" android:ellipsize="end" android:id="@id/tv_nickname_two" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:maxLength="10" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

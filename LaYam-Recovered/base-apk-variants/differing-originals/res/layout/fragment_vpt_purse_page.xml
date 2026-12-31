@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/fragment_vpt_purse_page_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivHead" android:background="@mipmap/bg_wallet_recharge_v2" android:layout_width="fill_parent" android:layout_height="207.0dip" />
+    <LinearLayout android:orientation="vertical" android:paddingBottom="15.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="144.0dip" android:layout_marginBottom="25.0dip">
+            <ImageView android:id="@id/ivCoin" android:background="@drawable/icon_vpt_gold_coins" android:visibility="visible" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginEnd="2.0dip" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/color_EE9400" android:id="@id/tvNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@color/color_F6F6F6" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rvPurse" android:layout_width="fill_parent" android:layout_height="125.0dip" android:layout_marginTop="23.0dip" android:overScrollMode="never" android:layout_marginStart="15.0dip" android:layout_marginEnd="6.0dip" app:spanCount="2" />
+            <TextView android:textSize="13.0sp" android:textColor="@color/black" android:id="@id/tvRechargeChannel" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginTop="23.0dip" android:layout_marginRight="11.0dip" android:text="@string/recharge_channel" android:layout_marginHorizontal="11.0dip" />
+            <ScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llRechargeAgentManagement" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/recharge_agent_management" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llRechargeOffer" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/recharge_offer" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llRechargeForOthers" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="PayMax" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llDukPay" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="DukPay" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llSGate" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="SGate" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llLivPay" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="LivPay" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llOePay" android:background="@color/white" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="13.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/black" android:gravity="center_vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="OePay" android:layout_weight="1.0" />
+                        <ImageView android:background="@mipmap/icon_purse_more_v2" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

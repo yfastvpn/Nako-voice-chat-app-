@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/rlRoot" android:tag="layout/activity_dark_mode_0" android:background="@color/ly_window_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" android:tint="@color/ly_on_surface" />
+            <TextView android:textSize="17.0sp" android:textColor="@color/ly_on_surface" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/dark_mode" android:layout_weight="1.0" />
+            <ImageView android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:paddingVertical="14.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="13.0dip">
+            <TextView android:textSize="16.0sp" android:textColor="@color/ly_on_surface" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/follow_system" />
+            <TextView android:textSize="12.0sp" android:textColor="@color/ly_on_surface_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/follow_once_enabled_it_will_follow_the_risk" />
+        </LinearLayout>
+        <com.kyleduo.switchbutton.SwitchButton android:id="@id/switchButton" android:layout_width="50.0dip" android:layout_height="26.0dip" android:checked="true" app:kswBackColor="@color/gray7" app:kswBackDrawable="@drawable/selecotr_me_switch_diff_color" app:kswThumbColor="@color/white" app:kswThumbMarginBottom="5.0dip" app:kswThumbMarginLeft="8.0dip" app:kswThumbMarginRight="8.0dip" app:kswThumbMarginTop="5.0dip" />
+    </LinearLayout>
+    <View android:background="@color/ly_divider" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip" />
+    <LinearLayout android:orientation="vertical" android:id="@id/llMode" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="12.0sp" android:textColor="@color/ly_on_surface_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="23.0dip" android:text="@string/follow_system" android:layout_marginStart="27.0dip" />
+        <LinearLayout android:gravity="center" android:id="@id/llNormalMode" android:background="@drawable/bg_ly_surface_variant_8dp" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="@color/ly_on_surface_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/normal_mode" android:layout_marginStart="12.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+            <ImageView android:id="@id/ivNormalMode" android:background="@mipmap/ic_select" android:visibility="gone" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginEnd="25.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:id="@id/llDarkMode" android:background="@drawable/bg_ly_surface_variant_8dp" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="@color/ly_on_surface_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dark_mode" android:layout_marginStart="12.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+            <ImageView android:id="@id/ivDarkMode" android:background="@mipmap/ic_select" android:visibility="gone" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginEnd="25.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="2.0dip" android:layout_marginEnd="2.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivResult" android:padding="1.0dip" android:layout_width="32.0dip" android:layout_height="32.0dip" />
+    <ImageView android:textSize="8.0dip" android:gravity="center" android:id="@id/ivNew" android:background="@drawable/icon_turntable_new_icon" android:paddingLeft="3.0dip" android:paddingRight="3.0dip" android:layout_width="22.0dip" android:layout_height="12.0dip" android:layout_marginTop="20.0dip" android:layout_centerHorizontal="true" android:paddingHorizontal="3.0dip" />
+</RelativeLayout>

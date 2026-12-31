@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:gravity="center_vertical" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dip" app:cardBackgroundColor="#ffffffff" app:cardCornerRadius="0.0dip" app:cardElevation="0.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="81.0dip">
+        <RelativeLayout android:orientation="vertical" android:id="@id/rlAva" android:layout_width="wrap_content" android:layout_height="70.0dip" android:layout_marginStart="13.0dip" android:layout_marginEnd="9.0dip">
+            <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/frTopHeader" android:layout_width="70.0dip" android:layout_height="wrap_content" android:layout_centerVertical="true">
+                <ImageView android:layout_gravity="center" android:id="@id/ivTopIcon" android:layout_width="52.0dip" android:layout_height="52.0dip" android:scaleType="centerCrop" />
+                <LinearLayout android:gravity="center" android:layout_gravity="bottom|center" android:id="@id/llRoomOnLine" android:background="@drawable/bg_semicircle_list" android:paddingBottom="5.0dip" android:visibility="gone" android:layout_width="52.0dip" android:layout_height="28.0dip">
+                    <FrameLayout android:layout_width="12.0dip" android:layout_height="7.0dip">
+                        <com.airbnb.lottie.LottieAnimationView android:id="@id/smashEgg" android:visibility="visible" android:layout_width="fill_parent" android:layout_height="fill_parent" app:lottie_autoPlay="true" app:lottie_fileName="white_wava_sound.json" app:lottie_loop="true" app:lottie_speed="2.0" />
+                    </FrameLayout>
+                    <TextView android:textSize="9.0sp" android:textColor="@color/white" android:id="@id/tvNumberPeople" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </FrameLayout>
+            <com.bofu.library.widget.EffectFrameLayout android:id="@id/ivEffectFrameLayout" android:layout_width="70.0dip" android:layout_height="70.0dip" />
+            <ImageView android:layout_gravity="bottom" android:id="@id/ivTopNoble" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+        </RelativeLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="2.0dip">
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:ellipsize="end" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="18.0dip" android:lines="1" android:maxEms="5" />
+                <ImageView android:id="@id/ivOfficialAccount" android:background="@drawable/icon_vpt_official_account" android:visibility="gone" android:layout_width="12.0dip" android:layout_height="12.0dip" android:layout_marginStart="5.0dip" />
+                <ImageView android:id="@id/ivGender" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginStart="8.0dip" android:layout_marginEnd="5.0dip" />
+                <TextView android:textColor="#ff000000" android:id="@id/tvCountry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_marginEnd="5.0dip" />
+            </LinearLayout>
+            <LinearLayout android:id="@id/llMedal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:layout_marginVertical="5.0dip">
+                <ImageView android:id="@id/ivSVipIcon" android:visibility="gone" android:layout_width="32.0dip" android:layout_height="15.0dip" android:layout_marginEnd="4.0dip" />
+                <FrameLayout android:layout_width="32.0dip" android:layout_height="15.0dip" android:layoutDirection="ltr">
+                    <ImageView android:id="@id/ivLevelBg" android:layout_width="32.0dip" android:layout_height="15.0dip" />
+                </FrameLayout>
+                <FrameLayout android:layout_width="32.0dip" android:layout_height="15.0dip" android:layoutDirection="ltr" android:layout_marginStart="4.0dip">
+                    <ImageView android:id="@id/ivLevelBg1" android:layout_width="32.0dip" android:layout_height="15.0dip" />
+                </FrameLayout>
+                <ImageView android:id="@id/ivVipLevelBg" android:layout_width="32.0dip" android:layout_height="15.0dip" android:scaleType="fitXY" android:layoutDirection="ltr" android:layout_marginStart="4.0dip" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llMedal1" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:id="@id/medalView" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginEnd="2.0dip" />
+                <ImageView android:id="@id/medalView2" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginEnd="2.0dip" />
+                <ImageView android:id="@id/medalView3" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginEnd="2.0dip" />
+                <ImageView android:id="@id/medalView4" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginEnd="2.0dip" />
+                <ImageView android:id="@id/medalView5" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <ImageView android:id="@id/ivKickOut" android:background="@mipmap/ic_guild_kick_out" android:visibility="gone" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="19.0dip" />
+        <ImageView android:id="@id/ivFollow" android:layout_width="27.0dip" android:layout_height="27.0dip" />
+        <ImageView android:id="@id/ivHome" android:background="@mipmap/icon_vpt_follow_home" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="14.0dip" />
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvSend" android:background="@mipmap/ic_mall_send" android:visibility="gone" android:layout_width="67.0dip" android:layout_height="38.0dip" android:text="@string/send" android:includeFontPadding="false" android:layout_marginEnd="19.0dip" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

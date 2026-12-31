@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_invite_friend_activity_share_0" android:layout_width="fill_parent" android:layout_height="180.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="vertical" android:background="@drawable/bg_invite_friend_frame_12" android:layout_width="fill_parent" android:layout_height="180.0dip" android:layout_marginLeft="-1.0dip" android:layout_marginRight="-1.0dip" android:layout_marginBottom="-1.0dip" android:layout_marginHorizontal="-1.0dip">
+        <TextView android:textSize="17.0sp" android:textColor="#fffded5f" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/share" android:layout_centerHorizontal="true" />
+        <ImageView android:id="@id/ivClose" android:background="@mipmap/ic_invite_friend_close" android:layout_width="19.0dip" android:layout_height="19.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:layout_marginStart="10.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="56.0dip">
+            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/llFb" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@mipmap/ic_invite_friend_fb" />
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/facebook" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/llWhatsApp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@mipmap/ic_invite_friend_whats_app" />
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/whatsapp" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/llInviteFriends" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <ImageView android:layout_width="56.0dip" android:layout_height="56.0dip" android:src="@mipmap/ic_vpt_share_invite_friends" />
+                <TextView android:textSize="13.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/invite_friends" />
+            </LinearLayout>
+        </LinearLayout>
+        <View android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    </RelativeLayout>
+</FrameLayout>

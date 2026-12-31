@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/ll_charge_item" android:background="@drawable/bg_ho_balance_item_big" android:clickable="true" android:layout_width="108.0dip" android:layout_height="134.0dip" android:layout_marginBottom="3.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_ho_balance_item_small" android:layout_width="fill_parent" android:layout_height="90.0dip" android:layout_marginLeft="4.0dip" android:layout_marginTop="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="40.0dip">
+            <ImageView android:id="@id/ivIcon" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:id="@id/ivFreeIcon" android:background="@drawable/icon_match_free" android:visibility="gone" android:layout_width="27.0dip" android:layout_height="21.0dip" android:layout_alignParentRight="true" />
+        </RelativeLayout>
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_E8C896" android:id="@id/tvNickName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:layout_marginTop="2.0dip" android:layout_marginRight="4.0dip" android:text="Free coins" android:layout_marginHorizontal="4.0dip" />
+        <TextView android:textSize="10.0sp" android:textColor="@color/color_818181" android:id="@id/tvNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:layout_marginTop="2.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip" />
+    </LinearLayout>
+    <TextView android:textColor="@color/white" android:gravity="center" android:id="@id/tvPrice" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+</LinearLayout>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_greedy_game_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.chat.layam.widget.game.greedy.view.GreedyView android:id="@id/luckyPanel" android:layout_width="fill_parent" android:layout_height="603.0dip" />
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="29.0dip" android:layout_marginTop="11.0dip">
+                <ImageView android:id="@id/ivBack" android:layout_width="29.0dip" android:layout_height="29.0dip" android:src="@mipmap/ic_greedy_back" android:layoutDirection="ltr" android:layout_marginStart="15.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvTodayRound" android:layout_width="wrap_content" android:layout_height="fill_parent" android:minWidth="22.0dip" android:layout_marginStart="6.0dip" />
+                <View android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" />
+                <ImageView android:id="@id/ivMusic" android:layout_width="29.0dip" android:layout_height="29.0dip" android:src="@mipmap/ic_greedy_music" android:layout_marginEnd="10.0dip" />
+                <ImageView android:id="@id/ivRule" android:layout_width="29.0dip" android:layout_height="29.0dip" android:src="@mipmap/ic_greedy_rule" android:layout_marginEnd="11.0dip" />
+            </LinearLayout>
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="12.0sp" android:textColor="#ff5d1304" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="136.0dip" android:text="SelectTime" android:layout_centerHorizontal="true" />
+                <TextView android:textSize="19.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="148.0dip" android:layout_centerHorizontal="true" />
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="248.0dip" android:layout_centerHorizontal="true">
+                    <ImageView android:id="@id/ivSalad" android:background="@mipmap/ic_greedy_sala" android:layout_width="43.0dip" android:layout_height="47.0dip" />
+                    <ImageView android:id="@id/ivPizza" android:background="@mipmap/ic_greedy_pizza" android:layout_width="43.0dip" android:layout_height="47.0dip" android:layout_marginStart="204.0dip" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="54.0dip" android:layout_marginTop="305.0dip">
+                    <RelativeLayout android:id="@id/rlRan" android:background="@drawable/bg_greedy_game_ran" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="20.0dip">
+                        <ImageView android:id="@id/ivAva" android:layout_width="37.0dip" android:layout_height="37.0dip" android:src="@mipmap/ic_bind_account" android:layout_centerVertical="true" android:layout_marginStart="6.0dip" />
+                        <LinearLayout android:id="@id/llId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginStart="8.0dip" android:layout_toEndOf="@id/ivAva">
+                            <TextView android:textSize="12.0sp" android:textColor="#ffa64532" android:ellipsize="end" android:id="@id/tvRankName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Today rankList" android:singleLine="true" android:layout_marginEnd="18.0dip" />
+                        </LinearLayout>
+                        <LinearLayout android:gravity="center_vertical" android:id="@id/llBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_below="@id/llId" android:layout_marginStart="8.0dip" android:layout_toEndOf="@id/ivAva">
+                            <ImageView android:background="@mipmap/ic_greedy_gold" android:layout_width="15.0dip" android:layout_height="12.0dip" android:layout_marginTop="1.0dip" />
+                            <TextView android:textSize="12.0sp" android:textColor="#ffa64532" android:id="@id/tvRankingDiamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3.0dip" />
+                        </LinearLayout>
+                        <ImageView android:layout_width="10.0dip" android:layout_height="17.0dip" android:src="@mipmap/ic_greedy_mor" android:layout_centerVertical="true" android:layout_marginEnd="5.0dip" android:layout_alignParentEnd="true" />
+                    </RelativeLayout>
+                    <RelativeLayout android:id="@id/rlMyHistory" android:background="@drawable/bg_greedy_game_ran" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginStart="8.0dip" android:layout_marginEnd="28.0dip">
+                        <TextView android:textSize="13.0sp" android:textColor="#ffa64532" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="My History" android:layout_centerVertical="true" android:layout_marginStart="13.0dip" />
+                        <ImageView android:layout_width="10.0dip" android:layout_height="17.0dip" android:src="@mipmap/ic_greedy_mor" android:layout_centerVertical="true" android:layout_marginEnd="5.0dip" android:layout_alignParentEnd="true" />
+                    </RelativeLayout>
+                </LinearLayout>
+            </RelativeLayout>
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llResults" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginLeft="37.0dip" android:layout_marginTop="32.0dip" android:layout_marginRight="37.0dip" android:layout_marginHorizontal="37.0dip">
+                    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Results:" />
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="5.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/white" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/more" />
+                    <ImageView android:visibility="gone" android:layout_width="31.0dip" android:layout_height="31.0dip" android:src="@mipmap/ic_smk_right" android:layoutDirection="ltr" android:layout_marginEnd="5.0dip" />
+                </LinearLayout>
+                <LinearLayout android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llProduct1" android:background="@mipmap/bg_greedy_game_gold_selected" android:visibility="gone" android:layout_width="56.0dip" android:layout_height="60.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="#ffa64532" android:gravity="center" android:id="@id/tvProduct1" android:layout_width="39.0dip" android:layout_height="wrap_content" android:layout_marginTop="36.0dip" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llProduct2" android:background="@mipmap/bg_greedy_game_gold_unselected" android:visibility="gone" android:layout_width="56.0dip" android:layout_height="60.0dip" android:layout_marginStart="21.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="#ffa64532" android:gravity="center" android:id="@id/tvProduct2" android:layout_width="39.0dip" android:layout_height="wrap_content" android:layout_marginTop="36.0dip" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llProduct3" android:background="@mipmap/bg_greedy_game_gold_unselected" android:visibility="gone" android:layout_width="56.0dip" android:layout_height="60.0dip" android:layout_marginStart="21.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="#ffa64532" android:gravity="center" android:id="@id/tvProduct3" android:layout_width="39.0dip" android:layout_height="wrap_content" android:layout_marginTop="36.0dip" android:includeFontPadding="false" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llProduct4" android:background="@mipmap/bg_greedy_game_gold_unselected" android:visibility="gone" android:layout_width="56.0dip" android:layout_height="60.0dip" android:layout_marginStart="21.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="#ffa64532" android:gravity="center" android:id="@id/tvProduct4" android:layout_width="39.0dip" android:layout_height="wrap_content" android:layout_marginTop="36.0dip" android:includeFontPadding="false" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="37.0dip" android:layout_marginTop="10.0dip" android:layout_marginBottom="17.0dip">
+                    <RelativeLayout android:layout_width="wrap_content" android:layout_height="37.0dip" android:layout_marginStart="10.0dip">
+                        <TextView android:textSize="11.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvUserName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="90.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_marginStart="40.0dip" />
+                        <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_greedy_game_user" android:layout_width="134.0dip" android:layout_height="23.0dip" android:layout_alignParentBottom="true" android:layout_marginStart="19.0dip">
+                            <ImageView android:background="@mipmap/ic_greedy_gold" android:layout_width="19.0dip" android:layout_height="15.0dip" android:layout_marginStart="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textColor="#ffb24631" android:id="@id/tvDiamond" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="6.0dip" android:layout_marginEnd="5.0dip" />
+                            <RelativeLayout android:id="@id/rvRecharge" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginEnd="5.0dip">
+                                <ImageView android:background="@drawable/bg_greedy_game_add" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+                                <ImageView android:background="@mipmap/ic_smk_add" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="2.0dip" android:layout_marginBottom="2.0dip" android:layout_marginStart="2.0dip" android:layout_marginEnd="2.0dip" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                        <ImageView android:id="@id/ivAvatar" android:layout_width="37.0dip" android:layout_height="37.0dip" />
+                    </RelativeLayout>
+                    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_marginStart="11.0dip">
+                        <TextView android:textSize="11.0sp" android:textColor="@color/white" android:ellipsize="end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="106.0dip" android:text="Today's Revenue" android:singleLine="true" android:includeFontPadding="false" />
+                        <LinearLayout android:gravity="center" android:background="@drawable/bg_greedy_game_user" android:layout_width="106.0dip" android:layout_height="23.0dip">
+                            <ImageView android:background="@mipmap/ic_greedy_gold" android:layout_width="19.0dip" android:layout_height="15.0dip" />
+                            <TextView android:textSize="12.0sp" android:textColor="#ffb24631" android:id="@id/tvDayDiamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:layout_marginStart="6.0dip" android:layout_marginEnd="5.0dip" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:id="@id/llAutoPlay" android:background="@mipmap/ic_greedy_auto_play" android:layout_width="60.0dip" android:layout_height="37.0dip" android:layout_marginStart="10.0dip">
+                        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffa64532" android:gravity="center" android:id="@id/tvAutoPlay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Auto\nPlay" android:includeFontPadding="false" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:id="@id/flShowBets" android:layout_width="fill_parent" android:layout_height="603.0dip" />
+    </RelativeLayout>
+</FrameLayout>

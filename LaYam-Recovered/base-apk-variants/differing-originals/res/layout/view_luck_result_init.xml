@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="horizontal" android:id="@id/llBigBg" android:layout_width="240.0dip" android:layout_height="240.0dip" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@drawable/bg_luck_result" android:layout_width="202.0dip" android:layout_height="202.0dip" android:layout_centerInParent="true" />
+    <ImageView android:background="@drawable/icon_vpt_lucky_big_circle_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ImageView android:id="@id/ivWheel1_1" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginTop="168.0dip" android:scaleType="centerCrop" android:layout_centerHorizontal="true" />
+</RelativeLayout>

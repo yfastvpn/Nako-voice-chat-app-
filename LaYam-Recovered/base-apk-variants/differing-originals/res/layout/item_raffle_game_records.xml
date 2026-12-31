@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:background="@drawable/bg_smash_egg_item" android:layout_width="fill_parent" android:layout_height="31.0dip" android:layout_marginBottom="4.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivAva" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffff61" android:ellipsize="end" android:id="@id/tvShowPrice" android:layout_width="0.0dip" android:layout_height="wrap_content" android:singleLine="true" android:layout_weight="1.0" android:layout_marginStart="12.0dip" />
+    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/tvAwardNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:singleLine="true" />
+    <androidx.legacy.widget.Space android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+    <TextView android:textSize="10.0sp" android:textColor="#ffffffff" android:gravity="center_vertical" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+</LinearLayout>

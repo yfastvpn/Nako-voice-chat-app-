@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/flAllbg" android:tag="layout/dialog_blind_box_rule_0" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="vertical" android:background="@drawable/bg_room_basic_tools_dialog" android:layout_width="fill_parent" android:layout_height="450.0dip">
+        <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip" android:text="@string/blind_box_gameplay" />
+        <ImageView android:id="@id/ivClose" android:background="@mipmap/ic_blind_box_close" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginTop="15.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true" />
+        <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="58.0dip" android:layout_marginBottom="15.0dip">
+            <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:id="@id/tvRule" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip" />
+        </androidx.core.widget.NestedScrollView>
+    </RelativeLayout>
+</FrameLayout>

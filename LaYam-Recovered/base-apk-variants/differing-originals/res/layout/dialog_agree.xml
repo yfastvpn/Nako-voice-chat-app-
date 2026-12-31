@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:layout_gravity="center" android:orientation="vertical" android:tag="layout/dialog_agree_0" android:background="@drawable/common_dialog_bg" android:paddingLeft="20.0dip" android:paddingTop="30.0dip" android:paddingRight="20.0dip" android:paddingBottom="30.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="20.0dip" android:paddingVertical="30.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="16.0sp" android:textColor="@color/color_333333" android:gravity="center" android:layout_width="280.0dip" android:layout_height="wrap_content" android:text="@string/agree_dialog_title" android:fontFamily="sans-serif-medium" />
+    <androidx.appcompat.widget.AppCompatTextView android:textSize="14.0sp" android:textColor="@color/color_999999" android:id="@id/tv_content" android:layout_width="280.0dip" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="20.0dip" android:text="@string/agree_dialog_content" android:lineSpacingExtra="4.0dip" android:fontFamily="sans-serif" />
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <androidx.appcompat.widget.AppCompatButton android:textSize="16.0sp" android:textColor="@color/color_666666" android:id="@id/btn_refuse" android:background="@drawable/bg_dialog_btn_left" android:layout_width="134.0dip" android:layout_height="44.0dip" android:text="@string/exit" android:fontFamily="sans-serif" style="@style/Widget.AppCompat.Button.Borderless" />
+        <androidx.appcompat.widget.AppCompatButton android:textSize="16.0sp" android:textColor="@color/white" android:layout_gravity="end" android:id="@id/btn_agree" android:background="@drawable/common_btn_theme2_bg_8dp" android:layout_width="134.0dip" android:layout_height="44.0dip" android:text="@string/agree" android:fontFamily="sans-serif" style="@style/Widget.AppCompat.Button.Borderless" />
+    </FrameLayout>
+</LinearLayout>

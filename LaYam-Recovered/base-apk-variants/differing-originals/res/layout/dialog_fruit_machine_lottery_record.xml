@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_fruit_machine_lottery_record_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_gravity="center_horizontal" android:background="@mipmap/ic_fruit_machine_game_my_histroy" android:layout_width="278.0dip" android:layout_height="551.0dip">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="144.0dip">
+                <TextView android:textSize="17.0sp" android:textColor="#fffded5f" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginRight="11.0dip" android:text="Regular" android:shadowColor="#ff3e065f" android:shadowDx="0.0" android:shadowDy="0.0" android:shadowRadius="3.0" android:layout_marginHorizontal="11.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginTop="18.0dip" android:layout_marginRight="11.0dip" android:layoutDirection="ltr" android:layout_marginHorizontal="11.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="#ffcf99ff" android:layout_width="36.0dip" android:layout_height="wrap_content" android:text="Round" android:includeFontPadding="false" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/roundRecyclerView" android:layout_width="fill_parent" android:layout_height="19.0dip" android:layout_marginStart="10.0dip" />
+            </LinearLayout>
+            <View android:background="#80cf99ff" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="11.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="11.0dip" android:layout_marginHorizontal="11.0dip" />
+            <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="8.0dip" android:layout_marginTop="6.0dip" android:layout_marginRight="8.0dip" android:layout_marginBottom="18.0dip" android:layout_marginHorizontal="8.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <ImageView android:background="@mipmap/ic_fruit_machine_game_no_date" android:layout_width="135.0dip" android:layout_height="119.0dip" />
+                        <TextView android:textSize="13.0sp" android:textColor="#ffcf99ff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No records yet！" />
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" android:layout_marginStart="2.0dip" />
+                </LinearLayout>
+            </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        </LinearLayout>
+        <ImageView android:id="@id/ivClose" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginTop="142.0dip" android:src="@mipmap/ic_fruit_machine_game_close" android:layout_marginEnd="4.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</FrameLayout>

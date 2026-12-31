@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/llMaLLItembg" android:layout_width="fill_parent" android:layout_height="70.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/rlRich" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingHorizontal="8.0dip">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/ivRichTow" android:layout_width="24.0dip" android:layout_height="23.0dip" android:layout_marginTop="7.5dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@drawable/ic_bg_home_rich_tow" android:layout_width="40.0dip" android:layout_height="31.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+            <ImageView android:id="@id/ivRichThree" android:layout_width="24.0dip" android:layout_height="23.0dip" android:layout_marginTop="7.5dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@drawable/ic_bg_home_rich_three" android:layout_width="40.0dip" android:layout_height="31.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/ivRichOne" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginTop="9.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@drawable/ic_bg_home_rich_one" android:layout_width="46.0dip" android:layout_height="36.0dip" />
+        </RelativeLayout>
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/rlRoom" android:paddingLeft="13.0dip" android:paddingRight="13.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingHorizontal="13.0dip">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true">
+            <ImageView android:id="@id/ivRoomTow" android:layout_width="26.0dip" android:layout_height="26.0dip" android:layout_centerInParent="true" />
+            <ImageView android:background="@drawable/ic_bg_home_room_tow" android:layout_width="28.0dip" android:layout_height="28.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerVertical="true" android:layout_alignParentEnd="true">
+            <ImageView android:id="@id/ivRoomThree" android:layout_width="26.0dip" android:layout_height="26.0dip" android:layout_centerInParent="true" />
+            <ImageView android:background="@drawable/ic_bg_home_room_tow" android:layout_width="28.0dip" android:layout_height="28.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/ivRoomOne" android:layout_width="34.0dip" android:layout_height="34.0dip" android:layout_centerInParent="true" />
+            <ImageView android:background="@drawable/ic_bg_home_room_one" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+        </RelativeLayout>
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/rlCharm" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/ivCharmTow" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_marginTop="10.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@mipmap/ic_home_ranking_top2" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+            <ImageView android:id="@id/ivCharmThree" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_marginTop="10.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@mipmap/ic_home_ranking_top3" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/ivCharmOne" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_marginTop="10.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@mipmap/ic_home_ranking_top1" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

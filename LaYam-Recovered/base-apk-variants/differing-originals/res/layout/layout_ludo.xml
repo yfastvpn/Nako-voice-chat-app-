@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:id="@id/dialogRoot" android:background="#00000000" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:id="@id/rlContent" android:background="#00000000" android:layout_width="fill_parent" android:layout_height="500.0dip" android:layout_alignParentBottom="true">
+            <RelativeLayout android:id="@id/rlWebView" android:background="#00000000" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <ImageView android:id="@id/ivLoading" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <View android:id="@id/overlay" android:background="@android:color/transparent" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            <ImageView android:id="@id/ivClose" android:background="@mipmap/ic_ludo_close" android:visibility="gone" android:layout_width="16.0dip" android:layout_height="16.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+    </RelativeLayout>
+</merge>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:tag="layout/fragment_dialog_news_0" android:background="#fff7f6f8" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@mipmap/ic_home_me_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:orientation="vertical" android:id="@id/llTitle" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <net.lucode.hackware.magicindicator.MagicIndicator android:id="@id/newsTab" android:layout_width="wrap_content" android:layout_height="46.0dip" />
+            <ImageView android:id="@id/ivClearMsg" android:background="@drawable/icon_ho_clearmsg" android:visibility="gone" android:layout_width="24.0dip" android:layout_height="24.0dip" android:layout_marginEnd="15.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.0dip" android:layout_marginTop="30.0dip" android:layout_marginRight="20.0dip" android:layout_marginHorizontal="20.0dip" />
+    <LinearLayout android:layout_gravity="center_horizontal" android:orientation="vertical" android:id="@id/llOpenSystemNotify" android:background="@drawable/common_ho_bg_gray_black_16dp" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="170.0dip" android:layout_marginLeft="20.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="20.0dip" android:layout_marginHorizontal="20.0dip">
+        <RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <TextView android:textSize="16.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Don't miss her news" android:layout_centerInParent="true" />
+            <ImageView android:id="@id/tvSystemNotifyClose" android:background="@drawable/ho_icon_details_cancel" android:visibility="gone" android:layout_width="16.0dip" android:layout_height="16.0dip" android:layout_marginRight="15.0dip" android:layout_alignParentRight="true" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+        <TextView android:textSize="12.0sp" android:textColor="@color/white_alpha_50" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tvPhoneNotifyTips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="14.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="26.0dip" android:text="Turn on notifications without missing any messages" android:drawablePadding="5.0dip" android:layout_marginHorizontal="15.0dip" />
+        <TextView android:textColor="@color/white" android:gravity="center" android:layout_gravity="center" android:id="@id/tvOpenSystemNotify" android:background="@drawable/common_btn_theme_bg_50dp" android:layout_width="240.0dip" android:layout_height="42.0dip" android:text="Open notification" />
+    </LinearLayout>
+    <androidx.viewpager.widget.ViewPager android:id="@id/news_view_pager" android:background="#fff6f6f6" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/llTitle" />
+</RelativeLayout>

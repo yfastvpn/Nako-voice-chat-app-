@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_vpt_mall_0" android:background="@mipmap/ic_mall_big_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:gravity="center_vertical" android:id="@id/llTitle" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_yellow" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/color_FFC850" android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="@string/mall" />
+            <LinearLayout android:gravity="center" android:id="@id/llMe" android:background="@drawable/bg_mall_me" android:layout_width="60.0dip" android:layout_height="19.0dip" android:layout_centerVertical="true" android:layout_marginEnd="11.0dip" android:layout_alignParentEnd="true">
+                <TextView android:textSize="12.0sp" android:textColor="@color/color_FFC850" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/me" />
+                <ImageView android:background="@mipmap/ic_mall_me" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginStart="7.0dip" />
+            </LinearLayout>
+        </RelativeLayout>
+        <LinearLayout android:gravity="bottom" android:background="@mipmap/bg_mall_avatar" android:layout_width="fill_parent" android:layout_height="135.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="25.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dip">
+                <RelativeLayout android:id="@id/frTopHeader" android:layout_width="86.0dip" android:layout_height="86.0dip" android:layout_marginStart="17.0dip">
+                    <ImageView android:layout_gravity="center" android:id="@id/ivTopIcon" android:layout_width="58.0dip" android:layout_height="58.0dip" android:scaleType="centerCrop" android:layout_centerInParent="true" />
+                    <com.bofu.library.widget.EffectFrameLayout android:id="@id/ivEffectFrameLayout" android:layout_width="86.0dip" android:layout_height="86.0dip" />
+                </RelativeLayout>
+                <LinearLayout android:gravity="center_vertical" android:layout_gravity="center_vertical" android:id="@id/gift_rl_top" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="34.0dip" android:layout_marginStart="12.0dip">
+                    <androidx.appcompat.widget.AppCompatTextView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                    <androidx.appcompat.widget.AppCompatTextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="@color/color_FDED5F" android:gravity="center_vertical" android:id="@id/tvDiamond" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="0" android:layout_marginStart="6.0dip" />
+                </LinearLayout>
+                <TextView android:layout_width="0.0dip" android:layout_height="31.0dip" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="@color/color_5C3700" android:gravity="center_horizontal" android:id="@id/tvWalletGo" android:background="@mipmap/ic_meda_btn" android:paddingTop="5.0dip" android:layout_width="82.0dip" android:layout_height="31.0dip" android:text="@string/recharge" android:layout_marginEnd="10.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+    <net.lucode.hackware.magicindicator.MagicIndicator android:id="@id/indicator" android:layout_width="fill_parent" android:layout_height="73.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="19.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip" />
+    <androidx.viewpager.widget.ViewPager android:id="@id/mallViewPager" android:paddingTop="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</LinearLayout>

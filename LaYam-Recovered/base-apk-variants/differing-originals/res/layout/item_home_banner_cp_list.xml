@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/llMaLLItembg" android:layout_width="fill_parent" android:layout_height="51.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/ivCpTow" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_marginTop="5.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@mipmap/ic_home_cp_top1" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_alignParentEnd="true">
+            <ImageView android:id="@id/ivCpThree" android:layout_width="29.0dip" android:layout_height="29.0dip" android:layout_marginTop="5.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:background="@mipmap/ic_home_cp_top2" android:layout_width="41.0dip" android:layout_height="41.0dip" />
+        </RelativeLayout>
+        <RelativeLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="9.0dip" android:layout_centerHorizontal="true">
+            <ImageView android:background="@mipmap/ic_home_cp_heart" android:layout_width="35.0dip" android:layout_height="24.0dip" />
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/fragment_circle_0" android:background="@color/ly_search_page_bg" android:paddingBottom="68.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:background="@drawable/bg_home_me_header" android:layout_width="fill_parent" android:layout_height="156.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <net.lucode.hackware.magicindicator.MagicIndicator android:id="@id/newsTab" android:layout_width="wrap_content" android:layout_height="46.0dip" />
+                <View android:layout_width="0.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+                <ImageView android:id="@id/ivAddCircle" android:background="@drawable/icon_vpt_add_circle" android:layout_width="23.0dip" android:layout_height="23.0dip" android:layout_marginEnd="15.0dip" android:backgroundTint="@color/ly_on_surface" />
+            </LinearLayout>
+        </LinearLayout>
+        <androidx.viewpager.widget.ViewPager android:id="@id/newsViewPager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    </LinearLayout>
+    <TextView android:textColor="@color/white" android:id="@id/tvTurntable" android:background="@drawable/tuantable_circle_enter" android:padding="20.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="120.0dip" android:layout_alignParentBottom="true" android:layout_marginEnd="20.0dip" android:layout_alignParentEnd="true" />
+</RelativeLayout>

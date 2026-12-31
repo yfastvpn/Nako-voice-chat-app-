@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:tag="layout/activity_ho_room_type_0" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:background="@mipmap/ic_home_me_bg" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/mic_type" android:layout_weight="1.0" />
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:gravity="center" android:id="@id/tvSave" android:background="@drawable/bg_mic_type_save" android:layout_width="56.0dip" android:layout_height="21.0dip" android:text="@string/save" android:layout_marginEnd="19.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:orientation="vertical" android:background="#ffffffff" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="13.0sp" android:textColor="#ff000000" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.0dip" android:text="Mic Of Number" android:layout_marginStart="15.0dip" />
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="19.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="19.0dip" android:layout_marginHorizontal="15.0dip" android:layout_marginVertical="19.0dip">
+                    <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvMic10" android:background="@drawable/bg_mic_type_number_select" android:layout_width="58.0dip" android:layout_height="29.0dip" android:text="10" />
+                    <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/tvMic12" android:background="@drawable/bg_mic_type_number_unchecked" android:layout_width="58.0dip" android:layout_height="29.0dip" android:text="12" />
+                    <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/tvMic15" android:background="@drawable/bg_mic_type_number_unchecked" android:layout_width="58.0dip" android:layout_height="29.0dip" android:text="15" />
+                    <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+                    <TextView android:textSize="13.0sp" android:textColor="#ff999999" android:gravity="center" android:id="@id/tvMic20" android:background="@drawable/bg_mic_type_number_unchecked" android:layout_width="58.0dip" android:layout_height="29.0dip" android:text="20" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:textSize="13.0sp" android:textColor="#ff000000" android:id="@id/tvTheme" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.0dip" android:text="@string/theme" android:layout_marginStart="15.0dip" />
+            <com.youth.banner.Banner android:id="@id/banner" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="29.0dip" app:banner_infinite_loop="false" />
+            <LinearLayout android:gravity="center" android:id="@id/llComfire" android:background="@drawable/bg_mic_type_time" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="18.0dip" android:layout_marginTop="40.0dip" android:layout_marginRight="18.0dip" android:layout_marginHorizontal="18.0dip">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvComfire" android:layout_width="wrap_content" android:layout_height="fill_parent" />
+                <LinearLayout android:gravity="center" android:id="@id/llTime" android:layout_width="wrap_content" android:layout_height="fill_parent">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="(" />
+                    <ImageView android:layout_width="17.0dip" android:layout_height="16.0dip" android:layout_marginLeft="2.0dip" android:layout_marginTop="2.0dip" android:layout_marginRight="2.0dip" android:src="@mipmap/ic_mic_type_time" android:layout_marginHorizontal="2.0dip" />
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="26：37：23" />
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/white" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text=")" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/flAllbg" android:tag="layout/dialog_first_charge_v1_0" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:id="@id/commonContainer" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <ProgressBar android:id="@id/commonProgressBar" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="1.0dip" android:max="100" android:progress="10" style="?android:progressBarStyleHorizontal" />
+    <ImageView android:id="@id/ivLoading" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</FrameLayout>

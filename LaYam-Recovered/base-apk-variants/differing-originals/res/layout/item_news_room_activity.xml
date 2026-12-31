@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:layout_width="158.0dip" android:layout_height="165.0dip" android:layout_marginLeft="6.0dip" android:layout_marginRight="6.0dip" android:layout_marginBottom="10.0dip" android:layout_marginHorizontal="6.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <ImageView android:id="@id/ivCover" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerInParent="true" />
+        <ImageView android:id="@id/ivFemale" android:background="@drawable/bg_news_room_activity" android:visibility="gone" android:layout_width="73.0dip" android:layout_height="59.0dip" android:layout_centerInParent="true" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llNum" android:background="@drawable/bg_vpt_me_index_white" android:layout_width="40.0dip" android:layout_height="16.0dip" android:layout_marginTop="10.0dip" android:minWidth="23.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true">
+            <ImageView android:layout_width="14.0dip" android:layout_height="10.0dip" android:src="@mipmap/ic_msg_check_room_activity" />
+            <TextView android:textSize="10.0sp" android:textColor="@color/white" android:id="@id/tvNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:id="@id/llMore" android:background="@drawable/bg_news_room_activity_more" android:paddingLeft="2.0dip" android:paddingRight="2.0dip" android:visibility="gone" android:layout_width="59.0dip" android:layout_height="21.0dip" android:layout_centerInParent="true" android:paddingHorizontal="2.0dip">
+            <TextView android:textSize="15.0sp" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/more" />
+            <ImageView android:layout_width="7.0dip" android:layout_height="13.0dip" android:src="@mipmap/ic_msg_room_activity_more" android:layout_marginStart="2.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="14.0sp" android:textColor="@color/white" android:gravity="center_horizontal" android:id="@id/tvAdd" android:visibility="gone" android:layout_width="73.0dip" android:layout_height="wrap_content" android:layout_marginBottom="4.0dip" android:text="Add room" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+        <LinearLayout android:orientation="vertical" android:id="@id/llTheme" android:background="@mipmap/ic_msg_room_activity_text" android:paddingLeft="10.0dip" android:paddingRight="7.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvTheme" android:layout_width="54.0dip" android:layout_height="wrap_content" android:singleLine="true" android:includeFontPadding="false" />
+                <TextView android:textColor="#ff000000" android:layout_gravity="center_vertical" android:id="@id/tvCountryIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxHeight="13.0dip" android:includeFontPadding="false" />
+            </LinearLayout>
+            <TextView android:textSize="11.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvDescription" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:singleLine="true" android:includeFontPadding="false" />
+        </LinearLayout>
+    </RelativeLayout>
+</LinearLayout>

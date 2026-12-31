@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/flAllbg" android:tag="layout/dialog_rank_reward_bottom_0" android:background="#ff5e2095" android:layout_width="fill_parent" android:layout_height="650.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="650.0dip">
+        <LinearLayout android:orientation="vertical" android:paddingLeft="15.0dip" android:paddingRight="15.0dip" android:paddingBottom="22.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="15.0dip">
+            <ImageView android:layout_gravity="center_horizontal" android:background="@drawable/icon_rich_title_bg" android:layout_width="233.0dip" android:layout_height="33.0dip" android:layout_marginTop="26.0dip" />
+            <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+                <TextView android:textColor="#fffdde5e" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Honorary Titles" />
+            </LinearLayout>
+            <TextView android:textColor="#fffdde5e" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="LaYam congratulates the following 3 users, they used their strength to ascend to their position, and give you rich rewards" />
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llAllNo1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+                    <RelativeLayout android:layout_width="283.0dip" android:layout_height="139.0dip">
+                        <ImageView android:id="@id/ivNum1Icon" android:layout_width="62.0dip" android:layout_height="62.0dip" android:layout_marginBottom="25.0dip" android:scaleType="centerCrop" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/icon_vpt_rank_reward_no1_header" android:layout_width="283.0dip" android:layout_height="139.0dip" />
+                        <ImageView android:background="@drawable/icon_vpt_rank_reward_week_top1" android:layout_width="91.0dip" android:layout_height="23.0dip" android:layout_marginBottom="2.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                    <TextView android:textColor="#ffffd700" android:gravity="center" android:id="@id/tvNicknameNum1" android:layout_width="wrap_content" android:layout_height="19.0dip" android:layout_marginTop="5.0dip" android:maxWidth="103.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/white_alpha_50" android:id="@id/tvIdNum1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llAllNo2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="165.0dip" android:layout_marginStart="15.0dip">
+                    <RelativeLayout android:layout_width="105.0dip" android:layout_height="105.0dip">
+                        <ImageView android:id="@id/ivNum2Icon" android:layout_width="65.0dip" android:layout_height="65.0dip" android:layout_marginBottom="22.0dip" android:scaleType="centerCrop" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/icon_vpt_rank_reward_no2_header" android:layout_width="103.0dip" android:layout_height="103.0dip" />
+                        <ImageView android:background="@drawable/icon_vpt_rank_reward_week_top2" android:layout_width="91.0dip" android:layout_height="23.0dip" android:layout_marginBottom="2.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                    <TextView android:textColor="#ffffd700" android:gravity="center" android:id="@id/tvNicknameNum2" android:layout_width="wrap_content" android:layout_height="19.0dip" android:layout_marginTop="5.0dip" android:maxWidth="103.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/white_alpha_50" android:id="@id/tvIdNum2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llAllNo3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="165.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true">
+                    <RelativeLayout android:layout_width="105.0dip" android:layout_height="105.0dip">
+                        <ImageView android:id="@id/ivNum3Icon" android:layout_width="65.0dip" android:layout_height="65.0dip" android:layout_marginBottom="22.0dip" android:scaleType="centerCrop" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                        <ImageView android:background="@drawable/icon_vpt_rank_reward_no3_header" android:layout_width="103.0dip" android:layout_height="103.0dip" />
+                        <ImageView android:background="@drawable/icon_vpt_rank_reward_week_top3" android:layout_width="91.0dip" android:layout_height="23.0dip" android:layout_marginBottom="2.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                    </RelativeLayout>
+                    <TextView android:textColor="#ffffd700" android:ellipsize="end" android:gravity="center" android:id="@id/tvNicknameNum3" android:layout_width="wrap_content" android:layout_height="19.0dip" android:layout_marginTop="5.0dip" android:maxWidth="103.0dip" android:singleLine="true" android:includeFontPadding="false" />
+                    <TextView android:textSize="12.0sp" android:textColor="@color/white_alpha_50" android:id="@id/tvIdNum3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivLamp" android:layout_width="360.0dip" android:layout_height="400.0dip" />
+            </RelativeLayout>
+            <LinearLayout android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/llBgTime" android:background="@drawable/common_btn_bg_purple_50" android:paddingLeft="26.0dip" android:paddingTop="8.0dip" android:paddingRight="26.0dip" android:paddingBottom="8.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_centerHorizontal="true" android:paddingHorizontal="26.0dip" android:paddingVertical="8.0dip">
+                <ImageView android:background="@drawable/icon_vpt_rank_reward_clock" android:layout_width="16.0dip" android:layout_height="16.0dip" />
+                <TextView android:textColor="@color/white" android:id="@id/tvCountDown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6.0dip" />
+            </LinearLayout>
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+                <FrameLayout android:id="@id/flBgTop1" android:background="@drawable/bg_rank_reward_big_bg_rich" android:layout_width="362.0dip" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" android:layout_centerHorizontal="true">
+                    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center_horizontal" android:id="@id/rvTop1" android:layout_width="300.0dip" android:layout_height="wrap_content" android:layout_marginTop="50.0dip" android:layout_marginBottom="30.0dip" android:layout_centerHorizontal="true" />
+                </FrameLayout>
+                <FrameLayout android:id="@id/flTitleBgTop1" android:background="@drawable/icon_vpt_rank_reward_small_title_rich" android:layout_width="300.0dip" android:layout_height="65.0dip" android:layout_centerHorizontal="true">
+                    <TextView android:textColor="@color/white" android:layout_gravity="bottom|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="15.0dip" android:text="Week Top1" />
+                </FrameLayout>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+                <FrameLayout android:id="@id/flBgTop2" android:background="@drawable/bg_rank_reward_big_bg_rich" android:layout_width="362.0dip" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" android:layout_centerHorizontal="true">
+                    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center_horizontal" android:id="@id/rvTop2" android:layout_width="300.0dip" android:layout_height="wrap_content" android:layout_marginTop="50.0dip" android:layout_marginBottom="30.0dip" android:layout_centerHorizontal="true" />
+                </FrameLayout>
+                <FrameLayout android:id="@id/flTitleBgTop2" android:background="@drawable/icon_vpt_rank_reward_small_title_rich" android:layout_width="300.0dip" android:layout_height="65.0dip" android:layout_centerHorizontal="true">
+                    <TextView android:textColor="@color/white" android:layout_gravity="bottom|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="15.0dip" android:text="Week Top2" />
+                </FrameLayout>
+            </RelativeLayout>
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dip">
+                <FrameLayout android:id="@id/flBgTop3" android:background="@drawable/bg_rank_reward_big_bg_rich" android:layout_width="362.0dip" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" android:layout_centerHorizontal="true">
+                    <androidx.recyclerview.widget.RecyclerView android:layout_gravity="center_horizontal" android:id="@id/rvTop3" android:layout_width="300.0dip" android:layout_height="wrap_content" android:layout_marginTop="50.0dip" android:layout_marginBottom="30.0dip" android:layout_centerHorizontal="true" />
+                </FrameLayout>
+                <FrameLayout android:id="@id/flTitleBgTop3" android:background="@drawable/icon_vpt_rank_reward_small_title_rich" android:layout_width="300.0dip" android:layout_height="65.0dip" android:layout_centerHorizontal="true">
+                    <TextView android:textColor="@color/white" android:layout_gravity="bottom|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="15.0dip" android:text="Week Top3" />
+                </FrameLayout>
+            </RelativeLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

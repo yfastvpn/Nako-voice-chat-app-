@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:background="@color/black" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/camera_preview" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <RelativeLayout android:id="@id/rl_takePhoto" android:paddingLeft="38.0dip" android:paddingRight="38.0dip" android:clipChildren="false" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="25.0dip" android:layout_alignParentBottom="true">
+        <TextView android:textSize="12.0sp" android:textColor="@color/white" android:id="@id/camera_tip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="单击拍照，长按录像" android:layout_centerHorizontal="true" />
+        <RelativeLayout android:id="@id/button_capture_wrapper" android:clipChildren="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/camera_tip" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/button_capture_bg" android:layout_width="80.0dip" android:layout_height="80.0dip" android:src="@drawable/ic_capture_bg" android:layout_centerInParent="true" />
+            <ImageView android:id="@id/button_capture" android:background="@drawable/ic_capture_btn_1" android:layout_width="@dimen/dp_size_60" android:layout_height="@dimen/dp_size_60" android:layout_centerInParent="true" />
+            <com.netease.nim.uikit.common.media.imagepicker.camera.CircleProgressView android:id="@id/progressView" android:visibility="invisible" android:layout_width="@dimen/dp_size_125" android:layout_height="@dimen/dp_size_125" android:layout_centerInParent="true" app:cp_radius="52.0dip" app:ringColor="#ffff3251" app:strokeWidth="10.0dip" />
+        </RelativeLayout>
+    </RelativeLayout>
+    <RelativeLayout android:id="@id/rl_time" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginTop="35.0dip" android:layout_marginRight="11.0dip">
+        <ImageView android:id="@id/iv_close" android:background="@drawable/ic_capture_delete" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_centerVertical="true" android:layout_alignParentStart="true" />
+        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:id="@id/tv_balanceTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:layout_centerInParent="true" />
+        <ImageView android:id="@id/iv_lightOn" android:background="@drawable/nim_selector_capture_light" android:visibility="gone" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+        <ImageView android:id="@id/iv_switchCamera" android:background="@drawable/ic_capture_switch" android:layout_width="28.0dip" android:layout_height="28.0dip" android:layout_centerVertical="true" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</RelativeLayout>

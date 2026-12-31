@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/activity_invite_anchor_detail_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <View android:background="@drawable/bg_line_invite_anchor_detail" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <View android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.bofu.common.widget.TitleView android:layout_width="fill_parent" android:layout_height="wrap_content" app:statusBarVisibility="gone" app:title="@string/data_details" />
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/iv_task_icon" android:background="@color/white" android:layout_width="72.0dip" android:layout_height="72.0dip" android:layout_marginTop="80.0dip" android:src="@drawable/ic_default_avatar" android:layout_centerHorizontal="true" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="16.0sp" android:textStyle="bold|italic" android:textColor="@color/color_333333" android:layout_gravity="center_horizontal" android:id="@id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" />
+        <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/color_613AF4" android:gravity="center_vertical" android:id="@id/tv_reward" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="24.0dip" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_1" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Call Income" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/call_income_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_2" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Gift Income" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/gift_income_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_3" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Current ranking" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/current_ranking_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_4" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Current Level" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/current_level_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_5" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Average call duration" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/effective_online_day_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_6" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="@string/connection_rate" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/connection_rate_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_7" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Total call duration" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/total_call_duration_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+            <RelativeLayout android:gravity="center_horizontal" android:background="@drawable/bg_invite_detail_8" android:layout_width="0.0dip" android:layout_height="@dimen/dp_inv" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="20.0dip">
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="Online duration" />
+                <View android:background="@color/white" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_centerInParent="true" />
+                <androidx.appcompat.widget.AppCompatTextView android:textSize="12.0dip" android:textColor="@color/white" android:gravity="center" android:id="@id/online_duration_num" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="12.0dip" android:layout_alignParentBottom="true" />
+            </RelativeLayout>
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

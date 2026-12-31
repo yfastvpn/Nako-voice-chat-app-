@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="31.0dip" android:layout_height="35.0dip" android:layout_marginTop="5.0dip" android:layout_marginEnd="10.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:background="@drawable/bg_greedy_game_ran_new" android:layout_width="31.0dip" android:layout_height="31.0dip" />
+    <ImageView android:id="@id/ivMedal" android:layout_width="21.0dip" android:layout_height="21.0dip" android:layout_marginTop="5.0dip" android:layout_centerHorizontal="true" />
+    <TextView android:textSize="10.0sp" android:textStyle="bold" android:textColor="#ffa64532" android:gravity="center" android:id="@id/tvNew" android:background="@drawable/bg_greedy_game_historical_lottery" android:layout_width="fill_parent" android:layout_height="10.0dip" android:text="NEW" android:includeFontPadding="false" android:layout_alignParentBottom="true" />
+</RelativeLayout>

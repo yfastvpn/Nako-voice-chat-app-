@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:id="@id/rlRoot" android:layout_width="fill_parent" android:layout_height="88.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ivUserIcon" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginStart="12.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip">
+        <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/tvUserName" android:layout_width="77.0dip" android:layout_height="wrap_content" android:singleLine="true" android:textFontWeight="600" />
+        <TextView android:id="@id/tvTop" android:visibility="gone" android:layout_width="48.0dip" android:layout_height="20.0dip" />
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="66.0dip" android:layout_marginStart="13.0dip" />
+</LinearLayout>

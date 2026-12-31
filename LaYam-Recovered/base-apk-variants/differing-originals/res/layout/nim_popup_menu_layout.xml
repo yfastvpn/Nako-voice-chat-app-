@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:paddingTop="@dimen/split_one_pixels" android:paddingBottom="@dimen/split_one_pixels" android:layout_width="fill_parent" android:layout_height="fill_parent" android:paddingEnd="15.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.netease.nim.uikit.common.ui.popupmenu.PopupMenuListView android:id="@id/popmenu_listview" android:background="@drawable/nim_popup_menu_bg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:divider="@color/color_split_line_d9d9d9" android:dividerHeight="1.0px" />
+</RelativeLayout>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_vpt_dc_replace_page_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+        <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+        <ImageView android:paddingLeft="11.0dip" android:paddingTop="11.0dip" android:paddingRight="11.0dip" android:paddingBottom="11.0dip" android:visibility="gone" android:layout_width="44.0dip" android:layout_height="44.0dip" android:paddingHorizontal="11.0dip" android:paddingVertical="11.0dip" />
+        <TextView android:textSize="17.0sp" android:textColor="#ff333333" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/replace_exchange" android:layout_weight="1.0" />
+        <ImageView android:id="@id/ivBill1" android:paddingLeft="11.0dip" android:paddingTop="11.0dip" android:paddingRight="11.0dip" android:paddingBottom="11.0dip" android:visibility="gone" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_refill_record" android:paddingHorizontal="11.0dip" android:paddingVertical="11.0dip" />
+        <ImageView android:id="@id/ivBill" android:paddingLeft="11.0dip" android:paddingTop="11.0dip" android:paddingRight="11.0dip" android:paddingBottom="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@drawable/icon_vpt_dc_log" android:paddingHorizontal="11.0dip" android:paddingVertical="11.0dip" />
+    </LinearLayout>
+    <RelativeLayout android:layout_gravity="center_vertical" android:background="@drawable/bg_a_ff9d08_ffb526_12dp" android:layout_width="fill_parent" android:layout_height="77.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginStart="20.0dip">
+            <ImageView android:id="@id/ivCoin" android:background="@drawable/icon_vpt_gold_coins" android:visibility="visible" android:layout_width="36.0dip" android:layout_height="36.0dip" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5.0dip" />
+        </LinearLayout>
+        <TextView android:textStyle="bold" android:textColor="@color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="@string/replace_recharge_wallet" android:layout_below="@id/llNum" android:layout_marginStart="20.0dip" />
+        <LinearLayout android:id="@id/llRechargeOnline" android:background="@drawable/bg_a_ffe59c_936f0d_ffe59c_left_23dp" android:layout_width="wrap_content" android:layout_height="19.0dip" android:layout_marginTop="17.0dip" android:layout_alignParentEnd="true">
+            <TextView android:textSize="10.0sp" android:textColor="#ffffec6d" android:gravity="center" android:background="@drawable/bg_a_261f17_left_23dp" android:paddingLeft="8.0dip" android:paddingRight="8.0dip" android:layout_width="wrap_content" android:layout_height="fill_parent" android:layout_margin="1.0dip" android:text="@string/recharge_online" android:includeFontPadding="false" android:paddingHorizontal="8.0dip" />
+        </LinearLayout>
+    </RelativeLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="16.0dip" android:layout_marginRight="16.0dip" android:layout_marginHorizontal="16.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_red" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginEnd="8.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_b3b3b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/please_input_the_other_recharge_account_id" />
+        </LinearLayout>
+        <EditText android:textSize="18.0sp" android:textColor="@color/black" android:textColorHint="@color/color_808080" android:id="@id/etUserId" android:background="@drawable/selector_vdp_login_edittext2" android:paddingLeft="18.0dip" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginTop="16.0dip" android:layout_marginBottom="16.0dip" android:hint="@string/enter_account_id" android:inputType="number" android:layout_marginVertical="16.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_red" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginEnd="8.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_b3b3b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/please_input_the_quantity_of_recharge" />
+        </LinearLayout>
+        <EditText android:textColor="@color/black" android:textColorHint="@color/color_808080" android:id="@id/etValue" android:background="@drawable/selector_vdp_login_edittext2" android:paddingLeft="18.0dip" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginBottom="16.0dip" android:hint="@string/enter_recharger_quantity" android:inputType="number" />
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_red" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="*" android:layout_marginEnd="8.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_b3b3b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/please_select_the_deduction_type" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+            <LinearLayout android:orientation="horizontal" android:id="@id/llBalance" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <ImageView android:id="@id/ivBalance" android:background="@drawable/icon_ho_wallet_dc_check_normal" android:layout_width="20.0dip" android:layout_height="20.0dip" />
+                <TextView android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:text="@string/balance" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llTradeAccount" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="50.0dip">
+                <ImageView android:id="@id/ivTradeAccount" android:background="@drawable/icon_ho_wallet_dc_check_normal" android:layout_width="20.0dip" android:layout_height="20.0dip" />
+                <TextView android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:text="@string/trade_account" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip">
+            <TextView android:background="@mipmap/ic_dc_tip" android:layout_width="11.0dip" android:layout_height="11.0dip" />
+            <TextView android:textSize="14.0sp" android:textColor="@color/color_b3b3b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/add_space_text_editing" android:layout_marginStart="3.0dip" />
+        </LinearLayout>
+        <TextView android:textSize="13.0sp" android:textColor="#ffb3b3b3" android:id="@id/tvTip" android:background="@drawable/bg_dc_tip" android:paddingLeft="10.0dip" android:paddingTop="8.0dip" android:paddingRight="10.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="109.0dip" android:layout_marginTop="9.0dip" android:text="sdasdad" android:paddingHorizontal="10.0dip" android:paddingVertical="8.0dip" />
+        <androidx.legacy.widget.Space android:layout_width="1.0dip" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <TextView android:textSize="16.0sp" android:textColor="@color/white" android:gravity="center" android:layout_gravity="center_horizontal" android:id="@id/tvSubmit" android:background="@drawable/common_btn_theme3_bg_50dp" android:layout_width="260.0dip" android:layout_height="42.0dip" android:layout_marginBottom="30.0dip" android:text="@string/submit" />
+    </LinearLayout>
+</LinearLayout>

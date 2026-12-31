@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_greedy_prize_record_0" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:layout_gravity="center_horizontal" android:background="@drawable/bg_greedy_ranking_list" android:layout_width="293.0dip" android:layout_height="360.0dip" android:layout_marginBottom="87.0dip">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="19.0dip">
+                <ImageView android:background="@mipmap/ic_greedy_lin" android:layout_width="33.0dip" android:layout_height="6.0dip" />
+                <TextView android:textSize="17.0sp" android:textColor="#fff9e900" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="11.0dip" android:layout_marginRight="11.0dip" android:text="My Histroy" android:layout_marginHorizontal="11.0dip" />
+                <ImageView android:background="@mipmap/ic_greedy_lin" android:layout_width="33.0dip" android:layout_height="6.0dip" android:rotation="180.0" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginTop="18.0dip" android:layout_marginRight="12.0dip" android:layoutDirection="ltr" android:layout_marginHorizontal="12.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center|left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="Bet Time" android:includeFontPadding="false" android:layout_weight="1.0" android:paddingStart="10.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center|left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="Bet Details" android:includeFontPadding="false" android:layout_weight="1.0" />
+                <TextView android:textSize="12.0sp" android:textColor="@color/white" android:gravity="center|left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="Reward Details" android:includeFontPadding="false" android:layout_weight="1.0" />
+            </LinearLayout>
+            <View android:background="#80fefe82" android:layout_width="fill_parent" android:layout_height="1.0dip" android:layout_marginLeft="8.0dip" android:layout_marginTop="7.0dip" android:layout_marginRight="8.0dip" android:layout_marginHorizontal="8.0dip" />
+            <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="8.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="8.0dip" android:layout_marginBottom="18.0dip" android:layout_marginHorizontal="8.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/llNoData" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                        <ImageView android:background="@mipmap/ic_greedy_no_date" android:layout_width="173.0dip" android:layout_height="136.0dip" />
+                        <TextView android:textSize="14.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="You have no participation record yet" />
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" android:layout_marginStart="2.0dip" />
+                </LinearLayout>
+            </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        </LinearLayout>
+        <ImageView android:id="@id/ivClose" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginTop="6.0dip" android:src="@mipmap/ic_greedy_clos" android:layout_marginEnd="6.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</FrameLayout>

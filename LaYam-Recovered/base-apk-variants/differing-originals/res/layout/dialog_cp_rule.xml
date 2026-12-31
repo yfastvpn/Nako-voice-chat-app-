@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_cp_rule_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:layout_gravity="center" android:orientation="vertical" android:background="@drawable/bg_vpt_rule_bg" android:layout_width="322.0dip" android:layout_height="524.0dip">
+        <TextView android:textColor="@color/white" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dip" android:layout_marginBottom="13.0dip" android:text="@string/cp_pairing_rules" />
+        <androidx.core.widget.NestedScrollView android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="30.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="15.0dip">
+            <TextView android:textColor="@color/white" android:id="@id/tvRule" android:layout_width="fill_parent" android:layout_height="fill_parent" android:text="1.After giving/receiving a marriage proposal gift or exchanging Romantic gifts with an amount of 13333 gold coins, two people can directly become cP。 2.Once the CP relationship is bound, your CP will be displayed on your homepage in order to contact you(only the CP with the highest current CP affinity is displayed)。 3.When CP gives Romantic gifts, it will increase CP's intimacy value, 1 gold coin = 1 intimacy. 4.The weekly ranking of the CP list is updated every Sunday at 00:00:00 (KSA)。 5.The CP relationship can be removed from the cp list on the personal homepage. Once unbound,the CP intimacy value will be cleared too。 6. There is a personal CP list on the personal home page. Click the CP description to display the intimacy level. Click more to display more cps. 7.The final interpretation right of this event belongs to Voice party。" />
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+</FrameLayout>

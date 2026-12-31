@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/message_fragment_container" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.common.widget.TitleView android:id="@id/message_title_view" android:background="@color/ly_chat_title_bg" android:layout_width="fill_parent" android:layout_height="wrap_content" app:backButtonRes="@drawable/ic_back_black" app:menuRightImg="@mipmap/ic_personal_center_more" app:statusBarBackgroundColor="@color/ly_chat_title_bg" app:statusBarVisibility="visible" app:title="@string/hot_events" app:titleTextColor="@color/ly_on_surface" />
+</LinearLayout>

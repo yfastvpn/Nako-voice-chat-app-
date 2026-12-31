@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:id="@id/rl_avatar_view" android:tag="layout/view_choose_avatar_0" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/iv_avatar" android:background="@null" android:layout_width="72.0dip" android:layout_height="72.0dip" android:src="@drawable/ic_default_avatar" android:scaleType="centerCrop" />
+    <ImageView android:id="@id/iv_choose_status" android:layout_width="16.0dip" android:layout_height="16.0dip" android:layout_marginTop="64.0dip" android:src="@drawable/icon_avatar_choose" android:layout_centerHorizontal="true" />
+</RelativeLayout>

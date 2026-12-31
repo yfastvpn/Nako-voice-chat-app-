@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="17.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="ltr">
+        <RelativeLayout android:layout_width="61.0dip" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="58.0dip" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <ImageView android:id="@id/ivPic" android:layout_width="58.0dip" android:layout_height="58.0dip" android:scaleType="centerCrop" />
+                <com.bofu.common.widget.MarqueeTextView android:textSize="10.0sp" android:textColor="@color/white" android:ellipsize="end" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:maxWidth="50.0dip" android:maxLines="1" />
+            </LinearLayout>
+            <ImageView android:id="@id/ivTagImage" android:layout_width="30.0dip" android:layout_height="30.0dip" android:layout_marginStart="32.0dip" android:layout_alignParentEnd="true" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>

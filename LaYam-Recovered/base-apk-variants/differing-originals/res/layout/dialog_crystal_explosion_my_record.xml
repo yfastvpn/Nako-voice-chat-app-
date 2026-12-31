@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/dialog_crystal_explosion_my_record_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:background="@mipmap/icon_room_crystal_explosion_big_rule" android:layout_width="375.0dip" android:layout_height="474.0dip" android:layout_centerInParent="true">
+        <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvRule" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:text="@string/my_record" android:layout_centerHorizontal="true" android:textFontWeight="600" />
+        <ImageView android:id="@id/ivClose" android:background="@mipmap/icon_room_crystal_explosion_close" android:layout_width="24.0dip" android:layout_height="24.0dip" android:layout_marginTop="32.0dip" android:layout_marginEnd="56.0dip" android:layout_alignParentEnd="true" />
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/smartRefreshLayout" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="64.0dip" android:layout_marginTop="77.0dip" android:layout_marginRight="64.0dip" android:layout_marginBottom="40.0dip" android:overScrollMode="never" android:layout_marginHorizontal="64.0dip">
+            <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <ImageView android:id="@id/ivNoData" android:background="@mipmap/ic_no_data" android:visibility="gone" android:layout_width="55.0dip" android:layout_height="74.0dip" android:layout_centerInParent="true" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never" />
+            </RelativeLayout>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </RelativeLayout>
+</RelativeLayout>

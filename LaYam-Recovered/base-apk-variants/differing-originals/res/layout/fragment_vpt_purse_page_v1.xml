@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/fragment_vpt_purse_page_v1_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/ivHead" android:background="@mipmap/bg_wallet_recharge_v2" android:layout_width="fill_parent" android:layout_height="207.0dip" />
+    <LinearLayout android:orientation="vertical" android:paddingBottom="15.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="144.0dip" android:layout_marginBottom="25.0dip">
+            <ImageView android:id="@id/ivCoin" android:background="@drawable/icon_vpt_gold_coins" android:visibility="visible" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginEnd="2.0dip" />
+            <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/color_EE9400" android:id="@id/tvNum" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@color/color_F6F6F6" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="20.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                <TextView android:textSize="15.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/payment_method" android:textFontWeight="500" />
+                <View android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llCountry" android:background="@drawable/bg_recharge_select_country" android:layout_width="wrap_content" android:layout_height="30.0dip" android:minWidth="73.0dip">
+                    <ImageView android:textColor="#ff000000" android:id="@id/ivCountryIcon" android:layout_width="19.0dip" android:layout_height="13.0dip" android:includeFontPadding="false" android:layout_marginStart="10.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvCountryName" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="6.0dip" android:layout_marginRight="6.0dip" android:maxHeight="19.0dip" android:includeFontPadding="false" android:layout_weight="1.0" android:layout_marginHorizontal="6.0dip" />
+                    <ImageView android:layout_width="8.0dip" android:layout_height="12.0dip" android:src="@mipmap/ic_recharge_coins_arrow" android:layout_marginEnd="8.0dip" />
+                </LinearLayout>
+            </LinearLayout>
+            <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="15.0dip" android:overScrollMode="never">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="vertical" android:background="@drawable/bg_ffffff_12dp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                        <net.lucode.hackware.magicindicator.MagicIndicator android:id="@id/indicator" android:layout_width="fill_parent" android:layout_height="54.0dip" />
+                        <View android:background="#ffd8d8d8" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+                        <androidx.recyclerview.widget.RecyclerView android:id="@id/rvPurse" android:layout_width="fill_parent" android:layout_height="292.0dip" android:layout_marginLeft="10.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="10.0dip" android:overScrollMode="never" android:layout_marginHorizontal="10.0dip" app:spanCount="2" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llRechargeAgentManagement" android:background="@drawable/bg_ffff541b_100dp" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="28.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/recharge_agent_management" android:layout_weight="1.0" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:orientation="horizontal" android:id="@id/llRechargeOffer" android:background="@drawable/bg_coins_seller_mangenment" android:paddingLeft="19.0dip" android:paddingRight="19.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="46.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="13.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="54.0dip" android:layout_marginHorizontal="15.0dip" android:paddingHorizontal="19.0dip">
+                        <TextView android:textSize="15.0sp" android:textColor="@color/white" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/recharge_offer" android:layout_weight="1.0" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:tag="layout/dialog_video_chat_room_user_details_0" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layoutDirection="ltr"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:id="@id/rlBig" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <RelativeLayout android:id="@id/rlBg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true">
+            <ImageView android:id="@id/ivBg" android:background="@drawable/bg_ly_dialog_room_user_details" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="35.0dip" android:scaleType="fitXY" android:layout_alignTop="@id/rlEditAva" android:layout_alignBottom="@id/llUserInfo" />
+            <LinearLayout android:orientation="horizontal" android:id="@id/llReport1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="45.0dip" android:layout_marginEnd="22.0dip" android:layout_alignParentEnd="true">
+                <ImageView android:id="@id/ivClearCharm1" android:background="@mipmap/icon_vpt_room_clear_charm" android:visibility="gone" android:layout_width="27.0dip" android:layout_height="27.0dip" />
+                <ImageView android:id="@id/ivReport1" android:background="@mipmap/icon_vpt_room_user_report_no_vip" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginStart="19.0dip" />
+            </LinearLayout>
+            <LinearLayout android:orientation="horizontal" android:id="@id/llReport" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="103.0dip" android:layout_marginEnd="22.0dip" android:layout_alignParentEnd="true">
+                <ImageView android:id="@id/ivClearCharm" android:background="@mipmap/icon_vpt_room_clear_charm" android:visibility="gone" android:layout_width="27.0dip" android:layout_height="27.0dip" />
+                <ImageView android:id="@id/ivReport" android:background="@mipmap/icon_vpt_room_user_report_no_vip" android:layout_width="27.0dip" android:layout_height="27.0dip" android:layout_marginStart="19.0dip" />
+            </LinearLayout>
+            <RelativeLayout android:layout_gravity="center_horizontal" android:id="@id/rlEditAva" android:layout_width="wrap_content" android:layout_height="100.0dip" android:layout_marginLeft="10.0dip" android:layout_marginTop="50.0dip" android:layout_marginRight="10.0dip" android:layout_centerHorizontal="true" android:layout_marginHorizontal="10.0dip">
+                <RelativeLayout android:layout_gravity="center_horizontal" android:id="@id/frTopHeader" android:layout_width="wrap_content" android:layout_height="100.0dip">
+                    <ImageView android:layout_gravity="center" android:id="@id/ivTopIcon" android:layout_width="70.0dip" android:layout_height="70.0dip" android:scaleType="centerCrop" android:layout_centerInParent="true" />
+                    <com.bofu.library.widget.EffectFrameLayout android:id="@id/ivEffectFrameLayout" android:layout_width="100.0dip" android:layout_height="100.0dip" android:layout_centerInParent="true" />
+                </RelativeLayout>
+                <FrameLayout android:layout_gravity="center_horizontal" android:id="@id/frTopHeader1" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="100.0dip" android:layout_marginStart="-25.0dip" android:layout_toEndOf="@id/frTopHeader">
+                    <ImageView android:layout_gravity="center" android:id="@id/ivTopIcon1" android:layout_width="70.0dip" android:layout_height="70.0dip" android:scaleType="centerCrop" />
+                    <ImageView android:layout_width="100.0dip" android:layout_height="100.0dip" />
+                </FrameLayout>
+                <ImageView android:id="@id/ivAvaHeart" android:visibility="gone" android:layout_width="50.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:src="@mipmap/ic_header_fd" android:layout_centerHorizontal="true" />
+            </RelativeLayout>
+            <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llUserInfo" android:paddingLeft="10.0dip" android:paddingRight="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/rlEditAva" android:paddingHorizontal="10.0dip">
+                <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="5.0dip">
+                    <TextView android:textSize="19.0sp" android:textColor="@color/ly_on_surface" android:ellipsize="end" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="100.0dip" android:lines="1" android:maxEms="20" />
+                    <ImageView android:id="@id/ivOfficialAccount" android:background="@drawable/icon_vpt_official_account" android:visibility="gone" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginStart="11.0dip" />
+                    <ImageView android:id="@id/ivGender" android:background="@drawable/icon_vpt_gender_female" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginLeft="11.0dip" android:layout_marginRight="11.0dip" android:layout_marginHorizontal="11.0dip" />
+                    <TextView android:textColor="@color/ly_on_surface" android:id="@id/ivCountryIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxHeight="19.0dip" android:includeFontPadding="false" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <com.bofu.common.widget.VptPrettyIdViewV1 android:layout_gravity="center_horizontal" android:id="@id/prettyId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textDirection="ltr" app:vpiv_imageHeight="20.0dip" app:vpiv_imageWidth="20.0dip" app:vpiv_textMarginStart="20.0dip" app:vpiv_textMarginTop="2.0dip" app:vpiv_textNormalColor="@color/ly_on_surface_secondary" app:vpiv_textSizeWithImage="12.0dip" app:vpiv_textSizeWithoutImage="12.0dip" />
+                    <com.bofu.library.widget.EffectFrameLayout android:id="@id/ivNewUserIcon" android:visibility="gone" android:layout_width="68.0dip" android:layout_height="21.0dip" android:layout_marginStart="6.0dip" />
+                    <ImageView android:id="@id/ivBDIcon" android:visibility="gone" android:layout_width="68.0dip" android:layout_height="21.0dip" android:layout_marginStart="6.0dip" />
+                    <ImageView android:id="@id/ivAgentHostIcon" android:visibility="gone" android:layout_width="68.0dip" android:layout_height="21.0dip" android:layout_marginStart="6.0dip" />
+                    <ImageView android:id="@id/ivCoinsSellerIcon" android:visibility="gone" android:layout_width="68.0dip" android:layout_height="21.0dip" android:layout_marginStart="6.0dip" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip">
+                    <ImageView android:id="@id/ivSVipIcon" android:visibility="gone" android:layout_width="52.0dip" android:layout_height="23.0dip" android:layout_marginEnd="4.0dip" />
+                    <ImageView android:id="@id/ivLevelBg" android:layout_width="52.0dip" android:layout_height="23.0dip" />
+                    <ImageView android:id="@id/ivLevelCharmBg" android:layout_width="52.0dip" android:layout_height="23.0dip" android:layout_marginStart="4.0dip" />
+                    <ImageView android:id="@id/ivVipLevelBg" android:layout_width="52.0dip" android:layout_height="23.0dip" android:scaleType="fitXY" android:layoutDirection="ltr" android:layout_marginStart="4.0dip" />
+                    <ImageView android:id="@id/ivGameInvestLevelBg" android:layout_width="52.0dip" android:layout_height="23.0dip" android:scaleType="fitXY" android:layout_marginStart="4.0dip" />
+                    <ImageView android:id="@id/ivGameOutputLevelBg" android:layout_width="52.0dip" android:layout_height="23.0dip" android:scaleType="fitXY" android:layout_marginStart="4.0dip" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:id="@id/llRechargeBadge" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="3.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <ImageView android:id="@id/ivDayBadgeIcon" android:visibility="gone" android:layout_width="94.0dip" android:layout_height="34.0dip" android:scaleType="fitXY" android:layout_marginStart="5.0dip" />
+                    <ImageView android:id="@id/ivWeekBadgeIcon" android:visibility="gone" android:layout_width="94.0dip" android:layout_height="34.0dip" android:scaleType="fitXY" android:layout_marginStart="5.0dip" />
+                    <ImageView android:id="@id/ivMonthBadgeIcon" android:visibility="gone" android:layout_width="94.0dip" android:layout_height="34.0dip" android:scaleType="fitXY" android:layout_marginStart="5.0dip" />
+                </LinearLayout>
+                <com.bofu.common.widget.NonScrollableRecyclerView android:id="@id/honorMedalRecyclerView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" />
+                <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llNameGender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerInParent="true">
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llLevelMedalCountry" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                            <com.bofu.common.widget.NonScrollableRecyclerView android:id="@id/medalRecyclerView" android:layout_width="wrap_content" android:layout_height="48.0dip" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </RelativeLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@id/llGiftFunctionBar" android:layout_width="fill_parent" android:layout_height="38.0dip" android:layout_marginLeft="16.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="16.0dip" android:layout_marginBottom="12.0dip" android:layout_marginHorizontal="16.0dip">
+                    <ImageView android:id="@id/ivBotFans" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/icon_vpt_follow_choose2" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/ivBotUserCue" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/icon_ho_video_chat_room_cue" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/ivBotMsg" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/icon_ho_video_chat_room_msg" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/ivBlockSound" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@mipmap/ic_room_block_sound_close" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/ivBotGift" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/icon_ho_video_chat_room_gift" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/ivBotDownMic" android:visibility="gone" android:layout_width="38.0dip" android:layout_height="38.0dip" android:src="@drawable/icon_ho_video_chat_room_down_mic" android:layout_weight="1.0" />
+                </LinearLayout>
+                <LinearLayout android:orientation="horizontal" android:id="@id/llMasterAdminArea" android:paddingLeft="14.0dip" android:paddingRight="14.0dip" android:layout_width="fill_parent" android:layout_height="25.0dip" android:layout_marginBottom="25.0dip" android:paddingHorizontal="14.0dip">
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:id="@id/llEmbrace" android:background="@drawable/bg_room_user_detail_action" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="19.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="1.0dip">
+                        <ImageView android:background="@drawable/icon_ho_video_chat_room_invite_open_mic" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:id="@id/llBotSwitch" android:background="@drawable/bg_room_user_detail_action" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="19.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="1.0dip">
+                        <ImageView android:background="@drawable/icon_ho_video_chat_room_off_mic" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:id="@id/llBotVioce" android:background="@drawable/bg_room_user_detail_action" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="19.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="1.0dip">
+                        <ImageView android:id="@id/ivBotVioce" android:background="@drawable/icon_ho_video_chat_room_mute1" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:id="@id/llBotDealAdmin" android:background="@drawable/bg_room_user_detail_action" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="19.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="1.0dip">
+                        <ImageView android:id="@id/ivBotDealAdmin" android:background="@drawable/icon_ho_video_chat_room_add_as_admin" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:id="@id/llBotAddAsBlack" android:background="@drawable/bg_room_user_detail_action" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="19.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="1.0dip">
+                        <ImageView android:background="@drawable/icon_ho_video_chat_room_add_as_black" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center" android:layout_gravity="center" android:id="@id/llBotMoveUpRoom" android:background="@drawable/bg_room_user_detail_action" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="19.0dip" android:layout_marginLeft="1.0dip" android:layout_marginRight="1.0dip" android:layout_weight="1.0" android:layout_marginHorizontal="1.0dip">
+                        <ImageView android:background="@drawable/icon_ho_video_chat_room_up_room" android:layout_width="17.0dip" android:layout_height="17.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </RelativeLayout>
+    </RelativeLayout>
+</LinearLayout>

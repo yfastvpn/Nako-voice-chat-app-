@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/activity_vpt_friend_fans_follower_list_0" android:background="#fff7f6f8" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@mipmap/ic_home_me_bg" android:layout_width="fill_parent" android:layout_height="318.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="44.0dip">
+                <LinearLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+                    <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+                    <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="@color/black" android:gravity="center" android:id="@id/tvTitle" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/invite_users_list" android:layout_weight="1.0" />
+                    <ImageView android:id="@id/ivRecord" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:paddingVertical="14.0dip" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:id="@id/ll_check" android:background="#fff7f6f8" android:paddingLeft="12.0dip" android:paddingTop="5.0dip" android:paddingRight="12.0dip" android:paddingBottom="5.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:paddingHorizontal="12.0dip" android:paddingVertical="5.0dip">
+            <CheckBox android:id="@id/cb_check" android:layout_width="wrap_content" android:layout_height="wrap_content" android:buttonTint="#ff333333" app:buttonTint="#ff333333" />
+            <TextView android:textSize="15.0sp" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Users in room" />
+        </LinearLayout>
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/relationListSrl" android:background="#fff7f6f8" android:layout_width="fill_parent" android:layout_height="fill_parent" app:srlEnableLoadMore="false">
+            <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <ImageView android:id="@id/ivNoData" android:background="@mipmap/ic_no_circle_of_friends" android:visibility="gone" android:layout_width="55.0dip" android:layout_height="75.0dip" android:layout_marginTop="109.0dip" />
+                <androidx.recyclerview.widget.RecyclerView android:id="@id/rvRelationList" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+            </LinearLayout>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+</RelativeLayout>

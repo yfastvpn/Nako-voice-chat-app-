@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/fragment_ho_props_page_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:tag="binding_1" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/mallPageSrl" android:background="#fff6f6f6" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" app:srlEnableLoadMore="false">
+            <androidx.recyclerview.widget.RecyclerView android:id="@id/rvVptMallPage" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:overScrollMode="never" android:layout_marginHorizontal="15.0dip" app:spanCount="2" />
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+        <include android:gravity="center" android:id="@id/includeView" android:layout_width="fill_parent" android:layout_height="75.0dip" layout="@layout/layout_props_view" />
+    </LinearLayout>
+</RelativeLayout>

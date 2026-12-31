@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:background="@mipmap/ic_greedy_game_bg" android:layout_width="fill_parent" android:layout_height="603.0dip" android:layout_centerHorizontal="true" />
+    <LinearLayout android:orientation="vertical" android:layout_width="288.0dip" android:layout_height="288.0dip" android:layout_marginTop="23.0dip" android:layout_centerHorizontal="true">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item1" android:layout_width="73.0dip" android:layout_height="73.0dip" android:layout_marginTop="27.0dip" android:layout_marginStart="27.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="73.0dip" android:layout_weight="1.0" />
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item2" android:layout_width="73.0dip" android:layout_height="73.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="73.0dip" android:layout_weight="1.0" />
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item3" android:layout_width="73.0dip" android:layout_height="73.0dip" android:layout_marginTop="27.0dip" android:layout_marginEnd="27.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item4" android:layout_width="73.0dip" android:layout_height="73.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="73.0dip" android:layout_weight="1.0" />
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item6" android:layout_width="73.0dip" android:layout_height="73.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item7" android:layout_width="73.0dip" android:layout_height="73.0dip" android:layout_marginBottom="27.0dip" android:layout_marginStart="27.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="73.0dip" android:layout_weight="1.0" />
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:layout_gravity="bottom" android:id="@id/item8" android:layout_width="73.0dip" android:layout_height="73.0dip" />
+            <View android:layout_width="0.0dip" android:layout_height="73.0dip" android:layout_weight="1.0" />
+            <com.bofu.chat.layam.widget.game.greedy.view.GreedyItemView android:id="@id/item9" android:layout_width="73.0dip" android:layout_height="73.0dip" android:layout_marginBottom="27.0dip" android:layout_marginEnd="27.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

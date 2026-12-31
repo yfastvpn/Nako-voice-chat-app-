@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:tag="layout/dialog_share_business_card_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_share_business_card_bg1" android:layout_width="300.0dip" android:layout_height="340.0dip">
+        <ImageView android:id="@id/ivIcon" android:layout_width="88.0dip" android:layout_height="88.0dip" android:layout_marginTop="64.0dip" />
+        <TextView android:textSize="15.0sp" android:textColor="#ff452c06" android:id="@id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="33.0dip" />
+        <TextView android:textSize="15.0sp" android:textColor="#ff452c06" android:id="@id/tvId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" />
+        <View android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+        <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="35.0dip">
+            <ImageView android:id="@id/ivWhatsApp" android:background="@mipmap/ic_share_business_card_wsapp" android:layout_width="40.0dip" android:layout_height="40.0dip" />
+            <ImageView android:id="@id/ivFb" android:background="@mipmap/ic_share_business_card_fb" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_marginLeft="28.0dip" android:layout_marginRight="28.0dip" android:layout_marginHorizontal="28.0dip" />
+            <ImageView android:id="@id/ivLink" android:background="@mipmap/ic_share_business_card_link" android:layout_width="40.0dip" android:layout_height="40.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

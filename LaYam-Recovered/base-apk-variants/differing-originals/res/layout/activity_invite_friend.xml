@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/rlRoot" android:tag="layout/activity_invite_friend_0" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.library.widget.StatusBarView android:layout_width="fill_parent" android:layout_height="wrap_content" />
+    <RelativeLayout android:gravity="center_vertical" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+        <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+        <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#ff1a1a1a" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/invite_friends" android:layout_centerInParent="true" />
+    </RelativeLayout>
+    <androidx.core.widget.NestedScrollView android:background="#ffe10d13" android:layout_width="fill_parent" android:layout_height="fill_parent" android:fillViewport="true">
+        <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <ImageView android:background="@mipmap/ic_invite_friend_top_bg" android:layout_width="fill_parent" android:layout_height="360.0dip" />
+            <TextView android:textSize="31.0sp" android:textStyle="bold" android:textColor="#fffff79b" android:id="@id/tvInviteFriendsToEarn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="48.0dip" android:text="@string/invite_friends_to_earn" android:includeFontPadding="false" android:shadowColor="#fff44e1b" android:shadowDx="0.0" android:shadowDy="6.0" android:shadowRadius="3.0" android:layout_centerHorizontal="true" />
+            <LinearLayout android:gravity="center" android:id="@id/ll60" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:layout_below="@id/tvInviteFriendsToEarn" android:layout_marginStart="122.0dip">
+                <ImageView android:background="@mipmap/ic_invite_friend_60" android:layout_width="79.0dip" android:layout_height="40.0dip" />
+                <ImageView android:background="@mipmap/ic_crystal_icon1" android:layout_width="31.0dip" android:layout_height="31.0dip" android:text="$60" android:layout_marginStart="8.0dip" />
+            </LinearLayout>
+            <RelativeLayout android:id="@id/llNewFriends" android:background="@drawable/bg_a_fff6ee_or_ffffff_270_12d" android:layout_width="fill_parent" android:layout_height="106.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="174.0dip" android:layout_marginRight="15.0dip" android:layout_below="@id/ll60" android:layout_marginHorizontal="15.0dip">
+                <LinearLayout android:gravity="center_vertical" android:background="@drawable/bg_a_ffe3a2_or_00000000_left_top_12d" android:layout_width="115.0dip" android:layout_height="23.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="#ff8b2c09" android:id="@id/tvCrystalExchangeRate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="11.0dip" />
+                    <ImageView android:background="@mipmap/ic_crystal_icon" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ff8b2c09" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="=" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ff8b2c09" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$1" />
+                </LinearLayout>
+                <ImageView android:id="@id/ivRule" android:background="@mipmap/ic_invite_friend_rule" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginTop="7.0dip" android:layout_marginEnd="9.0dip" android:layout_alignParentEnd="true" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff550303" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="35.0dip" android:text="@string/invite_a_new_friend_to_win_crystal_rewards" android:layout_centerHorizontal="true" />
+                <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="63.0dip" android:layout_centerHorizontal="true">
+                    <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#fff40000" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/new_friends_1" android:layout_marginStart="11.0dip" />
+                    <TextView android:textSize="17.0sp" android:textStyle="bold" android:textColor="#fff40000" android:id="@id/tvInviteAwardNum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="2.0dip" />
+                    <ImageView android:background="@mipmap/ic_crystal_icon" android:layout_width="17.0dip" android:layout_height="17.0dip" android:layout_marginStart="4.0dip" />
+                </LinearLayout>
+            </RelativeLayout>
+            <LinearLayout android:gravity="center_vertical" android:id="@id/llEarn" android:background="@mipmap/ic_invite_friend_1" android:layout_width="fill_parent" android:layout_height="66.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="15.0dip" android:layout_below="@id/llNewFriends" android:layout_marginHorizontal="15.0dip">
+                <ImageView android:background="@mipmap/ic_invite_friend_2" android:layout_width="79.0dip" android:layout_height="43.0dip" android:layout_marginStart="8.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff550303" android:id="@id/tvEarnRebateOnNewFriends" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8.0dip" />
+            </LinearLayout>
+            <RelativeLayout android:id="@id/llWeeklyBonus" android:background="@drawable/bg_a_fff6ee_or_ffffff_270_12d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="15.0dip" android:layout_below="@id/llEarn" android:layout_marginHorizontal="15.0dip">
+                <TextView android:textSize="12.0sp" android:textColor="#fffb8433" android:id="@id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40.0dip" android:layout_centerHorizontal="true" />
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:background="@mipmap/ic_invite_friend_3" android:layout_width="148.0dip" android:layout_height="33.0dip" android:text="@string/weekly_bonus" android:layout_centerHorizontal="true" />
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_ffc85d_f_12d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="74.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="16.0dip" android:minHeight="233.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:background="@drawable/bg_a_ff772e_top_12d" android:layout_width="fill_parent" android:layout_height="38.0dip">
+                        <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/cumulative_invited" android:layout_weight="1.0" />
+                        <View android:background="#ffff772e" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                        <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/extra_bonus" android:layout_weight="1.0" />
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/recyclerView" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+                </LinearLayout>
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/rlMyInvitationCode" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="51.0dip" android:layout_marginTop="23.0dip" android:layout_marginRight="51.0dip" android:layout_below="@id/llWeeklyBonus" android:layout_marginHorizontal="51.0dip">
+                <ImageView android:id="@id/ivMyInvitationCode" android:layout_width="fill_parent" android:layout_height="77.0dip" />
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center" android:layout_width="wrap_content" android:layout_height="21.0dip" android:layout_marginTop="15.0dip" android:text="@string/invite_now" android:layout_centerHorizontal="true" />
+                <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="52.0dip">
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/my_invitation_code" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:id="@id/tvMyInvitationCode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                    <ImageView android:id="@id/ivCopy" android:background="@mipmap/ic_copy" android:layout_width="15.0dip" android:layout_height="15.0dip" android:layout_marginStart="6.0dip" />
+                </LinearLayout>
+            </RelativeLayout>
+            <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_fff6ee_or_ffffff_270_12d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="23.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="26.0dip" android:layout_below="@id/rlMyInvitationCode" android:layout_marginHorizontal="15.0dip">
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_fef7ee_12d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="23.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="16.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:background="@drawable/bg_a_ff772e_top_12d" android:layout_width="fill_parent" android:layout_height="38.0dip">
+                        <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/weekly_invited" android:layout_weight="1.0" />
+                        <View android:background="#ffff772e" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                        <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/weekly_bonus" android:layout_weight="1.0" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="38.0dip">
+                        <LinearLayout android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <ImageView android:background="@mipmap/ic_invite_friend_5" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffffb80f" android:id="@id/tvWeeklyInvited" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5.0dip" />
+                        </LinearLayout>
+                        <View android:background="#ffffc85d" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                        <LinearLayout android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <ImageView android:background="@mipmap/ic_crystal_icon" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffffb80f" android:id="@id/tvWeeklyBonus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5.0dip" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_fef7ee_12d" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:background="@drawable/bg_a_ff772e_top_12d" android:layout_width="fill_parent" android:layout_height="38.0dip">
+                        <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/total_invited" android:layout_weight="1.0" />
+                        <View android:background="#ffff772e" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                        <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:text="@string/total_bonus" android:layout_weight="1.0" />
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="fill_parent" android:layout_height="38.0dip">
+                        <LinearLayout android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <ImageView android:background="@mipmap/ic_invite_friend_5" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffffb80f" android:id="@id/tvTotalInvited" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5.0dip" />
+                        </LinearLayout>
+                        <View android:background="#ffffc85d" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+                        <LinearLayout android:gravity="center" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                            <ImageView android:background="@mipmap/ic_crystal_icon" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                            <TextView android:textSize="13.0sp" android:textColor="#ffffb80f" android:id="@id/tvTotalBonus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="5.0dip" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:id="@id/llRecord" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff8b2c09" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/record" />
+                    <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff8b2c09" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=">>>" />
+                </LinearLayout>
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:gravity="center_horizontal" android:id="@id/tvWithdrawn" android:background="@mipmap/ic_invite_friend_6" android:paddingTop="15.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="36.0dip" android:layout_marginTop="15.0dip" android:layout_marginRight="36.0dip" android:layout_marginBottom="12.0dip" android:text="@string/withdrawn" android:layout_marginHorizontal="36.0dip" />
+            </LinearLayout>
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

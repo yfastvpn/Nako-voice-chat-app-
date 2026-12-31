@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_official_withdrawal_0" android:background="#fff4f4f4" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:id="@id/llStatuaAndIndicate" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <com.bofu.library.widget.StatusBarView android:id="@id/statusBar" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <RelativeLayout android:gravity="center_vertical" android:layout_gravity="bottom" android:layout_width="fill_parent" android:layout_height="44.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:layout_marginHorizontal="4.0dip">
+            <ImageView android:id="@id/tvBackIcon" android:padding="11.0dip" android:layout_width="44.0dip" android:layout_height="44.0dip" android:src="@mipmap/ic_back_black" />
+            <TextView android:textSize="17.0sp" android:textColor="#ff333333" android:gravity="center" android:layout_width="wrap_content" android:layout_height="fill_parent" android:text="@string/withdrawal" android:layout_centerInParent="true" />
+            <RelativeLayout android:layout_width="wrap_content" android:layout_height="44.0dip" android:layout_marginEnd="11.0dip" android:layout_alignParentEnd="true">
+                <TextView android:gravity="center" android:id="@id/tvApproval" android:layout_width="wrap_content" android:layout_height="44.0dip" android:text="@string/record" />
+            </RelativeLayout>
+        </RelativeLayout>
+    </LinearLayout>
+    <RelativeLayout android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <androidx.core.widget.NestedScrollView android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="21.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/official_account_balance" />
+                    <TextView android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffd9001b" android:id="@id/tvSwitch" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@mipmap/ic_official_withdrawal_bg" android:layout_width="fill_parent" android:layout_height="94.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="10.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <LinearLayout android:gravity="bottom" android:layout_width="wrap_content" android:layout_height="33.0dip">
+                        <ImageView android:id="@id/ivGold" android:visibility="gone" android:layout_width="30.0dip" android:layout_height="38.0dip" android:src="@mipmap/ic_official_withdrawal_gold" />
+                        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvGold" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:layout_marginStart="2.0dip" />
+                        <ImageView android:id="@id/ivDiamond" android:visibility="gone" android:layout_width="27.0dip" android:layout_height="38.0dip" android:src="@mipmap/ic_crystal_icon" />
+                        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvDiamond" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:layout_marginStart="2.0dip" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="21.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff333333" android:id="@id/tvWithdrawalType" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/official_diamond_withdrawal" />
+                    <TextView android:textSize="12.0sp" android:textColor="#ffcb637f" android:id="@id/tvLowest" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="7.0dip" />
+                </LinearLayout>
+                <RelativeLayout android:id="@id/rlAmount" android:background="@drawable/bg_official_withdrawal_input" android:layout_width="fill_parent" android:layout_height="55.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="11.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <androidx.appcompat.widget.AppCompatEditText android:theme="@style/MyEditText" android:textSize="14.0sp" android:textColor="#ffcb637f" android:textColorHint="#ffcb637f" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/etAmount" android:background="@null" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:hint="@string/please_enter" android:inputType="number" android:textCursorDrawable="@drawable/chat_edittext_focus_color" android:layout_marginEnd="30.0dip" />
+                    <ImageView android:id="@id/ivType" android:layout_width="22.0dip" android:layout_height="33.0dip" android:layout_centerVertical="true" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="11.0dip" android:text="@string/official_redeemable" />
+                <RelativeLayout android:id="@id/rlAmount1" android:background="@drawable/bg_official_withdrawal_input" android:layout_width="fill_parent" android:layout_height="55.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="8.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <TextView android:textSize="14.0sp" android:textColor="#ffcb637f" android:textColorHint="#ffcb637f" android:gravity="center_vertical" android:id="@id/tvAmount" android:padding="10.0dip" android:focusable="false" android:layout_width="fill_parent" android:layout_height="fill_parent" android:editable="false" android:inputType="phone" android:layout_marginEnd="30.0dip" />
+                    <androidx.appcompat.widget.AppCompatTextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_gravity="end" android:visibility="visible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="$" android:layout_centerVertical="true" android:layout_marginEnd="20.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="21.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/official_billing_message" />
+                </LinearLayout>
+                <RelativeLayout android:id="@id/rlBillingMessage" android:background="@drawable/bg_official_withdrawal_input" android:layout_width="fill_parent" android:layout_height="132.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="11.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <androidx.appcompat.widget.AppCompatEditText android:theme="@style/MyEditText" android:textSize="14.0sp" android:textColor="#ffcb637f" android:textColorHint="#ffcb637f" android:ellipsize="end" android:gravity="start" android:id="@id/etBillingMessage" android:background="@null" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="132.0dip" android:hint="@string/official_please_enter_your_payment_information" android:maxLength="200" android:textCursorDrawable="@drawable/chat_edittext_focus_color" />
+                </RelativeLayout>
+                <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="9.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                    <ImageView android:background="@mipmap/ic_official_withdrawal_rule" android:layout_width="17.0dip" android:layout_height="19.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#fffa4922" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/official_kind_tips" android:layout_marginStart="7.0dip" />
+                </LinearLayout>
+                <TextView android:textSize="12.0sp" android:textColor="#ff737373" android:id="@id/tvRule" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="15.0dip" android:layout_marginTop="9.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="82.0dip" android:layout_marginHorizontal="15.0dip" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+        <TextView android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvSubmit" android:background="@drawable/bg_official_withdrawal_btn_grey" android:layout_width="fill_parent" android:layout_height="47.0dip" android:layout_marginLeft="15.0dip" android:layout_marginTop="21.0dip" android:layout_marginRight="15.0dip" android:layout_marginBottom="20.0dip" android:text="@string/official_diamond_withdrawal" android:layout_alignParentBottom="true" android:layout_marginHorizontal="15.0dip" />
+    </RelativeLayout>
+</LinearLayout>

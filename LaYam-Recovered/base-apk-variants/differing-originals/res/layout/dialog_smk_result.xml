@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_smk_result_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout android:orientation="vertical" android:background="@drawable/bg_smk_game_result_blue" android:layout_width="fill_parent" android:layout_height="284.0dip">
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@drawable/bg_smk_game_result_white" android:layout_width="fill_parent" android:layout_height="242.0dip" android:layout_marginLeft="11.0dip" android:layout_marginTop="32.0dip" android:layout_marginRight="11.0dip" android:layout_marginHorizontal="11.0dip">
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#fffbb61b" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="56.0dip" />
+            <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:id="@id/tvTip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="56.0dip" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip">
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llBalance" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dip">
+                    <ImageView android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="14.0dip" android:layout_height="14.0dip" />
+                    <TextView android:textSize="12.0sp" android:textColor="#fffbb61b" android:id="@id/tvDiamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="3.0dip" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="21.0dip">
+                <RelativeLayout android:layout_width="58.0dip" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <ImageView android:background="@drawable/bg_smk_game_result_user" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_centerHorizontal="true" />
+                    <ImageView android:id="@id/ivTop2Ava" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginTop="1.0dip" android:layout_centerHorizontal="true" android:layout_marginStart="1.0dip" />
+                    <ImageView android:id="@id/ivName2" android:background="@mipmap/ic_smk_top2" android:layout_width="wrap_content" android:layout_height="15.0dip" android:layout_marginTop="32.0dip" />
+                    <TextView android:textSize="10.0sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/tvName2" android:layout_width="42.0dip" android:layout_height="13.0dip" android:layout_marginTop="34.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                    <RelativeLayout android:layout_width="10.0dip" android:layout_height="10.0dip" android:layout_marginTop="24.0dip" android:layout_marginEnd="8.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:background="@drawable/bg_smk_game_result_top" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2" android:includeFontPadding="false" android:layout_centerInParent="true" />
+                    </RelativeLayout>
+                    <LinearLayout android:gravity="center" android:id="@id/llTop2Diamond" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_below="@id/ivName2" android:layout_centerHorizontal="true">
+                        <ImageView android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvTop2Diamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+                    </LinearLayout>
+                </RelativeLayout>
+                <RelativeLayout android:layout_width="58.0dip" android:layout_height="wrap_content" android:layout_marginLeft="39.0dip" android:layout_marginRight="39.0dip" android:layout_marginHorizontal="39.0dip">
+                    <ImageView android:background="@drawable/bg_smk_game_result_user" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_centerHorizontal="true" />
+                    <ImageView android:id="@id/ivTop1Ava" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginTop="1.0dip" android:layout_centerHorizontal="true" android:layout_marginStart="1.0dip" />
+                    <ImageView android:id="@id/ivName1" android:background="@mipmap/ic_smk_top1" android:layout_width="wrap_content" android:layout_height="15.0dip" android:layout_marginTop="32.0dip" />
+                    <TextView android:textSize="10.0sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/tvName1" android:layout_width="42.0dip" android:layout_height="13.0dip" android:layout_marginTop="34.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                    <RelativeLayout android:layout_width="10.0dip" android:layout_height="10.0dip" android:layout_marginTop="24.0dip" android:layout_marginEnd="8.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:background="@drawable/bg_smk_game_result_top" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:includeFontPadding="false" android:layout_centerInParent="true" />
+                    </RelativeLayout>
+                    <LinearLayout android:gravity="center" android:id="@id/llTop1Diamond" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_below="@id/ivName1" android:layout_centerHorizontal="true">
+                        <ImageView android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvTop1Diamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+                    </LinearLayout>
+                </RelativeLayout>
+                <RelativeLayout android:layout_width="58.0dip" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                    <ImageView android:background="@drawable/bg_smk_game_result_user" android:layout_width="40.0dip" android:layout_height="40.0dip" android:layout_centerHorizontal="true" />
+                    <ImageView android:id="@id/ivTop3Ava" android:layout_width="38.0dip" android:layout_height="38.0dip" android:layout_marginTop="1.0dip" android:layout_centerHorizontal="true" android:layout_marginStart="1.0dip" />
+                    <ImageView android:id="@id/ivName3" android:background="@mipmap/ic_smk_top3" android:layout_width="wrap_content" android:layout_height="15.0dip" android:layout_marginTop="32.0dip" />
+                    <TextView android:textSize="10.0sp" android:textColor="@color/white" android:ellipsize="end" android:gravity="center_horizontal" android:id="@id/tvName3" android:layout_width="42.0dip" android:layout_height="13.0dip" android:layout_marginTop="34.0dip" android:singleLine="true" android:includeFontPadding="false" android:layout_centerHorizontal="true" />
+                    <RelativeLayout android:layout_width="10.0dip" android:layout_height="10.0dip" android:layout_marginTop="24.0dip" android:layout_marginEnd="8.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:background="@drawable/bg_smk_game_result_top" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_centerHorizontal="true" />
+                        <TextView android:textSize="10.0sp" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3" android:includeFontPadding="false" android:layout_centerInParent="true" />
+                    </RelativeLayout>
+                    <LinearLayout android:gravity="center" android:id="@id/llTop3Diamond" android:visibility="invisible" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:layout_below="@id/ivName3" android:layout_centerHorizontal="true">
+                        <ImageView android:background="@drawable/icon_vpt_gold_coins_big" android:layout_width="15.0dip" android:layout_height="15.0dip" />
+                        <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvTop3Diamond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+                    </LinearLayout>
+                </RelativeLayout>
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:id="@id/ivIcon" android:layout_width="75.0dip" android:layout_height="75.0dip" android:src="@mipmap/ic_smk_pizza" android:layout_centerHorizontal="true" />
+        <TextView android:textSize="13.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvTime" android:layout_width="43.0dip" android:layout_height="wrap_content" android:layout_marginTop="7.0dip" android:layout_marginEnd="11.0dip" android:layout_alignParentEnd="true" />
+    </RelativeLayout>
+</FrameLayout>

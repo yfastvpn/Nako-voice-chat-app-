@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="center_vertical" android:orientation="horizontal" android:id="@id/message_item_avchat_content" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:layout_gravity="center_vertical" android:id="@id/message_item_avchat_type_img" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/avchat_left_type_audio" android:contentDescription="@string/empty" android:layout_marginStart="3.0dip" android:layout_marginEnd="8.0dip" />
+    <TextView android:textSize="14.0sp" android:textColor="@color/color_grey_999999" android:layout_gravity="center_vertical" android:id="@id/message_item_avchat_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/no_one_heard" android:layout_marginEnd="5.0dip" />
+</LinearLayout>

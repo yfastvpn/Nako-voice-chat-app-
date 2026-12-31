@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/llBg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/ivHeadwear" android:layout_width="58.0dip" android:layout_height="58.0dip" android:layout_centerInParent="true" />
+    <TextView android:textSize="10.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvRepurchase" android:background="@drawable/bg_personal_gift_repurchase" android:paddingLeft="4.0dip" android:paddingRight="4.0dip" android:layout_width="wrap_content" android:layout_height="13.0dip" android:layout_marginTop="6.0dip" android:text="@string/repurchase" android:includeFontPadding="false" />
+</LinearLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:layout_width="102.0dip" android:layout_height="86.0dip" android:layout_marginLeft="5.0dip" android:layout_marginRight="5.0dip" android:layout_marginBottom="10.0dip" android:layout_marginHorizontal="5.0dip" app:cardCornerRadius="5.0dip" app:cardElevation="0.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/feed_iv_photo" android:layout_width="99.0dip" android:layout_height="82.0dip" android:scaleType="centerCrop" android:layout_alignParentBottom="true" />
+    <androidx.appcompat.widget.AppCompatImageView android:id="@id/feed_iv_delete" android:layout_width="15.0dip" android:layout_height="15.0dip" android:src="@mipmap/ic_delete" android:layout_alignParentEnd="true" />
+</RelativeLayout>

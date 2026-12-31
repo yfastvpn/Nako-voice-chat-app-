@@ -1,0 +1,1 @@
+Private review bundle for original LaYam 1.7.6 base APK. Existing repository files were not overwritten. Key-store containers and the SDK verification-token properties file flagged by Gitleaks were excluded. Compare variants before any merge. No APK build was run.

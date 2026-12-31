@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:tag="layout/dialog_tarot_cards_betting_tips_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:background="@mipmap/ic_tlp_betting_tips_bg" android:layout_width="284.0dip" android:layout_height="252.0dip" android:minHeight="250.0dip">
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffcf99ff" android:gravity="center" android:id="@id/tvContent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="55.0dip" android:layout_marginTop="112.0dip" android:layout_marginRight="55.0dip" android:layout_marginHorizontal="55.0dip" />
+        <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="19.0dip">
+            <ImageView android:id="@id/ivAgree" android:layout_width="12.0dip" android:layout_height="12.0dip" android:src="@mipmap/ic_tlp_not_agreed" />
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:gravity="center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/smk_game_prompt_again" android:layout_marginStart="7.0dip" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="33.0dip" android:layout_marginTop="19.0dip">
+            <TextView android:textSize="15.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvCancel" android:background="@mipmap/bg_tlp_cancel" android:layout_width="115.0dip" android:layout_height="fill_parent" android:text="@string/cancel" />
+            <TextView android:textSize="15.0sp" android:textColor="#ffffffff" android:gravity="center" android:id="@id/tvConfirm" android:background="@mipmap/bg_tlp_confirm" android:layout_width="115.0dip" android:layout_height="fill_parent" android:text="@string/confirm" android:layout_marginStart="14.0dip" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

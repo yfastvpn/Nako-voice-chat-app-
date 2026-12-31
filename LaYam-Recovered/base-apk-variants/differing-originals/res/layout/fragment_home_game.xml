@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/fragment_home_game_0" android:background="@color/ly_search_page_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:background="@drawable/bg_home_me_header" android:layout_width="fill_parent" android:layout_height="318.0dip" />
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <com.bofu.library.widget.StatusBarView android:background="@color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+        <com.scwang.smart.refresh.layout.SmartRefreshLayout android:id="@id/gameSrl" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="56.0dip" app:srlEnableLoadMore="false">
+            <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginHorizontal="15.0dip">
+                <LinearLayout android:gravity="center" android:background="@mipmap/ic_home_game_ranking" android:layout_width="fill_parent" android:layout_height="82.0dip">
+                    <com.youth.banner.Banner android:id="@id/gameBanner" android:layout_width="wrap_content" android:layout_height="64.0dip" app:banner_orientation="vertical" />
+                </LinearLayout>
+                <LinearLayout android:orientation="vertical" android:background="@color/ly_search_page_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="15.0dip">
+                    <LinearLayout android:orientation="vertical" android:background="@mipmap/ic_home_game_recommend" android:layout_width="fill_parent" android:layout_height="156.0dip">
+                        <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7.0dip" android:text="@string/hot_games" android:includeFontPadding="false" android:layout_marginStart="7.0dip" />
+                        <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="fill_parent">
+                            <RelativeLayout android:id="@id/rlGreedy" android:visibility="gone" android:layout_width="96.0dip" android:layout_height="96.0dip">
+                                <ImageView android:id="@id/ivGreedy" android:layout_width="96.0dip" android:layout_height="96.0dip" />
+                                <View android:background="@drawable/bg_hot_games" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="27.0dip" android:layout_alignParentBottom="true" />
+                                <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvGreedy" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="7.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                            </RelativeLayout>
+                            <RelativeLayout android:id="@id/rlFruitMachine" android:visibility="gone" android:layout_width="96.0dip" android:layout_height="96.0dip" android:layout_marginLeft="8.0dip" android:layout_marginRight="8.0dip" android:layout_marginHorizontal="8.0dip">
+                                <ImageView android:id="@id/ivFruitMachine" android:layout_width="96.0dip" android:layout_height="96.0dip" />
+                                <View android:background="@drawable/bg_hot_games" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="27.0dip" android:layout_alignParentBottom="true" />
+                                <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvFruitMachine" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="7.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                            </RelativeLayout>
+                            <RelativeLayout android:id="@id/rlTlp" android:visibility="gone" android:layout_width="96.0dip" android:layout_height="96.0dip">
+                                <ImageView android:id="@id/ivTlp" android:layout_width="96.0dip" android:layout_height="96.0dip" />
+                                <View android:background="@drawable/bg_hot_games" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="27.0dip" android:layout_alignParentBottom="true" />
+                                <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fffded5f" android:id="@id/tvTlp" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="7.0dip" android:layout_alignParentBottom="true" android:layout_centerHorizontal="true" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                    <androidx.recyclerview.widget.RecyclerView android:id="@id/rvGame" android:scrollbars="none" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginTop="29.0dip" android:layout_marginBottom="68.0dip" android:overScrollMode="never" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.scwang.smart.refresh.layout.SmartRefreshLayout>
+    </LinearLayout>
+</RelativeLayout>

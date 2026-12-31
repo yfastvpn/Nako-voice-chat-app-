@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:tag="layout/activity_friend_follwers_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.bofu.common.widget.TitleView android:id="@id/title" android:layout_width="fill_parent" android:layout_height="wrap_content" app:title="@string/friends" />
+    <com.flyco.tablayout.SegmentTabLayout android:id="@id/frifol_details_tab" android:paddingLeft="5.0dip" android:paddingRight="5.0dip" android:layout_width="fill_parent" android:layout_height="40.0dip" android:layout_marginLeft="30.0dip" android:layout_marginTop="20.0dip" android:layout_marginRight="30.0dip" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="30.0dip" app:tl_bar_color="#ff262631" app:tl_indicator_anim_enable="true" app:tl_indicator_color="#ffa079f3" app:tl_indicator_margin_bottom="2.0dip" app:tl_indicator_margin_top="2.0dip" app:tl_textBold="SELECT" app:tl_textSelectColor="@color/white" />
+    <androidx.viewpager2.widget.ViewPager2 android:id="@id/frifol_details_view_pager" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</LinearLayout>

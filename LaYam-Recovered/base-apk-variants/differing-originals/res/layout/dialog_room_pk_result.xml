@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout android:tag="layout/dialog_room_pk_result_0" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <RelativeLayout android:layout_width="360.0dip" android:layout_height="wrap_content" android:layout_marginTop="141.0dip" android:layout_centerInParent="true">
+        <ImageView android:id="@id/ivAniMode" android:background="@mipmap/ic_room_pk_start" android:visibility="invisible" android:layout_width="149.0dip" android:layout_height="29.0dip" android:layout_marginTop="10.0dip" android:layout_centerHorizontal="true" />
+        <RelativeLayout android:id="@id/rlEndVs" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <RelativeLayout android:id="@id/rlWin" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="202.0dip" android:layout_height="159.0dip" android:layout_marginTop="38.0dip" android:layout_marginStart="15.0dip">
+                    <LinearLayout android:orientation="vertical" android:id="@id/rlRed" android:background="@mipmap/ic_room_pk_blue_square" android:layout_width="202.0dip" android:layout_height="115.0dip" android:layout_marginTop="44.0dip">
+                        <ImageView android:id="@id/ivRedIcon" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="24.0dip" android:layout_marginStart="34.0dip" />
+                        <LinearLayout android:gravity="center" android:layout_width="108.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginStart="4.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvRedTeamAllValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivRedState" android:background="@mipmap/ic_room_pk_win" android:layout_width="96.0dip" android:layout_height="67.0dip" android:layout_marginStart="10.0dip" />
+                </RelativeLayout>
+                <RelativeLayout android:orientation="vertical" android:id="@id/rlBlue" android:visibility="invisible" android:layout_width="202.0dip" android:layout_height="159.0dip" android:layout_marginTop="58.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true">
+                    <LinearLayout android:gravity="end" android:orientation="vertical" android:background="@mipmap/ic_room_pk_red_square" android:layout_width="fill_parent" android:layout_height="115.0dip" android:layout_marginTop="44.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:id="@id/ivBlueIcon" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="24.0dip" android:scaleType="centerCrop" android:layout_marginEnd="34.0dip" />
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="108.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginEnd="4.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvBlueTeamAllValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivBlueState" android:background="@mipmap/ic_room_pk_fail" android:layout_width="96.0dip" android:layout_height="67.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/rlLose" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="202.0dip" android:layout_height="159.0dip" android:layout_marginTop="58.0dip" android:layout_marginStart="15.0dip">
+                    <LinearLayout android:orientation="vertical" android:id="@id/rlRedLose" android:background="@mipmap/ic_room_pk_blue_square_lose" android:layout_width="202.0dip" android:layout_height="115.0dip" android:layout_marginTop="44.0dip">
+                        <ImageView android:id="@id/ivRedLoseIcon" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="24.0dip" android:layout_marginStart="34.0dip" />
+                        <LinearLayout android:gravity="center" android:layout_width="108.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginStart="4.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvRedTeamAllLoseValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivRedLoseState" android:background="@mipmap/ic_room_pk_fail" android:layout_width="96.0dip" android:layout_height="67.0dip" android:layout_marginStart="10.0dip" />
+                </RelativeLayout>
+                <RelativeLayout android:orientation="vertical" android:id="@id/rlLoseBlue" android:visibility="invisible" android:layout_width="202.0dip" android:layout_height="159.0dip" android:layout_marginTop="38.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true">
+                    <LinearLayout android:gravity="end" android:orientation="vertical" android:background="@mipmap/ic_room_pk_red_square_lose" android:layout_width="fill_parent" android:layout_height="115.0dip" android:layout_marginTop="44.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:id="@id/ivBlueLoseIcon" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="24.0dip" android:scaleType="centerCrop" android:layout_marginEnd="34.0dip" />
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="108.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginEnd="4.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvBlueTeamAllLoseValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivBlueLoseState" android:background="@mipmap/ic_room_pk_win" android:layout_width="96.0dip" android:layout_height="67.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </RelativeLayout>
+            <RelativeLayout android:id="@id/rlDraw" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <RelativeLayout android:layout_width="202.0dip" android:layout_height="159.0dip" android:layout_marginTop="38.0dip" android:layout_marginStart="15.0dip">
+                    <LinearLayout android:orientation="vertical" android:id="@id/rlRedDraw" android:background="@mipmap/ic_room_pk_blue_square" android:layout_width="202.0dip" android:layout_height="115.0dip" android:layout_marginTop="44.0dip">
+                        <ImageView android:id="@id/ivRedDrawIcon" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="24.0dip" android:layout_marginStart="34.0dip" />
+                        <LinearLayout android:gravity="center" android:layout_width="108.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginStart="4.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvRedTeamAllDrawValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivRedDrawState" android:background="@mipmap/ic_room_pk_draw" android:layout_width="96.0dip" android:layout_height="67.0dip" android:layout_marginStart="10.0dip" />
+                </RelativeLayout>
+                <RelativeLayout android:orientation="vertical" android:id="@id/rlDrawBlue" android:visibility="invisible" android:layout_width="202.0dip" android:layout_height="159.0dip" android:layout_marginTop="38.0dip" android:layout_marginEnd="15.0dip" android:layout_alignParentEnd="true">
+                    <LinearLayout android:gravity="end" android:orientation="vertical" android:background="@mipmap/ic_room_pk_red_square" android:layout_width="fill_parent" android:layout_height="115.0dip" android:layout_marginTop="44.0dip" android:layout_alignParentEnd="true">
+                        <ImageView android:id="@id/ivBlueDrawIcon" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="24.0dip" android:scaleType="centerCrop" android:layout_marginEnd="34.0dip" />
+                        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="108.0dip" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginEnd="4.0dip">
+                            <ImageView android:background="@drawable/icon_vpt_gold_coins" android:layout_width="23.0dip" android:layout_height="23.0dip" />
+                            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/white" android:id="@id/tvBlueTeamAllDrawValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@id/ivBlueDrawState" android:background="@mipmap/ic_room_pk_draw" android:layout_width="96.0dip" android:layout_height="67.0dip" android:layout_marginEnd="10.0dip" android:layout_alignParentEnd="true" />
+                </RelativeLayout>
+            </RelativeLayout>
+            <ImageView android:id="@id/ivEndVs" android:background="@drawable/icon_vpt_pk_vs" android:layout_width="183.0dip" android:layout_height="271.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:id="@id/ivEndNum" android:background="@mipmap/ic_room_pk_three" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="255.0dip" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+        <RelativeLayout android:id="@id/rlStarVs" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_centerHorizontal="true">
+            <ImageView android:id="@id/ivStarVs" android:background="@drawable/icon_vpt_pk_vs" android:layout_width="183.0dip" android:layout_height="271.0dip" android:layout_centerHorizontal="true" />
+            <ImageView android:id="@id/ivStarNum" android:background="@mipmap/ic_room_pk_three" android:layout_width="48.0dip" android:layout_height="48.0dip" android:layout_marginTop="223.0dip" android:layout_centerHorizontal="true" />
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

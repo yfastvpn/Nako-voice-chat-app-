@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/llBigBg" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="57.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="@color/black" android:gravity="center" android:id="@id/tvTime" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="11.0dip" android:includeFontPadding="false" />
+            <LinearLayout android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <ImageView android:background="@mipmap/ic_invite_friend_coin" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                <TextView android:textSize="12.0sp" android:textStyle="bold" android:id="@id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:includeFontPadding="false" android:layout_marginStart="4.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <View android:id="@id/hLine" android:background="@color/color_AE6900" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    </LinearLayout>
+    <View android:id="@id/vLine" android:background="@color/color_AE6900" android:layout_width="1.0dip" android:layout_height="fill_parent" />
+</LinearLayout>

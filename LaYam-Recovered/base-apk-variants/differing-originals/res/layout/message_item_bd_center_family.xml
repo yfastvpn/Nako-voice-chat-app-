@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/llBig" android:background="@drawable/bg_a_ffffff_9dp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:minWidth="217.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="@mipmap/bg_bd_bd_center_family" android:layout_width="217.0dip" android:layout_height="wrap_content" android:minHeight="300.0dip">
+        <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#ff603e0a" android:id="@id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="8.0dip" android:text="@string/bd_is_creating_family_for_you" android:includeFontPadding="false" android:layout_marginHorizontal="8.0dip" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_ccffffff_8dp" android:padding="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="8.0dip" android:layout_marginHorizontal="8.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BD" android:includeFontPadding="false" />
+            <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                <ImageView android:background="@mipmap/bg_bd_bd_center_id" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvBdId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_ccffffff_8dp" android:padding="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="8.0dip" android:layout_marginHorizontal="8.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/family_owner" android:includeFontPadding="false" />
+            <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                <ImageView android:background="@mipmap/bg_bd_bd_center_id" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUnionLeaderID" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                <ImageView android:background="@mipmap/bg_bd_bd_center_member" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUnionLeaderNickname" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+            </LinearLayout>
+            <LinearLayout android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                <ImageView android:background="@mipmap/bg_bd_bd_center_whatsapp" android:layout_width="13.0dip" android:layout_height="13.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUnionLeaderWhatsapp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_a_ccffffff_8dp" android:padding="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="8.0dip" android:layout_marginHorizontal="8.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ff333333" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guild_member" android:includeFontPadding="false" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="5.0dip">
+                <ImageView android:background="@mipmap/bg_bd_bd_center_id" android:layout_width="13.0dip" android:layout_height="13.0dip" android:layout_marginTop="1.0dip" />
+                <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:id="@id/tvUnionMember" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:layout_marginStart="2.0dip" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="6.0dip" android:layout_marginTop="12.0dip" android:layout_marginRight="6.0dip" android:layout_marginBottom="12.0dip" android:layout_marginHorizontal="6.0dip" android:layout_marginVertical="12.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvReject" android:background="@mipmap/bg_bd_bd_center_reject" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="27.0dip" android:text="@string/reject" android:layout_weight="1.0" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff333333" android:gravity="center" android:id="@id/tvAgree" android:background="@mipmap/bg_bd_bd_center_agree" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="27.0dip" android:text="@string/agree" android:layout_weight="1.0" android:layout_marginStart="10.0dip" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:gravity="center" android:id="@id/tvWaiting" android:background="@mipmap/bg_bd_bd_center_failed" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="29.0dip" android:text="@string/waiting" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
