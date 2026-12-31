@@ -1406,3 +1406,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_no_create_circle.xml` is newly flagged for a possible text line-break serialization change: original `your\\n current edits?` vs active `your\\10 current edits?`. This may alter the displayed prompt; no change was made pending AAPT resource-escape validation.
 - Updated cumulative sample: **320/1,064 pairs inspected; 292 matches and 22 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 321–324: `dialog_open_room.xml`, `dialog_package_send.xml`, `dialog_parameter.xml`, and `dialog_phone_system_notify.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. In `dialog_package_send.xml`, original `start|center|top` and active `start|top` resolve to the same start-top alignment because start/top override center's corresponding axes.
+- Updated cumulative sample: **324/1,064 pairs inspected; 296 matches and 22 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
