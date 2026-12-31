@@ -55,3 +55,8 @@ No original variant evidence was changed. No source values were edited during th
 ## Base strings semantic comparison
 
 Compared all 2,317 original and active base `values/strings.xml` entries. Missing resource names: 0. Extra resource names: 0. The initial raw comparison found 58 text serialization differences, all resolved by canonical handling of Android resource quote delimiters, escaped apostrophes, escaped/literal newlines, XML entities and line endings. Final semantic text differences: 0. No strings source was modified.
+
+
+## Base arrays and plurals semantic comparison
+
+Compared all five original and active base arrays and all three plural resources. Array names, types and values match exactly after XML whitespace/entity normalization. All three plural resource names and quantity/value pairs match; only the serialized order of `one` and `other` quantity elements differs. No array or plural source was modified.
