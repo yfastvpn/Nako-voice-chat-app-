@@ -1,0 +1,111 @@
+name: Recover original SDK and Maven dependency metadata
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-sdk-metadata.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify original source archive
+        run: |
+          python - <<'PY'
+          import hashlib,re,requests
+          from html import unescape
+          from pathlib import Path
+          file_id="1HykI8I3B-aV185cbf2ftKh-afTQtxXuX"
+          s=requests.Session(); h={"User-Agent":"Mozilla/5.0"}
+          r=s.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=h,timeout=60); r.raise_for_status()
+          if "text/html" in r.headers.get("Content-Type",""):
+              m=re.search(r'<form[^>]+action="([^"]+)"',r.text,re.I)
+              fields=dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"',r.text,re.I))
+              if not m or fields.get("id")!=file_id or not fields.get("uuid"): raise SystemExit("Drive confirmation not verified")
+              r=s.get(unescape(m.group(1)),params=fields,headers=h,stream=True,timeout=300)
+          else:
+              r=s.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=h,stream=True,timeout=300)
+          r.raise_for_status(); p=Path("/tmp/source.zip"); d=hashlib.sha256(); n=0
+          with p.open("wb") as f:
+              for b in r.iter_content(1024*1024):
+                  if b: f.write(b); d.update(b); n+=len(b)
+          if n!=110475240 or d.hexdigest()!="e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d": raise SystemExit("Original source archive checksum mismatch")
+          print("Original source archive checksum verified.")
+          PY
+          mkdir /tmp/source && unzip -q /tmp/source.zip -d /tmp/source
+      - name: Inspect original source archive and APK splits for exact dependency evidence
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,json,re,requests
+          root=Path("/tmp/source/LaYam-Recovered")
+          rows={"source_archive_verified":True,"gradle_files":[],"maven_pom_properties":[],"local_jars_aars":[],"embedded_version_files":[],"apk_maven_metadata":[]}
+          for p in root.rglob("*"):
+              if not p.is_file(): continue
+              rel=str(p.relative_to(root))
+              low=rel.lower()
+              if low.endswith(("build.gradle","build.gradle.kts","settings.gradle","settings.gradle.kts","gradle.properties")) or low.endswith("/pom.xml"):
+                  rows["gradle_files"].append(rel)
+                  if p.stat().st_size<2_000_000:
+                      txt=p.read_text(errors="ignore")
+                      for line in txt.splitlines():
+                          m=re.search(r"(?:implementation|api|compileOnly|runtimeOnly|classpath)\s*(?:\(|\s)\s*['\"]([^'\"]+)['\"]",line)
+                          if m and re.match(r"[\w.-]+:[\w.-]+:[\w.+-]+",m.group(1)):
+                              rows.setdefault("declared_coordinates",[]).append(m.group(1))
+              if low.endswith("pom.properties") and "meta-inf/maven/" in low:
+                  vals={}
+                  for line in p.read_text(errors="ignore").splitlines():
+                      m=re.match(r"\s*(groupId|artifactId|version)\s*=\s*([A-Za-z0-9_.+-]+)\s*$",line)
+                      if m: vals[m.group(1)]=m.group(2)
+                  if len(vals)==3: rows["maven_pom_properties"].append({"path":rel,**vals})
+              if p.suffix.lower() in {".jar",".aar"}:
+                  rows["local_jars_aars"].append({"path":rel,"bytes":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()})
+              if low.endswith((".version","version.properties","sdk-version.properties")):
+                  rows["embedded_version_files"].append(rel)
+          file_id="1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ"
+          u="https://drive.google.com/uc?export=download&id="+file_id
+          data=requests.get(u,headers={"User-Agent":"Mozilla/5.0"},timeout=300).content
+          import io
+          with zipfile.ZipFile(io.BytesIO(data)) as xapk:
+              apk_names=[n for n in xapk.namelist() if n.lower().endswith(".apk")]
+              for an in apk_names:
+                  with zipfile.ZipFile(io.BytesIO(xapk.read(an))) as apk:
+                      for name in apk.namelist():
+                          if "meta-inf/maven/" in name.lower() and name.lower().endswith("pom.properties"):
+                              raw=apk.read(name).decode("utf-8","ignore")
+                              vals={}
+                              for line in raw.splitlines():
+                                  m=re.match(r"\s*(groupId|artifactId|version)\s*=\s*([A-Za-z0-9_.+-]+)\s*$",line)
+                                  if m: vals[m.group(1)]=m.group(2)
+                              if len(vals)==3: rows["apk_maven_metadata"].append({"apk":an,"path":name,**vals})
+          for k in ("gradle_files","maven_pom_properties","local_jars_aars","embedded_version_files","apk_maven_metadata","declared_coordinates"):
+              if k in rows: rows[k]=sorted(rows[k],key=lambda x:json.dumps(x,sort_keys=True) if isinstance(x,dict) else x)
+          Path("LaYam-Recovered/ORIGINAL-SDK-METADATA-AUDIT.json").write_text(json.dumps(rows,indent=2)+"\n")
+          lines=["# Original SDK and Maven metadata audit","", "- Original Drive source archive checksum verified.",f"- Original Gradle/POM configuration files found: {len(rows['gradle_files'])}",f"- Maven pom.properties records in source: {len(rows['maven_pom_properties'])}",f"- Local JAR/AAR artifacts in source archive: {len(rows['local_jars_aars'])}",f"- Maven coordinates embedded in original APK splits: {len(rows['apk_maven_metadata'])}",f"- Embedded SDK version marker files: {len(rows['embedded_version_files'])}",""]
+          for label,key in [("Gradle/POM files","gradle_files"),("Declared dependency coordinates","declared_coordinates"),("Maven metadata from source","maven_pom_properties"),("Local JAR/AAR artifacts","local_jars_aars"),("Maven metadata embedded in APK","apk_maven_metadata"),("Version marker files","embedded_version_files")]:
+              lines += ["## "+label]
+              vals=rows.get(key,[])
+              if not vals: lines.append("- None found")
+              else:
+                  for v in vals: lines.append("- "+(json.dumps(v,sort_keys=True) if isinstance(v,dict) else v))
+              lines.append("")
+          lines += ["No dependency versions were guessed or added. No APK was built."]
+          Path("LaYam-Recovered/ORIGINAL-SDK-METADATA-AUDIT.md").write_text("\n".join(lines)+"\n")
+          print("\n".join(lines))
+          PY
+      - name: Commit metadata audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash push --include-untracked -m sdk-metadata-audit
+          git pull --rebase origin main
+          git stash pop
+          git add LaYam-Recovered/ORIGINAL-SDK-METADATA-AUDIT.json LaYam-Recovered/ORIGINAL-SDK-METADATA-AUDIT.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Audit original SDK and Maven dependency metadata"
+          git push origin HEAD:main
