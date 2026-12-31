@@ -845,3 +845,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Differences observed were limited to XML serialization/formatting; no source resources changed.
 - Count reconciliation is pending independent reproducibility; do not infer a new cumulative semantic-match total from this note. Earlier 17 unresolved mapping cases remain open.
 - No APK build or runtime test performed.
+
+
+### Locale values resource audit — non-string XML complete
+- Original/active `res/values*` inventory: 126 original directories, all present in active source. Original 269 XML files all have active path counterparts; active contains 338 files (69 additional files), with no original path omissions.
+- Compared all 202 original non-`strings.xml` resource files: 200 semantically equivalent after Android resource serialization normalization.
+- `values/styles.xml`: 1,145 style entries on both sides, no missing/extra styles or parent changes; two original `@empty` style items are missing in active source and remain unresolved pending compiled-resource verification.
+- `values/public.xml`: 15,049 entries on both sides, identical public IDs/types and no missing/extra IDs; six generated hide/show-password AVD drawable names differ while IDs remain identical. Preserve both source evidence and active generated names.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`. No source changes and no APK build/runtime test.
