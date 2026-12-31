@@ -158,3 +158,30 @@ This does not rule out server-side routes that are not called by this Android cl
 ### Fifth-pass conclusion
 
 The current repository evidence still supports only room-level, guild/BD, and user/transaction-scoped operational screens. The global Super Admin panel is **not located or verified** in this repository. Because the recursive tree is truncated and remote H5 URLs can be injected at runtime, the result is not proof that no separate admin service exists. The next decisive source would be the original admin website URL/source repository, backend/API documentation, or an authorized admin login that exposes its menu/route.
+
+
+## Fifth pass — API base URL and web-admin source scan (2026-12-31)
+
+### Confirmed API host configuration
+- The Retrofit factory `z1/b.smali` receives its base URL as a caller-supplied `apiUrl`; the factory itself does not contain an admin host.
+- `m1/a.smali` / recovered Java `m1/a.java` define the app's API hosts:
+  - `https://api.layamteam.com/` — main app API, returned by `m1/a.f()`.
+  - `https://qk-api.layamteam.com/` — QK API, returned by `m1/a.g()`.
+  - `http://h5.dreamchatofficial.com/` — decoded H5 content host.
+  - `https://game.layamteam.com/` — game service host, observed in game API service initialization.
+  - `http://8.134.216.253:8000/` — legacy/test-looking configured host; not established as an admin service.
+- The main API and QK API use separate Retrofit service factories. No admin-specific base URL or admin hostname was identified in the inspected configuration.
+- H5Activity accepts a URL through `KEY_H5_URL`; the URL is passed in by the caller. Its existence is a generic remote-page container, not proof of an admin dashboard.
+- Searches for admin/control-panel frontend paths and common frontend file extensions did not identify a separate admin web app in the repository tree. The recursive tree response was truncated by GitHub, so this is not an exhaustive guarantee for every repository object.
+
+### Fifth-pass conclusion
+The APK contains configurable app API hosts and generic H5/game URL loading, but no proven Global Admin URL, admin-specific API host, or bundled web-admin frontend. The Global Admin Panel is still most likely a separate web/backend project or a remotely hosted product not included in this APK repository. Do not guess a login URL or treat the app API host as an admin panel.
+
+### Evidence paths
+- `LaYam-Recovered/app/src/main/java/m1/a.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/m1/a.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/z1/b.smali`
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/q1/c$a.smali`
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c$a.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/H5Activity.smali`
