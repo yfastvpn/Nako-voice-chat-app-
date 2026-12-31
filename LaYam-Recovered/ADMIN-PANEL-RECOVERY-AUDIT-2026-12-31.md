@@ -265,3 +265,42 @@ The app's API base domains are now identified, but **no Global Admin hostname, l
 - [Runtime H5 loader — H5Activity.smali](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/H5Activity.smali)
 - [API helper — c.smali](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c.smali)
 - [Recovery metadata — app-info.txt](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/recovery-metadata/app-info.txt)
+
+
+## Firecrawl external discovery — official web presence and newer public APK (2026-12-31)
+
+### Verified public app metadata
+Firecrawl scraped the public Chrome-Stats app overview and APKPure listing for package `com.bofu.chat.layam`:
+
+- Public listing reports version **1.7.6**, last updated **2026-12-18** on Chrome-Stats and **2026-12-21** on APKPure.
+- APKPure describes the downloadable package as an **XAPK**, **146.4 MB**, Android 6.0+, architecture `arm64-v8a`, and package name `com.bofu.chat.layam`.
+- APKPure's page reports signing-certificate fingerprint `6b316a51de7e429643e8f336d32170064aae59ea` and links a VirusTotal file record with SHA-256 `f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546`. These are third-party listing metadata; they have **not** yet been independently verified against a downloaded package.
+- The APKPure page exposes version-history routes for 1.7.5, 1.7.4, and 1.7.3, plus a direct latest XAPK URL: `https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?version=latest`.
+- The page's "What's New" for 1.7.6 says only "Fix known bugs"; no source code or changelog detail is provided.
+
+### Official website / privacy route
+- Chrome-Stats identifies the app privacy URL as `https://www.layamteam.com/#/privacyAgreement`.
+- Firecrawl successfully retrieved this SPA route (HTTP 200) and extracted the LaYam Privacy Policy text.
+- The site map for `layamteam.com` surfaced `https://act.layamteam.com/share.html` (invitation/share page), not an admin route.
+- Maps of `www.layamteam.com` and `h1.dreamchatofficial.com` did not expose public route inventories. A live scrape of the H5 hostname failed DNS resolution during this investigation.
+- The API host's `/sitemap.xml` returned JSON `{"code":"1032","message":""}`, not a route sitemap. The QK host's sitemap was not successfully read after Firecrawl access became unavailable.
+- No public Global Admin / Super Admin login, dashboard, or frontend route was identified.
+
+### Recovery opportunity and verification requirements
+The public 1.7.6 XAPK is a new **candidate comparison source**, not yet recovered into this repository. Before importing any files:
+1. Obtain the package bytes from the public XAPK link or a user-supplied original copy.
+2. Verify package name, signing certificate, SHA-256, DEX count, split APK structure, and ABI against the existing recovered material.
+3. Extract and diff resources, assets, native libraries, manifest, strings, activities, API routes, and version-specific configuration.
+4. Import only missing original files into this same repository/branch; preserve existing recovered files and report conflicts rather than overwriting.
+5. Keep APK building postponed until source/resource recovery and consolidation are complete.
+
+### External source links
+- [Chrome-Stats app overview](https://chrome-stats.com/d/com.bofu.chat.layam/overview.md)
+- [Google Play listing](https://play.google.com/store/apps/details?id=com.bofu.chat.layam)
+- [APKPure version history and package listing](https://apkpure.net/layam-group-voice-chat/com.bofu.chat.layam)
+- [APKPure latest XAPK download page](https://apkpure.net/layam-group-voice-chat/com.bofu.chat.layam/download)
+- [Latest XAPK file URL](https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?version=latest)
+- [LaYam Privacy Policy](https://www.layamteam.com/#/privacyAgreement)
+
+### Conclusion
+External discovery found a newer public release candidate (1.7.6) and confirmed the app's public privacy route, but it did **not** reveal the Global Admin Panel. The 1.7.6 package still needs byte-level retrieval and verification before it can be counted as recovered.
