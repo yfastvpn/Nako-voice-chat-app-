@@ -445,3 +445,8 @@ Compared all eight non-base qualified styles files: all 103 style names match an
 ## Qualified drawables and public IDs (2026-12-31)
 
 Restored `values-ldrtl/drawables.xml` exactly from original APK XML to recover two original `item type="drawable"` aliases. Compared all 15,049 public resource entries: all IDs match; six generated AVD names have reconstruction suffix differences at unchanged IDs and were left unchanged pending compiled-resource confirmation. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
+
+
+## Qualified plurals comparison completed (2026-12-31)
+
+Compared all 85 original and active `values*/plurals.xml` files. Every plural name and quantity/value pair matches; zero missing, extra or semantic differences. Earlier apparent differences were only the order of `one` and `other` items. No plural source changes required. Detailed report: [Base values and qualified resource audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
