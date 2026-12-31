@@ -1636,3 +1636,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation; the ExoPlayer settings layouts use equivalent `start|center` / `start|center_vertical` alignment.
 - Updated cumulative sample: **436/1,064 pairs inspected; 402 matches and 28 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 437–440: `fragment_all_serevrs.xml`, `fragment_anchor.xml`, `fragment_called.xml`, and `fragment_circle.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. `fragment_all_serevrs.xml` uses equivalent `start|center` / `start|center_vertical` placement for the message input.
+- Updated cumulative sample: **440/1,064 pairs inspected; 406 matches and 28 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
