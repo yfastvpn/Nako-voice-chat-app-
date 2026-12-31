@@ -65,3 +65,11 @@ Compared 12 more original/active drawable XML pairs from the preserved APK-varia
 - abc_edit_text_material.xml has the same unresolved class of difference: original decoded <nine-patch> entries use android:src="@null", while the active reconstruction uses numeric IDs 0x7f08004f and 0x7f080050. No source replacement was made.
 
 The nine semantic matches are source-level comparisons only. The three unresolved numeric-ID versus @null cases are preserved for later binary-resource-table verification. No source files were changed and no APK was built.
+## Six additional AndroidX drawable comparisons (2026-12-31)
+
+Compared six more original/active drawable XML pairs:
+
+- abc_ic_menu_selectall_mtrl_alpha.xml, abc_ic_menu_share_mtrl_alpha.xml, abc_ic_search_api_material.xml, and abc_ic_voice_search_api_material.xml match semantically after normalizing dp/dip, numeric formatting, and #ffffffff/#ffffff color serialization.
+- abc_item_background_holo_dark.xml and abc_item_background_holo_light.xml retain unresolved @null-versus-generated-ID differences. The original decoded selectors use @null in disabled/focused states; the active reconstruction substitutes numeric drawable IDs 0x7f080032, 0x7f080033, and 0x7f08002c. Those IDs are not resolved by the active public.xml symbol map.
+
+No source replacement was made. These two selectors are added to the binary resource-table verification backlog; no APK was built.
