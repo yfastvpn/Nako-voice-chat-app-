@@ -260,3 +260,21 @@ No source replacement and no APK build occurred.
 Details: [APK manifest and PNG variant review](APK-VARIANT-MANIFEST-PNG-REVIEW-2026-12-31.md).
 
 No files were overwritten and no APK was built.
+
+
+## XML resource semantic comparison (2026-12-31)
+
+Compared the preserved original XML variant subtree against the corresponding reconstructed resource paths. The original conflict-evidence subtree contains 2,764 XML files and eight PNGs; all corresponding paths exist in the current source. The current corresponding subtree contains 2,882 XML files, including additional values/drawable resource variants.
+
+High-impact findings:
+
+- `values/strings.xml`: both versions contain 2,316 named strings. After normalizing quoting, newline escapes, apostrophe escapes and XML entities, 12 actual trailing-space differences remain. Examples include `agency_id`, `application_time`, and `hi_i_m_using_dreamchat_my_id_is`. These may be concatenation boundaries; check Java call sites before restoring.
+- `values/colors.xml`: all 627 named colors match after normalizing equivalent Android color shorthand/alpha forms.
+- `values/dimens.xml`: all 771 named dimensions are present in both; raw differences are predominantly `dip`/decimal formatting and `<item type="dimen">` versus `<dimen>` serialization. No blanket replacement.
+- `values/styles.xml`: all 1,145 style names exist in both; 426 bodies/attributes differ at raw text level, including enum-name-to-integer and attribute-reference normalization. AAPT round-trip verification remains outstanding.
+- Provider/network configuration samples (`network_security_config.xml`, `file_paths.xml`, `coco_provider_path.xml`) retain the same effective declarations in the text comparison; observed differences are formatting.
+- Representative login, room, and main layouts preserve element counts and resource-reference names. Full attribute-by-attribute comparison of all 1,064 layout files is not complete.
+
+Detailed results: [XML resource semantic comparison](XML-RESOURCE-SEMANTIC-COMPARISON-2026-12-31.md).
+
+No original/current resource files were overwritten or merged. No AAPT/AAPT2 link, runtime test, or APK build was performed.
