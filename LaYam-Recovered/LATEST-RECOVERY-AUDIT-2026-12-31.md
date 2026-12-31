@@ -2696,6 +2696,8 @@ This exactly matches the previously recorded 1.7.6 XAPK checksum. Extracted the 
 
 Checked every flagged numeric drawable reference against all 13 drawable configuration chunks in the exact original base APK resource table and the active source `values/public.xml`. **Thirteen XML reference occurrences across twelve distinct numeric IDs are absent from the original compiled resource table and have no active public.xml mapping.** These are not valid original drawable references; they are reconstructed numeric substitutions where the preserved original XML uses `@null`:
 
+- `com_facebook_tooltip_bubble.xml` — `0x7f080300`
+- `fragment_edit_avatar.xml` — `0x7f0804a9`
 - `nim_media_item_normal.xml` — `0x7f08072b`
 - `nim_menu_dialog_item.xml` — `0x7f08070c`
 - `nim_message_activity_text_layout.xml` — `0x7f0806f7`
