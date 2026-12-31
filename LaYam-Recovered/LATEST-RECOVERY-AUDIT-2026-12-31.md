@@ -199,3 +199,23 @@ A direct Git blob comparison was run against the current recovered app tree:
 - Source archive variants: all 11 paths exist in the app tree, but none match by blob SHA. The archived manifest retains `package="com.bofu.chat.layam"`; the current decoded manifest omits the package attribute. The source archive's Facebook vector XML has malformed comma-formatted viewport values compared with the current normalized copy. No files were replaced.
 
 Detailed results: [APK variant comparison](APK-VARIANT-COMPARISON-RESULTS-2026-12-31.md).
+
+
+## Recovered SDK metadata follow-up (2026-12-31)
+
+All 58 `.properties` files in `base-apk-variants/missing-from-working-tree` were located and inspected. The 56 vendor/component metadata files under `unknown/` and two original META-INF properties files were accounted for.
+
+Key recovered values:
+- Android Gradle Plugin metadata: **8.5.2** (app metadata schema 1.1).
+- Huawei Mobile Services components: **6.8.0.300**.
+- AGConnect Core: **1.7.2.300**.
+- Huawei network components: **6.0.4.300**.
+- Google Play Billing: **8.0.0**.
+- Firebase Analytics/Core: **21.1.0**; Firebase Messaging: **23.0.7**; Crashlytics: **18.2.11**; other Firebase component versions are itemized in the dedicated report.
+- Google Play services versions, including Auth **21.3.0**, Base **18.5.0**, Maps **18.0.2**, Location **19.0.0**, Wallet **19.4.0**, and Measurement family **21.1.0**, are itemized in the dedicated report.
+- Google transport API **3.0.0**, transport backend/runtime **3.1.8**.
+- The OkHttp native-image properties file contains GraalVM flags, not an OkHttp version.
+
+Full per-artifact inventory: [Recovered APK SDK metadata](RECOVERED-APK-SDK-METADATA-2026-12-31.md).
+
+Interpretation: these are embedded packaged-component version records, not a complete original Gradle dependency graph. Do not add all components as direct dependencies without resolving transitive relationships and Maven coordinates. No Gradle files were changed and no APK was built.
