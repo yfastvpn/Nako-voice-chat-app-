@@ -2278,3 +2278,35 @@ Classification-pending (not confirmed):
 - `layout_statistics.xml` — large file; full structural comparison required.
 
 Updated cumulative layout audit: **792/1,064 pairs inspected; 724 confirmed matches, 36 flagged/unresolved, and 32 classification-pending**. **272 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 793–812 (2027-01-01; 20-file batch)
+
+Fetched all 20 original/active XML pairs. **12 pairs confirmed semantic matches; 1 pair flagged for a confirmed layout-attribute difference; 7 remain classification-pending** because large XML files were not fully verified in this pass. No uncertain pair was counted as a match.
+
+Confirmed semantic matches:
+- `layout_tab_right.xml`
+- `layout_tab_segment.xml`
+- `layout_tab_top.xml`
+- `layout_tab.xml`
+- `layout_task_center.xml`
+- `layout_toast_global_cp_become_notify.xml`
+- `layout_toast_rocket_start_notify.xml`
+- `layout_toast_turntable_in.xml`
+- `layout_toast.xml`
+- `layout_turntable_sku.xml`
+- `ly_home_me_head.xml`
+- `m3_alert_dialog_actions.xml`
+
+Flagged/unresolved semantic difference:
+- `layout_toast_room_enter_room_notify.xml` — original `ImageView android:layout_gravity="center|right"`; active counterpart has `android:layout_gravity="center"`. This is not treated as a formatting-only difference.
+
+Classification-pending:
+- `layout_toast_drifting_screen.xml`
+- `layout_voice_bit_view_v1.xml`
+- `layout_vpt_head_pic_frame_medal_view.xml`
+- `layout_vpt_rank_123_content_view.xml`
+- `layout_vpt_room_setting_item_view.xml`
+- `ly_home_hot_head.xml`
+- `layout_title_view.xml`
+
+Updated cumulative layout audit: **812/1,064 pairs inspected; 736 confirmed matches, 37 flagged/unresolved, and 39 classification-pending**. **252 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
