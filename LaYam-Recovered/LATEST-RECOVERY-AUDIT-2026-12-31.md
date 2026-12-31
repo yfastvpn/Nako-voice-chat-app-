@@ -1321,3 +1321,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after namespace-alias interpretation. `dialog_ho_raffle_game_rule.xml` repeats the same auto-res namespace under the original `custom` prefix; active uses the `app` prefix for the same URI, and normalized content matches.
 - Updated cumulative sample: **272/1,064 pairs inspected; 245 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 273–276: `dialog_ho_room_deal_lock_mic.xml`, `dialog_ho_room_deal_one_mic.xml`, `dialog_ho_room_deal_unlock_mic.xml`, and `dialog_ho_room_invite_open_mic.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **276/1,064 pairs inspected; 249 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
