@@ -790,3 +790,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Latest `main` tree: original base Drawable directory = 1,034 XML files; active Drawable directory = 1,046 XML files and 1,047 total entries.
 - All 1,034 original XML paths exist in active source (zero missing). The 12 active-only XML files are six generated hide-password/show-password AVD frames plus six generated resource-ID copies.
 - Full original-path coverage is confirmed. The 38 unresolved decoded-source pairs remain unresolved pending compiled resource-table verification; no source resource was modified.
+
+
+### Locale strings continuation — two additional locales
+- Compared `values-ar-rAE` (83 entries) and `values-cs-rCZ` (76 entries); both have identical original/active entry counts and no missing or extra names.
+- Both retain the same two unresolved source-dump edge cases: `ps_empty_audio_title` and `ps_empty_title` (quoted multiline original dump versus active trailing `\\n`). No resource changed; preserve pending compiled-resource verification.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`. No APK build.
