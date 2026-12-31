@@ -2398,3 +2398,35 @@ Flagged/unresolved semantic differences:
 - `mtrl_alert_select_dialog_singlechoice.xml` — same `center|left` versus `center` gravity difference.
 
 Updated cumulative layout audit: **872/1,064 pairs inspected; 792 confirmed matches, 41 flagged/unresolved, and 39 classification-pending**. **192 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 873–892 (2027-01-01; 20-file batch)
+
+Fetched and compared all 20 original/active XML pairs. **20 pairs confirmed semantic matches; 0 new flagged; 0 new classification-pending.**
+
+Confirmed semantic matches:
+- `mtrl_layout_snackbar.xml`
+- `mtrl_navigation_rail_item.xml`
+- `mtrl_picker_actions.xml`
+- `mtrl_picker_dialog.xml`
+- `mtrl_picker_fullscreen.xml`
+- `mtrl_picker_header_dialog.xml`
+- `mtrl_picker_header_fullscreen.xml`
+- `mtrl_picker_header_selection_text.xml`
+- `mtrl_picker_header_title_text.xml`
+- `mtrl_picker_header_toggle.xml`
+- `mtrl_picker_text_input_date_range.xml`
+- `mtrl_picker_text_input_date.xml`
+- `nim_action_bar_custom_view.xml`
+- `nim_actions_item_layout.xml`
+- `nim_activity_camera.xml`
+- `nim_activity_gl_video.xml`
+- `nim_activity_image_crop.xml`
+- `nim_activity_image_grid.xml`
+- `nim_activity_image_preview_retake.xml`
+- `nim_activity_image_preview.xml`
+
+Comparison treated equivalent gravity flag combinations, fill_parent/match_parent, dp/dip, shorthand black color, and @id/@+id references as equivalent where the referenced view/resource identity and layout behavior remain unchanged. No material structural, visual, or attribute differences were found in this batch.
+
+Updated cumulative layout audit: **892/1,064 pairs inspected; 812 confirmed matches, 41 flagged/unresolved, and 39 classification-pending**. **172 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+Enumeration note: GitHub Contents endpoint returned a maximum of 1,000 entries for this directory in the current request. The 1,064-item audit index is retained from the existing report; before the next batch, retrieve the full recursive Git tree or paginate the directory listing to resolve the remaining tail accurately.
