@@ -370,3 +370,8 @@ Compared the original APK variant inventory in `base-apk-variants/manifest.json`
 - The active tree contains additional reconstructed values folders/files; these were not removed.
 
 This confirms path coverage only. It does **not** prove semantic equality of localized strings, styles, dimensions, attributes, colors, plurals, or other resource values. Canonical semantic comparison remains a separate task. No source resources were changed and no APK was built.
+
+
+## Bengali arrays resource type correction (2026-12-31)
+
+During the first Bengali/English values semantic spot-check, found `values-bn/arrays.xml` had reconstructed the original `<string-array name="exo_controls_playback_speeds">` as generic `<array>`. Restored the exact original file content. Verified the active Git blob SHA now exactly matches the preserved original blob SHA `70e68946ee548ae505d89ce50754aef5a5b51607`. Commit: `a669761ee1b1fc183330b76cb1ca2753faad3614`. This was a targeted resource-type correction; the broader locale semantic review remains in progress. No APK built.
