@@ -248,3 +248,15 @@ Located all 15 original JSON.org Java source files in the preserved APK-variant 
 Full findings: [Kotlin and JSON source review](RECOVERED-KOTLIN-AND-JSON-SOURCE-REVIEW-2026-12-31.md).
 
 No source replacement and no APK build occurred.
+
+
+## APK manifest and PNG variant follow-up (2026-12-31)
+
+- Compared all eight PNG variant files with their current app resource paths. All eight current paths exist; all eight are hash-different from the original APK variant. They are nine-patch chat bubble/scrollbar assets. Visual pixel inspection is still pending; no files were replaced.
+- Inspected the preserved original manifest against the reconstructed app manifest. The original manifest identity is `com.bofu.chat.layam` and its app label points to `@string/app_name`; current reconstructed app identity/label is adapted to `com.yfast.nako` / `Nako-voice-chat-app-`. This is a material release-identity decision, not a harmless resource diff.
+- Original manifest includes the original application class and original LaYam activities. Current reconstruction retains LaYam activity class references while changing application identity metadata.
+- All corresponding resource paths remain present; full semantic diff of all XML resource families is not yet complete.
+
+Details: [APK manifest and PNG variant review](APK-VARIANT-MANIFEST-PNG-REVIEW-2026-12-31.md).
+
+No files were overwritten and no APK was built.
