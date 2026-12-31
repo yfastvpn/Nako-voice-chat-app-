@@ -63,3 +63,31 @@ The string `my_dashboard` is present, but its label is “My Dashboard”; this 
 - [Room admin fragment layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/fragment_ho_room_deal_admin.xml)
 - [Room admin fragment Smali](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/HoRoomDealAdminFragment.smali)
 - [Normal-user list layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/fragment_ho_room_admin_normal_user_list.xml)
+
+
+## Second-pass full-app control-panel search (2026-12-31)
+
+A second pass searched the recovered Java/Smali/resources for dashboard, admin, withdraw, recharge, wallet, coin, payment, account management, agency, moderation, permission management and user management, and reviewed the manifest-declared activities.
+
+### Additional features found (not a global admin panel)
+
+- `BDCenterActivity` and `activity_bd_center.xml`: a BD/union-center screen. The layout asks for union leader ID and nickname; it is not a global application control dashboard.
+- `BDCenterDetailsActivity` and `activity_bd_center_details.xml`: BD center records/details.
+- `BDFamilyHomeActivity` / `activity_bd_family_home.xml`: agency/family home and related management UI.
+- `HoGuildApprovalActivity` / `activity_ho_guild_approval.xml`: guild/anchor application approval UI.
+- `VptMyGuildActivity`, `VptMyGuildTotalIncomeActivity`, and related guild member screens: agency/guild member and income views.
+- Withdrawal and recharge screens are present, including `OfficialWithdrawalActivity`, `HoChargingListActivity`, `HoDcRechargeUserListActivity`, and `VptDcRechargeUserListActivity`. Their presence proves user-facing transaction flows, not an admin approval console.
+- The manifest declares these user/agency/room activities but no activity with an identifiable platform-wide Super Admin / global control-panel name.
+
+### Updated conclusion
+
+No standalone, platform-wide control panel has been identified in the recovered Android app source so far. The strongest candidates (BD Center, agency/family, guild approval, recharge/withdrawal screens) are scoped to user/agency transactions or community management. A global admin panel may be a separate web application/backend repository, a remote dashboard loaded outside the app, or a role-gated server-side product that is not present in this APK recovery.
+
+### Key evidence links
+
+- [BD Center layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/activity_bd_center.xml)
+- [BD Center activity Smali](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/BDCenterActivity.smali)
+- [BD Center records layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/activity_bd_center_details.xml)
+- [Agency/family home layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/activity_bd_family_home.xml)
+- [Guild approval layout](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/res/layout/activity_ho_guild_approval.xml)
+- [Recovered Android manifest](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/AndroidManifest.xml)
