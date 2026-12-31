@@ -489,3 +489,8 @@ Compared 14 more original/active room-theme, room-setting, mall, medal, user-lev
 ## Further eight layout comparisons (2026-12-31)
 
 Compared eight additional mall, medal, gift-wall and room-background layouts. Six matched semantically; two differences are equivalent Android gravity bitmasks (`bottom|center` versus `bottom|center_horizontal`) and were intentionally left unchanged. Full list and comparison notes are in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
+
+
+## Further game-center, family and VIP layout review (2026-12-31)
+
+Compared 10 additional layouts; restored and re-verified the original `3.399994dp` max/min SeekBar height precision in `activity_vip_level.xml` (commit `8ab9f543c8c0e261b89b6fbdb8bf15246b8412a3`). Remaining differences were documented as known lossy original text-dump or equivalent gravity serialization. Detailed notes are in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
