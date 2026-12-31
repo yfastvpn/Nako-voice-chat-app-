@@ -1119,3 +1119,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **160/1,064 pairs inspected; 145 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 161–164: `activity_vpt_room_activelist.xml`, `activity_vpt_room_my_act.xml`, `activity_vpt_rules.xml`, and `activity_vpt_support_list.xml`.
+- Three pairs normalize identically.
+- `activity_vpt_rules.xml` is newly flagged for a potential text-content difference. Original text uses literal escaped line breaks `\\n\\n2.`, `\\n\\n3.`, `\\n\\n4.`; active text contains `\\10\\102.`, `\\10\\103.`, `\\10\\104.`. This could alter rendered rule text; no correction was made pending resource-escape validation.
+- Updated cumulative sample: **164/1,064 pairs inspected; 148 matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
