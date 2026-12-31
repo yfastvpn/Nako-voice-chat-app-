@@ -528,3 +528,8 @@ Compared 2,705 named strings across 14 more locale folders. All entry names/coun
 ## Original manifest identity and semantic comparison (2026-12-31)
 
 Compared the preserved original decoded manifest against the active reconstruction using order-independent start-tag/attribute tuple matching. Major component counts match (168 activities, 21 services, 18 receivers, 17 providers; 453 original versus 454 active start tags, the one additional tag being explicit uses-sdk). Confirmed the unresolved original package `com.bofu.chat.layam` versus active Gradle applicationId `com.yfast.nako`, coordinated provider-authority/custom-permission changes, Facebook callback host change, and hardcoded Nako app label. No manifest changes made. AAPT2 merged-manifest/runtime verification remains required. Detailed report: [Original manifest identity comparison](ORIGINAL-MANIFEST-IDENTITY-SEMANTIC-COMPARISON-2026-12-31.md).
+
+
+## Complete Drawable source-path and RTL-density audit (2026-12-31)
+
+Used full Git object trees to avoid Contents API pagination/truncation. Original base Drawable tree has 1,034 entries; every original path exists in active source (zero omissions); active has 13 additional reconstructed files, all preserved. All 7 original hdpi binary assets and the original xhdpi Nine-Patch are byte-identical to active copies. All 24 original Arabic and 24 Urdu drawable XML files (shared source tree objects) match after Android serialization normalization. Earlier night/watch semantic reviews remain recorded in the detailed report. No source changes made. Detailed results: [Drawable XML review](HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md).
