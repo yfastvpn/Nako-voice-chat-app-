@@ -1490,3 +1490,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **368/1,064 pairs inspected; 340 matches and 22 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 369–372: `dialog_smk_disconnected.xml`, `dialog_smk_game.xml`, `dialog_smk_prize_record.xml`, and `dialog_smk_ranking_list.xml`.
+- `dialog_smk_disconnected.xml` matches. `dialog_smk_game.xml` differs only by numeric formatting `android:rotation="-90.0"` vs `-90`, treated as equivalent.
+- `dialog_smk_prize_record.xml` and `dialog_smk_ranking_list.xml` are newly flagged: multiple table-cell `android:gravity="center|left"` values in the originals are `center` in active source. This may alter left alignment in game record/ranking columns.
+- Updated cumulative sample: **372/1,064 pairs inspected; 342 matches and 24 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
