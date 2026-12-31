@@ -28,7 +28,7 @@
                 android:layout_marginTop="62dp"
                 android:layout_marginRight="36dp"
                 android:layout_marginBottom="62dp"
-                android:text="1. Create a PK and select the duration of the PK. During the PK time, the user cannot leave the Mic \10\102. During the PK time, the user cannot close and exit the room \10\103. You can choose the PK team, select the blue side to add members to the blue side, and select the red side to add members to the red side. \10\104. A team can add up to 5 people"
+                android:text="1. Create a PK and select the duration of the PK. During the PK time, the user cannot leave the Mic \n\n2. During the PK time, the user cannot close and exit the room \n\n3. You can choose the PK team, select the blue side to add members to the blue side, and select the red side to add members to the red side. \n\n4. A team can add up to 5 people"
                 android:layout_marginHorizontal="36dp"
                 android:layout_marginVertical="62dp"/>
         </LinearLayout>
