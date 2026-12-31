@@ -8,8 +8,9 @@ Method: Git Trees API, non-recursive at repository root and recursive separately
 ## Exact totals
 
 - Files: 56,498
-- Directories: 4,375
-- Total tree entries (files + directories): 60,873
+- Directories: 4,374
+- Total tree entries (files + directories): 60,872
+- After adding this inventory document, current main has 56,499 files and 60,873 total entries.
 
 ## Root structure
 
