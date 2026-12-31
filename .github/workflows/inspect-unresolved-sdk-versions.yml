@@ -28,12 +28,12 @@ jobs:
             echo "## Agora native library"
             LIB="$(find "$ROOT" -type f -name 'libagora-rtc-sdk.so' -print -quit)"
             if [ -n "$LIB" ]; then
-              echo "- Library: `$LIB`"
-              echo "- SHA-256: `$(sha256sum "$LIB" | awk '{print $1}')`"
+              printf '%s\n' "- Library: $LIB"
+              printf '%s\n' "- SHA-256: $(sha256sum "$LIB" | awk '{print $1}')"
               echo "- ELF metadata:"
               readelf -h "$LIB" 2>/dev/null | grep -E 'Class:|Machine:|Type:' | sed 's/^/  - /' || true
               echo
-              echo "Version-like strings with nearby context:"
+              echo "Version-like strings with nearby context (not necessarily Agora SDK versions):"
               strings -a "$LIB" | grep -E -i -B2 -A2 'agora.{0,30}[0-9]+\.[0-9]+|rtc.{0,30}[0-9]+\.[0-9]+|version.{0,30}[0-9]+\.[0-9]+|[0-9]{1,2}\.[0-9]{1,2}\.[0-9]{1,3}([.-][0-9A-Za-z]+)?' | head -n 160 | sed 's/^/  /' || true
             else
               echo "- libagora-rtc-sdk.so not found."
