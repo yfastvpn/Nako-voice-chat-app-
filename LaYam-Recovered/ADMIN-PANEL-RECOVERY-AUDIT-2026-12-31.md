@@ -230,3 +230,38 @@ To continue beyond the Android client evidence, the source artifact needed is th
 
 ### Required next source to continue
 The next meaningful recovery input is one of: the original admin website URL, a separate admin frontend repository/archive, backend/API documentation, or an authorized admin account/session that can expose the platform's actual dashboard routes. No login URL has been guessed, and no APK build or app modification was performed.
+
+
+## Sixth-pass API host and web-admin frontend verification (2026-12-31)
+
+### Confirmed app host constants
+
+Inspected the recovered source file `LaYam-Recovered/app/src/main/java/m1/a.java` (class `m1.a`). It defines these application endpoints:
+
+- `https://api.layamteam.com/` — primary app API (getter `f()`).
+- `https://qk-api.layamteam.com/` — secondary/QK API (getter `g()`).
+- `http://h1.dreamchatofficial.com/` — H5 content host, Base64-decoded from the app constant.
+- `http://8.134.216.253:8000/` — additional legacy/test-looking host (getter `e()`); no evidence identifies it as an admin host.
+- `https://joysdk.com/00hall/?appKey=` — game-hall SDK URL prefix.
+- `https://game.layamteam.com/` — game service host, also recorded in the recovery metadata / game service setup.
+
+These are app, H5, or game service hosts. None is verified as a Global Admin website. Do not assume that opening the primary API host in a browser will expose an admin panel.
+
+### Runtime H5 URL mechanism
+
+Inspected `H5Activity.smali`: it reads `KEY_H5_URL` and `KEY_H5_TITLE` from the launching Intent, stores them, and calls `WebView.loadUrl(KEY_H5_URL)`. This proves the app can load a URL supplied by another screen at runtime. It does not reveal that URL or establish that the page is an admin dashboard.
+
+### Separate web-admin frontend scan
+
+Targeted GitHub code searches for repository files matching admin-related HTML, JavaScript and PHP extensions returned no matches. The earlier recursive tree response was truncated, so the negative result remains bounded to the available indexed search and recovered repository view; it is not proof that a separate admin site does not exist elsewhere.
+
+### Sixth-pass conclusion
+
+The app's API base domains are now identified, but **no Global Admin hostname, login URL, dashboard route, or bundled web-admin frontend has been recovered**. The evidence still points to the Global Admin Panel being a separate web/backend product or a remotely hosted page whose URL is delivered at runtime. The only reliable way to continue identifying the exact panel is to inspect the original admin website/source repository, backend documentation, or a legitimate admin account's available navigation. No APK was built and no application/server behavior was changed.
+
+### Evidence links
+
+- [App host constants — m1/a.java](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/java/m1/a.java)
+- [Runtime H5 loader — H5Activity.smali](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/H5Activity.smali)
+- [API helper — c.smali](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c.smali)
+- [Recovery metadata — app-info.txt](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/recovery-metadata/app-info.txt)
