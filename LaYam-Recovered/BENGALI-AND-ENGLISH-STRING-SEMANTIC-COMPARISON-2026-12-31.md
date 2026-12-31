@@ -27,3 +27,19 @@ The initial raw-text comparison showed 44 Bengali differences and one English di
 The Bengali and English string resource files are semantically equivalent under the stated normalization for all compared entries. This is a focused string-resource comparison, not a full XML parser/AAPT validation and not proof of runtime rendering. Other locales, qualified values files, colors, dimensions, styles, attributes, plurals, arrays and public resource IDs remain to be reviewed.
 
 No app source was modified. No APK was built or packaged.
+
+
+## Additional locale string comparison
+
+The same original-versus-active comparison was extended to four more locale folders:
+
+| Folder | Original | Active | Missing | Extra | Residual semantic text differences |
+|---|---:|---:|---:|---:|---:|
+| `values-ar` | 1,855 | 1,855 | 0 | 0 | 0 |
+| `values-hi` | 1,931 | 1,931 | 0 | 0 | 0 |
+| `values-zh-rCN` | 309 | 309 | 0 | 0 | 0 |
+| `values-ru` | 1,874 | 1,874 | 0 | 0 | 0 |
+
+All four locales were equivalent after the same canonical normalization. The active-only `values-ar/drawables.xml` remains preserved and was not deleted; it is outside this string comparison.
+
+Across the six reviewed locale folders (Bengali, English, Arabic, Hindi, Simplified Chinese and Russian), 7,844 original string entries were compared; all names matched and no residual semantic text differences were detected after normalization.
