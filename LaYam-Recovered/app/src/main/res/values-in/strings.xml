@@ -79,7 +79,7 @@
     <string name="agency">agensy</string>
     <string name="agency1">agensy</string>
     <string name="agency_application">Agency Application</string>
-    <string name="agency_id">Agency ID: </string>
+    <string name="agency_id">"Agency ID: "</string>
     <string name="agency_total_income">pendapatan total agency</string>
     <string name="agent_id">ID AGC :</string>
     <string name="agent_salary">Gaji Agency</string>
@@ -109,9 +109,9 @@
     <string name="app_name">LaYam</string>
     <string name="application_has_been_submitted">permintaan sudah diajukan</string>
     <string name="application_record">Application Record</string>
-    <string name="application_time">Application Time: </string>
+    <string name="application_time">"Application Time: "</string>
     <string name="apply_record_video_live">kita perlu rekam video 20s secara langsung, apakah kita mulai sekarang?</string>
-    <string name="approval_status">Approval Status: </string>
+    <string name="approval_status">"Approval Status: "</string>
     <string name="approved">Disetujui</string>
     <string name="arabic">عarabة</string>
     <string name="are_you_boy_girl">Apakah anda seorang laki-laki atau perempuan?</string>
@@ -339,7 +339,7 @@
     <string name="cp_pairing_rules">aturan pemasangan CP</string>
     <string name="cp_rules">aturan cp</string>
     <string name="cp_square">lapangan CP</string>
-    <string name="cp_token_only_1">token cp hanya 1 </string>
+    <string name="cp_token_only_1">"token cp hanya 1 "</string>
     <string name="create">membuat</string>
     <string name="create_time">ID isi ulang</string>
     <string name="create_voice_room">membuat kamar suara</string>
@@ -850,7 +850,7 @@
     <string name="invited_users">user yang di undang</string>
     <string name="invites_you_to_join">mengundang anda untuk bergabung</string>
     <string name="invites_you_to_on_mic">)mengundang anda naik mic</string>
-    <string name="is_in_the_red_envelope_and_got_a_golds"> ambil amplop dan dapatkan koin</string>
+    <string name="is_in_the_red_envelope_and_got_a_golds">" ambil amplop dan dapatkan koin"</string>
     <string name="is_send_video">anda mau kirim video?</string>
     <string name="item_passed">passed</string>
     <string name="item_rejected">rejected</string>
@@ -967,8 +967,8 @@
     <string name="material_timepicker_select_time">Pilih waktu</string>
     <string name="material_timepicker_text_input_mode_description">Beralih ke mode masukan teks untuk masukan waktu.</string>
     <string name="max_5_medals">anda dapat memakai maksmal 10 medali</string>
-    <string name="maximum_number_of_people_does_not_exceed">jumlah setidaknya maksimum </string>
-    <string name="maximum_quantity_does_not_exceed">jumlah maksimum tidak melebihi </string>
+    <string name="maximum_number_of_people_does_not_exceed">"jumlah setidaknya maksimum "</string>
+    <string name="maximum_quantity_does_not_exceed">"jumlah maksimum tidak melebihi "</string>
     <string name="may_policy_agent">Agency</string>
     <string name="may_policy_host_day_reward">Haidah Harian Untuk Host($)</string>
     <string name="may_policy_host_target_salary">Gaji Target Host($)</string>
@@ -1008,7 +1008,7 @@
     <string name="mine_option_vip">Vip</string>
     <string name="mine_option_wallet">dompet</string>
     <string name="minimize">memperkecil</string>
-    <string name="minimum_quantity_is_at_least">jumlah minimum setidaknya </string>
+    <string name="minimum_quantity_is_at_least">"jumlah minimum setidaknya "</string>
     <string name="minimum_transfer_quantity_for_withdrawal_cannot_beless_than">jumlah transfer minimum untuk penarikan tidak boleh kurang dari %1$s</string>
     <string name="minute">Menit</string>
     <string name="minute_s">menit</string>
@@ -1491,8 +1491,8 @@
     <string name="room_pk_wating">Menunggu</string>
     <string name="room_pk_you_are_already_in_pk">Anda sudah berada dalam PK</string>
     <string name="room_pk_you_have_initiated_pk">Anda telah memulai PK</string>
-    <string name="room_query_identity_network_anomaly">anomali jaringan.. </string>
-    <string name="room_query_identity_network_err">jaringan eror... </string>
+    <string name="room_query_identity_network_anomaly">"anomali jaringan.. "</string>
+    <string name="room_query_identity_network_err">"jaringan eror... "</string>
     <string name="room_rank">peringkat kamar/</string>
     <string name="room_revenue">pendapatan kamar/kamar</string>
     <string name="room_setting_please_enter_introduction">Silakan masuk pengenalan kamar</string>
@@ -1716,10 +1716,10 @@
     <string name="the_game_is_not_available_in_this_room">Game ini tidak tersedia di game ini</string>
     <string name="the_log_file_does_not_exist">berkas log tidak ada</string>
     <string name="the_maximum_quantity_is_199">kuantitas maksimum 199</string>
-    <string name="the_minimum_number_is_at_least">jumlah setidaknya minimal </string>
+    <string name="the_minimum_number_is_at_least">"jumlah setidaknya minimal "</string>
     <string name="the_nobility_has_not_yet_been_opened">bangswan belum dibuka</string>
     <string name="the_number_must_be_greater_than_the_number_of_people">nomor yang disis harus melebihi jumlah orang</string>
-    <string name="the_number_of_words_is_limited_to">jumlah kata dibatasi hingga </string>
+    <string name="the_number_of_words_is_limited_to">"jumlah kata dibatasi hingga "</string>
     <string name="the_other_party_canceled">pihak lain dibatalkan</string>
     <string name="the_other_party_has_been_unmuted">pihak lain sudah terlepaskan mute</string>
     <string name="the_other_party_has_refused">pihak lain menolak</string>
@@ -1920,7 +1920,7 @@
     <string name="wait_a_moment">tunggu sebentar</string>
     <string name="wait_confirmation">tunggu komfirmasi</string>
     <string name="wait_pay">tunggu bayar</string>
-    <string name="waiting_for_reward">menunggu hadiah�</string>
+    <string name="waiting_for_reward">menunggu hadiah\ufffd</string>
     <string name="waiting_review">Menunggu Peninjauan</string>
     <string name="wallet">dompet</string>
     <string name="wallet_buy_button_place_holder">Beli dengan Google</string>
