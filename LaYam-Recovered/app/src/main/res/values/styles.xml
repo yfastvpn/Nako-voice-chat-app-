@@ -261,7 +261,7 @@
         <item name="android:textColor">?attr/colorOnError</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:letterSpacing">0.0893</item>
+        <item name="android:letterSpacing">0.08928572</item>
         <item name="fontFamily">sans-serif-medium</item>
     </style>
     <style name="Base.TextAppearance.MaterialComponents.Button" parent="@style/TextAppearance.AppCompat.Button">
@@ -269,7 +269,7 @@
         <item name="android:textStyle">0x1</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:letterSpacing">0.0893</item>
+        <item name="android:letterSpacing">0.08928572</item>
         <item name="fontFamily">sans-serif-medium</item>
     </style>
     <style name="Base.TextAppearance.MaterialComponents.Headline6" parent="@style/TextAppearance.AppCompat.Title">
@@ -285,7 +285,7 @@
         <item name="android:textStyle">0x1</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:letterSpacing">0.0071</item>
+        <item name="android:letterSpacing">0.007142857</item>
         <item name="fontFamily">sans-serif-medium</item>
     </style>
     <style name="Base.TextAppearance.Widget.AppCompat.ExpandedMenu.Item" parent="@android:style/TextAppearance.Medium">
@@ -1867,8 +1867,8 @@
         <item name="dialogCornerRadius">@dimen/abc_dialog_corner_radius_material</item>
         <item name="dialogPreferredPadding">@dimen/abc_dialog_padding_material</item>
         <item name="dialogTheme">@style/ThemeOverlay.AppCompat.Dialog</item>
-        <item name="dividerHorizontal">?unknown_ref: 7f08002b</item>
-        <item name="dividerVertical">?unknown_ref: 7f08002b</item>
+        <item name="dividerHorizontal">@null</item>
+        <item name="dividerVertical">@null</item>
         <item name="drawerArrowStyle">@style/Widget.AppCompat.DrawerArrowToggle</item>
         <item name="dropDownListViewStyle">?android:attr/dropDownListViewStyle</item>
         <item name="dropdownListPreferredItemHeight">?attr/listPreferredItemHeightSmall</item>
@@ -1889,7 +1889,7 @@
         <item name="listPreferredItemPaddingLeft">@dimen/abc_list_item_padding_horizontal_material</item>
         <item name="listPreferredItemPaddingRight">@dimen/abc_list_item_padding_horizontal_material</item>
         <item name="listPreferredItemPaddingStart">@dimen/abc_list_item_padding_horizontal_material</item>
-        <item name="panelBackground">?unknown_ref: 7f080036</item>
+        <item name="panelBackground">@null</item>
         <item name="panelMenuListTheme">@style/Theme.AppCompat.CompactMenu</item>
         <item name="panelMenuListWidth">@dimen/abc_panel_menu_list_width</item>
         <item name="popupMenuStyle">@style/Widget.AppCompat.PopupMenu</item>
@@ -2012,8 +2012,8 @@
         <item name="dialogCornerRadius">@dimen/abc_dialog_corner_radius_material</item>
         <item name="dialogPreferredPadding">@dimen/abc_dialog_padding_material</item>
         <item name="dialogTheme">@style/ThemeOverlay.AppCompat.Dialog</item>
-        <item name="dividerHorizontal">?unknown_ref: 7f08002b</item>
-        <item name="dividerVertical">?unknown_ref: 7f08002b</item>
+        <item name="dividerHorizontal">@null</item>
+        <item name="dividerVertical">@null</item>
         <item name="drawerArrowStyle">@style/Widget.AppCompat.DrawerArrowToggle</item>
         <item name="dropDownListViewStyle">?android:attr/dropDownListViewStyle</item>
         <item name="dropdownListPreferredItemHeight">?attr/listPreferredItemHeightSmall</item>
@@ -2034,7 +2034,7 @@
         <item name="listPreferredItemPaddingLeft">@dimen/abc_list_item_padding_horizontal_material</item>
         <item name="listPreferredItemPaddingRight">@dimen/abc_list_item_padding_horizontal_material</item>
         <item name="listPreferredItemPaddingStart">@dimen/abc_list_item_padding_horizontal_material</item>
-        <item name="panelBackground">?unknown_ref: 7f080036</item>
+        <item name="panelBackground">@null</item>
         <item name="panelMenuListTheme">@style/Theme.AppCompat.CompactMenu</item>
         <item name="panelMenuListWidth">@dimen/abc_panel_menu_list_width</item>
         <item name="popupMenuStyle">@style/Widget.AppCompat.Light.PopupMenu</item>
@@ -2193,7 +2193,7 @@
     </style>
     <style name="Base.Widget.AppCompat.ActivityChooserView" parent="">
         <item name="android:gravity">0x11</item>
-        <item name="android:background">?unknown_ref: 7f080006</item>
+        <item name="android:background">@null</item>
         <item name="divider">?attr/dividerVertical</item>
         <item name="dividerPadding">6dp</item>
         <item name="showDividers">middle</item>
@@ -2232,7 +2232,7 @@
         <item name="showText">false</item>
         <item name="switchPadding">@dimen/abc_switch_padding</item>
         <item name="switchTextAppearance">@style/TextAppearance.AppCompat.Widget.Switch</item>
-        <item name="track">?unknown_ref: 7f080048</item>
+        <item name="track">@null</item>
     </style>
     <style name="Base.Widget.AppCompat.DrawerArrowToggle" parent="@style/Base.Widget.AppCompat.DrawerArrowToggle.Common">
         <item name="barLength">18dp</item>
@@ -2308,7 +2308,7 @@
     </style>
     <style name="Base.Widget.AppCompat.SearchView" parent="@android:style/Widget">
         <item name="closeIcon">@drawable/abc_ic_clear_material</item>
-        <item name="commitIcon">?unknown_ref: 7f08001e</item>
+        <item name="commitIcon">@null</item>
         <item name="goIcon">@drawable/abc_ic_go_search_api_material</item>
         <item name="layout">@layout/abc_search_view</item>
         <item name="queryBackground">@drawable/abc_textfield_search_material</item>
@@ -2887,7 +2887,7 @@
         <item name="android:windowAnimationStyle">@style/MD_WindowAnimation</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:actionModeBackground">@color/primary_material_dark</item>
-        <item name="android:actionModeCloseDrawable">?unknown_ref: 7f08068a</item>
+        <item name="android:actionModeCloseDrawable">@null</item>
         <item name="android:windowMinWidthMajor">@dimen/abc_dialog_min_width_major</item>
         <item name="android:windowMinWidthMinor">@dimen/abc_dialog_min_width_minor</item>
         <item name="md_button_selector">@drawable/md_btn_selector_dark</item>
@@ -2951,7 +2951,7 @@
         <item name="android:windowAnimationStyle">@style/MD_WindowAnimation</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:actionModeBackground">@color/primary_material_dark</item>
-        <item name="android:actionModeCloseDrawable">?unknown_ref: 7f08068a</item>
+        <item name="android:actionModeCloseDrawable">@null</item>
         <item name="android:windowMinWidthMajor">@dimen/abc_dialog_min_width_major</item>
         <item name="android:windowMinWidthMinor">@dimen/abc_dialog_min_width_minor</item>
         <item name="md_button_selector">@drawable/md_btn_selector</item>
@@ -3161,19 +3161,19 @@
         <item name="android:textColor">#ffffff</item>
     </style>
     <style name="MessengerButtonText.Blue.Large" parent="@style/MessengerButtonText.Blue">
-        <item name="android:drawableLeft">?unknown_ref: 7f080693</item>
+        <item name="android:drawableLeft">@null</item>
     </style>
     <style name="MessengerButtonText.Blue.Small" parent="@style/MessengerButtonText.Blue">
-        <item name="android:drawableLeft">?unknown_ref: 7f080695</item>
+        <item name="android:drawableLeft">@null</item>
     </style>
     <style name="MessengerButtonText.White" parent="@style/MessengerButtonText">
         <item name="android:textColor">#0084ff</item>
     </style>
     <style name="MessengerButtonText.White.Large" parent="@style/MessengerButtonText.White">
-        <item name="android:drawableLeft">?unknown_ref: 7f080692</item>
+        <item name="android:drawableLeft">@null</item>
     </style>
     <style name="MessengerButtonText.White.Small" parent="@style/MessengerButtonText.White">
-        <item name="android:drawableLeft">?unknown_ref: 7f080694</item>
+        <item name="android:drawableLeft">@null</item>
     </style>
     <style name="MyEditText" parent="@style/Theme.AppCompat.Light.DarkActionBar">
         <item name="android:textColorHighlight">#ade1f3</item>
@@ -3182,13 +3182,13 @@
     </style>
     <style name="PayButtonGenericDarkTheme" parent="">
         <item name="payButtonGenericBackground">@drawable/pay_button_generic_background_dark</item>
-        <item name="payButtonGenericLogoImage">?unknown_ref: 7f0803e2</item>
+        <item name="payButtonGenericLogoImage">@null</item>
         <item name="payButtonGenericRippleColor">@color/pay_button_generic_ripple_color_dark</item>
         <item name="payButtonGenericRippleMask">@drawable/pay_button_generic_background_mask_dark</item>
     </style>
     <style name="PayButtonGenericLightTheme" parent="">
         <item name="payButtonGenericBackground">@drawable/pay_button_generic_background_light</item>
-        <item name="payButtonGenericLogoImage">?unknown_ref: 7f0803e3</item>
+        <item name="payButtonGenericLogoImage">@null</item>
         <item name="payButtonGenericRippleColor">@color/pay_button_generic_ripple_color_light</item>
         <item name="payButtonGenericRippleMask">@drawable/pay_button_generic_background_mask_light</item>
     </style>
@@ -3570,7 +3570,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_regular</item>
-        <item name="android:letterSpacing">0.0312</item>
+        <item name="android:letterSpacing">0.03125</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_regular</item>
         <item name="lineHeight">24sp</item>
     </style>
@@ -3579,7 +3579,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_regular</item>
-        <item name="android:letterSpacing">0.0179</item>
+        <item name="android:letterSpacing">0.01785714</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_regular</item>
         <item name="lineHeight">20sp</item>
     </style>
@@ -3588,7 +3588,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_regular</item>
-        <item name="android:letterSpacing">0.0333</item>
+        <item name="android:letterSpacing">0.03333333</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_regular</item>
         <item name="lineHeight">16sp</item>
     </style>
@@ -3597,7 +3597,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">-0.0044</item>
+        <item name="android:letterSpacing">-0.00438596</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">64sp</item>
     </style>
@@ -3606,7 +3606,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">52sp</item>
     </style>
@@ -3615,7 +3615,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">44sp</item>
     </style>
@@ -3624,7 +3624,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">40sp</item>
     </style>
@@ -3633,7 +3633,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">36sp</item>
     </style>
@@ -3642,7 +3642,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">32sp</item>
     </style>
@@ -3651,7 +3651,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
-        <item name="android:letterSpacing">0.0071</item>
+        <item name="android:letterSpacing">0.00714286</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
         <item name="lineHeight">20sp</item>
     </style>
@@ -3660,7 +3660,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
-        <item name="android:letterSpacing">0.0417</item>
+        <item name="android:letterSpacing">0.04166667</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
         <item name="lineHeight">16sp</item>
     </style>
@@ -3669,7 +3669,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
-        <item name="android:letterSpacing">0.0455</item>
+        <item name="android:letterSpacing">0.04545455</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
         <item name="lineHeight">16sp</item>
     </style>
@@ -3678,7 +3678,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_brand_regular</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">@string/m3_ref_typeface_brand_regular</item>
         <item name="lineHeight">28sp</item>
     </style>
@@ -3687,7 +3687,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
-        <item name="android:letterSpacing">0.0094</item>
+        <item name="android:letterSpacing">0.009375</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
         <item name="lineHeight">24sp</item>
     </style>
@@ -3696,7 +3696,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@string/m3_ref_typeface_plain_medium</item>
-        <item name="android:letterSpacing">0.0071</item>
+        <item name="android:letterSpacing">0.00714286</item>
         <item name="fontFamily">@string/m3_ref_typeface_plain_medium</item>
         <item name="lineHeight">20sp</item>
     </style>
@@ -3749,7 +3749,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0.0312</item>
+        <item name="android:letterSpacing">0.03125</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Body2" parent="@style/TextAppearance.AppCompat.Body1">
@@ -3757,7 +3757,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0.0179</item>
+        <item name="android:letterSpacing">0.017857144</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Button" parent="@style/Base.TextAppearance.MaterialComponents.Button">
@@ -3770,7 +3770,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0.0333</item>
+        <item name="android:letterSpacing">0.033333335</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Chip" parent="@style/TextAppearance.AppCompat">
@@ -3782,7 +3782,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif-light</item>
-        <item name="android:letterSpacing">-0.0156</item>
+        <item name="android:letterSpacing">-0.015625</item>
         <item name="fontFamily">sans-serif-light</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline2" parent="@style/TextAppearance.AppCompat.Display3">
@@ -3790,7 +3790,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif-light</item>
-        <item name="android:letterSpacing">-0.0083</item>
+        <item name="android:letterSpacing">-0.008333334</item>
         <item name="fontFamily">sans-serif-light</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline3" parent="@style/TextAppearance.AppCompat.Display2">
@@ -3798,7 +3798,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline4" parent="@style/TextAppearance.AppCompat.Display1">
@@ -3806,7 +3806,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0.0074</item>
+        <item name="android:letterSpacing">0.007352941</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline5" parent="@style/TextAppearance.AppCompat.Headline">
@@ -3814,7 +3814,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0</item>
+        <item name="android:letterSpacing">0.0</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Headline6" parent="@style/Base.TextAppearance.MaterialComponents.Headline6">
@@ -3827,7 +3827,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0.1667</item>
+        <item name="android:letterSpacing">0.16666667</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Subtitle1" parent="@style/TextAppearance.AppCompat.Subhead">
@@ -3835,7 +3835,7 @@
         <item name="android:textStyle">0x0</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">sans-serif</item>
-        <item name="android:letterSpacing">0.0094</item>
+        <item name="android:letterSpacing">0.009375</item>
         <item name="fontFamily">sans-serif</item>
     </style>
     <style name="TextAppearance.MaterialComponents.Subtitle2" parent="@style/Base.TextAppearance.MaterialComponents.Subtitle2">
@@ -4804,7 +4804,7 @@
         <item name="subheaderInsetStart">?attr/listPreferredItemPaddingLeft</item>
     </style>
     <style name="Widget.Design.ScrimInsetsFrameLayout" parent="">
-        <item name="insetForeground">#0000</item>
+        <item name="insetForeground">#44000000</item>
     </style>
     <style name="Widget.Design.Snackbar" parent="@android:style/Widget">
         <item name="android:background">@drawable/design_snackbar_background</item>
