@@ -31,14 +31,21 @@ Compared all 1,813 original and active attributes, including each format and chi
 
 ## Styles
 
-Compared all 1,145 original and active style resources. Missing names: 0. Extra names: 0. A strict comparison still reports 264 styles with at least one differing serialized parent/item value. Examples include:
-- symbolic Android values versus their compiled integer constants (for example `bold` versus `0x1`, `wrap_content` versus `-2`);
-- `?name` versus `?attr/name` reference spelling;
-- `fill_parent` versus `-1`;
-- decimal precision differences in values such as letter spacing;
-- other parent or item differences that require per-style semantic resolution.
+Compared all 1,145 original and active style resources. Missing names: 0. Extra names: 0. Parent-style differences: 0.
 
-These 264 are not declared equivalent wholesale. They remain open for focused canonical comparison, especially where a parent style or floating-point value differs. No styles source was modified.
+A first strict serialized comparison identified 264 styles; a deeper canonical comparison resolved most differences as equivalent Android resource notation:
+- `?name` versus `?attr/name`, and `?android:name` versus `?android:attr/name`;
+- symbolic enum/flag values versus compiled integer/hex values (gravity, visibility, orientation, text alignment, input type, etc.);
+- `bold`/`normal`, `wrap_content`/`fill_parent`, and equivalent dimension/color serialization forms.
+
+The canonical review then identified and corrected 46 exact source entries using the preserved original APK resource XML as the authority:
+- 28 `android:letterSpacing` values restored to their original precision;
+- 17 reconstructed `?unknown_ref: ...` placeholders restored to the original `@null`;
+- 1 `insetForeground` color restored from transparent `#0000` to original `#44000000`.
+
+The active styles file was fetched again after the update; its verified blob SHA is `04c80f80c599954df4a12b8cad7753db955ced5b`. The final canonical pass leaves only two unresolved empty-value representation differences: original `@empty` versus an absent item in `Base.Widget.Material3.CollapsingToolbar/statusBarScrim` and `Widget.MaterialComponents.Button/android:background`. These were deliberately not guessed or changed. Five remaining serialized differences are equivalent `android:textAlignment=center` versus compiled integer `4`.
+
+No original variant evidence was changed. AAPT/AAPT2 resource linking and runtime rendering remain outstanding.
 
 ## Safety and scope
 
