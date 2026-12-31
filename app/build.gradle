@@ -7,7 +7,7 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.bofu.chat.layam'
+        applicationId 'com.yfast.nako'
         minSdk 23
         targetSdk 36
         versionCode 119
