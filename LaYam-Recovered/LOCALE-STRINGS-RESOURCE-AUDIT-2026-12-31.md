@@ -39,3 +39,8 @@ Compared original versus active `strings.xml` in `values-pt-rPT` (293 entries), 
 ## Further locale string audit — Tamil, Telugu, Thai, Filipino, Vietnamese and Traditional Chinese (Hong Kong) (2026-12-31)
 
 Compared original versus active `strings.xml` in `values-ta` (210 entries), `values-te` (210), `values-th` (210), `values-tl` (209), `values-vi-rVN` (80), and `values-zh-rHK` (214): 1,133 named entries total. All six folders have identical entry counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes and no APK built.
+
+
+## Default and Traditional Chinese (Taiwan) string audit (2026-12-31)
+
+Compared original versus active `strings.xml` in the default `values` folder (2,316 named entries) and `values-zh-rTW` (306): 2,622 entries total. Both folders have identical entry counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes and no APK built.
