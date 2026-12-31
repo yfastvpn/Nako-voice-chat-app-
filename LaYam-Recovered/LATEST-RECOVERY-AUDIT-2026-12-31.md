@@ -713,3 +713,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_btn_bg_pure_80_line.xml` through `common_btn_theme2_bg_5dp.xml`; all 30 match semantically after Android serialization normalization.
 - Cumulative verified total in this continuation: 743 pairs; 725 semantic matches and 18 unresolved (16 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Drawable XML continuation — next 30 files
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_btn_theme2_bg_8dp.xml` through `common_ho_bg_gray_black_16dp.xml`; 24 match semantically after Android serialization normalization.
+- Six Google Sign-In layer-list resources remain unresolved because original `@null` drawable/bitmap entries became generated numeric IDs: `common_google_signin_btn_icon_dark_normal.xml`, `common_google_signin_btn_icon_disabled.xml`, `common_google_signin_btn_icon_light_normal.xml`, `common_google_signin_btn_text_dark_normal.xml`, `common_google_signin_btn_text_disabled.xml`, and `common_google_signin_btn_text_light_normal.xml`. Preserve both variants pending binary resource-table verification.
+- Cumulative verified total in this continuation: 803 pairs; 777 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
