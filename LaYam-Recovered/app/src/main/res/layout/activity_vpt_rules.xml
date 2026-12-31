@@ -55,7 +55,7 @@
                 android:layout_marginLeft="15dp"
                 android:layout_marginRight="15dp"
                 android:layout_marginBottom="35dp"
-                android:text="1、current rating is: Knight, whether to consume 15,000 diamonds to continue to become a Baron level \10\102.If you already are a aristocracy,you can only buy high-ranking nobles during this period. \10\103.Repeat the some aristocratic level and stack the validity period. \10\104. Purchase a higher aristocrat in the low- level aristocratic validity periodand the low-level aristocratic identity time is still calculated."
+                android:text="1、current rating is: Knight, whether to consume 15,000 diamonds to continue to become a Baron level \n\n2.If you already are a aristocracy,you can only buy high-ranking nobles during this period. \n\n3.Repeat the some aristocratic level and stack the validity period. \n\n4. Purchase a higher aristocrat in the low- level aristocratic validity periodand the low-level aristocratic identity time is still calculated."
                 android:layout_marginHorizontal="15dp"/>
         </LinearLayout>
     </ScrollView>
