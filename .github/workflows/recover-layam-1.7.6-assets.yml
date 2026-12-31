@@ -1,8 +1,6 @@
 name: Recover LaYam 1.7.6 split assets
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -10,7 +8,6 @@ permissions:
 
 jobs:
   recover:
-    if: contains(github.event.head_commit.message, 'LaYam asset recovery')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -50,17 +47,17 @@ jobs:
                   total += len(chunk)
           actual = digest.hexdigest()
           with open("recovery/download-verification.txt", "w") as f:
-              f.write(f"Downloaded bytes: {total}\\n")
-              f.write(f"Actual XAPK SHA-256: {actual}\\n")
-              f.write("APKPure listed SHA-256: f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546\\n")
-              f.write("SHA-256 MATCH\\n" if actual == "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546" else "SHA-256 DOES NOT MATCH LISTED VALUE; manual validation required\\n")
+              f.write(f"Downloaded bytes: {total}\n")
+              f.write(f"Actual XAPK SHA-256: {actual}\n")
+              f.write("APKPure listed SHA-256: f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546\n")
+              f.write("SHA-256 MATCH\n" if actual == "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546" else "SHA-256 DOES NOT MATCH LISTED VALUE; manual validation required\n")
           print("Downloaded bytes:", total)
           print("Actual SHA-256:", actual)
           PY
           unzip -t recovery/layam-1.7.6-vc119.xapk | tee recovery/archive-test.txt
           unzip -q recovery/layam-1.7.6-vc119.xapk -d recovery/bundle
-          find recovery/bundle -type f -printf '%P\\t%s bytes\\n' | sort > recovery/bundle-file-inventory.tsv
-          find recovery/bundle -type f -iname '*.apk' -printf '%p\\n' | sort > recovery/apk-splits.txt
+          find recovery/bundle -type f -printf '%P\t%s bytes\n' | sort > recovery/bundle-file-inventory.tsv
+          find recovery/bundle -type f -iname '*.apk' -printf '%p\n' | sort > recovery/apk-splits.txt
           echo "APK entries:" | tee -a recovery/download-verification.txt
           cat recovery/apk-splits.txt | tee -a recovery/download-verification.txt
       - name: Upload original bundle and extracted split APKs
