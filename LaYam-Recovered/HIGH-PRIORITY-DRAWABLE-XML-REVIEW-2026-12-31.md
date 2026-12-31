@@ -90,7 +90,7 @@ Across the 23 additional AndroidX drawable pairs reviewed in this continuation: 
 
 Reviewed 30 additional original/active drawable XML pairs after the earlier 23-pair batch:
 
-- 21 pairs are semantically equivalent after normalizing Android resource serialization: @id versus @+id declarations/references, ?android:colorX versus ?android:attr/colorX, dp/dip and numeric precision, XML formatting, and equivalent color notation. This includes the action-sheet backgrounds, alerter assets, rating-bar empty layer lists, star vectors, and standard button/ripple resources.
+- 23 pairs are semantically equivalent after normalizing Android resource serialization: @id versus @+id declarations/references, ?android:colorX versus ?android:attr/colorX, dp/dip and numeric precision, XML formatting, and equivalent color notation. This includes the action-sheet backgrounds, alerter assets, rating-bar empty layer lists, star vectors, and standard button/ripple resources.
 - Five pairs retain unresolved original @null versus active generated numeric drawable-ID substitutions: abc_seekbar_track_material.xml, abc_spinner_textfield_background_material.xml, abc_switch_thumb_material.xml, abc_tab_indicator_material.xml, and abc_textfield_search_material.xml. The IDs are not resolved by the active public.xml symbol table.
 - Two animated-vector files, avd_hide_password.xml and avd_show_password.xml, use original `$avd_*` resource names but active generated `_avd_*_res_0x...` names. Their animation target names and ordering match, but the original-to-generated resource-name mapping has not yet been verified against the compiled resource table. Preserve both representations pending verification.
 
