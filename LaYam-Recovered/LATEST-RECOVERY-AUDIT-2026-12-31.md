@@ -838,3 +838,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared default `values` (2,316 entries) and `values-zh-rTW` (306): 2,622 entries total.
 - Both have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
+
+
+### Drawable XML continuation — additional comparisons
+- Recorded 20 further original/active pairs, from `bg_smk_game_round.xml` through `bg_svip_signed_in_06.xml`, alongside the preceding 29-pair inspection.
+- Differences observed were limited to XML serialization/formatting; no source resources changed.
+- Count reconciliation is pending independent reproducibility; do not infer a new cumulative semantic-match total from this note. Earlier 17 unresolved mapping cases remain open.
+- No APK build or runtime test performed.
