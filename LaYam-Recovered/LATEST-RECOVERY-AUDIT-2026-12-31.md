@@ -2368,3 +2368,33 @@ Confirmed semantic matches:
 - `messenger_button_send_white_large.xml`
 
 Updated cumulative layout audit: **852/1,064 pairs inspected; 775 confirmed matches, 38 flagged/unresolved, and 39 classification-pending**. **212 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+### Layout XML semantic comparison continuation — positions 853–872 (2027-01-01; 20-file batch)
+
+Fetched and compared all 20 original/active XML pairs. **17 pairs confirmed semantic matches; 3 pairs flagged for confirmed gravity differences.** No classification-pending pairs added.
+
+Confirmed semantic matches:
+- `messenger_button_send_white_round.xml`
+- `messenger_button_send_white_small.xml`
+- `mtrl_alert_dialog_actions.xml`
+- `mtrl_alert_dialog_title.xml`
+- `mtrl_alert_select_dialog_item.xml`
+- `mtrl_auto_complete_simple_item.xml`
+- `mtrl_calendar_day_of_week.xml`
+- `mtrl_calendar_day.xml`
+- `mtrl_calendar_days_of_week.xml`
+- `mtrl_calendar_horizontal.xml`
+- `mtrl_calendar_month_labeled.xml`
+- `mtrl_calendar_month_navigation.xml`
+- `mtrl_calendar_month.xml`
+- `mtrl_calendar_months.xml`
+- `mtrl_calendar_vertical.xml`
+- `mtrl_calendar_year.xml`
+- `mtrl_layout_snackbar_include.xml`
+
+Flagged/unresolved semantic differences:
+- `mtrl_alert_dialog.xml` — original root gravity is `start|center|top`; active is `start|top`. The `center` token was removed.
+- `mtrl_alert_select_dialog_multichoice.xml` — original `android:gravity="center|left"`; active `android:gravity="center"`. These resolve to different horizontal gravity.
+- `mtrl_alert_select_dialog_singlechoice.xml` — same `center|left` versus `center` gravity difference.
+
+Updated cumulative layout audit: **872/1,064 pairs inspected; 792 confirmed matches, 41 flagged/unresolved, and 39 classification-pending**. **192 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
