@@ -237,3 +237,14 @@ The preserved `base-apk-variants/missing-from-working-tree/apktool.yml` was insp
 This is APK decode/packaging metadata, not a recovered Gradle build file. The Android Gradle Plugin 8.5.2 value comes from the separate embedded `app-metadata.properties` file. The original Gradle distribution/wrapper and complete dependency graph remain unverified.
 
 Source file: [preserved apktool.yml](base-apk-variants/missing-from-working-tree/apktool.yml).
+
+
+## Kotlin tooling and original JSON source review (2026-12-31)
+
+Recovered `kotlin-tooling-metadata.json` confirms Gradle **8.7**, Kotlin Android Gradle plugin **1.8.0**, Android JVM target, and Java source/target compatibility **17**. Combined with AGP **8.5.2**, min SDK **23**, target SDK **36**, and app version **1.7.6 (119)** from previously recovered metadata, the APK toolchain profile is now substantially clearer. Original wrapper scripts and complete build files remain missing/unverified.
+
+Located all 15 original JSON.org Java source files in the preserved APK-variant evidence tree. Compared five representative files (JSONException, JSONTokener, JSONObject, JSONArray, XML) against current reconstructed Java: all five differ substantially in length and content. The original copies remain untouched and have not been merged into active source, pending license/API compatibility review.
+
+Full findings: [Kotlin and JSON source review](RECOVERED-KOTLIN-AND-JSON-SOURCE-REVIEW-2026-12-31.md).
+
+No source replacement and no APK build occurred.
