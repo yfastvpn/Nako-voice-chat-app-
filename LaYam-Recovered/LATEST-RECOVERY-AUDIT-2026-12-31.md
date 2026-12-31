@@ -718,19 +718,19 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 ### Drawable XML continuation — next 30 files
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_btn_theme2_bg_8dp.xml` through `common_ho_bg_gray_black_16dp.xml`; 24 match semantically after Android serialization normalization.
 - Six Google Sign-In layer-list resources remain unresolved because original `@null` drawable/bitmap entries became generated numeric IDs: `common_google_signin_btn_icon_dark_normal.xml`, `common_google_signin_btn_icon_disabled.xml`, `common_google_signin_btn_icon_light_normal.xml`, `common_google_signin_btn_text_dark_normal.xml`, `common_google_signin_btn_text_disabled.xml`, and `common_google_signin_btn_text_light_normal.xml`. Preserve both variants pending binary resource-table verification.
-- Cumulative verified total in this continuation: 803 pairs; 777 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Cumulative verified total in this continuation: 773 pairs; 749 semantic matches and 24 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
 
 
 ### Drawable XML continuation — next 30 files
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_ho_bg_gray_black_50dp.xml` through `dice_anim.xml`; all 30 match semantically after Android serialization normalization, including animated-selector and frame-animation resources.
-- Cumulative verified total in this continuation: 833 pairs; 807 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Cumulative verified total in this continuation: 803 pairs; 779 semantic matches and 24 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
 
 
 ### Drawable XML continuation — next 30 files
-- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `common_ho_bg_gray_black_50dp.xml` through `dice_anim.xml`; all 30 match semantically after Android serialization normalization, including animated-selector and frame-animation resources.
-- Cumulative verified total in this continuation: 863 pairs; 837 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `ef_folder_placeholder.xml` through `isb_indicator_rounded_corners.xml`; all 30 match semantically after Android serialization normalization, including animated-selector and frame-animation resources.
+- Cumulative verified total in this continuation: 833 pairs; 809 semantic matches and 24 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
 
 
@@ -749,25 +749,25 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 ### Drawable XML continuation — next 30 files
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `md_btn_shape.xml` through `nim_chatroom_robot_link_view_selector.xml`; 25 match semantically after Android serialization normalization.
 - Five remain unresolved due to original `@null` versus generated numeric drawable IDs: `messenger_button_blue_bg_round.xml`, `messenger_button_white_bg_round.xml`, `nim_audio_animation_list_left.xml`, `nim_audio_animation_list_right.xml`, and `nim_cameras_selector.xml`. Preserve both variants pending binary resource-table verification.
-- Cumulative verified total in this continuation: 923 pairs; 892 semantic matches and 31 unresolved (29 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Cumulative verified total in this continuation: 863 pairs; 834 semantic matches and 29 unresolved (29 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
 
 
 ### Drawable XML continuation — next 30 files
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `nim_easy_edit_text_dialog_bg.xml` through `nim_sticker_button_background_pressed_layer_list.xml`; 25 match semantically after Android serialization normalization.
 - Five remain unresolved due to original `@null` versus generated numeric drawable IDs: `nim_message_button_bottom_add_selector.xml`, `nim_message_button_bottom_audio_selector.xml`, `nim_message_button_bottom_emoji_selector.xml`, `nim_nim_action_bar_button_selector.xml`, and `nim_play_btn_select.xml`. Preserve both variants pending binary resource-table verification.
-- Cumulative verified total in this continuation: 953 pairs; 917 semantic matches and 36 unresolved (34 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Cumulative verified total in this continuation: 893 pairs; 859 semantic matches and 34 unresolved (34 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
 
 
 ### Drawable XML continuation — next 30 files
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `nim_video_play_icon_selector.xml` through `ps_btn_left_normal.xml`; 26 match semantically after Android serialization normalization.
 - Four remain unresolved due to original `@null` versus generated numeric drawable IDs: `nim_video_play_icon_selector.xml`, `notification_bg.xml`, `notification_bg_low.xml`, and `notification_tile_bg.xml`. Preserve both variants pending binary resource-table verification.
-- Cumulative verified total in this continuation: 983 pairs; 943 semantic matches and 40 unresolved (38 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Cumulative verified total in this continuation: 923 pairs; 885 semantic matches and 38 unresolved (38 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
 
 
 ### Drawable XML continuation — next 30 files
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `ps_btn_left_select.xml` through `ps_view_normal.xml`; all 30 match semantically after Android serialization normalization.
-- Cumulative verified total in this continuation: 1,013 pairs; 973 semantic matches and 40 unresolved (38 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Cumulative verified total in this continuation: 953 pairs; 915 semantic matches and 38 unresolved (38 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
