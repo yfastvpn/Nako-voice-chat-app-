@@ -1594,3 +1594,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Three pairs match after normalization. `activity_ho_login_index.xml` remains flagged: original `android:gravity="bottom|center"` versus active `bottom|center_horizontal` on a LinearLayout. This may change alignment semantics; retain as unresolved.
 - Updated cumulative sample: **76/1,064 pairs inspected; 60 normalization/manual-equivalence matches and 16 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 413–416: `dialog_vpt_sign_recharge_tip.xml`, `dialog_vpt_sign_rule.xml`, `dialog_vpt_sign_task.xml`, and `dialog_vpt_unbind_account.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **416/1,064 pairs inspected; 382 matches and 28 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
