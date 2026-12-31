@@ -1177,3 +1177,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization/Android gravity-bit interpretation. `design_layout_snackbar_include.xml` uses equivalent `start|center` / `start|center_vertical` gravity.
 - Updated cumulative sample: **192/1,064 pairs inspected; 171 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 193–196: `design_menu_item_action_area.xml`, `design_navigation_item.xml`, `design_navigation_item_header.xml`, and `design_navigation_item_separator.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **196/1,064 pairs inspected; 175 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
