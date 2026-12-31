@@ -1,0 +1,50 @@
+name: LaYam Android Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'LaYam-Recovered/**'
+      - 'settings.gradle'
+      - 'build.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/layam-android-build.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'LaYam-Recovered/**'
+      - 'settings.gradle'
+      - 'build.gradle'
+      - 'gradle.properties'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Inspect recovered Java imports
+        shell: bash
+        run: |
+          mkdir -p build/reports
+          grep -RhoE '^import (static )?[a-zA-Z0-9_.]+' LaYam-Recovered/app/src/main/java --include='*.java' \
+            | sed -E 's/^import (static )?//' | sort -u > build/reports/java-imports.txt
+          echo "Unique Java imports: $(wc -l < build/reports/java-imports.txt)"
+          grep -E '^(io\.agora|com\.netease|com\.facebook|com\.google|androidx\.|com\.bumptech|org\.greenrobot|retrofit2|okhttp3|com\.android\.billingclient)' \
+            build/reports/java-imports.txt | head -n 300 || true
+      - name: Assemble debug APK
+        run: gradle --no-daemon :app:assembleDebug
