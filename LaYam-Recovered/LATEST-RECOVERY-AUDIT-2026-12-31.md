@@ -1070,3 +1070,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **132/1,064 pairs inspected; 117 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 133–136: `activity_svip_sign_in.xml`, `activity_trade_account_list.xml`, `activity_turntable_game.xml`, and `activity_user_info.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_user_info.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same bottom-centered placement.
+- Updated cumulative sample: **136/1,064 pairs inspected; 121 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
