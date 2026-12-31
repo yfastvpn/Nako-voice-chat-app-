@@ -1377,3 +1377,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **304/1,064 pairs inspected; 277 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 305–308: `dialog_is_camera_or_album.xml`, `dialog_loading.xml`, `dialog_lucky_rank_rule.xml`, and `dialog_ludo_application_open.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. `dialog_is_camera_or_album.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
+- Updated cumulative sample: **308/1,064 pairs inspected; 281 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
