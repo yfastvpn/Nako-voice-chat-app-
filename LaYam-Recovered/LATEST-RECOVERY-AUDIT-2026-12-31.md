@@ -1749,3 +1749,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four original/active pairs are semantically equivalent after Android serialization normalization. Confirmed matching hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, layout weights, span counts, and other layout attributes. No additional structural or behavioral attribute differences were found.
 - Updated cumulative sample: **500/1,064 pairs inspected; 465 matches and 29 flagged**. **564 pairs remain**.
 - No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 501–504: `fragment_vpt_mine.xml`, `fragment_vpt_my_mall_goods_page.xml`, `fragment_vpt_my_room_act.xml`, and `fragment_vpt_noble_page.xml`.
+- All four original/active pairs are semantically equivalent after Android serialization normalization. In `fragment_vpt_mine.xml`, explicit opaque alpha `#ffe09a00` and implicit opaque alpha `#e09a00` are equivalent. The remaining three pairs also match in hierarchy, IDs, visibility, text/resource references, dimensions, margins, padding, weights, span counts, and layout attributes.
+- Updated cumulative sample: **504/1,064 pairs inspected; 469 matches and 29 flagged**. **560 pairs remain**.
+- No layout source files were changed; no APK build or runtime test was performed. This remains a decoded-source normalization audit, not compiled-resource or runtime validation.
