@@ -2,8 +2,6 @@ name: Import recovered LaYam source
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
