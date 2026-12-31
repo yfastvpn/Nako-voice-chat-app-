@@ -54,7 +54,7 @@
     <string name="agency1">خاندان</string>
     <string name="agency_application">ایجنسی کی درخواست</string>
     <string name="agency_customer_service">ذمہ دار ایجنسی</string>
-    <string name="agency_id">ایجنسی کی شناخت: </string>
+    <string name="agency_id">"ایجنسی کی شناخت: "</string>
     <string name="agency_total_income">ایجنسی کی کل آمدنی</string>
     <string name="agent_id">ایجنٹ ID :</string>
     <string name="agent_salary">ایجنٹ کی تنخواہ</string>
@@ -83,9 +83,9 @@
     <string name="app_error">ایپ کی خرابی۔</string>
     <string name="application_has_been_submitted">درخواست جمع کرائی گئی ہے۔</string>
     <string name="application_record">درخواست کا ریکارڈ</string>
-    <string name="application_time">درخواست کا وقت: </string>
+    <string name="application_time">"درخواست کا وقت: "</string>
     <string name="apply_record_video_live">ہمیں آپ سے 20 کی دہائی کا ویڈیو لائیو ریکارڈ کرنے کی ضرورت ہے، کیا ہم ابھی شروع کریں گے؟</string>
-    <string name="approval_status">منظوری کی حیثیت: </string>
+    <string name="approval_status">"منظوری کی حیثیت: "</string>
     <string name="approved">منظور شدہ</string>
     <string name="arabic">عربية</string>
     <string name="are_you_boy_girl">تم لڑکا ہو یا لڑکی?</string>
@@ -693,7 +693,7 @@
     <string name="invited_users">مدعو صارفین</string>
     <string name="invites_you_to_join">آپ کو شامل ہونے کی دعوت دیتا ہے۔</string>
     <string name="invites_you_to_on_mic">) آپ کو مائیک پر مدعو کرتا ہے۔</string>
-    <string name="is_in_the_red_envelope_and_got_a_golds"> سرخ لفافے میں ہے اور اسے گولڈ مل گیا ہے۔</string>
+    <string name="is_in_the_red_envelope_and_got_a_golds">" سرخ لفافے میں ہے اور اسے گولڈ مل گیا ہے۔"</string>
     <string name="is_send_video">کیا آپ یہ ویڈیو بھیجنا چاہتے ہیں؟</string>
     <string name="item_passed">پاس</string>
     <string name="item_rejected">مسترد</string>
