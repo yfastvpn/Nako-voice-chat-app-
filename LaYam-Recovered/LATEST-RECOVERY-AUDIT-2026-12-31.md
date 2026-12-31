@@ -278,3 +278,6 @@ High-impact findings:
 Detailed results: [XML resource semantic comparison](XML-RESOURCE-SEMANTIC-COMPARISON-2026-12-31.md).
 
 No original/current resource files were overwritten or merged. No AAPT/AAPT2 link, runtime test, or APK build was performed.
+
+
+Follow-up: inspected original Smali call sites for the affected strings. `is_in_the_red_envelope_and_got_a_golds` is appended directly after user/gift text, and `agency_id` is concatenated with a guild ID; the removed leading/trailing spaces were functional separators. Restored all 12 affected base-language string entries exactly from the preserved original XML into the active `values/strings.xml`. Each restored entry was validated against its original variant. The original variant evidence was not changed. No other resources were modified.
