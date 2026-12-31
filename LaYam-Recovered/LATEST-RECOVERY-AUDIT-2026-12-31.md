@@ -553,3 +553,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Cumulative comparison in the current continuation: 83 pairs; 66 semantic matches, 15 unresolved `@null`/generated numeric-ID substitutions, and two unresolved generated AVD resource-name mappings.
 - Detailed results and filenames: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
 - No resource source changed; no APK build or runtime test performed.
+
+
+### Drawable XML continuation — additional checks
+- Ten further original/active Drawable XML pairs were checked; all ten are semantically equivalent after Android serialization normalization.
+- Cumulative verified total in this continuation: 93 pairs; 76 semantic matches, 15 unresolved numeric-ID substitutions, and two unresolved AVD resource-name mappings. The next 20 candidates remain unchecked.
+- Detailed filenames and findings are recorded in `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
+- No resource source changed; no APK build or runtime test performed.
