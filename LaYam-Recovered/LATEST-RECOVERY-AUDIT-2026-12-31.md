@@ -808,3 +808,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared `values-id` (23), `values-in` (1,980), `values-it` (226), `values-iw` (210), `values-ja` (226), `values-ja-rJP` (80), and `values-kk-rKZ` (76): 2,821 entries total.
 - All seven have identical original/active counts, no missing or extra names, and zero semantic text differences after Android string serialization normalization. No source changes; no APK build.
 - Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
+
+
+### Locale strings continuation — four additional folders
+- Compared `values-kn` (210), `values-ko` (226), `values-ky` (160), and `values-ml` (210): 806 entries total.
+- All four have identical original/active counts, no missing or extra names, and zero semantic text differences. No source changes; no APK build.
+- Detailed results: `LOCALE-STRINGS-RESOURCE-AUDIT-2026-12-31.md`.
