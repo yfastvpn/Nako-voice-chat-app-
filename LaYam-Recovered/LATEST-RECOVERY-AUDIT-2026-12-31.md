@@ -784,3 +784,9 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - **All 1,034 original base Drawable XML entries have now been paired and semantically reviewed.** Cumulative result: 1,034 pairs; 996 semantic matches and 38 unresolved (36 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings).
 - The 38 unresolved pairs remain preserved pending binary resource-table verification. No source resource was modified, no APK was built, and no runtime test was run.
 - Detailed filenames and full comparison history: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`.
+
+
+### Final Drawable tree inventory cross-check
+- Latest `main` tree: original base Drawable directory = 1,034 XML files; active Drawable directory = 1,046 XML files and 1,047 total entries.
+- All 1,034 original XML paths exist in active source (zero missing). The 12 active-only XML files are six generated hide-password/show-password AVD frames plus six generated resource-ID copies.
+- Full original-path coverage is confirmed. The 38 unresolved decoded-source pairs remain unresolved pending compiled resource-table verification; no source resource was modified.
