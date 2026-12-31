@@ -324,7 +324,7 @@ Unresolved files in this batch: `common_google_signin_btn_icon_dark_normal.xml`,
 
 Files checked: `common_btn_theme2_bg_8dp.xml`, `common_btn_theme3_bg_50dp.xml`, `common_btn_theme_bg_50dp.xml`, `common_btn_theme_bg_whthdrawwal_line.xml`, `common_btn_theme_charm_bg.xml`, `common_btn_theme_create_my_act.xml`, `common_btn_theme_gray_bg.xml`, `common_btn_theme_grayd9d9d9_bg.xml`, `common_btn_theme_login_8dp.xml`, `common_btn_turntable_time.xml`, `common_btn_white_just_line.xml`, `common_btn_white_tran20.xml`, `common_circir_gray_black_countdown.xml`, `common_color_bg.xml`, `common_dialog_bg.xml`, `common_google_signin_btn_icon_dark.xml`, `common_google_signin_btn_icon_dark_focused.xml`, `common_google_signin_btn_icon_dark_normal.xml`, `common_google_signin_btn_icon_disabled.xml`, `common_google_signin_btn_icon_light.xml`, `common_google_signin_btn_icon_light_focused.xml`, `common_google_signin_btn_icon_light_normal.xml`, `common_google_signin_btn_text_dark.xml`, `common_google_signin_btn_text_dark_focused.xml`, `common_google_signin_btn_text_dark_normal.xml`, `common_google_signin_btn_text_disabled.xml`, `common_google_signin_btn_text_light.xml`, `common_google_signin_btn_text_light_focused.xml`, `common_google_signin_btn_text_light_normal.xml`, `common_ho_bg_gray_black_16dp.xml`.
 
-Cumulative verified total in this continuation: 803 pairs; 777 semantically equivalent and 26 unresolved (24 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 773 pairs; 749 semantically equivalent and 24 unresolved (24 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
 
 
 ## Next 30 Drawable XML comparisons (2026-12-31)
@@ -333,7 +333,7 @@ Compared the next 30 alphabetically ordered original/active Drawable XML pairs, 
 
 Files checked: `common_ho_bg_gray_black_50dp.xml`, `common_ho_bg_gray_black_8dp.xml`, `common_ho_bg_icon_num.xml`, `common_ho_bg_rank_rv.xml`, `common_input_box_bg_8dp.xml`, `common_room_ident_blue.xml`, `common_room_ident_orange.xml`, `common_vpt_4ce5d8_50dp.xml`, `common_vpt_bg_room_msg_black_000000_8dp.xml`, `common_vpt_redpackage_bg.xml`, `common_vpt_redpackage_confirm.xml`, `common_vpt_redpackage_input_bg.xml`, `common_vpt_redpackage_left.xml`, `common_vpt_redpackage_right.xml`, `common_vpt_setting_item_bg.xml`, `common_vpt_white_cor12_alp10.xml`, `common_vpt_white_cor20_alp100.xml`, `common_vpt_white_cor20_alp20.xml`, `common_vpt_white_cor22_alp10.xml`, `common_vpt_white_cor50_alp20.xml`, `common_white_dialog_bg.xml`, `common_white_dialog_cancel.xml`, `common_white_dialog_confirm.xml`, `default_label_bg.xml`, `design_fab_background.xml`, `design_ic_visibility.xml`, `design_ic_visibility_off.xml`, `design_password_eye.xml`, `design_snackbar_background.xml`, `dice_anim.xml`.
 
-Cumulative verified total in this continuation: 833 pairs; 807 semantically equivalent and 26 unresolved (24 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 803 pairs; 779 semantically equivalent and 24 unresolved (24 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
 
 
 ## Next 30 Drawable XML comparisons (2026-12-31)
@@ -342,7 +342,7 @@ Compared the next 30 alphabetically ordered original/active Drawable XML pairs, 
 
 Files checked: `ef_folder_placeholder.xml`, `ef_image_placeholder.xml`, `exo_rounded_rectangle.xml`, `global_blue_round_box_4.xml`, `ho_bg_gray_dot.xml`, `ho_bg_green_dot.xml`, `ho_bg_onlines_status_bg.xml`, `ho_bg_red_dot.xml`, `ic_clock_black_24dp.xml`, `ic_constellation_check_selector.xml`, `ic_keyboard_black_24dp.xml`, `ic_m3_chip_check.xml`, `ic_m3_chip_checked_circle.xml`, `ic_m3_chip_close.xml`, `ic_mtrl_checked_circle.xml`, `ic_mtrl_chip_checked_black.xml`, `ic_mtrl_chip_checked_circle.xml`, `ic_mtrl_chip_close_circle.xml`, `ic_report_check_selector.xml`, `ic_select_gender_selector.xml`, `image_choose_selected.xml`, `image_choose_selector.xml`, `image_original_selected.xml`, `image_original_selector.xml`, `image_preview_choose_selected.xml`, `image_preview_choose_selector.xml`, `invite_friend_gradient_progress_bar.xml`, `invite_friends_blue_purple.xml`, `invite_friends_blue_purple1.xml`, `isb_indicator_rounded_corners.xml`.
 
-Cumulative verified total in this continuation: 863 pairs; 837 semantically equivalent and 26 unresolved (24 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 833 pairs; 809 semantically equivalent and 24 unresolved (24 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
 
 
 ## Next 30 Drawable XML comparisons (2026-12-31)
@@ -362,7 +362,7 @@ Five pairs remain unresolved because the original decoded XML uses `@null` drawa
 
 Files checked: `md_btn_shape.xml`, `md_item_selected.xml`, `md_item_selected_dark.xml`, `md_item_selector.xml`, `md_item_selector_dark.xml`, `md_item_shape.xml`, `md_transparent.xml`, `messenger_button_blue_bg_round.xml`, `messenger_button_blue_bg_selector.xml`, `messenger_button_white_bg_round.xml`, `messenger_button_white_bg_selector.xml`, `mtrl_dialog_background.xml`, `mtrl_dropdown_arrow.xml`, `mtrl_ic_arrow_drop_down.xml`, `mtrl_ic_arrow_drop_up.xml`, `mtrl_ic_cancel.xml`, `mtrl_ic_error.xml`, `mtrl_navigation_bar_item_background.xml`, `mtrl_popupmenu_background.xml`, `mtrl_popupmenu_background_overlay.xml`, `mtrl_tabs_default_indicator.xml`, `music_voice_seekbar.xml`, `navigation_empty_icon.xml`, `nim_audio_animation_list_left.xml`, `nim_audio_animation_list_right.xml`, `nim_cameras_selector.xml`, `nim_cancel_record_red_bg.xml`, `nim_chatroom_robot_link_view_press_round.xml`, `nim_chatroom_robot_link_view_round.xml`, `nim_chatroom_robot_link_view_selector.xml`.
 
-Cumulative verified total in this continuation: 923 pairs; 892 semantically equivalent and 31 unresolved (29 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 863 pairs; 834 semantically equivalent and 29 unresolved (29 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
 
 
 ## Next 30 Drawable XML comparisons (2026-12-31)
@@ -373,7 +373,7 @@ Five pairs remain unresolved because the original decoded selectors use `android
 
 Files checked: `nim_easy_edit_text_dialog_bg.xml`, `nim_emoji_item_page_selected.xml`, `nim_emoji_item_page_unselected.xml`, `nim_emoji_item_selector.xml`, `nim_list_item_selector.xml`, `nim_message_button_bottom_add_selector.xml`, `nim_message_button_bottom_audio_selector.xml`, `nim_message_button_bottom_emoji_selector.xml`, `nim_message_button_bottom_send_selector.xml`, `nim_message_item_left_selector.xml`, `nim_message_item_right_selector.xml`, `nim_message_item_round_bg.xml`, `nim_message_unread_news_icon_selector.xml`, `nim_nim_action_bar_button_selector.xml`, `nim_placeholder_normal_impl.xml`, `nim_placeholder_video_impl.xml`, `nim_play_btn_select.xml`, `nim_popup_menu_item_black_selector.xml`, `nim_popup_menu_item_selector.xml`, `nim_progress_small_white.xml`, `nim_red_round_button_selector.xml`, `nim_robot_link_view_press_round.xml`, `nim_robot_link_view_round.xml`, `nim_robot_link_view_selector.xml`, `nim_section_choose_all_selector.xml`, `nim_selector_capture_light.xml`, `nim_selector_widget_video_view_full_bg.xml`, `nim_shape_gradient_black.xml`, `nim_sticker_button_background_normal_layer_list.xml`, `nim_sticker_button_background_pressed_layer_list.xml`.
 
-Cumulative verified total in this continuation: 953 pairs; 917 semantically equivalent and 36 unresolved (34 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 893 pairs; 859 semantically equivalent and 34 unresolved (34 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
 
 
 ## Next 30 Drawable XML comparisons (2026-12-31)
@@ -384,7 +384,7 @@ Four pairs remain unresolved because the original decoded XML uses `@null` drawa
 
 Files checked: `nim_video_play_icon_selector.xml`, `nim_view_pager_indicator_selector.xml`, `notification_action_background.xml`, `notification_bg.xml`, `notification_bg_low.xml`, `notification_icon_background.xml`, `notification_tile_bg.xml`, `pay_button_generic_background_dark.xml`, `pay_button_generic_background_light.xml`, `pay_button_generic_background_mask_dark.xml`, `pay_button_generic_background_mask_light.xml`, `pk_team_blue.xml`, `pk_team_blue_half_circle.xml`, `pk_team_blue_nice.xml`, `pk_team_red.xml`, `pk_team_red_half_circie.xml`, `pk_team_red_nice.xml`, `progress_family_shape.xml`, `progressbar_family_vpt.xml`, `progressbar_level_vpt.xml`, `progressbar_level_vpt_bg.xml`, `progressbar_medal.xml`, `progressbar_medal_shape.xml`, `progressbar_online_task.xml`, `progressbar_online_task_bg.xml`, `ps_album_bg.xml`, `ps_anim_progress.xml`, `ps_audio_placeholder.xml`, `ps_btn_left_bottom_selector.xml`, `ps_btn_left_normal.xml`.
 
-Cumulative verified total in this continuation: 983 pairs; 943 semantically equivalent and 40 unresolved (38 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 923 pairs; 885 semantically equivalent and 38 unresolved (38 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
 
 
 ## Next 30 Drawable XML comparisons (2026-12-31)
@@ -393,4 +393,4 @@ Compared the next 30 alphabetically ordered original/active Drawable XML pairs, 
 
 Files checked: `ps_btn_left_select.xml`, `ps_btn_right_bottom_selector.xml`, `ps_btn_right_normal.xml`, `ps_btn_right_select.xml`, `ps_btn_selector.xml`, `ps_cancel_default_bg.xml`, `ps_checkbox_selector.xml`, `ps_default_num_oval_normal.xml`, `ps_default_num_oval_selected.xml`, `ps_default_num_selector.xml`, `ps_dialog_loading_bg.xml`, `ps_dialog_shadow.xml`, `ps_gif_tag.xml`, `ps_image_placeholder.xml`, `ps_item_select_bg.xml`, `ps_layer_progress.xml`, `ps_num_oval.xml`, `ps_orange_oval.xml`, `ps_original_checkbox.xml`, `ps_original_wechat_normal.xml`, `ps_original_wechat_selected.xml`, `ps_preview_checkbox_selector.xml`, `ps_preview_gallery_bg.xml`, `ps_preview_gallery_frame.xml`, `ps_seek_bar_thumb_normal.xml`, `ps_seek_bar_thumb_pressed.xml`, `ps_select_complete_bg.xml`, `ps_select_complete_normal_bg.xml`, `ps_transparent_space.xml`, `ps_view_normal.xml`.
 
-Cumulative verified total in this continuation: 1,013 pairs; 973 semantically equivalent and 40 unresolved (38 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
+Cumulative verified total in this continuation: 953 pairs; 915 semantically equivalent and 38 unresolved (38 `@null` versus generated numeric-ID substitutions, plus two generated AVD resource-name mappings). No resource source was modified and no APK was built.
