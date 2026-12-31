@@ -7,12 +7,13 @@ on:
       - ".github/workflows/preserve-layam-source-review.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   preserve-source:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Download and verify original source archive
         run: |
           python - <<'PY'
@@ -70,19 +71,68 @@ jobs:
           excluded=[]
           for path in source.rglob("*"):
               if not path.is_file(): continue
-              rel=path.relative_to(source)
-              low=str(rel).lower()
+              rel=path.relative_to(source); low=str(rel).lower()
               if str(rel) in flagged or path.suffix.lower() in {".jks",".bks",".keystore",".p12",".pfx"} or low.endswith("meta-inf/com/netease/nimlib/basesdk/verification.properties"):
                   excluded.append(str(rel)); continue
               target=dest/rel
               target.parent.mkdir(parents=True,exist_ok=True)
               shutil.copy2(path,target)
           Path("sanitized-exclusions.txt").write_text(
-              "Excluded from this review copy for security review; originals remain in the supplied Drive archive and existing repository where applicable:\n"+
+              "Excluded for security review; flagged source files remain available in the original supplied archive and were not copied into the app repository by this workflow:\n"+
               "\n".join(sorted(set(excluded)))+"\n")
           print(f"Sanitized source files: {sum(1 for p in dest.rglob('*') if p.is_file())}; excluded paths: {len(set(excluded))}")
           PY
           tar -czf recovered-source-sanitized.tar.gz -C sanitized LaYam-Recovered
+      - name: Merge only missing source and preserve differences separately
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,shutil
+          source=Path("sanitized/LaYam-Recovered")
+          root=Path("LaYam-Recovered")
+          missing=different=identical=0
+          for item in source.rglob("*"):
+              if not item.is_file(): continue
+              rel=item.relative_to(source)
+              target=root/rel
+              digest=hashlib.sha256(item.read_bytes()).digest()
+              if not target.exists():
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(item,target); missing+=1
+              elif hashlib.sha256(target.read_bytes()).digest()==digest:
+                  identical+=1
+              else:
+                  variant=root/"source-archive-variants"/rel
+                  variant.parent.mkdir(parents=True,exist_ok=True)
+                  if not variant.exists(): shutil.copy2(item,variant)
+                  different+=1
+          report=[
+            "# Source archive merge report","",
+            "- Original archive checksum verified before extraction.",
+            "- Existing files were never overwritten.",
+            f"- New source files added: {missing}",
+            f"- Different source versions preserved separately: {different}",
+            f"- Identical files already present: {identical}",
+            "- Files flagged by Gitleaks and signing/trust stores were excluded from this merge.",
+            "- No APK build was run."
+          ]
+          (root/"SOURCE-ARCHIVE-MERGE-REPORT.md").write_text("\n".join(report)+"\n")
+          print("\n".join(report))
+          PY
+      - name: Scan only newly recovered source before commit
+        run: |
+          docker run --rm -v "$PWD/sanitized/LaYam-Recovered:/scan" zricethezav/gitleaks:latest detect --source=/scan --no-git --redact --exit-code 1
+      - name: Commit recovered source additions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered
+          if git diff --cached --quiet; then
+            echo "No new source changes to commit."
+          else
+            git commit -m "Merge sanitized missing LaYam source components"
+            git push origin HEAD:main
+          fi
       - name: Upload sanitized source review bundle
         uses: actions/upload-artifact@v4
         with:
