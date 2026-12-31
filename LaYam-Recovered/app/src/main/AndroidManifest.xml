@@ -700,7 +700,7 @@
             android:name="com.netease.nimlib.service.NimService"
             android:process=":core"/>
         <service
-            android:name="com.netease.nimlib.service.NimService.Aux"
+            android:name="com.netease.nimlib.service.NimService$Aux"
             android:process=":core"/>
         <service
             android:name="com.netease.nimlib.job.NIMJobService"
@@ -861,7 +861,7 @@
                 android:resource="@xml/util_code_provider_paths"/>
         </provider>
         <service
-            android:name="com.blankj.utilcode.util.MessengerUtils.ServerService"
+            android:name="com.blankj.utilcode.util.MessengerUtils$ServerService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.bofu.chat.layam.messenger"/>
@@ -1042,12 +1042,12 @@
             android:exported="false"
             android:directBootAware="false"/>
         <receiver
-            android:name="androidx.work.impl.utils.ForceStopRunnable.BroadcastReceiver"
+            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
             android:enabled="true"
             android:exported="false"
             android:directBootAware="false"/>
         <receiver
-            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryChargingProxy"
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
             android:enabled="false"
             android:exported="false"
             android:directBootAware="false">
@@ -1057,7 +1057,7 @@
             </intent-filter>
         </receiver>
         <receiver
-            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.BatteryNotLowProxy"
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
             android:enabled="false"
             android:exported="false"
             android:directBootAware="false">
@@ -1067,7 +1067,7 @@
             </intent-filter>
         </receiver>
         <receiver
-            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.StorageNotLowProxy"
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
             android:enabled="false"
             android:exported="false"
             android:directBootAware="false">
@@ -1077,7 +1077,7 @@
             </intent-filter>
         </receiver>
         <receiver
-            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy.NetworkStateProxy"
+            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
             android:enabled="false"
             android:exported="false"
             android:directBootAware="false">
@@ -1127,7 +1127,7 @@
             </intent-filter>
         </receiver>
         <receiver
-            android:name="com.facebook.AuthenticationTokenManager.CurrentAuthenticationTokenChangedBroadcastReceiver"
+            android:name="com.facebook.AuthenticationTokenManager$CurrentAuthenticationTokenChangedBroadcastReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.facebook.sdk.ACTION_CURRENT_AUTHENTICATION_TOKEN_CHANGED"/>
