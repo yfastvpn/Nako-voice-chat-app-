@@ -1035,3 +1035,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **112/1,064 pairs inspected; 97 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 113–116: `activity_official_withdrawal.xml`, `activity_official_withdrawal_record.xml`, `activity_package.xml`, and `activity_photo_album.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_photo_album.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same bottom-centered placement.
+- Updated cumulative sample: **116/1,064 pairs inspected; 101 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
