@@ -1184,3 +1184,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **196/1,064 pairs inspected; 175 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 197–200: `design_navigation_item_subheader.xml`, `design_navigation_menu.xml`, `design_navigation_menu_item.xml`, and `design_text_input_end_icon.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. The apparent `start|center` / `start|center_vertical` and `end|center` / `end|center_vertical` differences represent the same aligned, vertically centered placement.
+- Updated cumulative sample: **200/1,064 pairs inspected; 179 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
