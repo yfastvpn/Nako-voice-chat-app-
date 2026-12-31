@@ -318,3 +318,18 @@ Directory-level comparison of unqualified `layout`: 1,064 original and 1,064 cur
 Detailed report: [Extended resource semantic review](EXTENDED-RESOURCE-SEMANTIC-REVIEW-2026-12-31.md).
 
 Combined representative coverage: 35 layouts and 29 drawable XML pairs. Qualified layout folders, remaining drawable families, values resources and AAPT/runtime validation are still outstanding. No APK built.
+
+
+## Qualified layouts and base values resource review (2026-12-31)
+
+All five qualified layout folders were compared: `layout-land` (3), `layout-ldrtl` (1), `layout-sw600dp` (2), `layout-v26` (2), and `layout-watch` (2). All ten original files exist in the active source; tag order is preserved. Remaining sampled differences are theme-attribute/gravity serialization variants. No qualified layout was changed.
+
+Base `values` inventory: all nine original files exist. The original names are present in strings (2,317), colors (627), styles (1,145), and attrs (1,813). Dimensions (771) and the remaining resources need canonical value/type comparison; raw XML differences are not being treated as semantic regressions without normalization.
+
+Two confirmed resource-type/reference reconstruction issues were corrected by restoring exact original blobs:
+- `values/arrays.xml`: restores three `string-array` definitions that had become generic `array` resources.
+- `values/drawables.xml`: restores 48 original `<item type="drawable"> @null` entries instead of `?unknown_ref` values.
+
+Both active file blob SHAs were verified equal to their original variant blobs. Detailed report: [Qualified layout and values resource review](QUALIFIED-LAYOUT-AND-VALUES-RESOURCE-REVIEW-2026-12-31.md).
+
+No APK build. No backend/admin access.
