@@ -1248,3 +1248,11 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `dialog_edit_document.xml` is newly flagged: original `android:digits="\\ 0123456789"` vs active `android:digits="0123456789"`. The original includes an escaped leading space; the active version omits it. This may change which characters the phone field accepts, so the difference is retained pending validation of Android string escaping and input behavior.
 - Updated cumulative sample: **232/1,064 pairs inspected; 210 matches and 18 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 233–236: `dialog_edit_gender.xml`, `dialog_edit_phone.xml`, `dialog_edit_pk_phone.xml`, and `dialog_edit_room_code.xml`.
+- Three pairs are equivalent after Android gravity-bit interpretation; `dialog_edit_gender.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
+- `dialog_edit_pk_phone.xml` is newly flagged: original `android:digits="\\ 0123456789"` vs active `android:digits="0123456789"`, the same possible accepted-character change identified in `dialog_edit_document.xml`.
+- Updated cumulative sample: **236/1,064 pairs inspected; 213 matches and 19 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
