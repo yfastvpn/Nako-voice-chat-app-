@@ -2763,3 +2763,17 @@ All 33 active/original pairs were re-fetched after any correction and the final 
 **Updated cumulative layout audit: 1,064/1,064 inspected; 1,058 confirmed semantic matches; 0 flagged/unresolved; 6 classification-pending; 0 uninspected.** The remaining six are the unassigned pairs from the earlier 1–508 audit tally discrepancy; the original batch notes did not preserve their filenames. They remain explicitly unclassified rather than being guessed into the match count.
 
 No original evidence files were changed. No APK build, installation, AAPT/AAPT2 link, or runtime test was performed.
+
+
+### Final six-file classification reconciliation — completion of all 1,064 layout pairs (2027-01-01)
+
+Resolved the final six unassigned pairs from the earlier audit count gap by tracing the cumulative tally transitions back to the original batches:
+
+- Positions 177–180: `brvah_quick_view_load_more_diy.xml`, `com_facebook_activity_layout.xml`, `com_facebook_device_auth_dialog_fragment.xml`, and `com_facebook_login_fragment.xml`. All four are semantically equivalent after normalizing the Android framework theme-attribute shorthand and namespace declaration scope.
+- Positions 245–248: `dialog_fruit_machine_ranking_list.xml` and `dialog_fruit_machine_result.xml`. The result layout matches. In the ranking layout, the original and active apostrophe spellings represent the same XML text; two TextView gravity values were restored from centered to the original left-aligned form.
+
+All six pairs were re-fetched and re-compared after the final correction. The earlier 33 pending pairs were also independently re-verified. This closes the complete 1,064-file layout inventory.
+
+**Final layout XML audit: 1,064/1,064 inspected; 1,064 confirmed semantic matches; 0 flagged/unresolved; 0 classification-pending; 0 uninspected.**
+
+This is a source-level comparison against the preserved original APK XML, with Android serialization and XML entity equivalences normalized. No AAPT/AAPT2 resource link, APK build, installation, or runtime UI test has been performed. The broader LaYam recovery still has separate non-layout gaps documented in this audit; this completion statement applies only to the 1,064 layout XML pairs.
