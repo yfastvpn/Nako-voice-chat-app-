@@ -1,0 +1,162 @@
+{
+  "source_java_files": 12861,
+  "local_jar_aar_files": [],
+  "apk_split_count": 3,
+  "apk_splits": [
+    {
+      "apk": "config.xxhdpi.apk",
+      "bytes": 355667,
+      "native_libraries": [],
+      "sdk_metadata_files": []
+    },
+    {
+      "apk": "config.arm64_v8a.apk",
+      "bytes": 67135299,
+      "native_libraries": [
+        {
+          "path": "lib/arm64-v8a/libNetHTProtect.so",
+          "sha256": "ee693e539ee9af3cf049ec4080d23d03734d40c544bfe200b3e775fc29f899e5"
+        },
+        {
+          "path": "lib/arm64-v8a/libagora-fdkaac.so",
+          "sha256": "84d71595c2af6796a979a5c473096f47fae88ccb72f73aeb3bebb7602b0d67fe"
+        },
+        {
+          "path": "lib/arm64-v8a/libagora-ffmpeg.so",
+          "sha256": "a162367d99fb860d33c0f71452faf5503d2447b7d0e0696950cd24bd821b5f50"
+        },
+        {
+          "path": "lib/arm64-v8a/libagora-rtc-sdk.so",
+          "sha256": "2c8dc5ee2d1555c6939c4b444b1df9594ab69abe28cfcd9e7f4e73c444c7422e"
+        },
+        {
+          "path": "lib/arm64-v8a/libagora-soundtouch.so",
+          "sha256": "820abb3c74e9171e5ef7e58dbf4fd050fff839fe7b79c5fd3435a8aec8c4374b"
+        },
+        {
+          "path": "lib/arm64-v8a/libagora_ai_echo_cancellation_extension.so",
+          "sha256": "cded85aabd9843c9945b6ebd2d4a89e40c0e44875ac2d7c3ca0a15aded478be2"
+        },
+        {
+          "path": "lib/arm64-v8a/libagora_ai_noise_suppression_extension.so",
+          "sha256": "6d708c20d63a629a5e31c4309bc9621fc4ed0ef44e96c0c4d8b8803a4efbfa37"
+        },
+        {
+          "path": "lib/arm64-v8a/libaosl.so",
+          "sha256": "af0008e29b2315a6b199c8514c879b3a7a48381a76c03f390610a4ab30d7ae14"
+        },
+        {
+          "path": "lib/arm64-v8a/libartemis.so",
+          "sha256": "c6261c6f98216ffbf133ec83d78a79017cba51b3b06f6019179d5f14a7305089"
+        },
+        {
+          "path": "lib/arm64-v8a/libffavc.so",
+          "sha256": "1e214164a6c153f74f25018c1625f3e71d1d5ba601f6592c4dd89385dcc4b0bc"
+        },
+        {
+          "path": "lib/arm64-v8a/libfusionstorage.so",
+          "sha256": "b52795e57e04aa1cd04d48f5e89ae0dc98c3fd8292800188625b1118ca11f390"
+        },
+        {
+          "path": "lib/arm64-v8a/libglide-webp.so",
+          "sha256": "4c439bd8faccb62f1d257551791fbac5d3ad197d01cbdb1a2144b252b8d24af8"
+        },
+        {
+          "path": "lib/arm64-v8a/libhigh_available_android.so",
+          "sha256": "90b014cb8b4ca0c82e9629e51007045d02fefa9e8927d8de8c6d9a0a98b07a7f"
+        },
+        {
+          "path": "lib/arm64-v8a/libhtpcrash.so",
+          "sha256": "fdad85c444819bc1d04ec4d09e70a171252f2d71dd912e154d9c53f08a7aba02"
+        },
+        {
+          "path": "lib/arm64-v8a/libhtpcrash_dumper.so",
+          "sha256": "375d14e31ef66413a6b25c9a2413d0e05e08b4ea80e6139aa9be85207a02ae78"
+        },
+        {
+          "path": "lib/arm64-v8a/libne_audio.so",
+          "sha256": "11962ce735cf13deb3cc8d642df74ca07c4f03dfcca8affdae2043bc37bc6b60"
+        },
+        {
+          "path": "lib/arm64-v8a/libpag.so",
+          "sha256": "28d388b370d3b1e2bc17b823a67ebb05fe1b06ac20145aef2bf279e6ddff626c"
+        },
+        {
+          "path": "lib/arm64-v8a/libquicclient-jni.so",
+          "sha256": "d45e2460903b636a4a17047d78015e7d8e31d2d65b0336ff44d9519b9be71373"
+        },
+        {
+          "path": "lib/arm64-v8a/libtraceroute.so",
+          "sha256": "19194035b5cea06557a5798d729cbefdd63972fde2238b2990d4553862c96011"
+        }
+      ],
+      "sdk_metadata_files": []
+    },
+    {
+      "apk": "com.bofu.chat.layam.apk",
+      "bytes": 85037378,
+      "native_libraries": [],
+      "sdk_metadata_files": [
+        "app-metadata.properties",
+        "native-image.properties",
+        "verification.properties"
+      ]
+    }
+  ],
+  "native_library_names_in_apk_splits": [
+    "libNetHTProtect.so",
+    "libagora-fdkaac.so",
+    "libagora-ffmpeg.so",
+    "libagora-rtc-sdk.so",
+    "libagora-soundtouch.so",
+    "libagora_ai_echo_cancellation_extension.so",
+    "libagora_ai_noise_suppression_extension.so",
+    "libaosl.so",
+    "libartemis.so",
+    "libffavc.so",
+    "libfusionstorage.so",
+    "libglide-webp.so",
+    "libhigh_available_android.so",
+    "libhtpcrash.so",
+    "libhtpcrash_dumper.so",
+    "libne_audio.so",
+    "libpag.so",
+    "libquicclient-jni.so",
+    "libtraceroute.so"
+  ],
+  "native_library_names_in_decoded_base": [
+    "libxt3.1.2_a.so",
+    "libxt3.1.2_a64.so",
+    "libxt3.1.2_x64.so",
+    "libxt3.1.2_x86.so"
+  ],
+  "native_library_names_in_repository": [
+    "libNetHTProtect.so",
+    "libagora-fdkaac.so",
+    "libagora-ffmpeg.so",
+    "libagora-rtc-sdk.so",
+    "libagora-soundtouch.so",
+    "libagora_ai_echo_cancellation_extension.so",
+    "libagora_ai_noise_suppression_extension.so",
+    "libaosl.so",
+    "libartemis.so",
+    "libffavc.so",
+    "libfusionstorage.so",
+    "libglide-webp.so",
+    "libhigh_available_android.so",
+    "libhtpcrash.so",
+    "libhtpcrash_dumper.so",
+    "libne_audio.so",
+    "libpag.so",
+    "libquicclient-jni.so",
+    "libtraceroute.so",
+    "libxt3.1.2_a.so",
+    "libxt3.1.2_a64.so",
+    "libxt3.1.2_x64.so",
+    "libxt3.1.2_x86.so"
+  ],
+  "native_library_name_gaps_vs_apk": [],
+  "native_library_hash_mismatches_vs_decoded_base": [],
+  "sdk_metadata_markers": [],
+  "top_level_java_import_namespaces": []
+}\n
