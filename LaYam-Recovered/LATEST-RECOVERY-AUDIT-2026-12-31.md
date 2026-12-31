@@ -1912,3 +1912,14 @@ Compared the following four original/active layout XML pairs:
 - `item_gift_float_flag_view.xml` — semantic match.
 
 Differences were Android serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. View hierarchy, IDs, dimensions, resources, text, visibility, constraints, and layout behavior matched. Updated cumulative layout audit: **560/1,064 pairs inspected; 524 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **504 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 561–564 (2027-01-01)
+
+Compared the following four original/active layout XML pairs:
+- `item_gift_lucky_indicator.xml` — semantic match.
+- `item_gift_page.xml` — semantic match.
+- `item_greedy_historical_lottery.xml` — semantic match.
+- `item_greedy_lotter_record.xml` — semantic match.
+
+Differences were Android serialization/formatting equivalents: whitespace and attribute order, `fill_parent`/`match_parent`, `dip`/`dp`, numeric formatting, opaque ARGB/RGB color notation, and `@id`/`@+id` references. View hierarchy, IDs, dimensions, resources, text, visibility, and layout behavior matched. Updated cumulative layout audit: **564/1,064 pairs inspected; 528 confirmed matches, 30 flagged/unresolved, and 6 classification-pending**. **500 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
