@@ -307,3 +307,14 @@ Detailed report: [Nine-Patch PNG source restoration](NINE-PATCH-PNG-SOURCE-RESTO
 Commit: `e9c24f3c0d454b789f147645919198daaddcf4e5`.
 
 AAPT/AAPT2 resource compilation and runtime rendering remain outstanding. APK build remains disabled.
+
+
+## Extended resource semantic review (2026-12-31)
+
+Reviewed an additional 20 high-impact layouts and nine drawable XML resources. All selected files retained matching element counts/order. The only remaining attribute diffs are gravity forms such as `start|center` versus `start|center_vertical`, `end|center` versus `end|center_vertical`, and `bottom|center` versus `bottom|center_horizontal`; these appear to be equivalent alignment serialization variants, so no change was made. No missing original view or unique drawable attribute was found in the selected sample.
+
+Directory-level comparison of unqualified `layout`: 1,064 original and 1,064 current XML paths, zero path omissions. Unqualified `drawable`: 1,034 original XML files; active directory has 1,046 entries including 1,045 XML plus one additional non-XML file; all original paths exist, with 13 active-only paths. Exact blob equality is zero because the reconstructed XML has been decoded/reformatted; semantic samples are used instead of hash-only judgments.
+
+Detailed report: [Extended resource semantic review](EXTENDED-RESOURCE-SEMANTIC-REVIEW-2026-12-31.md).
+
+Combined representative coverage: 35 layouts and 29 drawable XML pairs. Qualified layout folders, remaining drawable families, values resources and AAPT/runtime validation are still outstanding. No APK built.
