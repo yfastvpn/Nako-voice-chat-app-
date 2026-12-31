@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <array name="exo_controls_playback_speeds">
+    <string-array name="exo_controls_playback_speeds">
         <item>०.२५x</item>
         <item>०.५x</item>
         <item>०.७५x</item>
@@ -8,5 +8,5 @@
         <item>१.२५x</item>
         <item>१.५x</item>
         <item>२x</item>
-    </array>
+    </string-array>
 </resources>
