@@ -993,3 +993,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after normalization. The only raw token-order difference in this batch was `app:layout_scrollFlags="scroll|exitUntilCollapsed"` vs `exitUntilCollapsed|scroll`; these are the same flag set.
 - Updated cumulative sample: **88/1,064 pairs inspected; 73 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 89–92: `activity_host_daily_task.xml`, `activity_host_daily_task_rank.xml`, `activity_image_preview.xml`, and `activity_index_anchor_video.xml`.
+- All four pairs are equivalent after normalization/Android gravity-bit interpretation. In `activity_image_preview.xml`, original `bottom|center` and active `bottom|center_horizontal` resolve to the same bottom-centered placement.
+- Updated cumulative sample: **92/1,064 pairs inspected; 77 matches and 15 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
