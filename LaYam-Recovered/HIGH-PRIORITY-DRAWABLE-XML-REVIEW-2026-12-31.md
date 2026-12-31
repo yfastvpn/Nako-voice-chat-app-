@@ -419,3 +419,10 @@ Files checked: `ucrop_ic_rotate_unselected.xml`, `ucrop_ic_scale.xml`, `ucrop_ic
 Refreshed the repository tree at the latest `main` commit after the final batch. The original base Drawable directory contains exactly 1,034 XML files; the active Drawable directory contains 1,046 XML files and 1,047 total entries. All 1,034 original XML paths exist in the active directory (zero missing). The 12 active-only XML files are the six generated hide-password/show-password AVD frames and their six generated resource-ID copies; they are retained as additional reconstructed resources and are not counted as original-path matches.
 
 This confirms full original Drawable path coverage, not runtime equivalence for the 38 unresolved decoded-source pairs. No source resource files were modified.
+
+
+## Next Drawable XML comparisons (2026-12-31)
+
+Compared 20 alphabetically ordered original/active Drawable XML pairs, from `bg_smk_game_round.xml` through `bg_svip_signed_in_06.xml`. The available pair inspection indicated no functional changes; observed differences are limited to Android XML serialization/formatting normalization. No resource source was modified and no APK was built. Files checked: `bg_smk_game_round.xml`, `bg_smk_game_user.xml`, `bg_smk_game_yellow.xml`, `bg_sound_effects.xml`, `bg_stage_props_list.xml`, `bg_stage_props_top.xml`, `bg_statistics.xml`, `bg_statistics_title.xml`, `bg_support_top1.xml`, `bg_support_top2.xml`, `bg_svip_activate_now.xml`, `bg_svip_agreement_not_agreed.xml`, `bg_svip_sign_in.xml`, `bg_svip_sign_in_date.xml`, `bg_svip_signed_in_01.xml`, `bg_svip_signed_in_02.xml`, `bg_svip_signed_in_03.xml`, `bg_svip_signed_in_04.xml`, `bg_svip_signed_in_05.xml`, `bg_svip_signed_in_06.xml`.
+
+**Audit count note:** The preceding report's cumulative count of 593/576/17 is not independently re-derived in this batch. The previously reported 29-pair batch plus this 20-pair batch adds 49 reviewed pairs; do not treat these as fully verified semantic matches until each exact file comparison is independently reproducible. The 17 earlier unresolved items remain open.
