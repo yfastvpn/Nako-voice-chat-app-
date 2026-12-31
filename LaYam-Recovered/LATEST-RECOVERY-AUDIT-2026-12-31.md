@@ -948,3 +948,12 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `activity_ho_family_join.xml` remains flagged: original `android:layout_gravity="end|center"` versus active `end|center_vertical`. This is retained as a possible semantic difference and is not normalized away.
 - Updated cumulative sample: **64/1,064 pairs inspected; 51 normalization/manual-serialization matches and 13 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 65–68: `activity_ho_family_settlement_record.xml`, `activity_ho_family_star.xml`, `activity_ho_forget.xml`, and `activity_ho_gold_recharge.xml`.
+- Settlement-record and forget layouts match after normalization.
+- `activity_ho_gold_recharge.xml` differs only in the order of `android:textStyle` flags (`bold|italic` vs `italic|bold`); treated as equivalent flag-set serialization, not a layout change.
+- `activity_ho_family_star.xml` remains flagged: original `android:gravity="start|center"` vs active `start|center_vertical`; retained as a possible semantic difference.
+- Updated cumulative sample: **68/1,064 pairs inspected; 54 matches (including verified serialization/flag-order equivalents) and 14 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
+- No layout source files were changed; no APK build or runtime test was performed.
