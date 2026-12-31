@@ -1601,3 +1601,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **416/1,064 pairs inspected; 382 matches and 28 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 417–420: `dialog_vpt_unlock_cp.xml`, `dialog_withdraw_report.xml`, `ef_activity_image_picker.xml`, and `ef_fragment_image_picker.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **420/1,064 pairs inspected; 386 matches and 28 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
