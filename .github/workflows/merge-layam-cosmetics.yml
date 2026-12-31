@@ -3,9 +3,6 @@ name: Merge LaYam cosmetic PNGs from ZIP
 on:
   push:
     branches: [main]
-    paths:
-      - "LaYam_Recovered_Cosmetics_Merge_Package.zip"
-      - ".github/workflows/merge-layam-cosmetics.yml"
   workflow_dispatch:
 
 permissions:
