@@ -744,3 +744,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `isb_indicator_square_corners.xml` through `md_btn_selector_dark.xml`; all 30 match semantically after Android serialization normalization, including selectors, vector assets, ripples, and complex layer lists.
 - Cumulative verified total in this continuation: 893 pairs; 867 semantic matches and 26 unresolved (24 numeric-ID substitutions, two generated AVD resource-name mappings).
 - Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
+
+
+### Drawable XML continuation — next 30 files
+- Compared the next 30 alphabetically ordered original/active Drawable XML pairs, from `md_btn_shape.xml` through `nim_chatroom_robot_link_view_selector.xml`; 25 match semantically after Android serialization normalization.
+- Five remain unresolved due to original `@null` versus generated numeric drawable IDs: `messenger_button_blue_bg_round.xml`, `messenger_button_white_bg_round.xml`, `nim_audio_animation_list_left.xml`, `nim_audio_animation_list_right.xml`, and `nim_cameras_selector.xml`. Preserve both variants pending binary resource-table verification.
+- Cumulative verified total in this continuation: 923 pairs; 892 semantic matches and 31 unresolved (29 numeric-ID substitutions, two generated AVD resource-name mappings).
+- Detailed filenames/findings: `HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md`. No source changes and no APK build/runtime test.
