@@ -4,9 +4,9 @@ Date: 2026-12-31
 Repository: `yfastvpn/Nako-voice-chat-app-`  
 Branch: `main`
 
-## Verified extraction and collision check
+## Verified files and destination status
 
-The six files below were extracted byte-for-byte from the supplied LaYam 1.2.9 XAPK and verified against the candidate ZIP. A GitHub Contents API read of each intended destination under `LaYam-Recovered/recovered-cosmetics/assets/` returned 404 on the current `main` branch, so none of these filenames currently exists at that destination.
+The six files below were extracted byte-for-byte from the supplied LaYam 1.2.9 XAPK and verified against their recorded SHA-256 values.
 
 | Original resource path | Bytes | SHA-256 |
 |---|---:|---|
@@ -17,21 +17,22 @@ The six files below were extracted byte-for-byte from the supplied LaYam 1.2.9 X
 | `base/res/drawable-xhdpi-v4/icon_vpt_room_user_details_noble_bg_4.png` | 191,918 | `7ee7e17fa379ff4f9a9a4258fef286682cec2ee32ce15e5b9cb8f22f0724ac92` |
 | `base/res/drawable-xxhdpi-v4/icon_vpt_room_background_select_bg.png` | 2,189 | `5ee1d2283fa42508d2e8380a10d9abb35f205966550de7f7f7f0ab1a4cb886aa` |
 
-## Destination mapping
+## Current GitHub status
 
-The intended consolidated destinations are:
+All six destination files are now present under:
 
-- `LaYam-Recovered/recovered-cosmetics/assets/test_entry.png`
-- `LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_1.png`
-- `LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_2.png`
-- `LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_3.png`
-- `LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_user_details_noble_bg_4.png`
-- `LaYam-Recovered/recovered-cosmetics/assets/icon_vpt_room_background_select_bg.png`
+`LaYam-Recovered/recovered-cosmetics/assets/`
 
-## Upload status
+The GitHub Actions cosmetic import workflow was repaired after eight earlier failures caused by a malformed 62-character SHA-256 string. The corrected workflow uses the recorded 64-character digest, checks existing destination hashes and refuses to overwrite a conflict.
 
-**The six binary files have not been committed to GitHub yet.** The available GitHub file-creation action accepts UTF-8 text only; binary assets require Git blob upload with base64 content. This session's GitHub connector does not provide a direct local-file/binary upload action. No fake binary placeholders were added.
+- Workflow run #9: success.
+- Workflow run #10: success.
+- Run #10 verified all six files in the ZIP and confirmed each existing destination file has the same SHA-256.
+- No new commit was needed in run #10 because all six files already matched.
+- No existing asset was overwritten.
 
-The extracted candidate ZIP remains available in the conversation as `LaYam_1.2.9_New_Cosmetic_Candidates.zip`. Its contents preserve the original resource directory paths. The six file hashes above allow integrity verification before upload.
+The current consolidated asset directory contains 220 binary images. These six files are included in that count.
 
-No existing asset was overwritten. No APK was rebuilt.
+## Important scope note
+
+These six files are resource artwork from the 1.2.9 package. They do not prove that the server-fed profile-frame catalogue, room-theme catalogue, Mall inventory or every Anti Frame feature has been recovered. Those remain separate recovery tasks.
