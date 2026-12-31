@@ -1651,3 +1651,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `fragment_edit_avatar.xml` is newly flagged: original `android:src="@null"` vs active `android:src="0x7f0804a9"`. This may substitute a concrete drawable for null; resolve the numeric ID against the active resource table before treating it as equivalent.
 - Updated cumulative sample: **444/1,064 pairs inspected; 409 matches and 29 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 445–448: `fragment_flow_details_list.xml`, `fragment_fri_fol.xml`, `fragment_game_center_level_reward.xml`, and `fragment_ho_home_hot.xml`.
+- All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
+- Updated cumulative sample: **448/1,064 pairs inspected; 413 matches and 29 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
