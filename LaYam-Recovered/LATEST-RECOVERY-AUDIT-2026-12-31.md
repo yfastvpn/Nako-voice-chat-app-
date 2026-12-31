@@ -2129,3 +2129,34 @@ Compared 20 original/active layout XML pairs.
 Reviewed differences are serialization/formatting equivalents: attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque ARGB color notation, and `@id`/`@+id` references. Text, hierarchy, dimensions, resource references, visibility, and effective layout behavior match. No unresolved semantic difference was found in this batch.
 
 Updated cumulative layout audit: **692/1,064 pairs inspected; 650 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **372 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Layout XML semantic comparison continuation — positions 693–712 (2027-01-01; 20-file batch)
+
+Compared 20 original/active layout XML pairs.
+
+**Confirmed semantic matches (20):**
+- `item_room_gift_wall.xml`
+- `item_room_pk_duration.xml`
+- `item_room_pk_invite.xml`
+- `item_room_pk_square.xml`
+- `item_room_smash_log.xml`
+- `item_room_top_user_list.xml`
+- `item_room_type_theme.xml`
+- `item_select_country_title.xml`
+- `item_select_county.xml`
+- `item_select_language.xml`
+- `item_sign_ranking.xml`
+- `item_sign_task.xml`
+- `item_smk_historical_lottery.xml`
+- `item_smk_prize_record_zi.xml`
+- `item_smk_prize_record.xml`
+- `item_smk_ranking_list.xml`
+- `item_svip_indicator.xml`
+- `item_svip_privilege.xml`
+- `item_svip_sign_in.xml`
+- `item_svip_sub.xml`
+
+Differences are Android serialization/formatting equivalents: attribute order and whitespace, `fill_parent`/`match_parent`, `dip`/`dp`, decimal formatting, opaque ARGB color notation, and `@id`/`@+id` references. Literal text values (including the backslash-space sample in `item_room_smash_log.xml`) match. Hierarchy, dimensions, resources, visibility, and effective layout behavior match. No unresolved semantic difference was found in this batch.
+
+Updated cumulative layout audit: **712/1,064 pairs inspected; 670 confirmed matches, 36 flagged/unresolved, and 6 classification-pending**. **352 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
