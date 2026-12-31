@@ -22,7 +22,7 @@ jobs:
           set -euo pipefail
           mkdir -p recovery/bundle
           URL="https://d.apkpure.com/b/XAPK/com.bofu.chat.layam?versionCode=119"
-          curl -fL --retry 3 --retry-delay 2 --connect-timeout 30 "$URL" -o recovery/layam-1.7.6-vc119.xapk
+          curl -fL --retry 3 --retry-delay 2 --connect-timeout 30 -A "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36" -e "https://apkpure.com/layam-group-voice-chat/com.bofu.chat.layam/download" -H "Accept: */*" -D recovery/download-headers.txt "$URL" -o recovery/layam-1.7.6-vc119.xapk
           echo "Downloaded bytes: $(stat -c%s recovery/layam-1.7.6-vc119.xapk)"
           ACTUAL="$(sha256sum recovery/layam-1.7.6-vc119.xapk | awk '{print $1}')"
           echo "Actual XAPK SHA-256: $ACTUAL" | tee recovery/download-verification.txt
