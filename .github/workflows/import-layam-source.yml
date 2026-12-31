@@ -18,8 +18,7 @@ jobs:
       - name: Download recovered source archive
         run: |
           curl --fail --location --retry 3 \
-            '
-          https://drive.google.com/file/d/1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ/view?usp=drivesdk
+            'https://drive.google.com/uc?export=download&id=1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ
           test "$(stat -c%s /tmp/LaYam-Recovered-Source.zip)" -gt 100000000
       - name: Extract source
         run: |
