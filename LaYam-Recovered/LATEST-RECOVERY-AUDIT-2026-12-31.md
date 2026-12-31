@@ -1163,3 +1163,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - `com_facebook_tooltip_bubble.xml` is newly flagged: original `android:background="@null"` vs active `android:background="0x7f080300"`. This may reference a concrete drawable instead of null; resolve the numeric ID against the active resource table before treating it as equivalent.
 - Updated cumulative sample: **184/1,064 pairs inspected; 163 matches and 17 flagged**. The lightweight comparison has known XML-tokenization limitations; no AAPT2/resource-table or runtime validation has been performed.
 - No layout source files were changed; no APK build or runtime test was performed.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 185–188: `compaign_recharge_award_user_item.xml`, `custom_dialog.xml`, `design_bottom_navigation_item.xml`, and `design_bottom_sheet_dialog.xml`.
+- All four pairs are equivalent after normalization/Android gravity and theme-attribute interpretation. `design_bottom_sheet_dialog.xml` uses equivalent `center|top` / `top|center_horizontal` gravity and `?bottomSheetStyle` / `?attr/bottomSheetStyle` theme-attribute shorthand.
+- Updated cumulative sample: **188/1,064 pairs inspected; 167 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
