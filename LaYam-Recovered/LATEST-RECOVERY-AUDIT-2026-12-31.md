@@ -537,3 +537,6 @@ Used full Git object trees to avoid Contents API pagination/truncation. Original
 ## Additional AndroidX drawable source comparison (2026-12-31)
 
 Compared 12 further drawable XML pairs. Nine match semantically after Android serialization normalization. Three retain unresolved original @null versus reconstructed generated numeric drawable-ID differences (abc_btn_check_material.xml, abc_btn_radio_material.xml, and abc_edit_text_material.xml). The referenced numeric IDs are not mapped by active public.xml; preserve both versions pending binary resource-table verification. No source changes and no APK build. Detailed notes: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
+## Additional AndroidX selector drawable comparisons (2026-12-31)
+
+Compared six more drawable pairs: four are semantically equivalent after Android serialization normalization; abc_item_background_holo_dark.xml and abc_item_background_holo_light.xml retain original @null versus active generated numeric drawable-ID differences (0x7f080032, 0x7f080033, 0x7f08002c). Preserve both pending binary resource-table verification. No source changes and no APK build. Details: HIGH-PRIORITY-DRAWABLE-XML-REVIEW-2026-12-31.md.
