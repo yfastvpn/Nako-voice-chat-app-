@@ -499,3 +499,8 @@ Compared 10 additional layouts; restored and re-verified the original `3.399994d
 ## Further room administration and game-dialog layout review (2026-12-31)
 
 Compared 10 additional room administration, ranking, region-room and game-dialog layouts. Ordered element sequences matched in all 10; residual differences in the smash-egg dialog were verified as equivalent namespace-prefix, color-alpha and numeric serialization. No further source edits. Details in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
+
+
+## Further 20 room, profile, ranking and gift layouts (2026-12-31)
+
+Compared 20 additional layouts. Element sequences matched throughout; observed gravity-token differences were equivalent Android alignment bitmasks, and one namespace-only difference was the same res-auto URI. No source changes required. Full file list and notes are in [the high-priority layout review](HIGH-PRIORITY-LAYOUT-SEMANTIC-REVIEW-2026-12-31.md). No APK built.
