@@ -145,3 +145,16 @@ This does not rule out server-side routes that are not called by this Android cl
 - [BD Center activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/BDCenterActivity.smali)
 - [Withdrawal activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/withdraw/OfficialWithdrawalActivity.smali)
 - [Charging list activity](https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/withdraw/HoChargingListActivity.smali)
+
+
+## Fifth-pass API host, WebView, and repository-scope check (2026-12-31)
+
+- Rechecked the Retrofit builder and app HTTP client wiring. The recovered Retrofit builder is library code; the app's obfuscated HTTP helper delegates API calls through `com.bofu.chat.layam.http.ApiService`. This pass did not establish a separate admin API base host or admin-specific base URL.
+- The generic `H5Activity` reads `KEY_H5_URL` from its launch intent and invokes `WebView.loadUrl(...)`. The value is supplied at runtime; no fixed Global Admin URL was recovered from this activity.
+- Checked repository code-search results for `baseUrl(`, `Retrofit.Builder`, `KEY_H5_URL`, and `loadUrl(`. The matching results point to Retrofit internals, app HTTP helpers, H5/game/payment WebViews, and SDK/library code; none establishes a platform-wide admin console.
+- Inspected the repository tree response: GitHub marked the recursive tree as truncated (48,607 entries returned), so that response cannot prove an exhaustive inventory of every repository path. The returned paths and targeted code searches did not surface a separate web-admin frontend. No HTML/JS/Vue/PHP admin project was positively identified in the returned tree.
+- The app HTTP helper contains many operational API routes, but this pass did not find a verified global-admin host, global staff-role endpoint, or platform-wide admin navigation route.
+
+### Fifth-pass conclusion
+
+The current repository evidence still supports only room-level, guild/BD, and user/transaction-scoped operational screens. The global Super Admin panel is **not located or verified** in this repository. Because the recursive tree is truncated and remote H5 URLs can be injected at runtime, the result is not proof that no separate admin service exists. The next decisive source would be the original admin website URL/source repository, backend/API documentation, or an authorized admin login that exposes its menu/route.
