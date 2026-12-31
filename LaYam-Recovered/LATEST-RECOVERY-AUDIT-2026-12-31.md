@@ -1550,3 +1550,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs normalize identically; no additional hierarchy or attribute-value differences were detected.
 - Updated cumulative sample: **400/1,064 pairs inspected; 367 matches and 27 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 401–404: `dialog_vpt_medal_details.xml`, `dialog_vpt_medal_wear.xml`, `dialog_vpt_noble_insuffcient.xml`, and `dialog_vpt_noble_privilege.xml`.
+- All four pairs are equivalent after Android theme-attribute shorthand interpretation; `?android:progressBarStyleHorizontal` and `?android:attr/progressBarStyleHorizontal` are equivalent references.
+- Updated cumulative sample: **404/1,064 pairs inspected; 371 matches and 27 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
