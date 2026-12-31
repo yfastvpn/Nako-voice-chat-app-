@@ -1300,3 +1300,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after XML entity and Android gravity-bit interpretation. `This Round's` / `This Round&apos;s` is the same text; `bottom|center` / `bottom|center_horizontal` is the same placement.
 - Updated cumulative sample: **260/1,064 pairs inspected; 233 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 261–264: `dialog_ho_go_to_match.xml`, `dialog_ho_invite_code.xml`, `dialog_ho_not_enough.xml`, and `dialog_ho_props_preview_confirm.xml`.
+- All four pairs are equivalent after Android gravity-bit interpretation. `dialog_ho_not_enough.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` placement.
+- Updated cumulative sample: **264/1,064 pairs inspected; 237 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
