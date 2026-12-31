@@ -68,9 +68,21 @@ jobs:
               if low.endswith((".version","version.properties","sdk-version.properties")):
                   rows["embedded_version_files"].append(rel)
           file_id="1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ"
-          u="https://drive.google.com/uc?export=download&id="+file_id
-          data=requests.get(u,headers={"User-Agent":"Mozilla/5.0"},timeout=300).content
+          session=requests.Session(); headers={"User-Agent":"Mozilla/5.0"}
+          response=session.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=headers,timeout=60)
+          response.raise_for_status()
+          if "text/html" in response.headers.get("Content-Type",""):
+              from html import unescape
+              match=re.search(r'<form[^>]+action="([^"]+)"',response.text,re.I)
+              fields=dict(re.findall(r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"',response.text,re.I))
+              if not match or fields.get("id")!=file_id or not fields.get("uuid"): raise SystemExit("Unverified XAPK Drive confirmation form")
+              response=session.get(unescape(match.group(1)),params=fields,headers=headers,stream=True,timeout=300)
+          else:
+              response=session.get("https://drive.google.com/uc",params={"export":"download","id":file_id},headers=headers,stream=True,timeout=300)
+          response.raise_for_status()
           import io
+          data=response.content
+          if len(data)!=153487248 or hashlib.sha256(data).hexdigest()!="f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546": raise SystemExit("Original XAPK checksum mismatch")
           with zipfile.ZipFile(io.BytesIO(data)) as xapk:
               apk_names=[n for n in xapk.namelist() if n.lower().endswith(".apk")]
               for an in apk_names:
