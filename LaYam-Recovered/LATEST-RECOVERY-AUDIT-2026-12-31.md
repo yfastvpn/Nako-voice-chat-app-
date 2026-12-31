@@ -2748,3 +2748,18 @@ Examples of restored behavior include the original table-cell left/right alignme
 **Updated layout audit totals: 1,064/1,064 inspected; 1,025 confirmed semantic matches; 0 flagged/unresolved; 39 classification-pending; 0 uninspected.** The 39 pending classifications remain a separate audit-accounting gap from earlier batches and still require a file-by-file reconciliation; they are not being counted as confirmed matches.
 
 No original evidence files were changed. No APK build, installation, AAPT/AAPT2 link, or runtime test was performed.
+
+
+### Reconciliation of 33 previously classification-pending layouts (2027-01-01)
+
+Re-audited the 33 named layout pairs previously left unclassified in the positions 733–812 batches. Compared original and active XML tag sequences and attributes, normalizing only equivalent Android serialization: ID declaration syntax, `fill_parent`/`match_parent`, dp/dip and numeric formatting, opaque color alpha notation, text-style/autoLink flag ordering, and gravity-axis flags where edge gravity makes the center token redundant.
+
+- Positions 733–752: 20 files; all 20 confirmed semantic matches.
+- Positions 773–792: 6 files; all 6 confirmed after restoring original null background values in `layout_my_guild_header.xml` and original gravity spellings in `layout_room_gift.xml`.
+- Positions 793–812: 7 files; all 7 confirmed after restoring the original null background in `layout_title_view.xml` and the original gravity/layout-gravity values in the other affected files.
+
+All 33 active/original pairs were re-fetched after any correction and the final structural/attribute comparison returned zero remaining differences.
+
+**Updated cumulative layout audit: 1,064/1,064 inspected; 1,058 confirmed semantic matches; 0 flagged/unresolved; 6 classification-pending; 0 uninspected.** The remaining six are the unassigned pairs from the earlier 1–508 audit tally discrepancy; the original batch notes did not preserve their filenames. They remain explicitly unclassified rather than being guessed into the match count.
+
+No original evidence files were changed. No APK build, installation, AAPT/AAPT2 link, or runtime test was performed.
