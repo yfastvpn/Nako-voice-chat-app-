@@ -1226,3 +1226,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after Android gravity-bit interpretation; `dialog_choose_language.xml` uses equivalent `bottom|center` / `bottom|center_horizontal` gravity.
 - Updated cumulative sample: **220/1,064 pairs inspected; 199 matches and 17 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 221–224: `dialog_confirm_bottom.xml`, `dialog_confirm_dc_exchange.xml`, `dialog_contact_delete_confirm.xml`, and `dialog_cp_rule.xml`.
+- All four pairs are equivalent after normalization/XML entity interpretation. In `dialog_cp_rule.xml`, apostrophe serialization `CP's` vs `CP&apos;s` represents the same text.
+- Updated cumulative sample: **224/1,064 pairs inspected; 203 matches and 17 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
