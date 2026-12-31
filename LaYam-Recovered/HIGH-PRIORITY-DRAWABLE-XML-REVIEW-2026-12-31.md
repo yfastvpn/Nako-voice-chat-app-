@@ -86,3 +86,16 @@ These IDs remain unresolved by the active public.xml symbol map. Do not normaliz
 ### AndroidX drawable comparison tally
 
 Across the 23 additional AndroidX drawable pairs reviewed in this continuation: 13 are semantically equivalent after serialization normalization; 10 contain unresolved @null-versus-generated-ID differences. The ten unresolved files are abc_btn_check_material.xml, abc_btn_radio_material.xml, abc_edit_text_material.xml, abc_item_background_holo_dark.xml, abc_item_background_holo_light.xml, abc_list_selector_background_transition_holo_dark.xml, abc_list_selector_background_transition_holo_light.xml, abc_list_selector_holo_dark.xml, abc_list_selector_holo_light.xml, and abc_seekbar_thumb_material.xml.
+## Further AndroidX and app drawable comparisons (2026-12-31)
+
+Reviewed 30 additional original/active drawable XML pairs after the earlier 23-pair batch:
+
+- 21 pairs are semantically equivalent after normalizing Android resource serialization: @id versus @+id declarations/references, ?android:colorX versus ?android:attr/colorX, dp/dip and numeric precision, XML formatting, and equivalent color notation. This includes the action-sheet backgrounds, alerter assets, rating-bar empty layer lists, star vectors, and standard button/ripple resources.
+- Five pairs retain unresolved original @null versus active generated numeric drawable-ID substitutions: abc_seekbar_track_material.xml, abc_spinner_textfield_background_material.xml, abc_switch_thumb_material.xml, abc_tab_indicator_material.xml, and abc_textfield_search_material.xml. The IDs are not resolved by the active public.xml symbol table.
+- Two animated-vector files, avd_hide_password.xml and avd_show_password.xml, use original `$avd_*` resource names but active generated `_avd_*_res_0x...` names. Their animation target names and ordering match, but the original-to-generated resource-name mapping has not yet been verified against the compiled resource table. Preserve both representations pending verification.
+
+### Cumulative drawable XML source comparison tally
+
+Across 53 original/active drawable XML pairs reviewed in this continuation: 36 are semantically equivalent after normalization; 15 contain unresolved @null-versus-generated-ID substitutions; and two have unresolved generated resource-name mapping differences. No resource source was changed. The original and reconstructed variants remain preserved.
+
+Unresolved files now tracked (17 total): abc_btn_check_material.xml, abc_btn_radio_material.xml, abc_edit_text_material.xml, abc_item_background_holo_dark.xml, abc_item_background_holo_light.xml, abc_list_selector_background_transition_holo_dark.xml, abc_list_selector_background_transition_holo_light.xml, abc_list_selector_holo_dark.xml, abc_list_selector_holo_light.xml, abc_seekbar_thumb_material.xml, abc_seekbar_track_material.xml, abc_spinner_textfield_background_material.xml, abc_switch_thumb_material.xml, abc_tab_indicator_material.xml, and abc_textfield_search_material.xml (15 numeric-ID substitutions), plus avd_hide_password.xml and avd_show_password.xml (two generated resource-name mappings).
