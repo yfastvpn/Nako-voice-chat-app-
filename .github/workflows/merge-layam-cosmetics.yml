@@ -3,6 +3,9 @@ name: Merge LaYam cosmetic PNGs from ZIP
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/merge-layam-cosmetics.yml'
+      - 'LaYam_Recovered_Cosmetics_Merge_Package.zip'
   workflow_dispatch:
 
 permissions:
@@ -33,7 +36,7 @@ jobs:
               "icon_vpt_room_user_details_noble_bg_2.png": "0bbd08f9f28c4c63dca5d3f3f6b78a73254fedef730fbef5fe54883e2b9cc647",
               "icon_vpt_room_user_details_noble_bg_3.png": "5eb3a829f8aa424b4ee7825a2095dfbc7aec3e5252b66791dbe67c5715cbfb47",
               "icon_vpt_room_user_details_noble_bg_4.png": "7ee7e17fa379ff4f9a9a4258fef286682cec2ee32ce15e5b9cb8f22f0724ac92",
-              "icon_vpt_room_background_select_bg.png": "5ee1d2283fa42508d2e8380a10d9abb35f205966550de7f7f0ab1a4cb886aa",
+              "icon_vpt_room_background_select_bg.png": "5ee1d2283fa42508d2e8380a10d9abb35f205966550de7f7f7f0ab1a4cb886aa",
           }
           target = pathlib.Path("LaYam-Recovered/recovered-cosmetics/assets")
           target.mkdir(parents=True, exist_ok=True)
