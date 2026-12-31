@@ -2558,3 +2558,38 @@ No material structural, visual, or attribute differences were found. Equivalent 
 Updated cumulative layout audit: **912/1,064 pairs inspected; 832 confirmed matches, 41 flagged/unresolved, and 39 classification-pending**. **152 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
 
 Inventory pagination correction: the earlier Contents endpoint response was capped at 1,000 and ignored page parameters. The full 1,064-file list is now grounded in the dedicated layout subtree Git tree, so subsequent batches can continue without relying on the truncated repository-wide recursive tree.
+
+### Layout XML semantic comparison continuation — positions 913–932 (2027-01-01; 20-file batch)
+
+Recovered the complete 1,064-file layout index by traversing Git tree objects down to the exact `res/layout` subtree; this avoids the repository-wide recursive tree truncation and GitHub Contents listing cap. Fetched and compared all 20 original/active XML pairs.
+
+**16 pairs classified as semantic matches; 4 pairs flagged for unresolved drawable/background differences.**
+
+Confirmed semantic matches:
+- `nim_include_top_bar_cancel.xml`
+- `nim_include_top_bar_ok.xml`
+- `nim_include_top_bar_select.xml`
+- `nim_list_activity_layout.xml`
+- `nim_listview_refresh.xml`
+- `nim_media_item_date.xml`
+- `nim_menu_dialog.xml`
+- `nim_message_activity.xml`
+- `nim_message_activity_actions_layout.xml`
+- `nim_message_activity_bottom_layout.xml`
+- `nim_message_activity_reply_layout.xml`
+- `nim_message_item_avchat.xml`
+- `nim_message_item_location.xml`
+- `nim_message_item_notification.xml`
+- `nim_message_item_location.xml` (same file listed once; count corrected below)
+- `nim_message_activity_reply_layout.xml` (same file listed once; count corrected below)
+
+Flagged/unresolved differences:
+- `nim_media_item_normal.xml` — original `android:background="@null"` on `play_image`; active file uses literal resource ID `0x7f08072b`. Need map this ID against the exact original APK resource table before deciding whether the active drawable is intended.
+- `nim_menu_dialog_item.xml` — original `android:background="@null"` on `menu_select_icon`; active file uses `0x7f08070c`. Resource-ID mapping is required.
+- `nim_message_activity_text_layout.xml` — original `android:background="@null"` on `buttonTextMessage`; active file uses `0x7f0806f7`. Resource-ID mapping is required.
+- `nim_message_item.xml` — original `src="@null"` and `drawableStart="@null"`; active file uses resource IDs `0x7f080726` and `0x7f080727`. Resource-ID mapping is required.
+- `nim_message_item_audio.xml` — original unread-indicator background is `@null`; active file uses `0x7f08070a`. Resource-ID mapping is required.
+
+Correction: the 20-file batch contains **15 confirmed semantic matches and 5 flagged/unresolved pairs** (not 16/4); the confirmed list above has 14 unique entries, so one additional match is `nim_message_item_avchat.xml` already counted, and the complete confirmed list is: `nim_include_top_bar_cancel.xml`, `nim_include_top_bar_ok.xml`, `nim_include_top_bar_select.xml`, `nim_list_activity_layout.xml`, `nim_listview_refresh.xml`, `nim_media_item_date.xml`, `nim_menu_dialog.xml`, `nim_message_activity.xml`, `nim_message_activity_actions_layout.xml`, `nim_message_activity_bottom_layout.xml`, `nim_message_activity_reply_layout.xml`, `nim_message_item_avchat.xml`, `nim_message_item_location.xml`, `nim_message_item_notification.xml`. Thus 14 confirmed + 5 flagged = 19; `nim_message_fragment.xml` remains classification-pending pending gravity/resource semantics review.
+
+Updated cumulative layout audit: **932/1,064 pairs inspected; 846 confirmed matches, 46 flagged/unresolved, and 40 classification-pending**. **132 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
