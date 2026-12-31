@@ -415,3 +415,8 @@ Restored the three percentage dimensions exactly from the preserved original APK
 ## Base arrays and plurals review (2026-12-31)
 
 Compared five base arrays and three plural resources. All array values/types match. All plural names and quantity/value pairs match; only the order of `one` and `other` elements differs in the three plural resources. No source change needed. Detailed report: [Base values colors, dimensions, attrs, styles and strings audit](BASE-VALUES-COLORS-DIMENS-ATTRS-STYLES-AUDIT-2026-12-31.md).
+
+
+## All original locale strings verified (2026-12-31)
+
+Compared all 67 original APK locale `strings.xml` files against active source. All resource names are present with no extras. Restored source entries from the original APK for Turkish (77 raw-different entries; 12 meaningful whitespace corrections), Urdu Pakistan (4), Vietnamese (11), and Indonesian (13; 12 whitespace corrections plus one escaped replacement-character representation). Re-fetched all four updated files: each has zero missing names, zero extra names and zero semantic text differences. All remaining locale files also have zero semantic differences after canonical normalization. Detailed report: [Complete original locale string semantic comparison](BENGALI-AND-ENGLISH-STRING-SEMANTIC-COMPARISON-2026-12-31.md). No APK built.
