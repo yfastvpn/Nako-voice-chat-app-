@@ -2632,3 +2632,27 @@ Confirmed semantic matches:
 - `nim_message_robot_link.xml` — same FrameLayout and child LinearLayout attributes, dimensions, margins, padding, background, and gravity; ID notation and dp/dip serialization are equivalent.
 
 Updated cumulative layout audit: **940/1,064 pairs inspected; 855 confirmed matches, 46 flagged/unresolved, and 39 classification-pending**. **124 pairs remain uninspected**. No layout source files were modified; no APK build or runtime test was performed.
+
+
+### Final layout XML semantic comparison — positions 941–1064 (2027-01-01; 124-file completion pass)
+
+Fetched and compared all **124 remaining original/active layout XML pairs** against the preserved original APK variants. The full inventory is now inspected: **1,064/1,064**.
+
+**Results for this pass:**
+- **119 confirmed semantic matches**
+- **5 flagged/unresolved resource-value differences**
+- **0 files left uninspected**
+- Existing **39 classification-pending** items from earlier batches remain pending; this pass did not silently reclassify them.
+
+Flagged/unresolved files requiring original resource-table mapping:
+- `nim_text_trans_layout.xml` — original `android:background="@null"` on `trans_fail_icon`; active layout resolves this to `0x7f0806e5`.
+- `nim_voice_trans_layout.xml` — same original `@null` versus active `0x7f0806e5` on `trans_fail_icon`.
+- `ucrop_layout_rotate_wheel.xml` — original `android:src="@null"`; active layout resolves this to `0x7f0807b2`.
+- `upsdk_app_dl_progress_dialog.xml` — original `android:background="@null"` on `cancel_imageview`; active layout resolves this to `0x7f0807c7`.
+- `view_choose_avatar.xml` — original `android:background="@null"` on `iv_avatar`; active layout resolves this to `0x7f080652`.
+
+The remaining apparent differences in this pass were reviewed as serialization or equivalent Android notation: ID declaration/reference spelling, dp/dip and integer/decimal formatting, framework theme-attribute qualification, equivalent gravity-axis flags, and equivalent color-alpha notation. They were not counted as mismatches.
+
+**Final cumulative layout audit: 1,064/1,064 inspected; 974 confirmed semantic matches; 51 flagged/unresolved; 39 classification-pending; 0 uninspected.**
+
+No active layout source files were modified. No APK build, installation, or runtime test was performed. The five resource differences above remain unresolved pending authoritative mapping against the exact original APK resource table; the 39 classification-pending cases also remain open.
