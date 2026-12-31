@@ -44,3 +44,5 @@ jobs:
           path: recovery/
           if-no-files-found: error
           retention-days: 7
+
+# Trigger push after the workflow has been added to the default branch.
