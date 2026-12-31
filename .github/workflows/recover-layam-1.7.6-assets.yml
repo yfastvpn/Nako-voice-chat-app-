@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/recover-layam-1.7.6-assets.yml"
+      - ".recovery-trigger"
   workflow_dispatch:
 
 permissions:
