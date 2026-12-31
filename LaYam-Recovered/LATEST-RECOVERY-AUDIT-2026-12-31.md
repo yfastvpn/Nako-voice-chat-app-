@@ -1314,3 +1314,10 @@ Compared 30 more original/active drawable XML pairs: 21 semantically equivalent 
 - All four pairs are equivalent after namespace-alias interpretation. Original `xmlns:custom` and active `app` prefixes both map to the same `http://schemas.android.com/apk/res-auto` URI; attributes and element content match after namespace normalization.
 - Updated cumulative sample: **268/1,064 pairs inspected; 241 matches and 21 flagged**.
 - No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
+
+
+### Layout XML audit — continuation (2027-01-01)
+- Compared alphabetical positions 269–272: `dialog_ho_raffle_game_rule.xml`, `dialog_ho_recharge_activity_user.xml`, `dialog_ho_recommend_anchor.xml`, and `dialog_ho_room_close.xml`.
+- All four pairs are equivalent after namespace-alias interpretation. `dialog_ho_raffle_game_rule.xml` repeats the same auto-res namespace under the original `custom` prefix; active uses the `app` prefix for the same URI, and normalized content matches.
+- Updated cumulative sample: **272/1,064 pairs inspected; 245 matches and 21 flagged**.
+- No layout source files were changed; no APK build or runtime test was performed. The lightweight comparison remains a source-text audit, not AAPT2/resource-table or runtime validation.
