@@ -27,3 +27,8 @@ GitHub searches for the exact `HTProtectLib-5.6.7` name did not identify a publi
 - Continue seeking the original owner's local `libs/` archive or a legitimate historical package from NetEase Yidun support.
 
 No LaYam runtime source, Gradle configuration, dependency declaration, APK, payment, wallet, or production service was changed.
+
+
+## Fork/mirror cross-check
+
+GitHub repository search found one additional repository, `ScamCast/netease_htprotect`, but GitHub identifies it as a fork of `cybernhl/netease_htprotect`. Its default branch and the upstream default branch resolve to the exact same commit `7eb0c0264c894b0ab9e9d2301f5669c734e66757` and tree `bdcc3e7cc693346c8279da54fccf0a8576895a7f`. Therefore it is not an independent source and adds no second artifact/version lead. The mirror does not improve the 5.6.7 recovery position.
