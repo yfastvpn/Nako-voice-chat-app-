@@ -74,3 +74,32 @@ No source files were copied from the public demo, no recovered UIKit files were 
 ### Historical demo version check
 
 The official legacy demo's current checked-in root `build.gradle` sets `nimVersion = '8.5.5'` and `versionName = '8.1.0'`; its most recent commit is dated 2022-03-30. This is useful as an upstream API/layout reference, but it is several SDK generations older than LaYam's NIM Core 9.21.0. It therefore cannot be claimed as LaYam's matching source revision. The newer official UIKit repository is a different modular architecture. Exact matching source remains unrecovered.
+
+
+## UIKit source lineage deep comparison — 2027-01-01
+
+A second, older public source snapshot was found at https://github.com/qq1057119720/nim, commit `87827f492ba8a8b0ff63714dd51eef1fc8e3ade5` (committed 2020-06-08; the UIKit API directory's last listed upstream import is 2019-06-13). It contains both:
+- `android/src/com/netease/nim/uikit/api/NimUIKit.java`
+- `android/src/com/netease/nim/uikit/impl/NimUIKitImpl.java`
+
+This is a much closer architecture match than the 2022 legacy demo: the package paths, `NimUIKitImpl` delegation, `UIKitOptions`, `IUserInfoProvider`, chatroom/contact/session APIs, and supporting classes align with the recovered LaYam package family. A normalized public-method-signature comparison of the recovered LaYam `NimUIKit.java` (51 methods) with this public snapshot (56 methods) found **44 identical method signatures**. Six LaYam methods were not in this snapshot and eleven snapshot methods were not in LaYam's recovered wrapper. These differences may reflect later upstream evolution, app-specific modifications, or R8/ProGuard removal; they do not establish an exact source revision.
+
+Important limitation: this GitHub repository is a third-party Flutter plugin repository, not an official Netease source tag. Its 2020 snapshot predates the LaYam 1.7.6 APK. It is a strong lineage/reference candidate, not a verified exact source replacement. No source files were copied into LaYam and no recovered files were overwritten.
+
+Reference files:
+- Candidate API source: https://github.com/qq1057119720/nim/blob/87827f492ba8a8b0ff63714dd51eef1fc8e3ade5/android/src/com/netease/nim/uikit/api/NimUIKit.java
+- Candidate implementation: https://github.com/qq1057119720/nim/blob/87827f492ba8a8b0ff63714dd51eef1fc8e3ade5/android/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
+- Candidate commit/date: https://github.com/qq1057119720/nim/commit/87827f492ba8a8b0ff63714dd51eef1fc8e3ade5
+
+### SQLCipher dependency closure re-check
+
+The current official Netease Android release log states under NIM 9.19.4 (2024-12-17): `加密数据库需要升级至 net.zetetic:sqlcipher-android:4.6.1` (encrypted database requires upgrading to SQLCipher Android 4.6.1). The same official release log lists NIM 9.21.0 on 2025-12-22. This confirms the vendor-supported 4.6.1 baseline across the relevant later 9.x line, but not that LaYam's APK packaged precisely that artifact.
+
+Maven POMs were re-read directly:
+- `com.netease.nimlib:basesdk:9.21.0` declares `fusionstorage:9.21.0`, `quic:9.21.0`, `Artemis:4.4.3`, and OkHttp 4.10.0; it does not declare SQLCipher.
+- `com.netease.nimlib:fusionstorage:9.21.0` declares Gson 2.8.9; it does not declare SQLCipher.
+- `net.zetetic:sqlcipher-android:4.6.1` POM declares AndroidX SQLite 2.2.0 runtime; this does not prove that NIM's POM pulls SQLCipher in.
+
+Thus SQLCipher is not visible as a transitive dependency in the checked 9.21.0 Maven POM chain. LaYam's recovered source imports the SQLCipher API namespace, so the dependency was supplied elsewhere (likely app-level/vendor integration), but exact artifact version remains unproven. Keep **4.6.1 = official compatible baseline, not LaYam binary confirmation**.
+
+No dependency declaration was added or changed. No APK build was run.
