@@ -74,3 +74,10 @@ Their available implementation snapshots date from 2018. The compared implementa
 - Hi5App copy of the same implementation snapshot: https://github.com/Hi5App/C3/blob/4ede5c69c5bbc8a51af6c10b2d225e7b1e5d764e/MyApplicationVolume/uikit/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
 - Older 2018 candidate: https://github.com/farwolf2010/uikit-android/tree/bd2cea5f6cc09538837df6e3613122710c7fb08c
 - Older 2018 candidate: https://github.com/Lifan1998/Gohospital/tree/master/uikit/src/com/netease/nim/uikit/
+
+
+## Additional exact-overload search
+
+A further developer-index search targeted LaYam's unusual `startP2PSession` overloads containing `long` and `boolean`, including the internal `IMMessage, long, boolean` form. It did not surface another public source file containing those signatures. The indexed Netease UIKit references returned the conventional `Context, String` and `Context, String, IMMessage` overloads, matching the 8.3.1-era candidate rather than LaYam's extended wrapper.
+
+This supports (but does not prove) that the extra overloads are LaYam-specific changes layered on an older Netease UIKit lineage. The exact original Java source is still not recovered; the authoritative implementation evidence remains the LaYam APK's Smali/DEX.
