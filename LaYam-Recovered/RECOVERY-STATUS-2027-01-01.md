@@ -44,6 +44,7 @@ All paths below are recovery-only. They have not been added to Gradle.
 - **Data Binding markers:** three APK marker labels are internal module names, not Maven artifact IDs. Published candidate modules were matched by 100% class-path overlap, but original Gradle resolution is still missing.
 - **Backend:** public API route names and client request/response behavior are recovered, but the server implementation, database schema, settlement logic, and official backend source remain unavailable.
 - **Build system:** original APK manifest confirms compileSdk/targetSdk 36, minSdk 23; embedded tooling metadata records Gradle 8.7, Kotlin Gradle plugin 1.8.0 and Java 17. However, no original Gradle wrapper, module build scripts, AGP declaration, signing configuration, or dependency lockfiles have been recovered. Do not guess these or start packaging. See [build-source recovery check](ANDROID-BUILD-SOURCE-RECOVERY-CHECK-2027-01-01.md).
+- **Original source revision:** APK META-INF/version-control-info.textproto records Git revision `bda862b8d0eebe35dcb17f432e521928bf236d41`, but no remote repository URL is embedded and public search did not identify its source repository. This hash is now documented for the original source maintainer.
 
 ## Main technical reports
 
