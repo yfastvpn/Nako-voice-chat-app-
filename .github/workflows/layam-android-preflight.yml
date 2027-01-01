@@ -83,11 +83,26 @@ jobs:
             fi
           done
 
+      - name: Restore stable Nako debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.config/.android/debug.keystore
+          key: nako-chat-debug-keystore-v1
+
       - name: Capture Android signing fingerprints
         shell: bash
         run: |
-          set -o pipefail
-          mkdir -p build/preflight
+          set -euo pipefail
+          mkdir -p "$HOME/.config/.android" build/preflight
+          if [ ! -f "$HOME/.config/.android/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$HOME/.config/.android/debug.keystore" \
+              -storepass android \
+              -alias AndroidDebugKey \
+              -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US" -noprompt
+          fi
           gradle --no-daemon :app:signingReport 2>&1 | tee build/preflight/signing-report.txt
 
       - name: Assemble debug APK (diagnostic only)
