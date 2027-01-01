@@ -192,3 +192,54 @@ Recovery decision:
 - Do not add a placeholder class and do not duplicate superclass lifecycle initialization.
 - Keep original Smali as the authoritative bytecode evidence.
 - Next implementation step is a line-by-line Java/Kotlin reconstruction of only `com.bofu.chat.layam.app.App`, followed by dependency symbol verification against the DEX and a compile-only validation. No APK build or release is authorized at this recovery stage.
+
+
+## Concrete Application class method reconstruction (2027-01-01)
+
+Completed a method-by-method inspection of the full original `App.smali` (base DEX disassembly). This section records the recoverable behavior without introducing a speculative Java implementation.
+
+### Exact class state and methods
+
+- Extends `com.bofu.common.app.CommonApp`; implements `Application.ActivityLifecycleCallbacks`.
+- Static fields: companion object `H`, coroutine scope `I`, singleton `J`, volatile weak activity reference `K`.
+- Instance field: `NetworkChangeReceiver G`.
+- Constructor calls `CommonApp.<init>()`.
+- Coroutine scope is initialized from a supervisor job plus the default dispatcher. Preserve this as a CoroutineScope; do not replace with a global or IO-only scope.
+- Companion accessors expose the singleton application, current activity through the weak reference, and coroutine scope.
+- `j()`: obtains process name using AndroidX Work's API-28+ process-name helper, or ActivityManager process list on older Android; logs the result.
+- `k()`: compares package name to current process name, logs main-process status, and returns the comparison.
+- `onActivityCreated`: validates Activity argument and invokes `com.bofu.library.utils.j0.j(activity)`.
+- `onActivityStarted`: stores a WeakReference to the Activity except for Google Play Billing's `ProxyBillingActivity`.
+- Other Activity callbacks validate Kotlin non-null parameters and otherwise do not mutate state.
+- `onCreate` exact order:
+  1. Calls `LibApp.onCreate()`.
+  2. Applies app theme via `w1.b.a()`.
+  3. Stores the singleton.
+  4. Installs RxJava global error handler. It unwraps `UndeliverableException`, logs the cause, and ignores the specific app/network/interruption cases represented in the original lambda.
+  5. Reads `VPT_SP_APP_TOKEN_INFO` from Blankj utilcode preferences and assigns `CommonApp.F`.
+  6. Registers Activity lifecycle callbacks.
+  7. Creates and registers `NetworkChangeReceiver` for `android.net.conn.CONNECTIVITY_CHANGE`.
+  8. Calls `com.bofu.chat.layam.helper.v` singleton initialization method `n()`.
+  9. Calls `com.bofu.chat.layam.app.i.e(Application)`.
+  10. If main process, calls `com.bofu.chat.layam.app.i.h(Application)`.
+  11. Calls `com.bofu.chat.layam.helper.d.d()`.
+  12. Creates Netease `HTProtectConfig`, sets server type to integer 3, and initializes `HTProtect` with app-specific product identifier and callback.
+  13. Calls `com.bofu.chat.layam.helper.o` singleton method `f()`.
+  14. Calls `b1.a.a()`.
+  15. Initializes `HomeBackgroundHelper` with `l()`.
+  16. Initializes `HomeNavbarHelper` with `p()`.
+- `onTerminate`: calls the Android Application superclass implementation and unregisters the network receiver if it was created.
+
+### Exact nested behavior inspected
+
+- `App$a.smali`: companion accessors return the singleton Application, current Activity from WeakReference, and CoroutineScope.
+- `App$b.smali`: RxJava error handler unwraps undeliverable exceptions and filters selected exception categories before returning.
+- `App$c.smali`: Netease HTProtect callback logs returned code/message through the library logger.
+- `d.smali`: RxJava Consumer adapter delegates to the error-handler lambda.
+- Existing `NetworkChangeReceiver.java` was verified: updates `CommonApp.D` based on active connectivity and stores `VPT_SCREEN_ON=true` when connected.
+
+### Reconstruction safety decision
+
+The exact initialization sequence is now documented, but the source tree does not expose Java files for several referenced app helpers under their obvious paths, and the module's third-party dependency declarations are incomplete. The HTProtect, RxJava, Kotlin/coroutines, AndroidX Work, Blankj utilcode and app helper APIs must resolve to the correct recovered classes/artifacts before a buildable `App.java` can be accepted. Therefore no speculative Java/Kotlin source or placeholder was added, and no build was attempted. This is deliberate: preserving the original Smali as executable evidence is safer than committing source that appears complete but cannot compile or changes startup behavior.
+
+Next recovery action: locate each referenced helper's exact source/Smali and dependency metadata, then reconstruct `App.java` and its nested callbacks against those verified signatures.
