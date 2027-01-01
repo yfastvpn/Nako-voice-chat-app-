@@ -64,10 +64,17 @@
     "class_overlap": 173,
     "vendor_classes_matching_apk": 173,
     "apk_hms_class_coverage": 0.2764,
-    "update_package_apk_classes": 0,
+    "update_package_apk_classes": 6,
     "update_package_vendor_classes": 0,
     "update_package_overlap": 0,
-    "update_package_missing": [],
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
     "update_package_extra": [],
     "dependencies": [
       {
@@ -115,6 +122,33 @@
     ]
   },
   {
+    "artifact": "baselegacyapi",
+    "version": "6.8.0.300",
+    "pom_bytes": 434,
+    "pom_sha256": "e5304d09e8552620ec8fd01984f99f0f055f11851fc6c75dd3f88addb02b1453",
+    "aar_bytes": 37482,
+    "aar_sha256": "593d0f03808805cf33b817f1ce118f33afa4b8dc14097a875280d0e7c95332db",
+    "classes_jar_sha256": "fa72c9d85b31468f680a145b018eea43960b2dd685639097fbad970a45e70885",
+    "vendor_class_count": 29,
+    "apk_hms_classes": 626,
+    "class_overlap": 16,
+    "vendor_classes_matching_apk": 16,
+    "apk_hms_class_coverage": 0.0256,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
+    "update_package_extra": [],
+    "dependencies": []
+  },
+  {
     "artifact": "availableupdate",
     "version": "6.8.0.300",
     "pom_bytes": 1170,
@@ -127,11 +161,15 @@
     "class_overlap": 24,
     "vendor_classes_matching_apk": 24,
     "apk_hms_class_coverage": 0.0383,
-    "update_package_apk_classes": 0,
-    "update_package_vendor_classes": 0,
-    "update_package_overlap": 0,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 9,
+    "update_package_overlap": 6,
     "update_package_missing": [],
-    "update_package_extra": [],
+    "update_package_extra": [
+      "com.huawei.hms.update.note.AppSpoofResolution$a",
+      "com.huawei.hms.update.note.AppSpoofResolution$b",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution$a"
+    ],
     "dependencies": [
       {
         "groupId": "com.huawei.hms",
@@ -158,5 +196,158 @@
         "scope": "compile"
       }
     ]
+  },
+  {
+    "artifact": "ui",
+    "version": "6.8.0.300",
+    "pom_bytes": 631,
+    "pom_sha256": "70b3e37a76931725171182f7740d206d7841b17c6f07a76378fe7be21d6f5157",
+    "aar_bytes": 96828,
+    "aar_sha256": "c873746cf5a08dcaa83ccba18fc1fbc6d947149cc0cc0eb9738e1f42ebc826e1",
+    "classes_jar_sha256": "93a22d3c899bc3a2e7bccc19a6d92f2dd5a851fe06ca06806b9f647e4684d8ae",
+    "vendor_class_count": 18,
+    "apk_hms_classes": 626,
+    "class_overlap": 13,
+    "vendor_classes_matching_apk": 13,
+    "apk_hms_class_coverage": 0.0208,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
+    "update_package_extra": [],
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "log",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      }
+    ]
+  },
+  {
+    "artifact": "stats",
+    "version": "6.8.0.300",
+    "pom_bytes": 993,
+    "pom_sha256": "3e3a8622c52aeb8d0a2d800bfc6bcf535595b30d554e983c82f87c363a78c4be",
+    "aar_bytes": 26962,
+    "aar_sha256": "58849ccc3184df1a2e695747634479b3cea76d6aaf6b997555651121de834f36",
+    "classes_jar_sha256": "39dff892de4c62d6048b00e7c9dc4bf94df90ef87829db9073efbf8fd2348524",
+    "vendor_class_count": 21,
+    "apk_hms_classes": 626,
+    "class_overlap": 10,
+    "vendor_classes_matching_apk": 10,
+    "apk_hms_class_coverage": 0.016,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
+    "update_package_extra": [],
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "network-grs",
+        "version": "6.0.2.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "log",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "hatool",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      }
+    ]
+  },
+  {
+    "artifact": "device",
+    "version": "6.8.0.300",
+    "pom_bytes": 1017,
+    "pom_sha256": "50f6afabd9e76da3caf34f6463de40056d09e8bad8da1529bc3a0712d077f457",
+    "aar_bytes": 52061,
+    "aar_sha256": "8d0cbab4af8845920d5b2043a34b166a701d5d1f2b495d52d2d56ea823fe805a",
+    "classes_jar_sha256": "384f91b2acbaf6cf0e4e095bdbc71addd84962dc2e5b756dd951a1c24a0d7389",
+    "vendor_class_count": 30,
+    "apk_hms_classes": 626,
+    "class_overlap": 28,
+    "vendor_classes_matching_apk": 28,
+    "apk_hms_class_coverage": 0.0447,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
+    "update_package_extra": [],
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "log",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.agconnect",
+        "artifactId": "agconnect-core",
+        "version": "1.7.2.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.android.hms",
+        "artifactId": "security-ssl",
+        "version": "1.2.0.300",
+        "scope": "compile"
+      }
+    ]
+  },
+  {
+    "artifact": "log",
+    "version": "6.8.0.300",
+    "pom_bytes": 424,
+    "pom_sha256": "286ba5dc472c1b14e2bd8dfb92bd906e407982810511ba27897baf787abcd3d0",
+    "aar_bytes": 9182,
+    "aar_sha256": "0b7aab7082900539ebca4595f4663e9531992157452d29bb18c358624723be52",
+    "classes_jar_sha256": "6b188d58b6b2a08cdfd6e24b4f49b5149d8ca6effd35e713799fa7f7465dc724",
+    "vendor_class_count": 9,
+    "apk_hms_classes": 626,
+    "class_overlap": 9,
+    "vendor_classes_matching_apk": 9,
+    "apk_hms_class_coverage": 0.0144,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
+    "update_package_extra": [],
+    "dependencies": []
   }
 ]
