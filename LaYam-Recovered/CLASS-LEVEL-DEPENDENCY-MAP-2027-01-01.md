@@ -801,3 +801,23 @@ A second successful workflow run expanded the official Huawei AAR comparison to 
 - Google's official release notes identify Play Billing Library 8.0.0 as released on 2025-06-30 and document its API changes. This corroborates the exact version marker; the official Maven artifact coordinate is `com.android.billingclient:billing:8.0.0`.
 - The official Google Maven AAR/POM binary recovery is tracked by `.github/workflows/recover-google-play-billing-8.0.0.yml`. Do not add the artifact to Gradle until the original project build configuration has been recovered.
 - No billing flow was launched and no purchase, payment, wallet, production, or APK-build operation was performed.
+
+
+## 46. NetEase HTProtect 5.6.7 package-level and native integration verification (2027-01-01)
+
+The original APK's decompiled Java and Smali independently expose the SDK module BuildConfig:
+
+- `com.netease.htprotect.BuildConfig.LIBRARY_PACKAGE_NAME = "com.netease.htprotect"`
+- `com.netease.htprotect.BuildConfig.VERSION_NAME = "5.6.7"`
+- `BUILD_TYPE = "release"`, `FLAVOR = "hostCn"`, `DEBUG = false`.
+- The same values appear in `app/src/main/java/com/netease/htprotect/BuildConfig.java` and `apktool-smali/smali_classes3/com/netease/htprotect/BuildConfig.smali`.
+- `HTProtect.init(...)` calls the SDK module's `BuildConfig.VERSION_NAME` through its initialization path, tying the version constant to the HTProtect package rather than to an unrelated string elsewhere in the binary.
+- Original app startup code invokes `HTProtect.init` with an `HTProtectConfig`, server type 3, and an `HTPCallback`; the original product credential is intentionally not repeated in this report.
+- JNI bridge declarations are in `com.netease.htprotect.factory.JNIFactory`; recovered ARM64 native files include `libNetHTProtect.so`, `libhtpcrash.so`, and `libhtpcrash_dumper.so`.
+- The decompiled Java package `com.netease.htprotect` and associated Smali are part of the original APK recovery tree; these are decompiled, APK-embedded runtime classes, not an original vendor source release.
+
+**Conclusion:** the bundled NetEase HTProtect Android library/package version is **5.6.7 — confirmed**. The separately distributed vendor AAR container `HTProtectLib-5.6.7.aar` has not been recovered as an archive. This is now a packaging/build-provenance gap, not an unresolved runtime SDK version. Do not substitute the unrelated third-party 5.6.3.4 artifact or older `netmobsecLib` coordinates.
+
+The native anti-cheat engine's independent runtime version (the vendor's `HTProtect.ioctl(7, "")` query) has not been measured. Do not infer it from the Android wrapper package version.
+
+No Gradle dependency was changed, no APK was built, and no live anti-cheat or payment API was called.
