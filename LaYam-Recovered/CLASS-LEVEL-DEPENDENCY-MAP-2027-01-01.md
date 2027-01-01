@@ -594,3 +594,17 @@ Conclusion:
 - No HTProtect candidate AAR was added or used.
 - No Gradle dependency was changed and no APK was built.
 - No Yidun account, appId, gameKey, or other credentials were accessed or exposed.
+
+
+## 34. NetEase NIM AAR native binaries match original LaYam APK byte-for-byte (2027-01-01)
+
+- Compared the arm64-v8a native libraries inside the recovered official NIM/Artemis AARs with the corresponding files extracted from the original LaYam APK under `LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/`.
+- **All six mapped native libraries are byte-for-byte identical**:
+  - NIM basesdk 9.21.0: `libhigh_available_android.so`, `libne_audio.so`, `libtraceroute.so`.
+  - NIM fusionstorage 9.21.0: `libfusionstorage.so`.
+  - NIM quic 9.21.0: `libquicclient-jni.so`.
+  - Artemis 4.4.3: `libartemis.so`.
+- The verification recorded matching file sizes and SHA-256 values for both sides. This independently confirms that the recovered exact-version NIM 9.21.0, fusionstorage 9.21.0, quic 9.21.0, and Artemis 4.4.3 AARs supplied the native binaries present in the original APK.
+- Full comparison report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/NIM-ARM64-NATIVE-ARTIFACT-MATCH-2027-01-01.md`
+- **Conclusion:** these four recovered AARs are now strongly confirmed as the original runtime native-library sources, not merely POM-declared candidates.
+- No Gradle dependency declarations or application source were changed. No APK was built.
