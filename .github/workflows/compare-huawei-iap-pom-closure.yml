@@ -1,0 +1,135 @@
+name: Compare Huawei IAP POM dependency closure
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/compare-huawei-iap-pom-closure.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official Huawei IAP POMs and compare declared dependency versions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          import hashlib, json
+
+          base = "https://developer.huawei.com/repo/com/huawei/hms/iap"
+          versions = ["6.8.0.300","6.9.0.300","6.10.0.300","6.11.0.300","6.13.0.300","6.16.6.303"]
+          out = Path("LaYam-Recovered/dependency-artifacts/huawei-iap-pom-closure")
+          out.mkdir(parents=True, exist_ok=True)
+          rows = []
+          errors = []
+
+          def tag(el):
+              return el.tag.split("}")[-1]
+
+          for version in versions:
+              url = f"{base}/{version}/iap-{version}.pom"
+              try:
+                  req = Request(url, headers={"User-Agent":"LaYam-Huawei-IAP-POM-Recovery/1.0"})
+                  with urlopen(req, timeout=60) as response:
+                      data = response.read()
+                  root = ET.fromstring(data)
+                  ns = {"m":"http://maven.apache.org/POM/4.0.0"}
+                  def child(parent,name):
+                      for x in parent:
+                          if tag(x)==name:
+                              return x
+                      return None
+                  def txt(parent,name):
+                      x=child(parent,name)
+                      return (x.text or "").strip() if x is not None else ""
+                  deps_node=child(root,"dependencies")
+                  deps=[]
+                  if deps_node is not None:
+                      for dep in deps_node:
+                          if tag(dep)!="dependency": continue
+                          deps.append({
+                              "groupId":txt(dep,"groupId"),
+                              "artifactId":txt(dep,"artifactId"),
+                              "version":txt(dep,"version"),
+                              "type":txt(dep,"type"),
+                              "scope":txt(dep,"scope"),
+                              "optional":txt(dep,"optional")
+                          })
+                  parent=child(root,"parent")
+                  info={
+                      "version":version,
+                      "url":url,
+                      "sha256":hashlib.sha256(data).hexdigest(),
+                      "bytes":len(data),
+                      "packaging":txt(root,"packaging"),
+                      "name":txt(root,"name"),
+                      "parent":{
+                          "groupId":txt(parent,"groupId") if parent is not None else "",
+                          "artifactId":txt(parent,"artifactId") if parent is not None else "",
+                          "version":txt(parent,"version") if parent is not None else ""
+                      },
+                      "properties":{},
+                      "dependencies":deps
+                  }
+                  prop=child(root,"properties")
+                  if prop is not None:
+                      info["properties"]={tag(x):(x.text or "").strip() for x in prop}
+                  (out/f"iap-{version}.pom").write_bytes(data)
+                  rows.append(info)
+              except Exception as exc:
+                  errors.append({"version":version,"url":url,"error":f"{type(exc).__name__}: {exc}"})
+
+          # Compare the dependency coordinates that are directly declared by each IAP POM.
+          all_artifacts=sorted({d["artifactId"] for r in rows for d in r["dependencies"]})
+          lines=[
+              "# Huawei IAP official POM dependency-closure comparison",
+              "",
+              "POMs were fetched directly from Huawei's official Maven repository. This compares declared dependency edges only; it does not prove which versions were finally selected by the original LaYam Gradle resolution.",
+              "",
+              "| IAP version | POM bytes | SHA-256 | Direct dependencies |",
+              "|---|---:|---|---:|"
+          ]
+          for r in rows:
+              lines.append(f"| {r['version']} | {r['bytes']} | {r['sha256']} | {len(r['dependencies'])} |")
+          for r in rows:
+              lines += ["",f"## IAP {r['version']}","",f"- POM: {r['url']}",f"- Packaging: {r['packaging'] or '(unspecified)'}",f"- Parent: {r['parent']}","", "### Direct dependencies",""]
+              if r["dependencies"]:
+                  for d in r["dependencies"]:
+                      lines.append(f"- {d['groupId']}:{d['artifactId']}:{d['version'] or '(managed)'} type={d['type'] or '(default)'} scope={d['scope'] or '(default)'} optional={d['optional'] or 'false'}")
+              else:
+                  lines.append("- None declared.")
+              if r["properties"]:
+                  lines += ["","### POM properties",""]+[f"- {k} = {v}" for k,v in sorted(r["properties"].items())]
+          lines += ["","## Retrieval errors",""]+[f"- {e['version']}: {e['error']}" for e in errors]
+          lines += [
+              "",
+              "## Interpretation",
+              "",
+              "- The original APK's HMSCore component version markers are independent evidence and must not be overwritten by a POM's declared dependency version.",
+              "- A transitive POM edge is not proof of final Gradle selection; resolution strategies or other dependencies may override it.",
+              "- If several IAP versions declare the same dependency closure, the POM cannot distinguish those versions.",
+              "- No IAP dependency was added to Gradle, no payment was initiated, and no APK was built."
+          ]
+          (out/"HUAWEI-IAP-POM-CLOSURE-COMPARISON.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          (out/"comparison.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
+          print("\n".join(lines[:40]))
+          PY
+      - name: Commit official POMs and comparison report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/huawei-iap-pom-closure
+          if git diff --cached --quiet; then
+            echo "No POM changes."
+            exit 0
+          fi
+          git commit -m "Compare official Huawei IAP POM dependency closure"
+          git pull --rebase origin main
+          git push origin HEAD:main
