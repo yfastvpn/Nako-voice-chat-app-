@@ -85,9 +85,24 @@ jobs:
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
           chmod +x /tmp/gitleaks
           /tmp/gitleaks version
-      - name: Scan recovered source for exposed secrets
+      - name: Scan recovered source and print safe finding metadata
         run: |
-          /tmp/gitleaks dir --config .gitleaks.toml --redact --exit-code 1 LaYam-Recovered
+          set +e
+          /tmp/gitleaks dir --config .gitleaks.toml --redact --report-format json --report-path /tmp/gitleaks-report.json --exit-code 1 LaYam-Recovered
+          scan_status=$?
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("/tmp/gitleaks-report.json").read_text())
+          for item in report:
+              print("GITLEAKS_FINDING", json.dumps({
+                  "rule": item.get("RuleID"),
+                  "file": item.get("File"),
+                  "line": item.get("StartLine"),
+                  "fingerprint": item.get("Fingerprint"),
+              }))
+          PY
+          exit "$scan_status"
       - name: Commit recovered source
         run: |
           git config user.name "github-actions[bot]"
