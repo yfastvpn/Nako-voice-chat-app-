@@ -573,3 +573,24 @@ Conclusion:
 - Successful recovery commit: `0e9abd6aee0964d855760d1a820fbf393346bf35`.
 - The NIM POM also declares OkHttp 4.10.0 and Artemis dependencies. OkHttp was not archived in this pass because the APK's final OkHttp resolution still needs reconciliation against other dependency overrides; do not assume the POM's version won the final build.
 - **Build impact:** all four AARs are recovery-only. No Gradle dependency declarations were changed and no APK was built.
+
+
+## 33. NetEase Yidun HTProtect 5.6.7 — vendor AAR distribution confirmed; exact public binary not found (2027-01-01)
+
+- Official NetEase Yidun Android anti-cheat documentation identifies the dependency as a locally supplied AAR named `HTProtectLib-x.x.x.aar`; it instructs developers to contact Yidun technical support to confirm the latest version. The documentation also lists the expected internal SDK components: `nethtprotect.jar`, `libNetHTProtect.so`, `assets/motion/*.so`, and an `assets/isc*.zip` resource.
+- The official API documentation identifies the entry class as `com.netease.htprotect.HTProtect` and says the SDK's AAR is obtained from the vendor rather than through a public Maven coordinate. A public official Yidun demo repository references the optional `HTProtectLib-xxx.aar` and the package keep rules, but does not contain the binary.
+- Public Maven searches found a third-party Central publication `io.github.heart-beats:htprotect:5.6.3.4` (MIT, published 2026-06-27). Its version history contains only 5.6.3.4; it is not the APK's 5.6.7 and is not an authoritative NetEase vendor distribution. It was not downloaded, stored, or used.
+- The older public `com.netease.mobsec:netmobsecLib` artifact family only lists 4.2.x–4.3.3 versions (last listed 2020-03-25). It is not the HTProtect 5.6.7 AAR and must not be substituted.
+- **Conclusion:** the exact `HTProtectLib-5.6.7.aar` is not available from the public vendor documentation or public Maven records inspected. The exact runtime components already present in the original APK remain the authoritative recovery source; do not insert the third-party 5.6.3.4 AAR or older netmobsecLib into the project. Recovering the original AAR container requires a legitimate vendor-provided download or the original project’s local libs/archive.
+- Official sources:
+  - `https://support.dun.163.com/documents/413846598587424768?docId=418198765332385792`
+  - `https://support.dun.163.com/documents/413846598587424768?docId=697945646425726976`
+  - `https://github.com/yidun/alive-detected-android-demo`
+- Comparison-only public references:
+  - `https://mvnrepository.com/artifact/io.github.heart-beats/htprotect/5.6.3.4`
+  - `https://mvnrepository.com/artifact/com.netease.mobsec/netmobsecLib/versions`
+
+### Build impact
+- No HTProtect candidate AAR was added or used.
+- No Gradle dependency was changed and no APK was built.
+- No Yidun account, appId, gameKey, or other credentials were accessed or exposed.
