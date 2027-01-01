@@ -325,3 +325,29 @@ Conclusion:
 - The IAP Full code path is **optional/conditional in the recovered app**, and the required `iapfull` class definitions are not present in the recovered APK DEX.
 - Standard IAP Maven coordinates are known, but the LaYam IAP version is still unresolved.
 - Do not add a guessed `iap:6.8.0.300` or invent an `iapfull` artifact. First recover the exact IAP AAR or determine whether the Full SDK is dynamically supplied by Huawei's service/runtime. A third-party decompiled Huawei app was used only to corroborate class names and call shapes; none of its source or binaries were copied into LaYam.
+## 19. SmartRefreshLayout: deeper Smali-to-release fingerprint (2027-01-01)
+
+### Findings from the recovered obfuscated classes
+- `SmartRefreshLayout.smali` has 91 field declarations. Its only long field is the open-time timestamp (`O0:J`); it does not contain the two extra ACTION_DOWN coordinates and the separate ACTION_DOWN timestamp introduced in V2.1.0.
+- Its `dispatchTouchEvent(MotionEvent)` has no ACTION_DOWN capture of `System.currentTimeMillis()`, no 500 ms click-time check, and no synthetic ACTION_DOWN/ACTION_UP replay while the state is finishing.
+- Official V2.1.0 and V2.1.1 source both add those three fields and the #1540 click-replay branch. This strongly excludes V2.1.0 and V2.1.1 for the recovered SmartRefreshLayout class, unless a vendor fork deliberately reverted that change.
+- The recovered `MaterialHeader.smali` contains the older callback shape: its animator-start/release method simply starts the progress drawable; no `autoOpen` method or separate `onAnimationEnd` callback method is present. The official V2.0.6 MaterialHeader adds `onStartAnimator`, `autoOpen`, and `onAnimationEnd` (which notifies `RefreshKernel.onAutoRefreshAnimationEnd`). V2.0.3 and V2.0.5 use the older `onReleased` API and do not have that callback. This is consistent with the recovered MaterialHeader being pre-V2.0.6.
+- The recovered `RefreshKernel`-like interface (`bd/e.smali`) exposes only the methods actually retained/used by the app after obfuscation/shrinking; its method surface does not expose the two V2.0.6 auto-animation callback methods. This supports, but by itself does not prove, the pre-V2.0.6 identification.
+
+### Version conclusion
+- **Strongly supported family:** SmartRefreshLayout 2.0.x, pre-2.0.6.
+- **Best current Maven artifact candidate:** `io.github.scwang90:refresh-layout-kernel:2.0.5`, with the matching 2.0.5 MaterialHeader and ClassicsFooter modules if the original Gradle build used Maven Central.
+- **Exact patch remains unresolved:** the 2.0.3 and 2.0.5 `SmartRefreshLayout` and `MaterialHeader` source/API shapes inspected are close enough that current recovered Smali does not yet distinguish them. V2.0.5 was the release that migrated the framework to Maven Central; V2.0.6 introduced the auto-refresh notification callback, which is absent in the recovered MaterialHeader shape.
+- Do not label 2.0.5 as an exact confirmed version and do not add it to Gradle yet. Obtain original AAR metadata or compare additional classes (notably ClassicsFooter, RefreshContentWrapper, and kernel interfaces) to separate 2.0.3 from 2.0.5.
+
+### Official source references
+- V2.0.3: https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.0.3/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- V2.0.5: https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.0.5/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- V2.0.6: https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.0.6/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- V2.1.0: https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.1.0/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- V2.1.1: https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.1.1/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- Release history: https://github.com/scwang90/SmartRefreshLayout/releases
+
+### Component artifacts
+- The app initializer uses `MaterialHeader` and `ClassicsFooter`; therefore a future Maven restoration must include the kernel plus the exact corresponding Material header and Classics footer artifacts, all on the same verified release tag. The official 2.1.x README documents the split-module pattern; do not infer that the app used 2.1.x merely from those module names.
+- No Gradle dependency was changed in this pass.
