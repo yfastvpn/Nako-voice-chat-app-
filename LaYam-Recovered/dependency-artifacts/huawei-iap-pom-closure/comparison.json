@@ -1,0 +1,154 @@
+[
+  {
+    "version": "6.8.0.300",
+    "url": "https://developer.huawei.com/repo/com/huawei/hms/iap/6.8.0.300/iap-6.8.0.300.pom",
+    "sha256": "b3576566dfbdea9173571800537eefaad95e696153d9aed4245fbd913b87daa8",
+    "bytes": 629,
+    "packaging": "aar",
+    "name": "",
+    "parent": {
+      "groupId": "",
+      "artifactId": "",
+      "version": ""
+    },
+    "properties": {},
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "base",
+        "version": "6.8.0.300",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      }
+    ]
+  },
+  {
+    "version": "6.9.0.300",
+    "url": "https://developer.huawei.com/repo/com/huawei/hms/iap/6.9.0.300/iap-6.9.0.300.pom",
+    "sha256": "38edaac13cf6fb2431b9c0b4fb3c03c935630bc99358c2f430ab2fde05f50def",
+    "bytes": 629,
+    "packaging": "aar",
+    "name": "",
+    "parent": {
+      "groupId": "",
+      "artifactId": "",
+      "version": ""
+    },
+    "properties": {},
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "base",
+        "version": "6.8.0.300",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      }
+    ]
+  },
+  {
+    "version": "6.10.0.300",
+    "url": "https://developer.huawei.com/repo/com/huawei/hms/iap/6.10.0.300/iap-6.10.0.300.pom",
+    "sha256": "51a1330e72abfa8098ece9759defb29e1d82f5a88d769663d3cb026a1e9a9d36",
+    "bytes": 960,
+    "packaging": "aar",
+    "name": "",
+    "parent": {
+      "groupId": "",
+      "artifactId": "",
+      "version": ""
+    },
+    "properties": {},
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "base",
+        "version": "6.8.0.300",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "update",
+        "version": "4.0.4.301",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      }
+    ]
+  },
+  {
+    "version": "6.11.0.300",
+    "url": "https://developer.huawei.com/repo/com/huawei/hms/iap/6.11.0.300/iap-6.11.0.300.pom",
+    "sha256": "639ace67ea62e7c70a2a00dea4d2fcfad62c545bf25ba4c10bd2a346f4739b6a",
+    "bytes": 631,
+    "packaging": "aar",
+    "name": "",
+    "parent": {
+      "groupId": "",
+      "artifactId": "",
+      "version": ""
+    },
+    "properties": {},
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "base",
+        "version": "6.11.0.301",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      }
+    ]
+  },
+  {
+    "version": "6.13.0.300",
+    "url": "https://developer.huawei.com/repo/com/huawei/hms/iap/6.13.0.300/iap-6.13.0.300.pom",
+    "sha256": "48ebc573c3c4c23d4ba2820dd093d1887671baf5f5d1d2c857316b8b496b96ba",
+    "bytes": 632,
+    "packaging": "aar",
+    "name": "",
+    "parent": {
+      "groupId": "",
+      "artifactId": "",
+      "version": ""
+    },
+    "properties": {},
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "base",
+        "version": "6.11.0.302",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      }
+    ]
+  },
+  {
+    "version": "6.16.6.303",
+    "url": "https://developer.huawei.com/repo/com/huawei/hms/iap/6.16.6.303/iap-6.16.6.303.pom",
+    "sha256": "4c882e3e4d7038e1eede5c96f7724e353370441e754313687567aed232e58beb",
+    "bytes": 632,
+    "packaging": "aar",
+    "name": "",
+    "parent": {
+      "groupId": "",
+      "artifactId": "",
+      "version": ""
+    },
+    "properties": {},
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "base",
+        "version": "6.13.0.303",
+        "type": "",
+        "scope": "compile",
+        "optional": ""
+      }
+    ]
+  }
+]
