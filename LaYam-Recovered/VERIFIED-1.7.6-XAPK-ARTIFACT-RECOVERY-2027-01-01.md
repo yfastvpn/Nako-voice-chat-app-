@@ -327,3 +327,33 @@ The current App.java draft calls `com.bofu.chat.layam.helper.d.a.d()`, but the o
 ### Current recovery boundary
 
 The nested bytecode confirms the helper behaviors, but the underlying source/SDK graph still includes app HTTP services, RxJava, Kotlin coroutines, signing-key state, Netease IM and server configuration entities. The current App.java remains an unvalidated draft. No helper Java classes have been fabricated, no original Smali was modified, and no build was run.
+
+
+## App.java draft reconciliation — verified against original Smali (2027-01-01)
+
+Re-fetched the current App.java draft and the exact original helper/companion Smali from branch `main`. The helper access paths in the draft were checked against the bytecode:
+
+- `helper.v.b.a().n()`: correct. Original `App.onCreate()` loads static companion field `v.b`, calls `v$b.a()` to obtain the lazy helper instance, then calls `v.n()`.
+- `helper.d.a.d()`: correct. Original helper `d` exposes a static singleton field `d.a`; it is not a lazy companion-holder pattern.
+- `helper.o.b.a().f()`: correct. Original `o.b` companion holder returns the lazy instance, then calls `o.f()`.
+- `b1.a.a()`: matches the original static singleton field `b1.a.a` and its instance method `a()`.
+- `HomeBackgroundHelper.e.a().l()` and `HomeNavbarHelper.i.a().p()`: match the original companion-holder accessors and initialization methods.
+- The HTProtect product identifier `YD00755819990518`, server type integer `3`, and callback signature `onReceive(int, String)` match the original Smali.
+- Activity lifecycle handling and network receiver registration order match the original Application bytecode.
+
+### Corrected helper responsibility descriptions
+
+- `app.i.e(Application)` is the general app startup path: it calls `i.f()`, `i.i()`, `i.g()`, and `i.l(Application)`; then, when a logged-in user exists, writes user ID, nickname, release environment and app version into the analytics/common metadata helper. It also initializes two preference flags. It should not be described as the Netease SDK initialization method.
+- `app.i.h(Application)` is the separate Netease IM SDK setup path. It obtains the application context, reads stored Netease `LoginInfo`, builds Netease SDK options through `com.bofu.chat.layam.netease.a`, and performs the SDK initialization/login setup. It is called only when `App.k()` confirms the main process.
+- `app.i.c()` reads the stored Netease account and token and constructs `LoginInfo`; it also updates the NIM UIKit account when the account string is non-empty.
+- `helper.v.n()` launches its coroutine state machine; the helper also uses the original HTTP observable and Rx transformer to refresh the signing/encryption-key state. This is not safe to replace with a stub or timer-only implementation.
+- `helper.d.d()` guards a one-time server configuration request. Its observer stores `NoTokenSwitchEntity` on success and schedules retry behavior on failure.
+- `helper.o.f()` cancels an existing refresh job and fetches the four agreement URL settings. Its coroutine refresh path remains tied to the original server/configuration layer.
+
+### Draft discrepancy and validation boundary
+
+The current App.java draft's helper singleton expressions listed above are confirmed against original Smali; the earlier note suggesting the `d.a` expression still needed correction is superseded by this direct verification.
+
+One implementation difference remains to review: the draft uses `Application.getProcessName()` for API 28+, while original bytecode calls AndroidX Work's `androidx.work.impl.utils.d.a()`. Both target process-name retrieval, but the exact original helper should be retained if the recovered Work dependency/version supports it. Do not silently change this during final source reconciliation.
+
+The Java draft remains uncompiled. Full third-party dependency coordinates/versions and the original SDK artifacts are still not sufficiently verified. No APK build, signing, release, or production backend work was performed.
