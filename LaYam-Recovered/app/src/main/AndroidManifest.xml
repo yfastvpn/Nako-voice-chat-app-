@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:versionCode="119"
     android:versionName="1.7.6"
     android:compileSdkVersion="36"
@@ -987,7 +988,8 @@
         <provider
             android:name="com.google.firebase.provider.FirebaseInitProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.firebaseinitprovider"
+            android:authorities="${applicationId}.firebaseinitprovider"
+            tools:replace="android:authorities"
             android:initOrder="100"
             android:directBootAware="true"/>
         <receiver
