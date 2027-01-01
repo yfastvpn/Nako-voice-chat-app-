@@ -803,3 +803,22 @@ The earlier Phase 2 report said the diamond-review body was not yet established.
 ### Implementation guardrail
 
 For the independent Admin, retain the exact observed identifiers as reference metadata, but do not grant them to roles or rely on client-side directives for authorization. Every high-impact action must have a server-side policy, tenant/object scope, reason/audit trail, idempotency where applicable, and explicit test coverage. Financial transfers, payouts, refunds, wallet changes, user blocks, room moderation and asset grants remain disabled until their server-side contracts are independently verified.
+
+
+## Core system permission directives recovered from entry bundle — 2027-01-01
+
+A further cross-check of `ADMIN-CORE-SYSTEM-MODULE-RECOVERY-2027-01-01.md` adds a directly observed subset from the main Admin entry bundle (separate from the lazy-loaded `voicechat` business chunk):
+
+| Core module | Explicit permission identifiers recorded | Related UI/API surface |
+|---|---|---|
+| Scheduled jobs | `monitor:job:export`, `monitor:job:list`, `monitor:job:query`, `monitor:job:remove` | Job list, filters, export and remove; job status/run helpers are present, but no separate permission key for each handler is established by this evidence. |
+| Dictionary | `system:dict:add`, `system:dict:edit`, `system:dict:export`, `system:dict:list`, `system:dict:remove` | Dictionary type/value administration. |
+| Roles | `system:role:add`, `system:role:edit`, `system:role:remove` | Role CRUD, data scope, user assignment and tenant-role extension; do not assume one of these keys gates every nested action. |
+| Users | `system:user:edit` | User administration bundle includes create, status, password reset, role assignment, import/export and delete handlers; only the listed key is explicitly recorded here. |
+| Code generator | `tool:gen:edit` | Database-table metadata and code-generation UI; other generator permission strings in the inventory are not treated as directly confirmed button bindings in this report. |
+
+These identifiers are direct frontend permission-string observations in the entry bundle. They do not prove backend enforcement, actual role grants, or which logged-in operators possess them. The tenant-role APIs `/voicechat/roleTenant/getTenantIdsByRoleId` and `/voicechat/roleTenant/saveRoleTenantId` establish that tenant scope is represented in the role-management UI, but do not reveal the live tenant assignments.
+
+### Control-plane boundary
+
+The entry bundle documents the client request shapes for user/role/menu/dictionary/config/job operations, but the live dynamic menu and permission payloads are obtained through authenticated `/api/getInfo` and `/api/getRouters`. No such authenticated response was retrieved. Therefore the exact production role tree, assigned permission set, tenant scope and menu visibility remain unresolved.
