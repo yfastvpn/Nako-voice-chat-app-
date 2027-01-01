@@ -71,3 +71,32 @@ A second targeted pass searched the recovered repository for the remaining event
 Targeted GitHub code searches for `ApiService;->awardInfo`, `ApiService;->awardGearList`, `ApiService;->getRankType`, `ApiService;->getFirstRechargeState`, `ApiService;->dailyTaskDetail`, and `ApiService;->getInviteV2` returned no indexed invocation results. This is an indexing/search limitation, not proof that those calls do not exist in every archived build. No new Rocket Info/Award caller, Universal Activity caller, or Recharge Activity info/gear caller was established.
 
 No API calls, Admin-host crawling, production changes, or authentication attempts were made.
+
+## Repository-tree recovery pass — 2027-01-01
+
+The GitHub Git Trees API was used to enumerate the recovered source tree by directory rather than relying only on GitHub code search.
+
+### Coverage obtained
+
+- Repository root and `LaYam-Recovered` directory tree were resolved.
+- `apktool-smali` contains four DEX source trees: `smali`, `smali_classes2`, `smali_classes3`, and `smali_classes4`.
+- Recursive tree enumeration completed without truncation for each of those four DEX subtrees. `smali_classes2` alone contains 10,573 tree entries, including 4,715 files under `com/bofu/chat/layam`.
+- The decompiled Java/Kotlin app source subtree contains 12,847 `.java`/`.kt` files.
+- Exact blobs for the known event-related callers were re-opened: `MainActivity`, `MayPolicyActivity`, `NewcomerRechargeRewardActivity`, `HostDailyTaskActivity`, `HostDailyTaskRankActivity`, `VptMainHomeRechargeRankFragment`, `InviteFriendRewardRecordFragment`, and `VptMyRoomActPageFragment`.
+
+### What this pass confirms
+
+- The previously documented caller traces remain the only exact event caller/body facts established in the inspected source: Daily Task detail/rank, invite records, recharge rank, first-recharge visibility, room activity release/list, newcomer recharge detail/claim, anchor activity list, and Rocket rank/type.
+- The full Git tree listing gives a reliable inventory of the available source files, but it does not itself contain file contents. GitHub code search did not return indexed invoke-reference results for the missing Rocket `awardInfo`, Rocket activity-info, Universal Activity, or Recharge Activity info/gear methods.
+- The Android source has not yet been downloaded into a local workspace where a recursive grep can inspect all 34,000+ Smali files and 12,000+ Java/Kotlin files. Therefore this pass does not claim that the complete call-site search is finished.
+- No call-site for Rocket `awardInfo`, Rocket activity-info, Universal Activity, or Recharge Activity info/gear has been proven. Their method declarations and Swagger contracts must not be presented as evidence of actual runtime calls.
+
+### Remaining technical requirement
+
+A full checkout or archive extraction in an executable workspace is still required to run a repository-wide static search for:
+- `invoke-interface` references to `ApiService` methods;
+- all call sites of helper methods in `http/c.smali`;
+- decoded route constants and their associated `HashMap` construction;
+- cross-DEX references to activity and response callback classes.
+
+No production API calls, Admin-host crawling, credentials, DNS, or infrastructure settings were touched.
