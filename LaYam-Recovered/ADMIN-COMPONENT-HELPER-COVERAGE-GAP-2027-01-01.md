@@ -1,54 +1,62 @@
 # LaYam Admin — Component / API Helper Coverage Gap — 2027-01-01
 
 ## Scope
-Compared the compiled-frontend component identifier inventory with the recovered Admin API helper-method catalogue in `main` of `yfastvpn/Nako-voice-chat-app-`.
+Compared the compiled-frontend component identifier inventory with the recovered Admin API helper-method catalogue in `main` of `yfastvpn/Nako-voice-chat-app-`, then cross-checked apparent name mismatches against the already-recovered Webpack-module alias report.
 
-This is a name-normalized static crosswalk only. It does not imply that every identifier is a page, that every helper is invoked, or that any endpoint is currently live.
+This is a static frontend crosswalk. It does not imply that every helper has a backend controller or that any endpoint is currently live.
 
-## Reproducible comparison
-- Frontend inventory section: `ADMIN-PANEL-FULL-FRONTEND-INVENTORY-2027-01-01.md`, heading `Admin page/component identifiers`.
-- API helper catalogue: `ADMIN-API-HELPER-METHOD-PAYLOAD-CATALOGUE-2027-01-01.md`, heading `Module-wise API helper catalogue`.
-- Normalization: lowercase and remove non-alphanumeric characters; exact normalized-name equality only.
-- Component identifiers extracted: **338**.
-- API helper module headings extracted: **223**.
-- Exact normalized-name matches: **205**.
-- API helper modules with no exact component-name match: **18**.
-- Frontend identifiers with no exact helper-module match: **133**.
+## Reproducible exact-name comparison
+- Frontend inventory identifiers: **338**.
+- API helper module headings: **223**.
+- Exact normalized-name matches (lowercase, remove non-alphanumeric characters): **205**.
+- Helper modules without an exact normalized component-name match: **18**.
+- Frontend identifiers without an exact helper-module name match: **133**.
 
-## API helper modules without an exact component-name match
-These are candidate page/module gaps for further crosswalk work, not proof of missing UI. Some may be nested dialogs, utility modules, renamed/aliased pages, or modules represented in lazy chunks under a different identifier.
+The raw exact-name comparison is not a feature completeness score. Frontend components include layout primitives, shared UI, page wrappers and nested editors; helper names can be aliases, parent namespaces or child APIs.
 
-| Helper module | Recovered methods / route templates |
-|---|---|
-| `bannerCardRecord` | POST `/voicechat/bannerCardRecord/audit`; GET `/voicechat/bannerCardRecord/list` |
-| `bizCollectDayStat` | GET `/voicechat/bizCollectDayStat/getChartData` |
-| `boomCrystalAwardConfig` | POST/PUT `/voicechat/boomCrystalAwardConfig`; DELETE `/{dynamic suffix}`; GET `/list` |
-| `commonAward` | GET `/voicechat/commonAward/list` |
-| `giftWeekListAwardConfig` | GET `/voicechat/giftWeekListAwardConfig/list` |
-| `inviteUser` | GET `/voicechat/inviteUser/list` |
-| `luckyBoxAwardPool` | POST/PUT `/voicechat/luckyBoxAwardPool`; GET `/getByBoxGiftId?boxGiftId=` |
-| `nobleInfo` | POST/PUT `/voicechat/nobleInfo`; DELETE/GET `/{dynamic suffix}`; GET `/list`, `/listV2` |
-| `profitRecord` | GET `/voicechat/profitRecord/list` |
-| `raffleGameRecordDetail` | GET `/voicechat/raffleGameRecordDetail/list` |
-| `recharge` | GET/POST/PUT/DELETE `/voicechat/recharge/{dynamic suffix}`; GET `/list` |
-| `redis` | GET `/voicechat/redis/getObject`; POST `/voicechat/redis/setValue` |
-| `signin` | POST/PUT `/voicechat/signin/award`; DELETE/GET `/award/{dynamic suffix}`; GET `/award/export`, `/award/list` |
-| `statistics` | POST `/voicechat/statistics/getStatisticsReport` |
-| `unionbillitem` | GET `/voicechat/unionbillitem/list` |
-| `userInviteAwardRecordV2` | GET `/voicechat/userInviteAwardRecordV2/newcomerList`, `/weekList` |
-| `windcontrol` | POST `/voicechat/windcontrol/detail`, `/save` |
-| `winningPublicityConfig` | GET `/voicechat/winningPublicityConfig/getDetail`; POST `/save` |
+## Reconciliation of the 18 helper-only names
 
-## Candidate alias / spelling case
-- Frontend inventory contains `BanerCardRecord` while the helper catalogue uses `bannerCardRecord`. This is a plausible spelling alias, but the component-to-helper binding is not proven by name comparison alone.
-- `boomCrystalAwardConfig` appears as a helper module, while the component inventory includes `BoomCrystalAwardRecord` and `BoomCrystalLevelConfig`, not an exact `BoomCrystalAwardConfig` identifier. Do not merge these modules without source evidence.
-- The remaining 133 frontend identifiers without helper-name matches include shared RuoYi/Vue UI components, layout primitives, nested editors/dialogs and page wrappers. They must not be reported as 133 missing backend modules.
+The earlier 18-item list has now been checked against `ADMIN-UNMATCHED-ROUTE-ALIAS-AND-PAYLOAD-EVIDENCE-2027-01-01.md`.
 
-## Interpretation and safe next work
-1. Inspect remaining permitted, already-recovered JavaScript chunks and crosswalk aliases where available; do not crawl additional paths on the Admin host because its published `robots.txt` disallows all crawlers.
-2. Keep helper route templates separate from verified backend behavior. Request methods and path strings are frontend evidence only.
-3. Obtain the operator-authorized editable Vue project, backend repository and schema/migration export to resolve the 18 candidate module gaps and validate all server contracts.
-4. Do not call write endpoints, mutate production, reset accounts, or infer real event/user data from these strings.
+### 11 resolved aliases, nested modules or page families
+
+| Helper name | Confirmed frontend mapping | Evidence |
+|---|---|---|
+| `bannerCardRecord` | `BanerCardRecord`, Webpack `956f` | Same module contains list and audit calls. |
+| `bizCollectDayStat` | `BizCollectStat`, Webpack `a0aa` | Confirmed alias. |
+| `boomCrystalAwardConfig` | Nested award editor in `BoomCrystalLevelConfig`, Webpack `136f` | Nested configuration; not a separate top-level page. |
+| `giftWeekListAwardConfig` | Nested in `GiftWeekListConfig`, Webpack `7c42` | Confirmed nested weekly award configuration. |
+| `luckyBoxAwardPool` | Nested prize-pool editor in `Gift`, Webpack `bef9` | Confirmed nested editor. |
+| `raffleGameRecordDetail` | Nested detail table in `RaffleGameRecord`, Webpack `c4ee` | Confirmed nested detail table. |
+| `recharge` | Recharge page/helper family, Webpack `3a8b` plus child modules | Parent namespace, not one component. |
+| `signin` | `Award`, Webpack `d597` | Confirmed sign-in award page alias. |
+| `statistics` | `statistics/index.vue`, compiled Vue name `Tag`, Webpack `d922` | Confirmed page/file alias. |
+| `windcontrol` | Settings component, Webpack `9584` | Component has no explicit Vue name; UI form and helper are in same module. |
+| `winningPublicityConfig` | Settings component, Webpack `0b15` | Component has no explicit Vue name; UI settings and helper are in same module. |
+
+### 7 still unresolved page/helper pairings
+
+These helper modules were found, but the inspected business chunk did not establish a matching page component. Their routes are recorded in the helper catalogue. Do not invent a page mapping.
+
+| Helper module | Recovered route templates | Current status |
+|---|---|---|
+| `commonAward` | GET `/voicechat/commonAward/list` | Helper only; page not identified. |
+| `inviteUser` | GET `/voicechat/inviteUser/list` | Helper only; page not identified. |
+| `nobleInfo` | POST/PUT `/voicechat/nobleInfo`; DELETE/GET `/{dynamic suffix}`; GET `/list`, `/listV2` | A `nobleInfo/index.vue` page-registry entry exists, but its lazy page module was not present in the inspected chunk. |
+| `profitRecord` | GET `/voicechat/profitRecord/list` | Helper only; page not identified. |
+| `redis` | GET `/voicechat/redis/getObject`; POST `/voicechat/redis/setValue` | Utility helper; no page pairing established. |
+| `unionbillitem` | GET `/voicechat/unionbillitem/list` | Helper only; page not identified. |
+| `userInviteAwardRecordV2` | GET `/voicechat/userInviteAwardRecordV2/newcomerList`, `/weekList` | Helper only; page not identified. |
+
+## Other crosswalk caveats
+- The 133 frontend identifiers without exact helper-name matches include shared RuoYi/Vue UI components, layout primitives, nested editors/dialogs and page wrappers. They are not 133 missing backend modules.
+- Exact-name equality and alias reconciliation are separate measurements. The 11 alias/family mappings above explain most, but not all, of the original 18 name mismatches.
+- The helper method catalogue describes frontend request construction only; it does not prove server-side validation, authorization, database schema or successful operation.
+
+## Next safe recovery step
+The remaining seven helper/page pairings and the missing `nobleInfo` lazy module require the original permitted lazy chunk or the operator-authorized editable Vue source project. The Admin host's published `robots.txt` disallows all crawlers, so no additional Admin-host paths were fetched. Do not bypass that restriction or use protected APIs.
+
+To validate server behavior and data models, obtain the operator-authorized backend repository and database schema/migration export. Do not call write endpoints, mutate production, reset accounts, or infer real user/event data from frontend strings.
 
 ## Safety boundary
 This analysis used only already-recovered repository reports. No Admin login, protected endpoint, user record, financial record, production configuration or database was accessed or changed.
