@@ -1,0 +1,25 @@
+# Exact Gitleaks fingerprints for generic-api-key false positives in vendored SDK/framework code.
+# Only these individual findings are ignored; all other files and findings remain scanned.
+LaYam-Recovered/apktool-smali/smali_classes3/com/huawei/hms/support/api/pay/HuaweiPay.smali:generic-api-key:9
+LaYam-Recovered/apktool-smali/smali_classes3/com/huawei/hms/support/api/pay/HuaweiPay.smali:generic-api-key:40
+LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.smali:generic-api-key:1478
+LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.smali:generic-api-key:1495
+LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.smali:generic-api-key:2912
+LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.smali:generic-api-key:2947
+LaYam-Recovered/apktool-smali/smali_classes4/okio/internal/ZipKt$readOrSkipLocalHeader$1.smali:generic-api-key:36
+LaYam-Recovered/apktool-smali/smali_classes4/okio/internal/ZipKt$readOrSkipLocalHeader$1.smali:generic-api-key:73
+LaYam-Recovered/apktool-smali/smali_classes4/okio/internal/ZipKt$readOrSkipLocalHeader$1.smali:generic-api-key:220
+LaYam-Recovered/app/src/main/java/androidx/activity/BackEventCompat.java:generic-api-key:79
+LaYam-Recovered/app/src/main/java/com/google/android/gms/fido/fido2/api/common/AuthenticatorSelectionCriteria.java:generic-api-key:75
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java:generic-api-key:30
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java:generic-api-key:106
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java:generic-api-key:110
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java:generic-api-key:150
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java:generic-api-key:154
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/push/packet/symmetry/c.java:generic-api-key:7
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/push/packet/symmetry/c.java:generic-api-key:8
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk/ServerAddresses.java:generic-api-key:46
+LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk/ServerAddresses.java:generic-api-key:47
+LaYam-Recovered/app/src/main/java/com/netease/yunxin/artemis/ArtemisTask/YXArtemisPullTask.java:generic-api-key:440
+LaYam-Recovered/app/src/main/java/io/reactivex/internal/schedulers/SchedulerPoolFactory.java:generic-api-key:19
+LaYam-Recovered/app/src/main/java/io/reactivex/internal/schedulers/SchedulerPoolFactory.java:generic-api-key:21
