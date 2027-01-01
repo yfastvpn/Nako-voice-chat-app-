@@ -322,3 +322,24 @@ The first three are guild-invitation flows; the last two are a separate BD guild
 The helper route `POST /api/voicechat/newCumulativeAct/showFlag` is confirmed by its decoded constant and Retrofit method `queryNewcomerFirstRechargeRewardFlag`. A repository-scoped search for a callsite did not find a matching caller; the earlier confirmed Newcomer detail and reward-claim callers remain `/detail` with an empty map and `/receive` with `gearId`, respectively. Do not claim a showFlag caller or body until an exact caller is found.
 
 All observations are static analysis of recovered client files. No API calls, Admin-host crawling, credentials, or production changes were involved. This work still does not recover the original Admin backend/database or actual configured event rows.
+
+
+## CP campaign / ranking client contract follow-up (2027-01-01)
+
+A separate CP campaign/ranking path was identified in the primary app HTTP service. Exact route constants were decoded from `http/c.smali`, caller maps were checked, and Retrofit response declarations were inspected:
+
+| Route | Caller / method | Request body | Response model |
+|---|---|---|---|
+| `POST /api/ranking/getCpAccumulationRankingTop3` | `HoHomeDiscoverFragment.n0()` via helper `g0()` | none | `CampaignCpCumulativeEntity` |
+| `POST /api/config/getCpLevelListV2` | `VptCampaignCpRulesDialog.o()` and `.p()` via helper `h0()` | `type=1` and `type=2`, respectively | `ArrayList<CampaignCpRulesEntity>` |
+
+The second route is used by two dialog methods; only the literal values 1 and 2 are recorded, without assigning undocumented meanings. The Swagger catalogue also documents `POST /api/ranking/queryCurrentCpActivity` and `POST /api/ranking/queryCpAccumulationRanking`, but no caller for `ApiService.queryCurrentCpActivity` was found in the inspected primary helper, so the two should not be conflated.
+
+Client DTO fields recovered for CP campaign display include:
+- `CampaignCpCumulativeEntity`: `cpRankingVOList`, `myCp`; ranking entries carry both users' IDs/nicknames/icons/frames/CP level IDs plus `growthValue` and nested noble-user details.
+- `VptCampaignCpEntity` (Retrofit model declaration only; no exact caller yet): `activityBannerUrl`, `awards`, `backgroundMusic`, `cpRankingVOList`, `myCp`, `settlementDay`; award entries expose `awardImgUrl`, `awardName`, `awardNum`, `groupId`, `ranking`, `settlementType`.
+- `CampaignCpRulesEntity`: `awards`, `startGrowthValue`, `endGrowthValue`, `nowGrowthValue`, `nowLevelFlag`, `userLevel`, `userLevelName`, `userLevelDescription`, `icon`, and `id`; award entries expose image/name/number/group/ranking/settlement type.
+
+The Rocket nested rank DTO shape was also completed: `RankInfoVO` contains `levelList`, `totalEnergy`, `totalRankVO`; each `LevelVO` contains `detonator`, `level`, `maxEnergy`, `rankList`; `TotalRankVO` contains `myRank` and `rankList`. Both `Detonator` and `Rank` entries include user/dream number, icon, nickname, pretty-number metadata and gold total; `Detonator` additionally has `rankNum`, while `Rank` includes `svipFlag`.
+
+These are app display/request contracts only. They do not prove Admin configuration fields, configured CP event records, or current server values. No API call or production change was made.
