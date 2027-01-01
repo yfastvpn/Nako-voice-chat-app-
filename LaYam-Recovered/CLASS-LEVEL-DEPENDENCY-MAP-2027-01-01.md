@@ -687,3 +687,25 @@ Conclusion:
 - Recovery candidates and their POMs are retained under `LaYam-Recovered/dependency-artifacts/databinding-8.5.2/`; details and SHA-256 values: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/databinding-8.5.2/DATABINDING-8.5.2-CANDIDATE-REPORT.md`.
 - This materially narrows the Data Binding marker-to-module mapping, but the report deliberately does not claim an exact original Gradle dependency graph without the missing build files/lockfile.
 - No Gradle dependency declarations or application source were changed. No APK was built.
+
+
+## 39. Huawei IAP 6.8.0.300 AAR class ownership verified against APK Smali (2027-01-01)
+
+- Retrieved Huawei's official Maven AAR `com.huawei.hms:iap:6.8.0.300` and its POM from `https://developer.huawei.com/repo`.
+- Normalized APK class identity from each Smali `.class` descriptor (not the split-DEX folder path), then compared against the official AAR's `classes.jar`.
+- The AAR contains 143 classes; 94 relevant IAP/paytask definitions were found, and **all 94 are exact class-path matches in the original APK**.
+- The AAR includes the following package families:
+  - `com.huawei.hms.iap.*`
+  - `com.huawei.hms.iap.task.*`
+  - `com.huawei.hms.support.api.paytask.*`
+  - `com.huawei.hms.support.api.paytask.fullsdk.*`
+- This includes Full SDK task implementations such as `FullSdkPayTask`, `FullSdkProductPayTask`, `FullSdkWithholdTask`, `OrderDetailTask`, `ProductDetailTask`, and `PurchaseInfoTask`. The official IAP AAR is therefore the matching owner of the recovered Full SDK task package; it is not necessary to invent a separate `iapfull` Maven artifact for these classes.
+- Four APK definitions were not present in the 6.8.0.300 candidate AAR: `com.huawei.hms.iap.entity.RedeemCodeResultInfo`, `ScanRedeemCodeResult`, `com.huawei.hms.iap.r`, and `com.huawei.hms.iap.util.c`. These may indicate an IAP patch/version difference or an additional package contribution; the exact original IAP version is not yet confirmed because the APK has no literal IAP version marker.
+- The IAP AAR POM declares `com.huawei.hms:base:6.8.0.300`. The official Base AAR was also inspected; it contains no IAP/paytask package definitions, as expected.
+- Official AAR evidence:
+  - IAP AAR: 130,410 bytes; SHA-256 `cd9bb29ff1d64ca04d7ec907ac96f1cdfb3df7e504df847e9a88ca328733290a`.
+  - IAP `classes.jar`: SHA-256 `3fa033a32a654320a2a83c8506801abbae92ee1b6d7ba01ef7d399959ee37ca3`.
+  - Base AAR: 246,225 bytes; SHA-256 `f3ea0c74a53f888b2e9f334737afe98687ed57041d71cf2f4fe8131fe99cc693`.
+- Detailed class ownership report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-BASE-CLASS-OWNERSHIP.md`.
+- The exact IAP version remains classified as a strong 6.8.0.300 candidate, not a fully proven original build coordinate, pending the adjacent-version class fingerprint comparison.
+- No IAP purchase, payment, wallet operation, Gradle change, application source change, or APK build was performed.
