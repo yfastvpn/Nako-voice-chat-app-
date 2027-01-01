@@ -467,3 +467,14 @@ The callback also reads `MainLoopEntity.getRound()` for round display/state hand
 ### Remaining Greedy lastGameId gap
 
 The Greedy auto-bet body still reads `lastGameId` from dialog field `b`. This pass did not establish the full upstream semantic origin of the value supplied to that field's setter. It remains unresolved; do not equate it with `MainLoopEntity.round` without tracing the relevant callback/accessor chain.
+
+
+## 15. Greedy lastGameId assignment — setter chain narrowed (2027-01-01)
+
+The Greedy dialog's result/update callback `GreedyGameDialog$f` reads the current game-ID field `a` through its accessor. When that value differs from the dialog's cached string field `w`, the callback:
+1. copies the current `a` value into field `b` via synthetic setter `f0(...)`;
+2. copies the same current `a` value into cache field `w` via synthetic setter `a0(...)`.
+
+The Greedy auto-bet request builder later sends field `b` under the key `lastGameId`, while field `a` is sent under `gameId`.
+
+Verified: `lastGameId` is not independently generated in the request builder; it is copied from the dialog's current `gameId` when the result/update callback detects a change against cached field `w`. The precise backend interpretation of this pair (including whether the server treats it as a transition token or prior/current game identifier) remains unknown and must not be invented.
