@@ -1,0 +1,162 @@
+[
+  {
+    "artifact": "update",
+    "version": "4.0.4.301",
+    "pom_bytes": 1210,
+    "pom_sha256": "ea5442141088379b423aae7f07080c3557e4edcb539681f1329a120e32f80b2a",
+    "aar_bytes": 249255,
+    "aar_sha256": "f0cfded01a53ddf82e7a3b4509e2ab56e4eca81e15877f862c2bf8218655b414",
+    "classes_jar_sha256": "8c737961195e5e503b1e4f37ce3a1af35eaeeb6476daf9569cf7ab879e9bef57",
+    "vendor_class_count": 143,
+    "apk_hms_classes": 626,
+    "class_overlap": 0,
+    "vendor_classes_matching_apk": 0,
+    "apk_hms_class_coverage": 0.0,
+    "update_package_apk_classes": 6,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [
+      "com.huawei.hms.update.kpms.KpmsConstant",
+      "com.huawei.hms.update.note.AppSpoofResolution",
+      "com.huawei.hms.update.note.DoNothingResolution",
+      "com.huawei.hms.update.note.NotInstalledHmsResolution",
+      "com.huawei.hms.update.ui.NotInstalledHmsDialogHelper",
+      "com.huawei.hms.update.ui.UpdateBean"
+    ],
+    "update_package_extra": [],
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "network-grs",
+        "version": "6.0.4.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.android.hms",
+        "artifactId": "security-ssl",
+        "version": "1.2.0.302",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "componentverifysdk",
+        "version": "11.4.1.301",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "ag-homecountry",
+        "version": "12.4.1.300",
+        "scope": "compile"
+      }
+    ]
+  },
+  {
+    "artifact": "base",
+    "version": "6.8.0.300",
+    "pom_bytes": 1705,
+    "pom_sha256": "e8e336ef14611029c7e9376d0c7cdaee7e1156c5f31818f6770d06a1af9a2784",
+    "aar_bytes": 246225,
+    "aar_sha256": "f3ea0c74a53f888b2e9f334737afe98687ed57041d71cf2f4fe8131fe99cc693",
+    "classes_jar_sha256": "bd44745160af71d28a2133d644b2b2e455c2240d4d3986eb86e2f547dd1dbc87",
+    "vendor_class_count": 215,
+    "apk_hms_classes": 626,
+    "class_overlap": 173,
+    "vendor_classes_matching_apk": 173,
+    "apk_hms_class_coverage": 0.2764,
+    "update_package_apk_classes": 0,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [],
+    "update_package_extra": [],
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "availableupdate",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "baselegacyapi",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "stats",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "ui",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "device",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "log",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hmf",
+        "artifactId": "tasks",
+        "version": "1.5.2.206",
+        "scope": "compile"
+      }
+    ]
+  },
+  {
+    "artifact": "availableupdate",
+    "version": "6.8.0.300",
+    "pom_bytes": 1170,
+    "pom_sha256": "0cdb13c0114a135c03c6fc83e28e33a241b2431796e4140bf3c501faa866416c",
+    "aar_bytes": 36542,
+    "aar_sha256": "4ab6230e76f63c38d4d54649caaaacc7ad5b5ce960a49c00d8ec29f190ceb414",
+    "classes_jar_sha256": "7084e6a02c4997ab551a488ec7ef70653f08a6c6f56332cd01adec115c3c4031",
+    "vendor_class_count": 31,
+    "apk_hms_classes": 626,
+    "class_overlap": 24,
+    "vendor_classes_matching_apk": 24,
+    "apk_hms_class_coverage": 0.0383,
+    "update_package_apk_classes": 0,
+    "update_package_vendor_classes": 0,
+    "update_package_overlap": 0,
+    "update_package_missing": [],
+    "update_package_extra": [],
+    "dependencies": [
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "ui",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "stats",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "device",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      },
+      {
+        "groupId": "com.huawei.hms",
+        "artifactId": "log",
+        "version": "6.8.0.300",
+        "scope": "compile"
+      }
+    ]
+  }
+]
