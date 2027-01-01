@@ -48,3 +48,16 @@ This is direct shipped-APK manifest evidence for the SDK/target levels. It is no
 Separate original APK metadata records Gradle build-system version 8.7, Kotlin Gradle plugin 1.8.0, and Java source/target compatibility 17. Data Binding component markers are 8.5.2. These values must not be collapsed into an assumed AGP version: the exact original AGP plugin declaration is still missing, and compatibility of the observed toolchain/SDK 36 combination must be verified against original build inputs rather than guessed.
 
 No Gradle files or wrapper were changed or generated, and no APK build was started.
+
+
+## 5. Original source-control revision embedded in the APK
+
+The original APK includes META-INF/version-control-info.textproto with:
+
+- repository system: GIT
+- local root path: $PROJECT_DIR
+- revision: bda862b8d0eebe35dcb17f432e521928bf236d41
+
+This is a valuable source-provenance identifier, but the file does not include a remote URL or repository owner. A public GitHub code search for the exact revision did not identify an independent source repository; the only indexed matches were the recovered LaYam report and the original metadata file in this recovery repository. Do not assume the hash belongs to the current yfastvpn/Nako-voice-chat-app- repository.
+
+The hash should be supplied to the original app owner/source maintainer when requesting the matching source checkout, original Gradle files, and dependency resolution records. It may allow them to locate the exact build commit in their own Git server.
