@@ -173,3 +173,18 @@ No upstream release was copied into the project in this pass.
 
 ### Firebase version correction
 The original SDK metadata audit contains a bytecode-backed Firebase Messaging version constant: **23.0.7**. The report's Firebase row is therefore version-confirmed for Messaging, while the related Google DataTransport artifact remains unpinned. This is deliberately not treated as a Firebase BOM or full dependency graph.
+
+
+## 10. Official Huawei artifact-coordinate cross-check
+
+Huawei's official integration documentation identifies these Maven artifact families in the Huawei Maven repository:
+- IAP: `com.huawei.hms:iap:{version}`
+- Analytics: `com.huawei.hms:hianalytics:{version}`
+- Repository endpoint: `https://developer.huawei.com/repo/`
+
+This validates the public artifact family names for the standard IAP and Analytics kits, but it does not identify LaYam's exact release. The IAP Full interfaces referenced by the recovered app (`IapFullAPIFactory`, `IIapFullAPIVer4`, `WebProductPayRequest`) still need a version-matched mapping to the exact published artifact(s). Do not pin the current example versions shown in documentation as LaYam's versions.
+
+Official references:
+- https://developer.huawei.com/consumer/en/doc/hmscore-guides/integrating-sdk-0000001050035023/
+- https://developer.huawei.com/consumer/en/codelab/HMSAnalyticsKit/
+- https://developer.huawei.com/consumer/en/doc/HMS-Guides/Integrating_the_SDKs_Android/
