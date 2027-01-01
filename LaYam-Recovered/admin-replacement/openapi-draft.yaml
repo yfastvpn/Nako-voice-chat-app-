@@ -1,0 +1,408 @@
+openapi: 3.1.0
+info:
+  title: LaYam Admin Replacement API (Draft)
+  version: 0.1.0-draft
+  description: |
+    Proposed API contract for a replacement Admin console. This is a new design,
+    not recovered original LaYam server documentation. All write operations are
+    disabled by default until an authorized backend, policy and data source exist.
+servers:
+  - url: https://admin-api.example.invalid/v1
+    description: Placeholder only; not a deployed endpoint.
+security:
+  - bearerAuth: []
+tags:
+  - name: Auth
+  - name: Users
+  - name: Rooms
+  - name: Wallet
+  - name: Orders
+  - name: Guilds
+  - name: Activities
+  - name: Games
+  - name: System
+paths:
+  /auth/session:
+    post:
+      tags: [Auth]
+      security: []
+      summary: Create an admin session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Authenticated session
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [accessToken, expiresAt, admin]
+                properties:
+                  accessToken: { type: string }
+                  expiresAt: { type: string, format: date-time }
+                  admin: { $ref: '#/components/schemas/AdminIdentity' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /users:
+    get:
+      tags: [Users]
+      summary: Search users
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string, maxLength: 100 }
+        - in: query
+          name: status
+          schema: { type: string, enum: [active, suspended, banned, unknown] }
+        - in: query
+          name: cursor
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+      responses:
+        '200':
+          description: User page
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/UserSummary' }
+                  nextCursor: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /users/{userId}:
+    get:
+      tags: [Users]
+      summary: Read user profile
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: User profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserSummary' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /users/{userId}/status:
+    patch:
+      tags: [Users]
+      summary: Change user status (privileged; disabled until policy approval)
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status, reason]
+              properties:
+                status: { type: string, enum: [active, suspended, banned] }
+                reason: { type: string, minLength: 5, maxLength: 500 }
+      responses:
+        '202': { description: Change accepted for review }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /rooms:
+    get:
+      tags: [Rooms]
+      summary: Search rooms
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: cursor
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+      responses:
+        '200':
+          description: Room page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/RoomSummary' }
+                  nextCursor: { type: [string, 'null'] }
+  /wallet/accounts/{userId}:
+    get:
+      tags: [Wallet]
+      summary: Read wallet projection and ledger summary
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Wallet view
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WalletView' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /wallet/accounts/{userId}/ledger:
+    get:
+      tags: [Wallet]
+      summary: Read append-only ledger entries
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - in: query
+          name: cursor
+          schema: { type: string }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 100, default: 50 }
+      responses:
+        '200':
+          description: Ledger page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LedgerEntry' }
+                  nextCursor: { type: [string, 'null'] }
+  /orders:
+    get:
+      tags: [Orders]
+      summary: Search recharge and withdrawal orders
+      parameters:
+        - in: query
+          name: kind
+          schema: { type: string, enum: [recharge, withdrawal] }
+        - in: query
+          name: status
+          schema: { type: string }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200':
+          description: Order page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/OrderSummary' }
+                  nextCursor: { type: [string, 'null'] }
+  /guilds:
+    get:
+      tags: [Guilds]
+      summary: Search guilds
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200':
+          description: Guild page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/GuildSummary' }
+                  nextCursor: { type: [string, 'null'] }
+  /activities:
+    get:
+      tags: [Activities]
+      summary: List campaign/activity configurations
+      parameters:
+        - in: query
+          name: state
+          schema: { type: string, enum: [draft, scheduled, active, paused, ended] }
+      responses:
+        '200':
+          description: Activity list
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ActivitySummary' }
+  /games:
+    get:
+      tags: [Games]
+      summary: List configured games
+      responses:
+        '200':
+          description: Game catalog
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/GameSummary' }
+  /audit-logs:
+    get:
+      tags: [System]
+      summary: Search immutable admin audit log
+      parameters:
+        - in: query
+          name: actorId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: resourceType
+          schema: { type: string }
+        - in: query
+          name: cursor
+          schema: { type: string }
+      responses:
+        '200':
+          description: Audit log page
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/AuditEvent' }
+                  nextCursor: { type: [string, 'null'] }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    UserId:
+      in: path
+      name: userId
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+  responses:
+    Unauthorized:
+      description: Authentication required
+    Forbidden:
+      description: Permission denied
+    NotFound:
+      description: Resource not found
+  schemas:
+    AdminIdentity:
+      type: object
+      required: [id, email, roles]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        displayName: { type: string }
+        roles: { type: array, items: { type: string } }
+    UserSummary:
+      type: object
+      required: [id, status, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        externalUserNo: { type: string, description: 'Optional legacy identifier; uniqueness rules require confirmation.' }
+        nickname: { type: string }
+        avatarUrl: { type: [string, 'null'], format: uri }
+        status: { type: string, enum: [active, suspended, banned, unknown] }
+        createdAt: { type: string, format: date-time }
+    RoomSummary:
+      type: object
+      required: [id, status]
+      properties:
+        id: { type: string, format: uuid }
+        externalRoomCode: { type: string }
+        name: { type: string }
+        ownerUserId: { type: string, format: uuid }
+        status: { type: string, enum: [open, locked, closed, unknown] }
+        region: { type: string }
+    WalletView:
+      type: object
+      required: [userId, currencyCode, availableMinor]
+      properties:
+        userId: { type: string, format: uuid }
+        currencyCode: { type: string, example: COIN }
+        availableMinor: { type: integer, format: int64, description: 'Integer smallest unit; scale must be configured.' }
+        pendingMinor: { type: integer, format: int64 }
+        ledgerVersion: { type: integer, format: int64 }
+    LedgerEntry:
+      type: object
+      required: [id, userId, direction, amountMinor, currencyCode, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        userId: { type: string, format: uuid }
+        direction: { type: string, enum: [credit, debit] }
+        amountMinor: { type: integer, format: int64 }
+        currencyCode: { type: string }
+        reasonCode: { type: string }
+        referenceType: { type: string }
+        referenceId: { type: string }
+        createdAt: { type: string, format: date-time }
+    OrderSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [recharge, withdrawal] }
+        userId: { type: string, format: uuid }
+        amountMinor: { type: integer, format: int64 }
+        currencyCode: { type: string }
+        status: { type: string }
+        providerReference: { type: string }
+        createdAt: { type: string, format: date-time }
+    GuildSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        ownerUserId: { type: string, format: uuid }
+        memberCount: { type: integer, minimum: 0 }
+        status: { type: string }
+    ActivitySummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        type: { type: string }
+        state: { type: string, enum: [draft, scheduled, active, paused, ended] }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        version: { type: integer, minimum: 1 }
+    GameSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        name: { type: string }
+        enabled: { type: boolean }
+        configVersion: { type: integer, minimum: 1 }
+    AuditEvent:
+      type: object
+      required: [id, actorId, action, resourceType, resourceId, occurredAt]
+      properties:
+        id: { type: string, format: uuid }
+        actorId: { type: string, format: uuid }
+        action: { type: string }
+        resourceType: { type: string }
+        resourceId: { type: string }
+        reason: { type: string }
+        before: { type: object, additionalProperties: true }
+        after: { type: object, additionalProperties: true }
+        occurredAt: { type: string, format: date-time }
