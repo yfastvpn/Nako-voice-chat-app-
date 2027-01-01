@@ -279,3 +279,31 @@ Nested classes inspected:
 - `App$b.smali`: RxJava error handler; unwraps `UndeliverableException`, logs, and suppresses the original designated error categories.
 - `App$c.smali`: Netease HTProtect callback; logs callback code and message.
 - `d.smali`: RxJava Consumer adapter to the Kotlin function.
+
+
+## Startup helper and locale implementation recovery (2027-01-01)
+
+Inspected the exact Smali for all four app helpers invoked by `App.onCreate()` and recovered the existing locale helper's Java source. This confirms the helpers are present in original bytecode evidence, but their Java reconstructions are absent from the active Java tree.
+
+### Exact helper bytecode files and behavior
+
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/helper/v.smali` (blob `4dc3966b60c5ead7091fac9a94c72d9de99bbd64`): coroutine-backed helper constructed with the app CoroutineScope. Its `n()` method launches a coroutine; its `m()` method subscribes to the app HTTP observable `com.bofu.chat.layam.http.c.k0()` through the shared Rx transformer. It also owns a coroutine mutex, a lazy property, a Disposable and related lifecycle methods. The nested class files `v$a` through `v$d` must be checked before translating its Kotlin-generated behavior.
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/app/i.smali` (blob `e75ed29f25ff1d373555c38fe76709d49f52535f`): Netease IM initialization/configuration. `c()` reads stored Netease account/token and creates `LoginInfo`; `d(Context)` configures `UIKitOptions` and message backgrounds; `e(Application)` performs app initialization and user/environment analytics metadata setup; `h(Application)` is a separate application-level NIM setup path. Other methods initialize auxiliary NIM/common helpers. The original implementation depends on the Netease SDK/UI Kit and app-specific support classes.
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/helper/d.smali` (blob `f756aec71ea5539565743efb37ed0e377d44cf1e`): singleton configuration helper. `d()` checks internal flags and triggers `e()`; `e()` requests the server configuration observable `q1.c.S()` and subscribes through the shared Rx transformer. The result is stored as `NoTokenSwitchEntity`.
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/helper/o.smali` (blob `7ea80133c36e3603a4fc3ea41c7995c39d5d21db`): coroutine-backed policy/agreement helper. `f()` cancels an existing coroutine job and requests agreement-related configuration keys (`userAgreementUrl`, `privacyAgreementUrl`, `svipServiceAgreementUrl`, `svipSubAgreementUrl`). `g()` performs a coroutine refresh path.
+
+### Existing Java source recovered/verified
+
+- `LaYam-Recovered/app/src/main/java/com/bofu/library/utils/j0.java` exists (blob `f8648a9265ddbd37926ee1d029ecd467719ec0b5`). It implements Activity locale lifecycle handling and provides the `j(Context)` method called by `App.onActivityCreated`. This particular dependency is not missing from the Java tree.
+- `HTProtectConfig.java` exists (blob `000eb51ff710be52b4bed53f7c2df841cd96dcc2`) and confirms `setServerType(int)`. `HTPCallback.java` exists (blob `c658716384819de9f9c9b4d9bfb9467add0e089e`) with `onReceive(int, String)`.
+- The four helper Java paths `helper/v.java`, `app/i.java`, `helper/d.java` and `helper/o.java` do not exist in the active Java source tree. Their original Smali files are preserved.
+
+### App.java draft status correction
+
+The repository already contains `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/app/App.java` (blob `baef26fa82a0470d8276752610e2b51a608e87a4`), a prior reconstruction draft. It has not been compile-verified. Its direct calls use decompiled singleton-holder syntax for `v`, `d` and `o`, but the exact nested holder bytecode and method signatures still need to be reconciled. The draft's Kotlin coroutine construction, RxJava exception filtering, HTProtect product identifier/callback and helper accessor signatures must also be checked against the original Smali before treating it as correct. Do not build or release from this draft yet.
+
+### Next verification steps
+
+1. Inspect nested `v$a`–`v$d`, `o$a`–`o$d`, and `d$a` Smali to verify singleton accessors, lazy initializers, callback behavior and coroutine signatures.
+2. Inspect the complete `i.e()` and `i.h()` method bodies and their referenced NIM setup classes.
+3. Reconcile the existing `App.java` draft line-by-line with the original Smali, correct only verified discrepancies, then run compile-only validation once the exact SDK dependencies are identified. No APK build is authorized at this recovery stage.
