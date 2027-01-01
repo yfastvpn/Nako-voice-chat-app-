@@ -152,3 +152,12 @@ A repository search surfaced `ScamCast/netease_htprotect` in addition to the ups
 Updated evidence: [HTProtect 5.4.5 public artifact lead and mirror cross-check](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
 
 Firecrawl's connected accounts tested in this recovery context are currently out of credits; the service reports its next daily allowance reset at 2027-01-02 05:29 UTC. No paid credits were added. Public GitHub searches continued through the connected Yfast GitHub account. No LaYam source/build files or runtime artifacts were changed.
+
+
+### Second independent public HTProtect artifact lead — 2027-01-01
+
+A broader GitHub repository search found a distinct public repository, `chenyuanyuan23/htprotect`, whose complete `main` tree contains `android/libs/HTProtectLib-5.5.9.4.aar` (7,844,982 bytes; Git blob `03201747cf4431b18b237f4e64aaf969002a37e7`). Its Android plugin wrapper imports `com.netease.htprotect` and calls the public HTProtect initialization, role, token, ioctl, safe-communication and touch-event APIs. This confirms another versioned HTProtect integration package is publicly mirrored, but the AAR is **5.5.9.4**, not the original app's confirmed **5.6.7**. It was not downloaded, copied into LaYam, or used; no compatibility or binary equivalence is claimed. Exact-name GitHub search for `HTProtectLib-5.6.7.aar` still surfaced only this project's own recovery notes.
+
+Updated evidence: [Public HTProtect artifact leads and mirror cross-check](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
+
+No LaYam runtime source, Gradle configuration, dependency declaration, APK, payment, wallet, or production service was changed.
