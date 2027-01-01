@@ -20,6 +20,7 @@ Scope: static analysis of recovered Smali call sites and helper routes. No Admin
 | Anchor activity list | `/api/voicechat/anchorAct/list` | No body |
 | First recharge show flag | `/api/voicechat/firstRechargeAct/showFlag` | Empty map |
 | Anchor invite detail | `/api/anchor/inviteAnchorDetail` | `uid` |
+| Rocket rank type | `/api/voicechat/rocket/act/rank/type` | Empty `HashMap` (no explicit keys) |
 
 ## Source-level evidence
 
@@ -58,6 +59,13 @@ Scope: static analysis of recovered Smali call sites and helper routes. No Admin
 - First-recharge show-flag caller: `apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/VptMineFragment.smali`, method `K()`, around line 702. It constructs an empty `HashMap` and calls helper `http.c.n0`; the decoded route is `/api/voicechat/firstRechargeAct/showFlag`.
 - Anchor invite-detail caller: `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/InviteDataDetailActivity.smali`, method `i0(int)`, around line 674. It inserts `uid` into the map before calling helper `http.c.A0`; the decoded route is `/api/anchor/inviteAnchorDetail`.
 
+### Rocket rank type
+
+- Caller: `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/MainActivity.smali`, method `H1()V`.
+- It creates a new `HashMap`, inserts no entries, and passes it to helper `http.c.h1`.
+- Helper `http.c.h1(HashMap)` decodes to `/api/voicechat/rocket/act/rank/type` and forwards the same map to `ApiService.getRankType(url, map)`.
+- The response is `RocketAactEntity`; the `MainActivity$l` callback reads its `rankType` field to build the subsequent WebView URL. This response field is not a request-body key.
+
 ### Invite V2 reward histories
 
 - Caller: `apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/me/InviteFriendRewardRecordFragment.smali`.
@@ -70,9 +78,9 @@ Scope: static analysis of recovered Smali call sites and helper routes. No Admin
 - The field names are confirmed from recovered caller code. Dynamic values such as IDs, timestamps, page number, page size, title, intro, and selected banner are not fixed constants.
 - The request map may be serialized by Retrofit as the request body; this report records the map entries explicitly inserted by the inspected callers.
 - The trace does not establish server-side validation rules, database column names, Admin form requirements, or live event configuration.
-- Rocket rank-type route `/api/voicechat/rocket/act/rank/type` is confirmed in the helper layer, but its caller-side body keys remain unresolved. The `rankType` body key documented above belongs to the separate Recharge Rank route `/api/voicechat/recharge/act/getRechargeRankList`, not the Rocket rank-type route. Rocket activity-info and award-info call sites remain unresolved; do not infer them from DTO or method names.
+- Rocket rank-type route `/api/voicechat/rocket/act/rank/type` is confirmed to receive an empty `HashMap` from `MainActivity.H1()`. The `rankType` body key documented above belongs to the separate Recharge Rank route `/api/voicechat/recharge/act/getRechargeRankList`, not the Rocket rank-type route. Rocket activity-info and award-info call sites remain unresolved; do not infer them from DTO or method names.
 - First Recharge configuration records and current event rows are not exposed by these client traces.
 
 ## Safe next step
 
-Continue tracing the remaining event helper callers in the recovered repository, especially the first-recharge flag, anchor reward, and Rocket API paths. For original Admin campaign rows or server-side schema, use an owner-authorized backend source package, database export, or Admin export. Continue respecting the Admin host's site-wide crawler exclusion.
+Continue tracing the remaining event helper callers in the recovered repository, especially Rocket activity-info and award-info paths. For original Admin campaign rows or server-side schema, use an owner-authorized backend source package, database export, or Admin export. Continue respecting the Admin host's site-wide crawler exclusion.
