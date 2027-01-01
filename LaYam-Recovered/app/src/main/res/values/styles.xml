@@ -22,11 +22,11 @@
         <item name="textAllCaps">false</item>
     </style>
     <style name="AlertStyle" parent="@android:style/Widget">
-        <item name="android:gravity">0x30</item>
+        <item name="android:gravity">top</item>
         <item name="android:paddingTop">@dimen/alerter_alert_padding</item>
         <item name="android:clickable">true</item>
-        <item name="android:layout_width">-1</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="AlertTextAppearance" parent="">
         <item name="android:textColor">@color/alert_default_text_color</item>
@@ -37,7 +37,7 @@
     </style>
     <style name="AlertTextAppearance.Title" parent="@style/AlertTextAppearance">
         <item name="android:textSize">@dimen/alerter_text_medium</item>
-        <item name="android:textStyle">0x1</item>
+        <item name="android:textStyle">bold</item>
     </style>
     <style name="AndroidThemeColorAccentYellow" parent="">
         <item name="android:colorAccent">#ffffff00</item>
@@ -140,7 +140,7 @@
         <item name="android:layout_width">32dp</item>
         <item name="android:layout_height">32dp</item>
         <item name="android:src">@null</item>
-        <item name="android:scaleType">3</item>
+        <item name="android:scaleType">fitCenter</item>
         <item name="android:contentDescription">@null</item>
         <item name="android:importantForAccessibility">2</item>
     </style>
@@ -148,15 +148,15 @@
         <item name="android:paddingLeft">?attr/dialogPreferredPadding</item>
         <item name="android:paddingTop">@dimen/abc_dialog_padding_top_material</item>
         <item name="android:paddingRight">?attr/dialogPreferredPadding</item>
-        <item name="android:layout_width">-1</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="Base.MaterialAlertDialog.MaterialComponents.Title.Text" parent="@style/RtlOverlay.DialogWindowTitle.AppCompat">
         <item name="android:textAppearance">?attr/textAppearanceSubtitle1</item>
         <item name="android:textColor">@color/material_on_surface_emphasis_high_type</item>
-        <item name="android:ellipsize">3</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:singleLine">true</item>
     </style>
     <style name="Base.TextAppearance.AppCompat" parent="@android:style/TextAppearance.Material">
@@ -1867,7 +1867,7 @@
         <item name="dialogCornerRadius">@dimen/abc_dialog_corner_radius_material</item>
         <item name="dialogPreferredPadding">@dimen/abc_dialog_padding_material</item>
         <item name="dialogTheme">@style/ThemeOverlay.AppCompat.Dialog</item>
-        <item name="dividerHorizontal">?unknown_ref: 7f08002b</item>
+        <item name="dividerHorizontal">?attr/dividerHorizontal</item>
         <item name="dividerVertical">?unknown_ref: 7f08002b</item>
         <item name="drawerArrowStyle">@style/Widget.AppCompat.DrawerArrowToggle</item>
         <item name="dropDownListViewStyle">?android:attr/dropDownListViewStyle</item>
@@ -1889,7 +1889,7 @@
         <item name="listPreferredItemPaddingLeft">@dimen/abc_list_item_padding_horizontal_material</item>
         <item name="listPreferredItemPaddingRight">@dimen/abc_list_item_padding_horizontal_material</item>
         <item name="listPreferredItemPaddingStart">@dimen/abc_list_item_padding_horizontal_material</item>
-        <item name="panelBackground">?unknown_ref: 7f080036</item>
+        <item name="panelBackground">?attr/panelBackground</item>
         <item name="panelMenuListTheme">@style/Theme.AppCompat.CompactMenu</item>
         <item name="panelMenuListWidth">@dimen/abc_panel_menu_list_width</item>
         <item name="popupMenuStyle">@style/Widget.AppCompat.PopupMenu</item>
@@ -2833,7 +2833,7 @@
         <item name="android:paddingLeft">4dp</item>
         <item name="android:paddingRight">4dp</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="ExoStyledControls.TimeText.Duration" parent="@style/ExoStyledControls.TimeText">
         <item name="android:textColor">@color/exo_white_opacity_70</item>
@@ -2908,7 +2908,7 @@
         <item name="android:visibility">2</item>
         <item name="android:layout_width">56dp</item>
         <item name="android:layout_height">56dp</item>
-        <item name="android:scaleType">3</item>
+        <item name="android:scaleType">fitCenter</item>
     </style>
     <style name="MD_Dialog_Message" parent="">
         <item name="android:textSize">@dimen/md_message_textsize</item>
@@ -2916,14 +2916,14 @@
         <item name="android:layout_gravity">0x11</item>
         <item name="android:paddingLeft">@dimen/md_dialog_frame_margin_horizontal</item>
         <item name="android:paddingRight">@dimen/md_dialog_frame_margin_horizontal</item>
-        <item name="android:layout_width">-1</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="MD_Dialog_ScrollView_FrameContent" parent="">
         <item name="android:gravity">0x11</item>
         <item name="android:orientation">1</item>
-        <item name="android:layout_width">-1</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="MD_Dialog_Title_Text" parent="">
         <item name="android:textSize">@dimen/md_title_textsize</item>
@@ -2943,7 +2943,7 @@
         <item name="android:gravity">0x11</item>
         <item name="android:layout_gravity">0x11</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:lines">2</item>
     </style>
     <style name="MD_Light" parent="@style/Theme.AppCompat.Light.Dialog.Alert">
@@ -2969,8 +2969,8 @@
         <item name="android:background">@null</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
-        <item name="android:layout_width">-1</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:minHeight">@dimen/md_listitem_height</item>
     </style>
     <style name="MD_ListItem.Choice" parent="@style/MD_ListItem">
@@ -2989,7 +2989,7 @@
         <item name="android:layout_gravity">0x800013</item>
         <item name="android:background">@null</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginLeft">@dimen/md_listitem_margin_left</item>
         <item name="android:layout_marginTop">@dimen/md_listitem_vertical_margin</item>
         <item name="android:layout_marginRight">@dimen/md_dialog_frame_margin_horizontal</item>
@@ -3007,7 +3007,7 @@
         <item name="android:paddingTop">@dimen/md_listitem_vertical_margin_choice</item>
         <item name="android:paddingBottom">@dimen/md_listitem_vertical_margin_choice</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginLeft">@dimen/md_listitem_margin_left_choice</item>
         <item name="android:layout_marginTop">0dp</item>
         <item name="android:layout_marginBottom">0dp</item>
@@ -3022,7 +3022,7 @@
         <item name="android:focusable">false</item>
         <item name="android:clickable">false</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
     </style>
     <style name="MD_WindowAnimation" parent="">
         <item name="android:windowEnterAnimation">@anim/popup_enter</item>
@@ -3125,7 +3125,7 @@
         <item name="android:background">@drawable/messenger_button_blue_bg_selector</item>
     </style>
     <style name="MessengerButton.Blue.Large" parent="@style/MessengerButton.Blue">
-        <item name="android:layout_width">-1</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">44dp</item>
         <item name="android:layout_marginLeft">16dp</item>
         <item name="android:layout_marginRight">16dp</item>
@@ -3138,7 +3138,7 @@
         <item name="android:background">@drawable/messenger_button_white_bg_selector</item>
     </style>
     <style name="MessengerButton.White.Large" parent="@style/MessengerButton.White">
-        <item name="android:layout_width">-1</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">44dp</item>
         <item name="android:layout_marginLeft">16dp</item>
         <item name="android:layout_marginRight">16dp</item>
@@ -3153,7 +3153,7 @@
         <item name="android:gravity">0x11</item>
         <item name="android:layout_gravity">0x11</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:drawablePadding">4dp</item>
         <item name="android:textAllCaps">true</item>
     </style>
@@ -5013,7 +5013,7 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Material3.Button</item>
     </style>
     <style name="Widget.Material3.Button.TextButton.Dialog" parent="@style/Widget.Material3.Button.TextButton">
-        <item name="android:ellipsize">3</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:layout_marginLeft">@dimen/m3_btn_dialog_btn_spacing</item>
         <item name="android:minWidth">@dimen/m3_btn_dialog_btn_min_width</item>
         <item name="android:lines">1</item>
@@ -5767,7 +5767,7 @@
         <item name="rippleColor">@color/mtrl_btn_text_btn_ripple_color</item>
     </style>
     <style name="Widget.MaterialComponents.Button.TextButton.Dialog" parent="@style/Widget.MaterialComponents.Button.TextButton">
-        <item name="android:ellipsize">3</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:layout_marginLeft">@dimen/mtrl_btn_text_btn_padding_left</item>
         <item name="android:minWidth">@dimen/mtrl_btn_dialog_btn_min_width</item>
         <item name="android:lines">1</item>
@@ -5998,7 +5998,7 @@
     <style name="Widget.MaterialComponents.MaterialCalendar.HeaderSelection" parent="@style/Widget.AppCompat.TextView">
         <item name="android:textAppearance">?attr/textAppearanceHeadline4</item>
         <item name="android:textColor">?attr/colorOnPrimary</item>
-        <item name="android:ellipsize">3</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:maxLines">@integer/mtrl_calendar_selection_text_lines</item>
         <item name="autoSizeMaxTextSize">34sp</item>
         <item name="autoSizeMinTextSize">2sp</item>
@@ -6012,7 +6012,7 @@
     <style name="Widget.MaterialComponents.MaterialCalendar.HeaderTitle" parent="@style/Widget.AppCompat.TextView">
         <item name="android:textAppearance">?attr/textAppearanceOverline</item>
         <item name="android:textColor">?attr/colorOnPrimary</item>
-        <item name="android:ellipsize">3</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:maxLines">1</item>
         <item name="autoSizeMaxTextSize">10sp</item>
         <item name="autoSizeMinTextSize">2sp</item>
@@ -6150,7 +6150,7 @@
     <style name="Widget.MaterialComponents.Snackbar.TextView" parent="@style/Widget.AppCompat.TextView">
         <item name="android:textAppearance">?attr/textAppearanceBody2</item>
         <item name="android:textColor">?attr/colorSurface</item>
-        <item name="android:ellipsize">3</item>
+        <item name="android:ellipsize">end</item>
         <item name="android:paddingTop">@dimen/design_snackbar_padding_vertical</item>
         <item name="android:paddingBottom">@dimen/design_snackbar_padding_vertical</item>
         <item name="android:layout_marginLeft">@dimen/mtrl_snackbar_message_margin_horizontal</item>
@@ -6361,7 +6361,7 @@
         <item name="android:textColor">@color/com_facebook_device_auth_text</item>
         <item name="android:gravity">0x11</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:singleLine">false</item>
         <item name="android:drawablePadding">12dp</item>
         <item name="android:fontFamily">roboto</item>
@@ -6474,17 +6474,17 @@
     </style>
     <style name="horizontal_fat_divider" parent="">
         <item name="android:background">@color/background</item>
-        <item name="android:layout_width">-1</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">8dp</item>
     </style>
     <style name="horizontal_light_thin_divider" parent="">
         <item name="android:background">@color/color_gray_d9d9d9</item>
-        <item name="android:layout_width">-1</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1dp</item>
     </style>
     <style name="horizontal_thin_divider" parent="">
         <item name="android:background">@color/background</item>
-        <item name="android:layout_width">-1</item>
+        <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">0.5dp</item>
     </style>
     <style name="myToolbarNavigationButtonStyle" parent="@style/Widget.AppCompat.Toolbar.Button.Navigation">
@@ -6533,8 +6533,8 @@
         <item name="android:layout_gravity">0x11</item>
         <item name="android:duplicateParentState">true</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
-        <item name="android:scaleType">3</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:scaleType">fitCenter</item>
     </style>
     <style name="ucrop_TextViewCropAspectRatio" parent="">
         <item name="android:textColor">@color/ucrop_scale_text_view_selector</item>
@@ -6549,7 +6549,7 @@
         <item name="android:textStyle">0x1</item>
         <item name="android:textColor">@color/ucrop_color_widget_active</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/ucrop_margin_top_controls_text</item>
         <item name="android:layout_centerHorizontal">true</item>
     </style>
@@ -6558,7 +6558,7 @@
         <item name="android:textStyle">0x1</item>
         <item name="android:textColor">@color/ucrop_color_widget_text</item>
         <item name="android:layout_width">-2</item>
-        <item name="android:layout_height">-2</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_marginTop">@dimen/ucrop_margin_top_widget_text</item>
         <item name="android:layout_centerHorizontal">true</item>
     </style>
