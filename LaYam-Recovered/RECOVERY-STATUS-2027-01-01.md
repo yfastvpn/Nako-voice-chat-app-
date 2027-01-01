@@ -161,3 +161,14 @@ A broader GitHub repository search found a distinct public repository, `chenyuan
 Updated evidence: [Public HTProtect artifact leads and mirror cross-check](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
 
 No LaYam runtime source, Gradle configuration, dependency declaration, APK, payment, wallet, or production service was changed.
+
+
+### Expanded public HTProtect repository sweep — 2027-01-01
+
+GitHub repository search for `htprotect` returned five public repositories. Two contain versioned vendor-style AAR mirrors already recorded (5.4.5 and 5.5.9.4); one is a duplicate fork of the 5.4.5 repository; one additional repository's complete tree contains only README.md and abc.js and no SDK binary; the remaining name-only hit was not treated as an SDK source. Searches for `HTProtectLib` and `netease yidun android sdk` returned no additional repositories. Exact filename/version code searches for `HTProtectLib-5.6.7.aar` and `HTProtectLib-5.6.7` returned no external artifact, only this recovery repository's own notes. This is a bounded public GitHub index result, not proof that no private vendor package exists.
+
+A separate indexed third-party article mentions the 5.6.7 numeric version encoding for an unrelated app, but it contains no vendor AAR and does not establish LaYam build provenance; it was not treated as a package source. No anti-cheat protocol or bypass material was imported.
+
+Detailed sweep: [HTProtect public artifact leads and expanded repository audit](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
+
+No source/build files, SDK binaries, dependency declarations, APKs, wallet/payment systems, or production services were changed.
