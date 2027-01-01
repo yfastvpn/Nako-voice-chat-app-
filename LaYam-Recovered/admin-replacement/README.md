@@ -59,3 +59,12 @@ This folder contains a proposed replacement contract and database design, based 
 
 ## Current status
 Documentation/design only. No backend has been deployed, no database has been created, no production data has been accessed, and no existing LaYam service has been changed.
+
+
+## Additional test-design artifacts (2027-01-02)
+
+- [RBAC permission matrix](./rbac-permission-matrix.md): eight proposed roles, permission codes, default-deny policy and two-person approval constraints.
+- [Synthetic seed fixtures](./fixtures/synthetic-seed.sql): invented test-only records for admins, users, rooms, guilds, wallets, ledger, payment orders, activities and games. All fixture admin accounts are locked and cannot log in.
+- [API test plan](./api-test-plan.md): authentication, RBAC, wallet-ledger invariants, payment transitions, audit atomicity, pagination, UTC and negative test coverage.
+
+These are specifications and fixtures only. The SQL has not been applied to any database, and the API test plan has not been executed against a running service.
