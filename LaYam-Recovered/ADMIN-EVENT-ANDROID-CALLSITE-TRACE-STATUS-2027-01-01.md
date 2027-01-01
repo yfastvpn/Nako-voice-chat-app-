@@ -847,3 +847,8 @@ Reconciled the 18 helper modules that had no exact component-name match against 
 - This is a more accurate interpretation of the prior mechanical comparison; the 133 frontend identifiers without exact helper-name matches are not 133 missing backend modules.
 
 No further Admin-host paths were crawled because its published robots.txt disallows all crawlers. No protected APIs, login, user data or production state were accessed.
+
+
+## Final repository-source recheck for the 7 unresolved Admin helper/page pairs — 2027-01-01
+
+A targeted GitHub indexed-code search in this repository's main branch checked commonAward, inviteUser, nobleInfo, profitRecord, redis, unionbillitem and userInviteAwardRecordV2, including likely index.vue paths. No missing Admin Vue component or compiled page module was found. nobleInfo has a page-registry entry but its component remains absent from the inspected source; redis remains a utility helper, not a proven page. The 7 pairings therefore remain unresolved. Detailed query-by-query findings and scope limitations are recorded in [ADMIN-COMPONENT-HELPER-COVERAGE-GAP-2027-01-01.md](ADMIN-COMPONENT-HELPER-COVERAGE-GAP-2027-01-01.md). This search did not access the Admin host, protected APIs, user data or production systems.
