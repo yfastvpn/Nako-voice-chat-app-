@@ -857,3 +857,46 @@ No live API, real bet, payment, wallet mutation, or production service was acces
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali` and `TarotCardsGameDialog$b.smali`
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog.smali` and `SmkGameDialog$b.smali`
 - `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkGameInfo.java`
+
+
+## 24. Native game tile click delegation and Tarot animation asset — verified (2027-01-01)
+
+### Eight-tile click wiring is consistent across all four panels
+
+Each board panel creates an array of its eight item views and attaches a dedicated `View.OnClickListener` to every item during panel initialization:
+
+| Game | Panel initialization | Listener class | Clicked item passed onward |
+|---|---|---|---|
+| Greedy | `GreedyView.m()` | `GreedyView$a` | `GreedyItemView.getFood()` plus the same item view |
+| Fruit Machine | `FruitMachineView.l()` | `FruitMachineView$a` | `FruitMachineItemView.getFood()` plus the same item view |
+| Tarot Cards | `TarotCardsPanelView.l()` | `TarotCardsPanelView$a` | `TarotCardsItemView.getFood()` plus the same item view |
+| SMK | `LuckyMonkeyPanelView.l()` | `LuckyMonkeyPanelView$a` | `PanelItemView.getFood()` plus the same item view |
+
+Each listener first checks whether the panel's callback interface is non-null. If so, it invokes that interface's `c(Food, ItemView)` method. The dialog registers itself as the panel callback during setup; its concrete callback methods then pass the selected Food's ID and clicked view into the game's bet handler. This confirms the complete local click delegation chain:
+
+`tile tap → item OnClickListener → getFood() → panel callback c(Food, itemView) → dialog bet handler → betFood request`.
+
+This listener itself does not add a request, debit, or amount. The bet handler/request-builder remains the authority for the outbound parameters described in earlier sections.
+
+### Tarot animation resource is now identified exactly
+
+The Tarot dialog layout `app/src/main/res/layout/dialog_tarot_cards_game.xml` declares an `SVGAImageView` with:
+
+- View ID: `svgaImageView`
+- XML source: `bg_tlp_game_lottery_draw.svga`
+
+The corresponding binary file exists in `app/src/main/assets/bg_tlp_game_lottery_draw.svga` (300,993 bytes). Tarot dialog method `A0()` installs a `SVGACallback`, sets the animation loop count to 1, starts the animation, and makes the view visible. Its callback's `onFinished()` hides the animation view and calls the dialog's follow-on method. Thus the Tarot dialog has a one-loop SVGA lottery-draw animation with an explicit completion callback; it is not merely a static background.
+
+### Tarot music evidence boundary (clarified)
+
+The Tarot layout has an `ivMusic` ImageView using `@mipmap/ic_tlp_music`. The Tarot dialog Smali inspected to date contains no `asset:///...mp3` URI and no direct `MediaPlayer`/audio-player invocation associated with that view. The SVGA animation above is separate from music playback. Therefore the existence and behavior of a Tarot music toggle, and any audio file it might control, remain unverified. Do not treat the music icon or the SVGA animation as proof that an audio track exists.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/view/GreedyView.smali` and `GreedyView$a.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/view/FruitMachineView.smali` and `FruitMachineView$a.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/view/TarotCardsPanelView.smali` and `TarotCardsPanelView$a.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/view/LuckyMonkeyPanelView.smali` and `LuckyMonkeyPanelView$a.smali`
+- `LaYam-Recovered/app/src/main/res/layout/dialog_tarot_cards_game.xml`
+- `LaYam-Recovered/app/src/main/assets/bg_tlp_game_lottery_draw.svga`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali` and `TarotCardsGameDialog$u.smali`
