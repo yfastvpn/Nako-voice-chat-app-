@@ -416,3 +416,23 @@ Conclusion:
 - No Huawei dependencies were added or changed.
 - No Gradle files were changed and no APK build was started.
 - No payment, purchase, or live IAP operation was performed.
+
+
+## 25. SmartRefreshLayout V2.0.3 — archived binary location identified, retrieval blocked (2027-01-01)
+
+- The indexed artifact record for `com.scwang.smart:refresh-layout-kernel:2.0.3` identifies an 81 KB AAR and a 448-byte POM, dated 2021-01-06. Its page links the files from the Verve JFrog repository:
+  - POM: `https://verve.jfrog.io/artifactory/verve-gradle-release/com/scwang/smart/refresh-layout-kernel/2.0.3/refresh-layout-kernel-2.0.3.pom`
+  - AAR: `https://verve.jfrog.io/artifactory/verve-gradle-release/com/scwang/smart/refresh-layout-kernel/2.0.3/refresh-layout-kernel-2.0.3.aar`
+  - Repository listing: `https://verve.jfrog.io/artifactory/verve-gradle-release/com/scwang/smart/refresh-layout-kernel/2.0.3/`
+- The same indexed page lists Verve and JCenter repository associations. A developer search also surfaced an independent project version catalog that declares SmartRefreshLayout 2.0.3 with the kernel, Material header, and classics footer coordinates; this corroborates the module coordinates, not LaYam's build metadata.
+- Attempted to retrieve the exact AAR from the indexed Verve JFrog URL and the conventional Aliyun JCenter mirror URL. The available retrieval path failed before any binary was downloaded. No artifact was added to the repository.
+- The other two exact required module artifacts still need their own artifact-page/POM/AAR checks:
+  - `com.scwang.smart:refresh-header-material:2.0.3`
+  - `com.scwang.smart:refresh-footer-classics:2.0.3`
+- **Conclusion:** the kernel's historical artifact record and direct binary URL are now identified, but binary recovery is not complete. Do not mark the AAR as recovered, and do not alter Gradle. Continue with a verified accessible mirror or a legitimate cached artifact source, then verify archive contents and SHA-256 before storing it in recovery-only storage.
+- Sources: `https://mvnrepository.com/artifact/com.scwang.smart/refresh-layout-kernel/2.0.3`, `https://github.com/ZhangXinmin528/WaveView-Simple/blob/master/versions.gradle`, and `https://maven.aliyun.com/repository/jcenter/com/scwang/smart/refresh-layout-kernel/2.0.3/refresh-layout-kernel-2.0.3.aar` (mirror retrieval attempted; not successful).
+
+### Build impact
+- No AAR/JAR binary was recovered or committed in this pass.
+- No Gradle files or dependency declarations were changed.
+- No APK build was started.
