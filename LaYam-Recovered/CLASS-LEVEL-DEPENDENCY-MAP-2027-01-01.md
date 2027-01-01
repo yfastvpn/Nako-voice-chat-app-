@@ -224,3 +224,24 @@ Official source:
 - BRVAH v3.0.15/3.0.16 source/API candidates and SmartRefreshLayout 2.0.6/2.1.0/2.1.1 source candidates are recorded for exact matching.
 - The Android manifest's optional `org.apache.http.legacy` declaration is retained as platform compatibility evidence.
 - Bouncy Castle is classified as an optional CTR-DRBG enhancement with a working JCA fallback path in the inspected method.
+## 13. SmartRefreshLayout component-level artifact requirements
+Recovered app initialization Smali `com/bofu/chat/layam/app/i.smali` confirms the application registers:
+- `SmartRefreshLayout.setDefaultRefreshHeaderCreator(...)` returning `com.scwang.smart.refresh.header.MaterialHeader`.
+- `SmartRefreshLayout.setDefaultRefreshFooterCreator(...)` returning `com.scwang.smart.refresh.footer.ClassicsFooter`.
+- The MaterialHeader is styled with the app's `color_FFC850` gold accent; the ClassicsFooter is configured with a 20dp text size.
+
+Therefore, when restoring a matching SmartRefresh 2.x distribution, the observed component set is not just the kernel:
+- `io.github.scwang90:refresh-layout-kernel:{matching-version}` — core required.
+- `io.github.scwang90:refresh-header-material:{matching-version}` — required by the app's configured default header.
+- `io.github.scwang90:refresh-footer-classics:{matching-version}` — required by the app's configured default footer.
+
+The official V2.1.1 README documents these exact module coordinates and a common 2.1.1 version. This validates the artifact family and module split, **not** that LaYam used 2.1.1. The source/API version candidates remain 2.0.6, 2.1.0 and 2.1.1 until the obfuscated class implementation can be matched.
+
+Official module reference:
+- https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.1.1/README.md
+- https://github.com/scwang90/SmartRefreshLayout/releases
+
+## 14. Apache / Bouncy Castle final status
+- Apache verifier imports are explained by the manifest's optional Android `org.apache.http.legacy` library declaration. This is not a confirmed external Maven dependency.
+- Bouncy Castle is not found as packaged class definitions in the recovered DEX/Smali. The inspected HTProtect method catches provider failure and returns the pre-existing JCA SecureRandom. Treat BC as optional unless further call-site tracing shows the CTR-DRBG branch is mandatory for a specific feature.
+- These two candidates are removed from the mandatory external-dependency recovery queue.
