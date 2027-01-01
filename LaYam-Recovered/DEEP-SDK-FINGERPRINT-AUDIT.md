@@ -425,3 +425,15 @@ The earlier candidate-only notes above are superseded for Agora and HTProtect by
 - **Netease IM UIKit exact version** remains unresolved independently of NIM core.
 
 See `LaYam-Recovered/SDK-VERSION-RECONCILIATION-2027-01-01.md` for evidence and scope.
+
+
+## Follow-up artifact inventory — 2027-01-01
+
+The original-source review archive and original 1.7.6 APK/split metadata were re-inspected.
+
+- The source archive has no Gradle dependency lockfile, version catalog, POM, AAR, JAR, or `pom.properties` files.
+- **SQLCipher remains unversioned**: the recovered app/vendor code imports `net.zetetic.database.sqlcipher.*`. APK metadata exposes AndroidX SQLite and SQLite Framework markers at `2.1.0`, but those are separate artifacts and are not SQLCipher. The arm64 split has no standalone `libsqlcipher.so`; this absence alone does not rule out vendor-integrated packaging. Do not use 2.1.0 as SQLCipher's version.
+- **Netease UIKit remains unversioned**: the original source archive contains the `com.netease.nim.uikit` source tree, but no UIKit BuildConfig or separate version metadata/artifact. The APK's `META-INF/com/netease/nimlib/basesdk/verification.properties` is a basesdk verification token/build timestamp, not UIKit version metadata. NIM core user-agent 9.21.0 does not prove a UIKit version.
+- Exact confirmed versions remain Agora RTC 4.5.2 and Netease HTProtect 5.6.7. NIM core 9.21.0 remains strong evidence from the embedded user-agent.
+
+No dependency declarations were changed and no APK build was run.
