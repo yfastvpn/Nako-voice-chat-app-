@@ -50,3 +50,22 @@ NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent st
 - No APK build, signing, or release was started.
 - Keep work in this repository and branch.
 - SQLCipher 4.6.1 may be used as the vendor-supported restoration baseline pending a direct original AAR/native fingerprint. UIKit should be treated as vendored source; only recover its upstream source revision if an exact match can be found. Do not assign AndroidX SQLite 2.1.0 to SQLCipher or NIM core 9.21.0 to UIKit.
+
+
+## Upstream UIKit source search — 2027-01-01 follow-up
+
+A public official Netease legacy Android demo source was located:
+- Repository: https://github.com/netease-kit/NIM_Android_Demo
+- Legacy UIKit source path: `uikit/src/com/netease/nim/uikit/api/NimUIKit.java`
+- Raw source inspected: https://raw.githubusercontent.com/netease-kit/NIM_Android_Demo/master/uikit/src/com/netease/nim/uikit/api/NimUIKit.java
+- Its Gradle module confirms the old vendored layout (`java.srcDirs = ['src']`) and declares the UIKit-facing dependency surface through root project variables, including IM, AV signalling, push, Lucene, chatroom, RTS and related SDK modules.
+
+The recovered LaYam file is at `LaYam-Recovered/app/src/main/java/com/netease/nim/uikit/api/NimUIKit.java` (Git blob SHA `67eaa6a31d9cd50e48a95d7c9b119ac7795d8bd5`). Its package and broad API shape are consistent with Netease's legacy UIKit source family, but it is a decompiled APK class (for example, JADX comments and obfuscated parameter names), not an original source checkout. The public demo file is not yet proven to be the exact source revision used by LaYam 1.7.6. R8/ProGuard can remove unused wrapper methods, so method-count differences alone cannot date or disqualify a source revision. No upstream tag/commit is assigned.
+
+The newer official repository https://github.com/netease-kit/nim-uikit-android is a modular, newer architecture (ChatKit-ui, ConversationKit-ui, ContactKit-ui, TeamKit-ui, etc.). It is not a drop-in replacement for LaYam's legacy `com.netease.nim.uikit` package tree. Do not replace the recovered tree with that repository.
+
+### SQLCipher official release-note confirmation
+
+Netease's official Android NIM release notes at https://doc.yunxin.163.com/messaging/concept/DM1MjI5MTE explicitly state under NIM 9.19.4 (2024-12-17): encrypted database compatibility requires upgrading to `net.zetetic:sqlcipher-android:4.6.1`. This makes 4.6.1 a strong official vendor baseline for the later NIM 9.21.0 family. It still does not prove that LaYam 1.7.6 packaged that exact AAR, because the original APK/source archive contains no SQLCipher artifact metadata or binary fingerprint. Keep the classification as **probable restoration baseline, not exact binary confirmation**.
+
+No source files were copied from the public demo, no recovered UIKit files were replaced, no Gradle dependencies were changed, and no APK build was run.
