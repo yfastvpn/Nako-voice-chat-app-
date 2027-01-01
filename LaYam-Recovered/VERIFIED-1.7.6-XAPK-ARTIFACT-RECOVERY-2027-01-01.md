@@ -307,3 +307,23 @@ The repository already contains `LaYam-Recovered/app/src/main/java/com/bofu/chat
 1. Inspect nested `v$a`–`v$d`, `o$a`–`o$d`, and `d$a` Smali to verify singleton accessors, lazy initializers, callback behavior and coroutine signatures.
 2. Inspect the complete `i.e()` and `i.h()` method bodies and their referenced NIM setup classes.
 3. Reconcile the existing `App.java` draft line-by-line with the original Smali, correct only verified discrepancies, then run compile-only validation once the exact SDK dependencies are identified. No APK build is authorized at this recovery stage.
+
+
+## Nested startup-helper bytecode verification (2027-01-01)
+
+Inspected the nested Smali classes used by the four startup helpers. This verifies the singleton-holder patterns and clarifies their actual responsibilities.
+
+- `helper/v$a` (blob `8ed578cee6783eeb3ad65870e19cd8fc493463bf`) is the lazy singleton initializer. It constructs `helper/v` using `kotlinx.coroutines.b1.a` as the coroutine scope. `helper/v$b` (blob `4533da582dbe99899e93b9cfbdd6d19c3bb5e891`) exposes that lazy instance through `a()`. This confirms the holder access pattern used in the current App.java draft.
+- `helper/v$c` (blob `36d2dc3f67ce5cc0dc91bdd1590227e4dbe3045d`) handles the current signing-key response. It reads the encryption signing key, next-pull time and timestamp, updates the shared signing-key state, and invokes the associated follow-up/refresh methods. This is a critical app-security/request-signing path; it must not be stubbed.
+- `helper/v$d` (blob `7678cff7d98833be8de1265a27c9641ea7130c65`) is Kotlin coroutine state-machine code coordinating a mutex and refresh state. Preserve the original coroutine semantics; do not translate it into a simple timer or synchronous call.
+- `helper/o$a` (blob `d5fbb797dba3c4b4ad9799133643adea5b1c6aef`) is the lazy singleton initializer, constructing `helper/o` with `kotlinx.coroutines.b1.a`. `helper/o$b` (blob `aca7511597a0b5f376c7ce22de475edbe4f3f239`) returns that lazy instance. This confirms the holder pattern used in the App.java draft.
+- `helper/o$c` (blob `07df93785dfead8b2fe615513feccfd15ae4d94f`) maps the four agreement URL fields from the server response into shared app configuration. `helper/o$d` (blob `498233e1c283976335a30de4e3438dfd376ec6c5`) is the coroutine delay/refresh state machine.
+- `helper/d$a` (blob `50105de9cfa62c762289579bbc0cffb674705cf5`) is the server-configuration observer. On success it passes `NoTokenSwitchEntity` to the singleton helper. On failure it schedules a retry using RxJava's timer path. The singleton itself is a static object (`d.a`), not a lazy holder with an `a()` accessor.
+
+### App.java draft discrepancy identified
+
+The current App.java draft calls `com.bofu.chat.layam.helper.d.a.d()`, but the original Smali exposes the singleton directly as static field `d.a` and invokes `d()` on that object. The Java expression must be checked/corrected to `com.bofu.chat.layam.helper.d.a.d()` only if the Java field is confirmed to map exactly to the static instance field; otherwise use the exact Java field name from the corresponding decompiled class. Do not assume the holder pattern used by `v` and `o` applies to `d`.
+
+### Current recovery boundary
+
+The nested bytecode confirms the helper behaviors, but the underlying source/SDK graph still includes app HTTP services, RxJava, Kotlin coroutines, signing-key state, Netease IM and server configuration entities. The current App.java remains an unvalidated draft. No helper Java classes have been fabricated, no original Smali was modified, and no build was run.
