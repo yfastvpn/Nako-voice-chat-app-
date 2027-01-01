@@ -1,0 +1,136 @@
+name: Inspect Huawei IAP historical artifact candidates
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-huawei-iap-candidates.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inspect official Huawei Maven metadata and historical IAP AARs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from pathlib import Path
+          import hashlib, io, re, zipfile, xml.etree.ElementTree as ET
+
+          base = "https://developer.huawei.com/repo/com/huawei/hms/iap"
+          versions = ["6.4.0.301", "6.10.0.300", "6.13.0.300", "6.16.6.306"]
+          lines = [
+              "# Huawei IAP historical artifact inspection",
+              "",
+              "- This is a read-only comparison of official Huawei IAP SDK candidates.",
+              "- No candidate is being selected as LaYam's original dependency.",
+              "- No AAR is copied into the app or added to Gradle.",
+              "",
+              "## Official repository metadata",
+              "",
+          ]
+
+          def fetch(url):
+              try:
+                  req = Request(url, headers={"User-Agent": "LaYam-IAP-Recovery-Audit/1.0"})
+                  with urlopen(req, timeout=60) as response:
+                      return response.read(), f"HTTP {response.status}"
+              except HTTPError as e:
+                  return None, f"HTTP {e.code}"
+              except (URLError, TimeoutError, OSError) as e:
+                  return None, f"unavailable: {type(e).__name__}: {e}"
+
+          metadata, status = fetch(f"{base}/maven-metadata.xml")
+          lines.append(f"- `maven-metadata.xml`: {status}")
+          if metadata:
+              try:
+                  root = ET.fromstring(metadata)
+                  found = [n.text for n in root.findall(".//version") if n.text]
+                  lines.append("- Advertised versions: " + (", ".join(found) if found else "no version elements"))
+              except ET.ParseError:
+                  lines.append("- Metadata XML could not be parsed.")
+
+          lines += ["", "## Candidate POM/AAR inspection", ""]
+          targets = [
+              "IapFullAPIFactory",
+              "IIapFullAPIVer4",
+              "WebProductPayRequest",
+              "PayActivity",
+              "IapClient",
+          ]
+
+          for version in versions:
+              pom_url = f"{base}/{version}/iap-{version}.pom"
+              aar_url = f"{base}/{version}/iap-{version}.aar"
+              pom, pom_status = fetch(pom_url)
+              aar, aar_status = fetch(aar_url)
+              lines += [f"### `com.huawei.hms:iap:{version}`", "", f"- POM: {pom_status}", f"- AAR: {aar_status}"]
+              if pom:
+                  text = pom.decode("utf-8", "replace")
+                  checks = {
+                      "groupId": bool(re.search(r"<groupId>com\\.huawei\\.hms</groupId>", text)),
+                      "artifactId": bool(re.search(r"<artifactId>iap</artifactId>", text)),
+                      "version": bool(re.search(rf"<version>{re.escape(version)}</version>", text)),
+                  }
+                  lines.append("- POM coordinates verified: " + ("yes" if all(checks.values()) else "no; " + str(checks)))
+              if aar:
+                  sha = hashlib.sha256(aar).hexdigest()
+                  lines.append(f"- AAR size: {len(aar)} bytes")
+                  lines.append(f"- AAR SHA-256: `{sha}`")
+                  try:
+                      with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                          bad = z.testzip()
+                          if bad:
+                              lines.append(f"- ZIP integrity: failed at {bad}")
+                          elif "classes.jar" not in z.namelist():
+                              lines.append("- ZIP integrity: valid; classes.jar missing")
+                          else:
+                              with zipfile.ZipFile(io.BytesIO(z.read("classes.jar"))) as classes:
+                                  names = classes.namelist()
+                              lines.append("- ZIP integrity: valid; classes.jar present")
+                              for target in targets:
+                                  matches = [n for n in names if target.lower() in n.lower()]
+                                  lines.append(f"- `{target}` classes: " + (", ".join(matches[:8]) if matches else "not found"))
+                  except zipfile.BadZipFile:
+                      lines.append("- ZIP integrity: invalid AAR archive")
+              lines.append("")
+
+          lines += [
+              "## Official release-history evidence",
+              "",
+              "- Huawei's official IAP release history records Android `com.huawei.hms:iap:6.4.0.301` on 2022-03-30.",
+              "- It records `com.huawei.hms:iap:6.10.0.300` on 2023-03-17 and `6.13.0.300` on 2023-09-06.",
+              "- The public history page does not list an IAP release numbered `6.8.0.300`; other HMS kits carrying 6.8.0.300 do not prove the IAP artifact version.",
+              "- The original LaYam IAP version remains unconfirmed until a matching APK Maven marker, original build resolution record, or class-level match is found.",
+              "",
+              "Official sources:",
+              "- https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/version-change-history-0000001050065947",
+              "- https://developer.huawei.com/consumer/en/doc/hmscore-common-Guides/hmssdk-kit-0000001050042513/",
+              "- https://developer.huawei.com/repo/com/huawei/hms/iap/maven-metadata.xml",
+              "",
+              "No Gradle files or application source were changed. No APK was built and no purchase/payment operation was performed.",
+          ]
+          out = Path("LaYam-Recovered/HUAWEI-IAP-HISTORICAL-ARTIFACT-INSPECTION-2027-01-01.md")
+          out.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          print("\\n".join(lines))
+          PY
+
+      - name: Commit IAP artifact inspection report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/HUAWEI-IAP-HISTORICAL-ARTIFACT-INSPECTION-2027-01-01.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Inspect Huawei IAP historical artifacts"
+          git push origin HEAD:main
