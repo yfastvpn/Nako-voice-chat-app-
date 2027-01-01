@@ -80,13 +80,17 @@ Classification: **packaged DataTransport runtime, Java decompilation incomplete*
 - It builds an SP800-90A CTR-DRBG-backed `SecureRandom` and logs that the `bcprov-jdk15on` library should be implemented if the provider path fails.
 - No matching Bouncy Castle Java source or Smali class was found in the recovered tree during this pass.
 
-Classification: **strong evidence of an external Bouncy Castle provider dependency used by the HTProtect encryption path**. Exact bcprov artifact family/version remains unverified. Do not choose a version based only on the log's historical artifact name.
+The exact call path was inspected in both JADX Java and Smali. The method first obtains Android `SecureRandom.getInstanceStrong()` on API 26+ or `SHA1PRNG`, then attempts to wrap it with the Bouncy Castle CTR-DRBG. A `Throwable` catch surrounds the BC construction and returns the already obtained `SecureRandom` instance when BC is unavailable; the log explicitly says to implement `bcprov-jdk15on` if this optional path fails. The separate byte-generation method uses the normal JCA SecureRandom path when its feature flag is false. No `org.bouncycastle.*` class definitions were found in recovered DEX/Smali.
+
+Classification: **optional Bouncy Castle enhancement/fallback path, not proven mandatory for baseline app startup or basic random-byte generation**. Exact artifact/version is not established, and no BC dependency should be added until the feature flag and call sites are traced to establish whether LaYam requires this enhanced path.
 
 ### Apache HttpClient hostname-verifier API
 - `xb/b.java` extends `SSLSocketFactory` and imports `BrowserCompatHostnameVerifier`, `StrictHostnameVerifier`, and `X509HostnameVerifier` from `org.apache.http.conn.ssl`.
 - Those Apache classes were not found in recovered Java or Smali during this pass.
 
-Classification: **external/legacy Apache HTTP compatibility API required by the recovered custom TLS socket factory**. Determine whether it came from an Apache legacy artifact, an SDK-bundled copy, or an Android compatibility library before adding anything.
+The original AndroidManifest declares `<uses-library android:name="org.apache.http.legacy" android:required="false"/>`. The referenced verifier classes are part of the Android Apache HTTP compatibility library on platform versions that provide it.
+
+Classification: **optional Android platform compatibility library**, not a Maven dependency established by this source. Preserve the manifest declaration; do not add an Apache HttpClient artifact unless a target-device/runtime test proves it is unavailable and the app actually invokes this socket factory.
 
 ### Conscrypt and OpenJSSE
 - Recovered OkHttp platform adapters `ConscryptPlatform` and `OpenJSSEPlatform` are present.
@@ -114,8 +118,8 @@ Keep these out of the app dependency list unless a concrete runtime class proves
 | Huawei Analytics | HiAnalyticsInstance calls | Bridge only | External SDK boundary |
 | Firebase Messaging | Constants import, component metadata and BuildConfig marker | Partial | 23.0.7 confirmed; BOM graph incomplete |
 | Google DataTransport | Scheduler service in manifest, code and Smali | Partial | Runtime packaged; exact artifact unresolved |
-| Bouncy Castle | HTProtect helper directly instantiates AESEngine and SP800SecureRandomBuilder | Missing | Strong external dependency evidence |
-| Apache HttpClient verifier | Custom SSLSocketFactory directly instantiates verifier classes | Missing | External compatibility API evidence |
+| Bouncy Castle | Optional CTR-DRBG enhancement; catches Throwable and returns JCA SecureRandom fallback | Missing | Optional provider path; exact artifact unresolved |
+| Apache HttpClient verifier | Custom TLS factory references verifier classes; manifest declares org.apache.http.legacy as optional uses-library | Platform library | Optional Android compatibility library |
 | Conscrypt | Optional OkHttp provider adapter | Adapter only | Optional provider, inclusion unproven |
 | OpenJSSE | Optional OkHttp provider adapter | Adapter only | Optional provider, inclusion unproven |
 
@@ -188,3 +192,35 @@ Official references:
 - https://developer.huawei.com/consumer/en/doc/hmscore-guides/integrating-sdk-0000001050035023/
 - https://developer.huawei.com/consumer/en/codelab/HMSAnalyticsKit/
 - https://developer.huawei.com/consumer/en/doc/HMS-Guides/Integrating_the_SDKs_Android/
+
+## 11. Versioned upstream source comparison — direct source/API checks
+
+### BRVAH
+- Fetched official upstream `BaseQuickAdapter.kt` from tags `3.0.15` and `3.0.16`.
+- Both use the same `com.chad.library.adapter.base.BaseQuickAdapter` namespace, Kotlin generic adapter over AndroidX RecyclerView, `BaseViewHolder`, and the same family of methods visible in LaYam's Smali: constructors `(I)` and `(I, List)`, `addData`, `setList`, `setNewData`, `setDiffNewData`, header/footer/empty view operations, load-more/up-fetch modules, and the compiler-generated `setData$com_github_CymChad_brvah` property setter.
+- The upstream 3.0.15/3.0.16 class source differs only in the Kotlin constructor declaration formatting in the normalized source lines inspected; 3.0.16's published release note describes a DataBinding ProGuard-rule update. The recovered APK class cannot distinguish these two tags on the available evidence.
+- **Conclusion:** BRVAH **3.0.15–3.0.16 family is a high-confidence source/API match**, but the exact patch version is unresolved. Keep both as candidates; do not pin either in Gradle yet.
+
+Official source:
+- https://raw.githubusercontent.com/CymChad/BaseRecyclerViewAdapterHelper/3.0.15/library/src/main/java/com/chad/library/adapter/base/BaseQuickAdapter.kt
+- https://raw.githubusercontent.com/CymChad/BaseRecyclerViewAdapterHelper/3.0.16/library/src/main/java/com/chad/library/adapter/base/BaseQuickAdapter.kt
+- https://github.com/CymChad/BaseRecyclerViewAdapterHelper/releases
+
+### SmartRefreshLayout
+- Fetched official `SmartRefreshLayout.java` source from tags `V2.0.6`, `V2.1.0`, and `V2.1.1` at `refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java`.
+- All three use the exact package/class name present in LaYam and the AndroidX NestedScrolling parent integration family.
+- Source comparison found small release-specific changes: 2.0.6 to 2.1.0 adds touch-down tracking and tap/gesture handling in the finishing state; 2.1.0 to 2.1.1 changes the refresh-finish delay initialization/control flow. LaYam's Smali class is heavily obfuscated (methods and fields are single-letter identifiers), so method-name comparison cannot yet identify which change set is present.
+- The available APK metadata has no SmartRefreshLayout version marker. No exact patch tag can currently be selected.
+- **Conclusion:** SmartRefreshLayout **2.x is a strong package/API-family match**; exact version among 2.0.6 / 2.1.0 / 2.1.1 remains unresolved pending instruction-level comparison of the obfuscated finish/gesture methods or original AAR evidence.
+
+Official source:
+- https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.0.6/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.1.0/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.1.1/refresh-layout-kernel/src/main/java/com/scwang/smart/refresh/layout/SmartRefreshLayout.java
+- https://github.com/scwang90/SmartRefreshLayout/releases
+
+## 12. Recovery decisions after this pass
+- Do not add BRVAH, SmartRefreshLayout, Bouncy Castle, Apache HttpClient, Conscrypt, or OpenJSSE dependencies yet.
+- BRVAH v3.0.15/3.0.16 source/API candidates and SmartRefreshLayout 2.0.6/2.1.0/2.1.1 source candidates are recorded for exact matching.
+- The Android manifest's optional `org.apache.http.legacy` declaration is retained as platform compatibility evidence.
+- Bouncy Castle is classified as an optional CTR-DRBG enhancement with a working JCA fallback path in the inspected method.
