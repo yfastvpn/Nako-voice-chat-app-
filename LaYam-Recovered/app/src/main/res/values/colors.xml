@@ -50,9 +50,9 @@
     <color name="cardview_light_background">#ffffffff</color>
     <color name="cardview_shadow_end_color">#03000000</color>
     <color name="cardview_shadow_start_color">#37000000</color>
-    <color name="colorAccent">#ffffff</color>
-    <color name="colorPrimary">#18191e</color>
-    <color name="colorPrimaryDark">#18191e</color>
+    <color name="colorAccent">#D9A441</color>
+    <color name="colorPrimary">#062D24</color>
+    <color name="colorPrimaryDark">#031C17</color>
     <color name="color_00187B_room">#00187b</color>
     <color name="color_00B5BA">#00b5ba</color>
     <color name="color_033F4B_charm">#033f4b</color>
