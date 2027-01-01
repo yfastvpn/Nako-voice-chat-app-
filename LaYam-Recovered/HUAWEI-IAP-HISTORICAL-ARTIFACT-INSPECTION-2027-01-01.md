@@ -80,3 +80,15 @@ Official sources:
 - https://developer.huawei.com/repo/com/huawei/hms/iap/maven-metadata.xml
 
 No Gradle files or application source were changed. No APK was built and no purchase/payment operation was performed.
+
+
+## Full-SDK branch activation check — 2027-01-01 correction
+
+The recovered Huawei IAP utility and PayClientEntryImpl were traced to determine whether the missing IAP Full implementation blocks the normal IAP path:
+
+- PayClientEntryImpl selects PayClientFullImpl only when the Full-SDK utility returns true; otherwise it uses the standard PayClientImpl.
+- The utility requires HMS Core not to be installed, reflective loading of com.huawei.hms.iapfull.pay.PayActivity to succeed, reservedInfor to contain accountInfo, and the relevant country/currency or web-pay capability to be supported.
+- The original LaYam DEX contains the reflective check but no definition of PayActivity, so the check returns false for the recovered APK classpath. This disables the optional Full-SDK fallback branch.
+- The standard Huawei IAP AARs tested above contain the app-side FullSdk task wrappers but do not contain IapFullAPIFactory, IIapFullAPIVer4, WebProductPayRequest or PayActivity.
+
+**Updated classification:** IAP Full is an optional fallback for a special non-HMS-Core environment, not a required dependency for LaYam's normal HMS Core IAP path. Its separate artifact/version remains unresolved, but it should not block recovery of the standard IAP path and must not be guessed into Gradle.
