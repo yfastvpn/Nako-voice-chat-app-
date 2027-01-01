@@ -91,3 +91,12 @@ Generic Android reinforcement tool: https://open-isc.dun.163.com/isc/download/pa
 A second official historical Yidun guide was inspected: the Java Android game anti-cheat guide labelled documentation version 5.2. It independently confirms the vendor-local `HTProtectLib-x.x.x.aar` packaging convention, public `com.netease.htprotect.HTProtect` API, ABI variants, and that the SDK sample/demo and exact package version are obtained through Yidun technical support. The “5.2” label is the guide version, not the SDK binary version. The page exposes no 5.6.7 AAR download, version archive, or checksum. A dedicated evidence report is saved at [Historical official HTProtect document trace](dependency-artifacts/netease-htprotect/HISTORICAL-OFFICIAL-DOCUMENT-TRACE-2027-01-01.md).
 
 The Firecrawl account named `Kk` had available credits and successfully inspected the legacy guide. Other tested connected accounts (including Soverixnet and Github yfast) returned insufficient-credit responses. No additional account was assumed to be available. The next recovery step remains a legitimate historical 5.6.7 vendor handover/backup from the original LaYam owner or Yidun support; do not replace it with 5.8.0 or a third-party package.
+
+
+### Official Yidun public repository audit — 2027-01-01
+
+The official NetEase Yidun organization repository `yidun/alive-detected-android-demo` was inspected through its current default branch. Its README documents `HTProtectLib-xxx.aar` as a local AAR dependency and lists an approximate generic package size of 6.1 MB (6.4 MB on disk). A complete recursive tree contained 119 entries and no AAR/JAR files or `libs` directory; repository-scoped code search found the HTProtect references only in the README. No exact 5.6.7 binary, checksum, release asset, or historical archive was recovered. This confirms distribution format and approximate size only; it is not evidence to reconstruct or substitute the original binary.
+
+Evidence report: [Official Yidun repository audit](dependency-artifacts/netease-htprotect/OFFICIAL-YIDUN-REPOSITORY-AUDIT-2027-01-01.md).
+
+No LaYam source, Gradle configuration, SDK dependency declaration, APK, payment, wallet, or production service was changed. The exact vendor AAR remains a handover/support request blocker.
