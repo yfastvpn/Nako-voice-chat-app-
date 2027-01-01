@@ -767,3 +767,27 @@ The recovered `kotlin-tooling-metadata.json` records:
 These are original APK-bundled metadata markers and strong version evidence for the packaged components/build toolchain, but they do not recover the original Gradle scripts, plugin declarations, repository configuration, dependency scopes, or lockfiles. Do not treat this as permission to rewrite the reconstructed Gradle scaffold or to assume every metadata component was a direct dependency.
 
 No Gradle files were changed, no APK was built, and no billing/purchase operation was executed.
+
+
+## 44. Expanded Huawei IAP historical-version sweep completed (2027-01-01)
+
+A second successful workflow run expanded the official Huawei AAR comparison to include 6.3.0.300, 6.4.0.301, and 6.16.6.306. It compared all 742 observed APK method signatures across 98 original IAP/paytask classes:
+
+| Official IAP AAR | APK classes found | Exact class method sets | APK methods matched |
+|---|---:|---:|---:|
+| 6.3.0.300 | 64/98 | 38 | 443/742 |
+| 6.4.0.301 | 64/98 | 38 | 443/742 |
+| 6.8.0.300 | 94/98 | 77 | 674/742 |
+| 6.9.0.300 | 98/98 | 92 | 726/742 |
+| 6.10.0.300 | 98/98 | 93 | 728/742 |
+| 6.11.0.300 | 98/98 | 93 | 728/742 |
+| 6.13.0.300 | 98/98 | 93 | 728/742 |
+| 6.16.6.303 | 98/98 | 91 | 726/742 |
+| 6.16.6.306 | 98/98 | 90 | 726/742 |
+
+- The 6.3.0.300 and 6.4.0.301 artifacts are ruled out as close class/method matches: each lacks 34 APK classes and 299 observed methods.
+- 6.10.0.300, 6.11.0.300, and 6.13.0.300 remain tied for the highest observed signature coverage (728/742) and exact method-set count (93 classes).
+- 6.9.0.300 is a close but lower match (726/742; 92 exact class method sets). The tested 6.16.6 variants are also lower.
+- **No exact IAP version is proven.** 6.10.0.300–6.13.0.300 is the strongest candidate family among tested artifacts only. Remaining 14 missing signatures are concentrated in obfuscated implementation/util classes and PayClientImpl; R8/dependency-side transformations may affect comparison.
+- Full per-class details and SHA-256 hashes: `LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md`.
+- Workflow run `53139102004` completed successfully. No Gradle changes, application source changes, payments, wallet operations, or APK build were performed.
