@@ -201,3 +201,10 @@ A bounded public-source search was also run for distinctive LaYam admin route/mo
 The public Admin Vue business bundle was re-parsed using the compiled request-helper object shape, including URL literals concatenated with runtime variables. The refined catalogue now contains **1,041 explicit frontend helper signatures** across **223 module families**: GET 451, POST 243, PUT 171, DELETE 176. Payload mode: 288 query-parameter helpers, 390 request-body helpers, and 363 helpers with no statically captured params/data property. 357 signatures use a static URL prefix concatenated with a runtime value; these are recorded as dynamic path prefixes. These counts describe compiled frontend helper declarations, not verified deployed endpoints or server-side behavior.
 
 Report: `ADMIN-API-HELPER-METHOD-PAYLOAD-CATALOGUE-2027-01-01.md`. This is the more precise static helper extraction; do not treat earlier heuristic method counts as authoritative. No `/voicechat/` business endpoint was called.
+
+
+## Admin backend public-source search update — 2027-01-01
+
+Added `ADMIN-BACKEND-PUBLIC-SOURCE-SEARCH-AND-BLOCKERS-2027-01-01.md`. Public GitHub repository searches for LaYam/DreamChat/admin identifiers returned no matching original backend repository. Exact code searches only surfaced the current recovery repo's own source/evidence, not a separately identified backend. Three expected public source-map URLs for the admin main/business/vendor bundles returned the generic login HTML shell instead of source-map JSON. Thus original Vue sources are not exposed at those expected paths. This is a bounded public search result, not proof the private source does not exist.
+
+The Admin frontend's RuoYi bootstrap endpoints and generic public test-only Swagger are documented; the actual 112 `/voicechat/...` admin business routes still lack server implementation/schema confirmation. No login, protected API call, production or database change was performed.
