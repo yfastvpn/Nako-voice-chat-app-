@@ -833,11 +833,6 @@
     </attr>
     <attr name="colorPrimaryVariant" format="color">
     </attr>
-    <attr name="colorScheme" format="reference">
-        <enum name="dark" value="0" />
-        <enum name="light" value="1" />
-        <enum name="auto" value="2" />
-    </attr>
     <attr name="colorSecondary" format="color">
     </attr>
     <attr name="colorSecondaryContainer" format="color">
@@ -1464,9 +1459,6 @@
     <attr name="fontProviderAuthority" format="string">
     </attr>
     <attr name="fontProviderCerts" format="reference">
-    </attr>
-    <attr name="fontProviderFetchTimeout" format="integer">
-        <enum name="forever" value="-1" />
     </attr>
     <attr name="fontProviderPackage" format="string">
     </attr>
