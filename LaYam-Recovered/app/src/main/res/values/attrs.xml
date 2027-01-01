@@ -4423,4 +4423,5 @@
     </attr>
     <attr name="zoomEnabled" format="boolean">
     </attr>
+    <!-- Resource diagnostic rebuild marker; no runtime behavior change. -->
 </resources>
