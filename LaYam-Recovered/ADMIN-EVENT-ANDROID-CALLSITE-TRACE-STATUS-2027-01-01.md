@@ -474,3 +474,20 @@ Two red-envelope routes were linked to their UI callers.
 - Source: `HoInviteFriendActivity.smali`, `HoInviteFriendActivity$s.smali`, `QueryShareRedEnvelopeEntity.java`, and `q1/c.smali` helper `Y()`.
 
 These are user-facing invite/red-envelope operations, not Admin management or campaign-editor endpoints. No live API request or production write was made.
+
+## DEX-2 invite exchange response model cross-check (2027-01-01)
+
+A follow-up inspected the exchange dialog response model and history row adapter:
+
+- `POST /api/app/share/exchange/view` returns the client `ExchangeViewEntity` with `beanNUmber`, `exchangeCoins`, `todayCoins`, and `totalCoins`.
+- `POST /api/app/share/exchange/list` is consumed as `ArrayList<InviteExchangeListEntity>`; the UI adapter reads `exchangeTime`, `exchangeCoinNum`, `consumeBeansNum`, and `desc`.
+- The history request remains `pageNum` plus `pageSize=20` from the dialog. No additional filter keys were observed in that caller method.
+- This is a mobile UI/data contract only; the field list does not reveal real account transactions or database storage.
+
+Source files rechecked:
+- `InviteFriendActivityExchangeDialog$b.smali`
+- `ExchangeViewEntity.java`
+- `InviteFriendActivityRecordDialog.smali`
+- `InviteFriendActivityRecordDialog$b.smali`
+- `InviteFriendActivityRecordAdapter.smali`
+- `InviteExchangeListEntity.smali`
