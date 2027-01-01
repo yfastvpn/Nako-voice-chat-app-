@@ -821,3 +821,31 @@ The original APK's decompiled Java and Smali independently expose the SDK module
 The native anti-cheat engine's independent runtime version (the vendor's `HTProtect.ioctl(7, "")` query) has not been measured. Do not infer it from the Android wrapper package version.
 
 No Gradle dependency was changed, no APK was built, and no live anti-cheat or payment API was called.
+
+
+## 47. AndroidX Lifecycle version-family fingerprint (2027-01-01)
+
+The original APK contains version marker files for Lifecycle modules, but most are generated task descriptions rather than resolved version values. The marker for lifecycle-extensions is explicitly 2.0.0; the runtime/viewmodel/livedata/process/service markers are not literal versions.
+
+Direct Smali evidence:
+- `androidx.lifecycle.WithLifecycleStateKt` is present with the `withCreated`, `withStarted`, `withResumed` and `withStateAtLeast` APIs.
+- `androidx.lifecycle.DispatchQueue` is present and includes queue drain/pause/resume/finish operations.
+- Official AndroidX API reference dates `WithLifecycleStateKt` to Lifecycle 2.8.0. This sets a lower bound of 2.8.0 for the runtime API family; it does not identify a patch version.
+
+Official Google Maven fingerprint comparison was run for 2.8.0, 2.8.4, 2.8.7 and 2.9.0. APK object descriptors were normalized to account for R8-renamed external types while preserving method names and primitive/array descriptor structure.
+
+| Candidate | Candidate classes | APK classes matched | Exact method-set classes | Matched methods / compared |
+|---|---:|---:|---:|---:|
+| 2.8.0 | 193 | 140 | 119 | 569/592 |
+| 2.8.4 | 195 | 140 | 119 | 569/592 |
+| 2.8.7 | 195 | 140 | 119 | 569/592 |
+| 2.9.0 | 189 | 127 | 100 | 531/555 |
+
+- 2.8.0, 2.8.4 and 2.8.7 tie on all measured class/method fingerprints. Their runtime/viewmodel/livedata API surface cannot distinguish the exact patch from the recovered APK after R8 transformations.
+- 2.9.0 is a weaker match in this tested artifact set.
+- **Conclusion: AndroidX Lifecycle 2.8.x is the strongest tested version family; exact patch is unresolved.** Do not pin 2.8.7 merely because it is the latest tied candidate.
+- The recovered lifecycle-extensions 2.0.0 POM declares Lifecycle and Arch Core 2.0.0 transitive baselines. The APK's newer 2.8.0+ runtime API evidence indicates later version override/resolution, but the missing Gradle files prevent recovering the exact dependency edge.
+- The arch-core-runtime marker itself is a generated task string; this Lifecycle comparison does not establish its exact version.
+
+Full report: `dependency-artifacts/androidx-lifecycle-fingerprint/LIFECYCLE-FINGERPRINT-COMPARISON.md`.
+Workflow run 53140832937 completed successfully. No Gradle dependency was changed, no APK was built, and no app/runtime payment action was performed.
