@@ -1,0 +1,62 @@
+# LaYam Recovery Status — 2027-01-01
+
+## Project boundary
+
+- Repository: `yfastvpn/Nako-voice-chat-app-`
+- Branch: `main`
+- App: LaYam, package `com.bofu.chat.layam`, version 1.7.6 / versionCode 119.
+- Keep this project separate from Sharika and SYQA.
+- Recovery first. No APK packaging/build has started.
+- No live API calls, bets, payments, wallet changes, or production deployment were performed.
+
+## Original source archive
+
+- Google Drive archive: `LaYam-Recovered-Source.zip`
+- Exact archive size and SHA-256 were verified before import.
+- Imported source/recovery commit: `8cc150aa080aae8b0114254bac28dcf90a487552`.
+- Recovered source inventory includes JADX Java, decoded resources, APK assets, Smali, four original DEX files, split APK variants, and 19 arm64 native libraries.
+- This is decompiled/recovered source, not the original developer source tree.
+- Original Gradle wrapper, root/module Gradle scripts, signing configuration, and dependency lock/resolution files remain missing.
+
+## Dependency artifacts recovered
+
+All paths below are recovery-only. They have not been added to Gradle.
+
+| Area | Recovery result | Location/report |
+|---|---|---|
+| SmartRefreshLayout 2.0.3 | Exact Kernel, Material Header, Classics Footer AARs and POMs; ZIP/class checks and SHA-256 recorded | [Artifacts](dependency-artifacts/smartrefresh-2.0.3/) |
+| Firebase / DataTransport | 7 exact APK-marker AARs, POMs and Apache-2.0 license | [Artifacts](dependency-artifacts/firebase-datatransport/) |
+| NetEase NIM | basesdk 9.21.0, fusionstorage 9.21.0, quic 9.21.0, Artemis 4.4.3 AARs and POMs | [Artifacts](dependency-artifacts/netease-nim-9.21.0/) |
+| NIM native libraries | 6 arm64 native libraries byte-for-byte match the original APK | [Comparison report](NIM-ARM64-NATIVE-ARTIFACT-MATCH-2027-01-01.md) |
+| AndroidX / Material | 53 of 56 exact APK marker artifacts recovered; POM, packaging, ZIP and SHA-256 checked | [Artifacts](dependency-artifacts/androidx-apk-markers/) |
+| Kotlin Coroutines | Exact 1.7.3 Android and Core-JVM JARs confirmed by embedded META-INF marker names and values | [Marker report](dependency-artifacts/databinding-coroutines/MARKER-MAPPING-REPORT.md) |
+| Data Binding | 8.5.2 adapters, ktx, runtime and common candidates; every candidate class path overlaps the original APK; viewbinding 8.5.2 recovered separately | [Candidate report](dependency-artifacts/databinding-8.5.2/DATABINDING-8.5.2-CANDIDATE-REPORT.md) |
+| Agora RTC | Core 4.5.2, AINS 4.5.2, AIAEC 4.5.2, and AOSL 1.2.13.1 native libraries match original APK byte-for-byte; AARs not committed because Agora POM identifies proprietary license | [Comparison report](AGORA-RTC-4.5.2-NATIVE-ARTIFACT-COMPARISON-2027-01-01.md) |
+
+## Dependencies still unresolved
+
+- **Huawei IAP:** other HMS components carry 6.8.0.300 markers, but Huawei's official IAP release history does not list an IAP 6.8.0.300 release. IAP 6.4.0.301 is a historical candidate only if the APK build date fits. Standard IAP AARs from four versions do not contain the referenced IAP Full classes. Exact IAP version and separate IAP Full package owner remain unresolved. See [IAP inspection](HUAWEI-IAP-HISTORICAL-ARTIFACT-INSPECTION-2027-01-01.md).
+- **NetEase HTProtect 5.6.7:** official Yidun documentation says the HTProtectLib AAR is vendor-supplied and developers should contact support for the latest version. No authoritative public 5.6.7 AAR was found. Do not substitute the unrelated/older public 5.6.3.4 package. Exact runtime native library `libNetHTProtect.so` is already extracted from the original APK.
+- **BRVAH:** official 3.0.15 and 3.0.16 AARs were compared. Runtime bytecode is equivalent after constant-pool normalization; consumer ProGuard rules differ. Exact patch still requires original build metadata. See [comparison](BRVAH-3.0.15-3.0.16-AAR-COMPARISON-2027-01-01.md).
+- **Data Binding markers:** three APK marker labels are internal module names, not Maven artifact IDs. Published candidate modules were matched by 100% class-path overlap, but original Gradle resolution is still missing.
+- **Backend:** public API route names and client request/response behavior are recovered, but the server implementation, database schema, settlement logic, and official backend source remain unavailable.
+- **Build system:** no original Gradle wrapper, module build scripts, signing configuration, or dependency lockfiles have been recovered. Do not guess these or start packaging.
+
+## Main technical reports
+
+- [Class-level dependency map](CLASS-LEVEL-DEPENDENCY-MAP-2027-01-01.md)
+- [Recovered APK dependency versions](RECOVERED-APK-DEPENDENCY-VERSIONS-2026-12-31.md)
+- [SDK version reconciliation](SDK-VERSION-RECONCILIATION-2027-01-01.md)
+- [Deep SDK fingerprint audit](DEEP-SDK-FINGERPRINT-AUDIT.md)
+- [Android build source recovery check](ANDROID-BUILD-SOURCE-RECOVERY-CHECK-2027-01-01.md)
+- [Dependency evidence classification](DEPENDENCY-EVIDENCE-CLASSIFICATION-2027-01-01.md)
+
+## Next recovery priorities
+
+1. Obtain the legitimate vendor/original archive for HTProtectLib 5.6.7 and the separate Huawei IAP Full SDK.
+2. Recover original Gradle files, wrapper, dependency resolution records, and signing configuration from the original project owner/source archive.
+3. Resolve BRVAH exact patch and remaining Data Binding artifact metadata without guessing.
+4. Continue exact-version artifact recovery and byte-level comparisons for any remaining APK version markers.
+5. Only after recovery is as complete as possible, begin build-configuration reconstruction and APK work.
+
+**Status:** source/assets/DEX/Smali recovery imported; major public SDK binaries recovered or byte-matched; proprietary vendor SDKs and original build configuration remain blockers. No APK has been built.
