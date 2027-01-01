@@ -218,3 +218,32 @@ These are client interface method names, not proof that every provider/game was 
 ### 11.3 Recovery status update
 
 The client-side API contract is now more completely inventoried, but the original game backend source, database schema, provider credentials/configuration, authoritative game-result logic, and coin debit/credit/settlement rules remain **not recovered**. Do not reconstruct those rules from generic game code or assume the old host is operational. Continue searching only for version-matched original artifacts or owner-provided exports.
+
+
+## 11. Official-domain and admin-frontend recovery findings (2027-01-01)
+
+Additional discovery was performed using the alternate connected Firecrawl account because the previously used account had 0 remaining credits. The alternate account reported 641 credits before this pass.
+
+### Publicly discovered official domains
+- `www.layamteam.com` — official LaYam root domain; automated content extraction was blocked/failed.
+- `admin.layamteam.com` — public admin login page titled “LaYam Admin”; the page renders “DreamChat Admin” and a RuoYi/Vue-style frontend.
+- `api.layamteam.com` — API host discovered in the official-domain map; its `/sitemap.xml` and `/sitemap-index.xml` paths returned JSON error code `1032`, not a sitemap.
+- `qk-api.layamteam.com` — additional API host discovered in the official-domain map; its sitemap paths returned the same JSON error code `1032`.
+- `game.layamteam.com` — legacy game host root returned HTTP 500 with JSON body `{"code":"1004","message":"illegal requestr"}` during the public unauthenticated check.
+
+### Admin frontend evidence
+- The publicly accessible admin JavaScript bundle `/static/js/app.20b1c1df.js` contains a broad game/recharge/withdrawal operations vocabulary, including game labels for turntable, slots, dice, blackjack, soccer, greedy, tarot, fruit machine, roulette, fishing and other game categories.
+- The same bundle contains administrative labels and data fields such as recharge order, total recharge, total coin, recharge amount, agent coin, withdrawal, turntable join/refund/award, raffle bet/award, and recharge activity awards.
+- The bundle also contains general RuoYi administration routes and a small number of `/voicechat/*` routes (tenant, multilingual, upload, role-tenant). The publicly accessible bundle did not expose the specific game/coin transaction API route definitions in the extracted path strings.
+- `chunk-8bcbb5ae.f5b30fc2.js` is a large vendor bundle and did not provide identifiable LaYam game backend source or schema.
+
+### Access and recovery limits
+- No authentication was attempted, no login was bypassed, and no admin data or user records were accessed.
+- No original backend source, database schema, provider credentials, or settlement/debit-credit implementation was recovered in this pass.
+- The official API sitemap endpoints are not public sitemap documents; their error responses do not establish that the API is unavailable.
+- These findings are discovery evidence only. Do not infer that the listed game labels prove every game was active or enabled for users.
+
+### Next recovery targets
+1. Search any user-owned original server backup/source archive for the exact domains `api.layamteam.com`, `qk-api.layamteam.com`, and `game.layamteam.com`.
+2. Recover the original admin/backend source or a legitimate exported database/schema from the app owner/provider.
+3. Continue mapping client-side API routes from the recovered APK and compare them only against verified original backend artifacts.
