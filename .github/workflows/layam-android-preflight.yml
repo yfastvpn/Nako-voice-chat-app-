@@ -63,15 +63,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # These are already-compiled APK resource PNGs (npTc/npOl chunks),
-          # not editable .9.png source images with a 1px stretch-marker border.
-          # Treat them as regular PNG inputs so AAPT2 does not recompile them
-          # as source nine-patches. The embedded Android nine-patch metadata
-          # remains in the PNG payload.
+          # Compiled APK PNGs contain npTc/npOl metadata and are not editable
+          # source nine-patches. Rename only these confirmed compiled resources
+          # in the CI workspace so AAPT2 does not recompile them as source.
           for base in \
             LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_background \
             LaYam-Recovered/app/src/main/res/drawable-xxhdpi/ps_ic_trans_1px \
-            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_red_round_button; do
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_red_round_button \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_bg_message_tip \
+            LaYam-Recovered/app/src/main/res/drawable-xhdpi/message_item_right_selector \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground; do
             if [ -f "${base}.9.png" ]; then
               test ! -e "${base}.png"
               mv "${base}.9.png" "${base}.png"
