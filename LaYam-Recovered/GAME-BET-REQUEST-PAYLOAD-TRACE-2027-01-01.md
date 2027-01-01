@@ -61,3 +61,25 @@ No round/session identifier, idempotency key, user ID, amount, RNG seed, or sett
 4. Complete the Game Center statistics request trace: date picker → `startDate`/`endDate`/optional `gameId` → bill history and reward screens.
 
 No APK packaging or app modification is part of this pass.
+
+
+## 5. Wrapper-to-route resolution — now verified
+
+The three wrapper methods used by the dialogs were checked directly in `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/b.smali`. Their Base64 route constants decode to:
+
+| Dialog | Wrapper | Exact route |
+|---|---|---|
+| Greedy | `b.F(HashMap)` | `api/voicechat/games/gd/betFood` |
+| Fruit Machine | `b.K(HashMap)` | `api/voicechat/games/wk/betFood` |
+| SMK | `b.b(HashMap)` | `api/voicechat/games/smk/betFood` |
+| Tarot Cards | `b.b(HashMap)` | `api/voicechat/games/smk/betFood` |
+
+This closes the client call chain for these four selection callbacks:
+
+`dialog callback → HashMap(foodId, gameId, productId) → shared HTTP wrapper → exact POST route constant → ApiService`.
+
+The decoded route constants agree with the route-family inventory in `NATIVE-GAME-API-TRACE-2027-01-01.md`. They still describe the old client contract only; no backend behavior or successful live request is implied.
+
+## 6. Important distinction: displayed bet amount vs submitted map
+
+The four callbacks receive a selected item ID and submit it as `foodId`; they do not directly serialize the visible coin/amount as a separate key in this callback. The selected product/account identifier is serialized as `productId`. Therefore the exact bet denomination/amount may be represented by the selected food/product record or resolved server-side. That relationship has not yet been proven from the model/callback graph and must not be guessed.
