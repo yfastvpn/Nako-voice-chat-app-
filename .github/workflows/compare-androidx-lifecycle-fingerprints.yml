@@ -1,0 +1,251 @@
+name: Compare AndroidX Lifecycle fingerprints
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/compare-androidx-lifecycle-fingerprints.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare original APK class and method fingerprints with official Google Maven artifacts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import io, zipfile, re, struct, json
+
+          repo = "https://dl.google.com/dl/android/maven2"
+          versions = ["2.8.0", "2.8.4", "2.8.7", "2.9.0"]
+          artifacts = [
+              "lifecycle-common", "lifecycle-runtime", "lifecycle-runtime-ktx",
+              "lifecycle-viewmodel", "lifecycle-viewmodel-ktx",
+              "lifecycle-viewmodel-savedstate", "lifecycle-livedata-core",
+              "lifecycle-livedata-core-ktx", "lifecycle-livedata",
+              "lifecycle-livedata-ktx", "lifecycle-process", "lifecycle-service"
+          ]
+          apk_root = Path("LaYam-Recovered/apktool-smali")
+          apk_classes = {}
+
+          def norm_desc(desc):
+              return re.sub(r"L[^;]+;", "L*;", desc)
+
+          for p in apk_root.rglob("*.smali"):
+              try:
+                  src = p.read_text(encoding="utf-8", errors="replace")
+              except Exception:
+                  continue
+              cm = re.search(r"^\.class\s+.*?\s+(L[^;]+;)", src, re.M)
+              if not cm:
+                  continue
+              cls = cm.group(1)[1:-1].replace("/", ".")
+              if not (cls.startswith("androidx.lifecycle.") or cls.startswith("androidx.arch.core.")):
+                  continue
+              methods = set()
+              for line in src.splitlines():
+                  if not line.startswith(".method "):
+                      continue
+                  token = line.rsplit(None, 1)[-1]
+                  m = re.match(r"([^ (]+)(\(.*\))$", token)
+                  if m:
+                      methods.add(m.group(1) + norm_desc(m.group(2)))
+              apk_classes[cls] = methods
+
+          def u1(b, o): return b[o], o + 1
+          def u2(b, o): return struct.unpack_from(">H", b, o)[0], o + 2
+          def u4(b, o): return struct.unpack_from(">I", b, o)[0], o + 4
+
+          def parse_class(data):
+              if data[:4] != bytes.fromhex("cafebabe"):
+                  return None
+              o = 8
+              count, o = u2(data, o)
+              cp = [None] * count
+              i = 1
+              while i < count:
+                  tag, o = u1(data, o)
+                  if tag == 1:
+                      n, o = u2(data, o)
+                      cp[i] = (tag, data[o:o+n].decode("utf-8", "replace"))
+                      o += n
+                  elif tag in (3, 4):
+                      cp[i] = (tag, None); o += 4
+                  elif tag in (5, 6):
+                      cp[i] = (tag, None); o += 8; i += 1
+                  elif tag in (7, 8, 16, 19, 20):
+                      x, o = u2(data, o); cp[i] = (tag, x)
+                  elif tag in (9, 10, 11, 12, 17, 18):
+                      a, o = u2(data, o); b, o = u2(data, o); cp[i] = (tag, (a,b))
+                  elif tag == 15:
+                      a, o = u1(data, o); b, o = u2(data, o); cp[i] = (tag, (a,b))
+                  else:
+                      return None
+                  i += 1
+              _, o = u2(data, o)
+              this_idx, o = u2(data, o)
+              _, o = u2(data, o)
+              name_idx = cp[this_idx][1]
+              cls = cp[name_idx][1].replace("/", ".")
+              n, o = u2(data, o); o += 2*n
+              def skip_members(o):
+                  n, o = u2(data, o)
+                  for _ in range(n):
+                      o += 6
+                      ac, o = u2(data, o)
+                      for __ in range(ac):
+                          _, o = u2(data, o)
+                          ln, o = u4(data, o)
+                          o += ln
+                  return o
+              o = skip_members(o)
+              n, o = u2(data, o)
+              methods = set()
+              for _ in range(n):
+                  _, o = u2(data, o)
+                  ni, o = u2(data, o)
+                  di, o = u2(data, o)
+                  name = cp[ni][1]
+                  desc = cp[di][1]
+                  methods.add(name + norm_desc(desc))
+                  ac, o = u2(data, o)
+                  for __ in range(ac):
+                      _, o = u2(data, o)
+                      ln, o = u4(data, o)
+                      o += ln
+              return cls, methods
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent":"LaYam-Lifecycle-Recovery/1.0"})
+              with urlopen(req, timeout=60) as r:
+                  return r.read()
+
+          candidates = {}
+          errors = []
+          for version in versions:
+              merged = {}
+              obtained = []
+              for artifact in artifacts:
+                  base = f"{repo}/androidx/lifecycle/{artifact}/{version}/{artifact}-{version}"
+                  data = None
+                  kind = None
+                  for ext in ("aar", "jar"):
+                      try:
+                          raw = fetch(f"{base}.{ext}")
+                          if ext == "aar":
+                              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                                  if "classes.jar" not in z.namelist():
+                                      continue
+                                  data = z.read("classes.jar")
+                          else:
+                              data = raw
+                          kind = ext
+                          break
+                      except Exception:
+                          pass
+                  if data is None:
+                      errors.append(f"{artifact}:{version}: artifact missing or no classes")
+                      continue
+                  try:
+                      with zipfile.ZipFile(io.BytesIO(data)) as jar:
+                          for member in jar.namelist():
+                              if not member.endswith(".class") or member.startswith("META-INF/"):
+                                  continue
+                              parsed = parse_class(jar.read(member))
+                              if parsed:
+                                  cls, methods = parsed
+                                  if cls.startswith("androidx.lifecycle."):
+                                      merged[cls] = methods
+                      obtained.append(f"{artifact} ({kind})")
+                  except Exception as e:
+                      errors.append(f"{artifact}:{version}: {type(e).__name__}: {e}")
+              candidates[version] = {"classes": merged, "artifacts": obtained}
+
+          rows = []
+          detail = []
+          for version, obj in candidates.items():
+              vendor = obj["classes"]
+              common = sorted(set(apk_classes) & set(vendor))
+              matched = sum(len(apk_classes[c] & vendor[c]) for c in common)
+              total = sum(len(apk_classes[c]) for c in common)
+              exact = sum(1 for c in common if apk_classes[c] == vendor[c])
+              apk_method_total = sum(len(v) for v in apk_classes.values())
+              missing = sorted(set(apk_classes) - set(vendor))
+              extra = sorted(set(vendor) - set(apk_classes))
+              rows.append((version, len(vendor), len(common), exact, matched, total, apk_method_total))
+              detail.append({
+                  "version": version,
+                  "candidate_classes": len(vendor),
+                  "apk_classes_matched": len(common),
+                  "exact_method_set_classes": exact,
+                  "matched_methods": matched,
+                  "compared_apk_methods": total,
+                  "apk_methods_in_scope": apk_method_total,
+                  "missing_apk_classes": missing[:80],
+                  "extra_candidate_classes": extra[:80],
+                  "artifacts": obj["artifacts"]
+              })
+
+          out = Path("LaYam-Recovered/dependency-artifacts/androidx-lifecycle-fingerprint")
+          out.mkdir(parents=True, exist_ok=True)
+          lines = [
+              "# AndroidX Lifecycle official artifact fingerprint comparison",
+              "",
+              "Compared official Google Maven Lifecycle artifacts against recovered original APK Smali. Candidate versions are 2.8.0, 2.8.4, 2.8.7 and 2.9.0.",
+              "",
+              "The APK contains WithLifecycleStateKt and DispatchQueue, which place the runtime family at 2.8.0 or later. This does not by itself prove a patch version.",
+              "",
+              "| Candidate | Candidate Lifecycle classes | APK classes matched | Exact method-set classes | Matched methods | APK methods compared | APK methods in scope |",
+              "|---|---:|---:|---:|---:|---:|---:|"
+          ]
+          for row in rows:
+              lines.append("| " + " | ".join(map(str,row)) + " |")
+          lines += ["", "## Method and class comparison details", ""]
+          for item in detail:
+              lines += [
+                  f"### {item['version']}",
+                  f"- Candidate classes: {item['candidate_classes']}",
+                  f"- APK class matches: {item['apk_classes_matched']}",
+                  f"- Exact method-set classes: {item['exact_method_set_classes']}",
+                  f"- Matched methods: {item['matched_methods']}/{item['compared_apk_methods']} among matched classes",
+                  f"- APK methods in scoped packages: {item['apk_methods_in_scope']}",
+                  f"- Artifacts contributing classes: {', '.join(item['artifacts'])}",
+                  f"- APK classes absent from candidate (first 80): {', '.join(item['missing_apk_classes']) or 'none'}",
+                  f"- Candidate classes not in APK (first 80): {', '.join(item['extra_candidate_classes']) or 'none'}",
+                  ""
+              ]
+          lines += ["## Retrieval notes", "", *[f"- {e}" for e in errors[:120]]]
+          lines += [
+              "",
+              "## Interpretation",
+              "",
+              "- Class/method overlap is a fingerprint, not a complete Gradle dependency resolution record.",
+              "- R8 can rename external object types, so object descriptors were normalized while preserving method names and primitive/array structure.",
+              "- If several patch versions have identical fingerprints, the exact patch remains unresolved; do not pin a guessed version.",
+              "- This workflow downloads candidate artifacts for comparison only. It does not add dependencies to Gradle.",
+              "- No APK build, app source change, production operation, payment, or wallet action was performed."
+          ]
+          (out / "LIFECYCLE-FINGERPRINT-COMPARISON.md").write_text("\n".join(lines)+"\n", encoding="utf-8")
+          (out / "comparison.json").write_text(json.dumps(detail, indent=2)+"\n", encoding="utf-8")
+          print("\n".join(lines[:20]))
+          PY
+
+      - name: Commit comparison report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/androidx-lifecycle-fingerprint
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Compare original AndroidX Lifecycle fingerprints"
+          git pull --rebase origin main
+          git push origin HEAD:main
