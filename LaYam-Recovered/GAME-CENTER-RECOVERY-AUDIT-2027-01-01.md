@@ -189,3 +189,32 @@ The old app client is a contract reference, not a replacement for the original g
 - Verified the dynamic catalogue method binding for `vptGameList`.
 - No authenticated endpoints were called, no user records were accessed, and no live bet/wallet operation was attempted.
 - No application code, wallet, Cloudflare resource, or production service was changed.
+
+## 11. Additional source-recovery pass — 2027-01-01
+
+### 11.1 Original API interface inventory
+
+The recovered `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/ApiService.smali` interface was re-read from `main`. It confirms these game-related client operations (method names as compiled in the app):
+
+- `betFood`, `foodStateHot`
+- `getDailyGameWin`, `getGameByRoomId`, `getGameResult`
+- `getJoyGameUserToken`, `getTokenLingXian`, `queryNormalGameUserToken`
+- `getLuckyGameState`, `getUserGameState`, `ludoGameState`
+- `gameRankList`
+- `getRaffleGame`, `getRaffleGameAward`, `getRaffleGameRank`, `getRaffleGameRecords`, `startRaffleGame`
+- `queryturntableGameList`, `turntableJoinGame`, `queryTurntableJoinRecord`, `queryTurntableResult`
+- `roomStartGame`, `createPkGame`
+- `vptGameList`
+
+These are client interface method names, not proof that every provider/game was live or enabled. The interface accepts a URL/path argument for most operations, so exact server routes are assembled by caller code elsewhere in the app.
+
+### 11.2 Source archive and public-source search
+
+- Dropbox searches for LaYam source archive game center, com.bofu.chat.layam 1.7.6 APK source, bofu, and game center API backend source returned no matching files.
+- Firecrawl public search for the exact legacy host and package/API terms did not locate an original backend repository, API documentation, or server archive. The only directly relevant public results identified app listing/metadata pages for package com.bofu.chat.layam; unrelated game-backend repositories were excluded.
+- Firecrawl URL mapping for https://game.layamteam.com/ returned no publicly indexed URLs.
+- No live authenticated game API calls were made. No account data, real bets, wallet transactions, or production resources were accessed.
+
+### 11.3 Recovery status update
+
+The client-side API contract is now more completely inventoried, but the original game backend source, database schema, provider credentials/configuration, authoritative game-result logic, and coin debit/credit/settlement rules remain **not recovered**. Do not reconstruct those rules from generic game code or assume the old host is operational. Continue searching only for version-matched original artifacts or owner-provided exports.
