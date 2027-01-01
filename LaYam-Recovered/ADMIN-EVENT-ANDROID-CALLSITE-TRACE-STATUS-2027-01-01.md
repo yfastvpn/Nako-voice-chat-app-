@@ -449,3 +449,28 @@ The exchange preview and exchange-history endpoints were decoded from `q1/c.smal
 ### Scope boundary
 
 These traces establish mobile-side exchange preview and history request/response contracts only. They do not prove Admin-side configuration or expose current server-side exchange records. No live API call or production write was made.
+
+## Additional DEX-2 invite red-envelope caller trace (2027-01-01)
+
+Two red-envelope routes were linked to their UI callers.
+
+### Receive red envelope
+
+- Route: `POST /api/app/share/receiveRedEnvelope`.
+- Helper: `q1.c.F(HashMap)` → `ApiService.getInviteReceiveRedEnvelope(url, map)`.
+- Caller: `InviteRedEnvelopeDialogFragment.p()`.
+- Exact request map:
+  - `type` = the dialog's current integer type.
+  - If and only if `type == 2`, it additionally sends `sharedUserId` = the dialog's stored long user ID.
+- The value-to-meaning mapping for `type` is not inferred here.
+- Source: `InviteRedEnvelopeDialogFragment.smali` and `q1/c.smali` helper `F(HashMap)`.
+
+### Red-envelope availability query
+
+- Route: `POST /api/app/share/redEnvelope/query`.
+- Helper: `q1.c.Y()` → `ApiService.queryShareRedEnvelope(url)`; no request body.
+- Caller: `HoInviteFriendActivity.N0()`.
+- Response type: `QueryShareRedEnvelopeEntity`; callback reads `hasRedsEnvelope`.
+- Source: `HoInviteFriendActivity.smali`, `HoInviteFriendActivity$s.smali`, `QueryShareRedEnvelopeEntity.java`, and `q1/c.smali` helper `Y()`.
+
+These are user-facing invite/red-envelope operations, not Admin management or campaign-editor endpoints. No live API request or production write was made.
