@@ -75,6 +75,8 @@ Eleven AndroidX Lifecycle marker files contain literal Gradle task-property expr
 
 These must remain unresolved until corroborated by an exact APK variant, vendor artifact metadata, or original dependency resolution record.
 
+A class/method fingerprint comparison places the Lifecycle runtime family at **2.8.x or later**. Candidates 2.8.0, 2.8.4 and 2.8.7 tie on the tested APK API surface; 2.9.0 is a weaker match. The exact patch is not recoverable from the current DEX evidence. See [Lifecycle fingerprint report](dependency-artifacts/androidx-lifecycle-fingerprint/LIFECYCLE-FINGERPRINT-COMPARISON.md).
+
 ## 5. Safe next step
 
 Build a class-level dependency map for each unresolved external namespace and cross-check it against DEX descriptors, APK metadata, manifest components, and native library imports. Recover exact matching artifacts from legitimate vendor/owner sources where possible. Do not edit `app/build.gradle`, invent a Gradle wrapper, replace Netease UIKit, or build an APK during this evidence-gathering stage.
