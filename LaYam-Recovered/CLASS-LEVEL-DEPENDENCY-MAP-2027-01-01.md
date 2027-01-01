@@ -638,8 +638,23 @@ Conclusion:
 - The recovered files, POMs, Apache-2.0 license, and full per-artifact manifest are stored under `LaYam-Recovered/dependency-artifacts/androidx-apk-markers/`.
 - **53 verified coordinates:** Activity, Annotation Experimental, AppCompat, AsyncLayoutInflater, Browser, CardView, CoordinatorLayout, Core/Core-KTX/Core-ViewTree, CursorAdapter, CustomView, DocumentFile, DrawerLayout, DynamicAnimation, Emoji2, ExifInterface, Fragment, Interpolator, Legacy Support, Lifecycle Extensions, Loader, LocalBroadcastManager, Media, Print, ProfileInstaller, RecyclerView, Room, SavedState, SlidingPaneLayout, SQLite, Startup, SwipeRefreshLayout, Tracing, Transition, VectorDrawable, VersionedParcelable, ViewPager/ViewPager2, WorkManager, Material Components, and ViewBinding.
 - **Three Data Binding markers remain unresolved:** `androidx.databinding:baseAdapters:8.5.2`, `androidx.databinding:databindingKtx:8.5.2`, and `androidx.databinding:library:8.5.2` did not have POMs at the expected coordinates in either Google Maven or Maven Central. Do not invent substitute artifact IDs or map them to different Data Binding modules without original metadata.
-- The two Kotlin coroutines marker names (`kotlinx_coroutines_android` and `kotlinx_coroutines_core`, both 1.7.3) were deliberately not included because the marker filenames alone do not establish the exact Maven group/artifact mapping; recover them after matching POM or embedded artifact evidence.
+- At the time of this AndroidX batch, the two Kotlin coroutines markers were left out pending exact coordinate mapping. A later exact embedded-marker comparison resolved and recovered both; see Section 37.
 - Manifest with all 56 marker outcomes and SHA-256 values: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/androidx-apk-markers/RECOVERY-MANIFEST.md`
 - Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/androidx-apk-markers`
 - Successful recovery commit: `dd8bd97f91375e54307648a1ebac67988c8b891c`.
 - **Build impact:** these binaries are recovery-only. No Gradle dependency declarations or application source were changed. No APK was built.
+
+
+## 37. Kotlin Coroutines 1.7.3 exact coordinates confirmed by embedded APK marker files (2027-01-01)
+
+- Compared the original APK's META-INF version-marker filenames and literal contents against the official Maven Central JAR candidates. Both markers were found inside the matching JARs with the exact value 1.7.3:
+  - `META-INF/kotlinx_coroutines_android.version` → `org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3`.
+  - `META-INF/kotlinx_coroutines_core.version` → `org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3`.
+- Both JARs, their POMs, and the exact marker mapping report are now stored under `LaYam-Recovered/dependency-artifacts/databinding-coroutines/`.
+- SHA-256:
+  - `kotlinx-coroutines-android-1.7.3.jar` — 20,637 bytes; `59fffb26bee12c32dadcfa5d420c2a7db85d3253518128b170efda726613256d`.
+  - `kotlinx-coroutines-core-jvm-1.7.3.jar` — 1,551,152 bytes; `1ab3acc38f3e7355c4f9d1ec62107a46fa73c899f3070d055e5d4373dfe67e12`.
+- Marker mapping report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/databinding-coroutines/MARKER-MAPPING-REPORT.md`.
+- The same comparison tested Data Binding 8.5.2 candidates (`databinding-adapters`, `databinding-ktx`, `databinding-runtime`, `viewbinding`, and `databinding-common`). None contained the original APK's exact marker filenames, so this test does not establish their marker-to-coordinate mapping. The three Data Binding marker names remain unresolved; do not treat the candidate AARs as confirmed original dependencies from this test alone.
+- **Conclusion:** both Kotlin Coroutines 1.7.3 artifacts are now exact marker-confirmed and recovered. Data Binding 8.5.2 still needs original Gradle resolution or stronger artifact metadata.
+- No Gradle dependency declarations or application source were changed. No APK was built.
