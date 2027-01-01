@@ -26,11 +26,17 @@ jobs:
           repo = "https://dl.google.com/dl/android/maven2"
           versions = ["2.8.0", "2.8.4", "2.8.7", "2.9.0"]
           artifacts = [
-              "lifecycle-common", "lifecycle-runtime", "lifecycle-runtime-ktx",
-              "lifecycle-viewmodel", "lifecycle-viewmodel-ktx",
-              "lifecycle-viewmodel-savedstate", "lifecycle-livedata-core",
-              "lifecycle-livedata-core-ktx", "lifecycle-livedata",
-              "lifecycle-livedata-ktx", "lifecycle-process", "lifecycle-service"
+              "lifecycle-common", "lifecycle-common-jvm",
+              "lifecycle-runtime", "lifecycle-runtime-android",
+              "lifecycle-runtime-ktx", "lifecycle-runtime-ktx-android",
+              "lifecycle-viewmodel", "lifecycle-viewmodel-android",
+              "lifecycle-viewmodel-ktx", "lifecycle-viewmodel-ktx-android",
+              "lifecycle-viewmodel-savedstate", "lifecycle-viewmodel-savedstate-android",
+              "lifecycle-livedata-core", "lifecycle-livedata-core-android",
+              "lifecycle-livedata-core-ktx", "lifecycle-livedata-core-ktx-android",
+              "lifecycle-livedata", "lifecycle-livedata-android",
+              "lifecycle-livedata-ktx", "lifecycle-livedata-ktx-android",
+              "lifecycle-process", "lifecycle-service"
           ]
           apk_root = Path("LaYam-Recovered/apktool-smali")
           apk_classes = {}
@@ -47,14 +53,14 @@ jobs:
               if not cm:
                   continue
               cls = cm.group(1)[1:-1].replace("/", ".")
-              if not (cls.startswith("androidx.lifecycle.") or cls.startswith("androidx.arch.core.")):
+              if not cls.startswith("androidx.lifecycle."):
                   continue
               methods = set()
               for line in src.splitlines():
                   if not line.startswith(".method "):
                       continue
                   token = line.rsplit(None, 1)[-1]
-                  m = re.match(r"([^ (]+)(\(.*\))$", token)
+                  m = re.match(r"([^ (]+)(\(.*)$", token)
                   if m:
                       methods.add(m.group(1) + norm_desc(m.group(2)))
               apk_classes[cls] = methods
