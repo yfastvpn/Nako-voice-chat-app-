@@ -187,3 +187,10 @@ Admin Panel discovery is now the primary recovery workstream. Additional public 
 Verified admin frontend base path is same-origin `/api`; public frontend references `/login`, `/getInfo`, `/logout`, `/captchaImage`, and dynamic `/getRouters`. Public admin Swagger metadata exists under `/api/swagger-resources`, but its OpenAPI 3.0.3 spec documents only five generic `/dev-api/test/user` operations, not the actual admin business API. Separately, `api.layamteam.com` publishes an app-facing Swagger 2.0 spec with 481 paths, 524 operations, 70 tags and 795 model definitions; it is not the admin API spec. The 112 admin `/voicechat/...` route strings remain frontend-derived evidence pending backend validation.
 
 No login, protected endpoint, account, wallet, database, production configuration or deployment was changed. Original admin backend source, full admin API contract, schema/migrations and dynamic role/menu payload remain outstanding.
+
+
+## Admin voicechat route-family inventory — 2027-01-01
+
+A new static route-family report was added: `ADMIN-VOICECHAT-ROUTE-FAMILY-INVENTORY-2027-01-01.md`. It records 1,039 quoted `/voicechat/` route-literal occurrences, 697 unique literal route strings, grouped into 223 path families from the public Admin Vue business bundle. This is frontend evidence only; route strings are not proof of deployed endpoints or server-side behavior. The exact route family list is preserved in the report. No business endpoints were called.
+
+A bounded public-source search was also run for distinctive LaYam admin route/module identifiers (`sysCoinTask`, `salarySettlement`, `userRiskDevice`, `giftConvertCrystalConfig`, `adminModifyLevel`). It found no matching public backend implementation; results were limited to this recovery repository or unrelated projects. This does not rule out private or unindexed repositories.
