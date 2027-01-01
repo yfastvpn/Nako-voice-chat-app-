@@ -107,3 +107,11 @@ Verified the source-archive variant resource directory against the active recons
   - `ps_ic_trans_1px.9.png`: source `a58b1622d8a90601db8b80ca6e6160db42441bdb`; active `970a40b511f636adde6d33dfff659e2be6b10903`
 
 Decision: preserve the original source-archive variants as forensic/recovery evidence. No active resource or manifest was overwritten. Next step is inspect binary nine-patch chunk/visual differences and compare manifest attributes beyond version metadata before deciding whether any source variant is appropriate for the build tree.
+
+### Manifest identity finding — important
+
+A normalized line comparison of the original source-archive manifest and the active reconstructed manifest shows that the active file is not an untouched copy of the original:
+- Original manifest references the original package namespace `com.bofu.chat.layam`, including permissions, query package, content-provider authorities, and other app components.
+- Active reconstructed manifest contains renamed `com.yfast.nako` identifiers and the label `Nako-voice-chat-app-` in corresponding places.
+- Both files still report versionName `1.7.6` and versionCode `119`.
+- This confirms the source-archive manifest is essential original evidence and the active manifest has already been transformed for the reconstruction repository. Do not replace either copy blindly. Before building, audit consistency among Gradle `applicationId`, Kotlin/Java package declarations, manifest placeholders, Firebase configuration, deep links, provider authorities, and the intended final package identity. The original app identity should remain recoverable even if the eventual product branding changes.
