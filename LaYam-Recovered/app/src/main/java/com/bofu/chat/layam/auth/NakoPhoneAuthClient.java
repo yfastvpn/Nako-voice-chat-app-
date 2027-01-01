@@ -53,7 +53,7 @@ public final class NakoPhoneAuthClient {
                 callback.onError("Country code সহ সঠিক phone number দিন (যেমন +968XXXXXXXX)।");
                 return;
             }
-            if (password == null || password.length() < 8) {
+            if (password == null || password.codePointCount(0, password.length()) < 8) {
                 callback.onError("Password কমপক্ষে ৮ অক্ষরের হতে হবে।");
                 return;
             }
