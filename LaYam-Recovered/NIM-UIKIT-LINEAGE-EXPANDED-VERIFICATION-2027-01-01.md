@@ -69,3 +69,16 @@ The two timestamp-based P2P overloads are likely app/vendor-side additions relat
 - Published Maven artifact: https://mvnrepository.com/artifact/com.netease.nim.uikit/uikit/1.0.0
 - LaYam recovered API wrapper: https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/app/src/main/java/com/netease/nim/uikit/api/NimUIKit.java
 - LaYam recovered implementation Smali: https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nim/uikit/impl/NimUIKitImpl.smali
+
+
+## Follow-up public-source search — current official UIKit repository and custom overloads
+
+A further search inspected the current official repository `netease-kit/nim-uikit-android` and searched public GitHub code for LaYam's distinctive timestamp/flag overloads:
+- The current official repository is a modern modular UIKit tree and its published release history includes 10.9.x releases; its 2026 release notes describe a much newer NIM core line. This is not evidence for the older legacy `com.netease.nim.uikit` source revision used by LaYam.
+- Targeted code searches for `startP2PSession(Context, String, long)`, the corresponding `long, boolean` form, and `NimUIKitImpl` did not surface another public source containing LaYam's unusual overloads. Search hits were conventional legacy API overloads or the recovered LaYam files themselves.
+- No exact source tag/commit for LaYam's vendored UIKit was identified.
+
+Official current repository: https://github.com/netease-kit/nim-uikit-android
+Official releases: https://github.com/netease-kit/nim-uikit-android/releases
+
+Decision remains unchanged: preserve LaYam's recovered UIKit source and do not replace it with the modern modular repository or an older 8.2.0 snapshot. No LaYam source, dependencies, Gradle files, or APK were changed.
