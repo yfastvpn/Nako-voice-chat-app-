@@ -217,3 +217,18 @@ The helper contains no Admin management route family such as /voicechat/.../list
 ### Scope and remaining work
 
 This expands the verified secondary-client route map, but does not close the original Admin/backend recovery. It still does not provide configured event rows, event IDs, dates, tenant values, award tiers, or the original server/database. Caller tracing remains incomplete for check-in rank, mission sign V3, share exchange execution, and other helper methods. The next safe step is to continue static callsite tracing within the recovered repository and search for an owner-authorized original backend/database export; do not crawl additional Admin-host paths while its published robots.txt disallows all crawlers.
+
+
+## DEX-2 follow-up: sign ranking, mission sign, and share-exchange payloads
+
+Further caller inspection of the same secondary helper established these exact request details:
+
+| App route | Caller | Confirmed request data |
+|---|---|---|
+| /api/voicechat/checkin/rank | VptSignRankingDialog | pageNum and pageSize. |
+| /api/voicechat/mission/sign/listV3 | VptTaskCenterNewActivity, HoHomeVoiceChatFragment, VptSignNewConfirmOrShowDialog | no request body at the helper callsite. |
+| /api/voicechat/mission/signV3 | VptTaskCenterNewActivity and VptSignNewConfirmOrShowDialog | no request body at the helper callsite. |
+| /api/app/share/exchange/execute | InviteFriendActivityExchangeGoldDialog | coinNumber. |
+| /api/app/share/invite/list | HoInviteFriendActivity | pageNum and pageSize. |
+
+The mission-sign endpoints are distinct from the daily check-in endpoints under /api/voicechat/checkin/. The app uses separate UI flows and separate Retrofit methods for them. This is useful for reconstructing the client event/task experience, but still does not expose Admin-side campaign configuration or configured live records.
