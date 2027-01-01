@@ -109,3 +109,12 @@ A focused Chinese-language search surfaced the official Java Android anti-cheat 
 Official legacy guide: https://support.dun.163.com/documents/413846598587424768?docId=697945646425726976
 
 The detailed repository and guide audit is recorded in [Official Yidun repository audit](dependency-artifacts/netease-htprotect/OFFICIAL-YIDUN-REPOSITORY-AUDIT-2027-01-01.md). The exact `HTProtectLib-5.6.7.aar` remains unrecovered. No Gradle/build/APK changes were made.
+
+
+### Original Android source repository search — 2027-01-01
+
+A focused public-source search was completed for the APK-embedded revision `bda862b8d0eebe35dcb17f432e521928bf236d41` and package `com.bofu.chat.layam`. Firecrawl's package search returned app distribution/statistics pages rather than a source checkout; targeted Gitee and GitLab searches returned no matching repositories. A GitHub search candidate `layamh/lay` was inspected and rejected: it has a one-entry tree and no Android/Gradle source. No remote was added and no unrelated project was copied.
+
+Detailed evidence: [Original Android source repository search](ANDROID-ORIGINAL-SOURCE-REPOSITORY-SEARCH-2027-01-01.md).
+
+The exact original Android Studio project and build configuration therefore remain owner/maintainer handover blockers. No Gradle scaffold, wrapper, dependency lock, or source was fabricated. No APK build was started.
