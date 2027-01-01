@@ -100,3 +100,54 @@ This pass did not yet establish the precise network call sites for Game Center's
 3. Trace Game Center info/stat/bill/reward network requests and exact date/game filter parameter names.
 4. Locate legitimate backend source, schema, or owner handover material. The APK alone cannot reconstruct server-side settlement or authoritative wallet logic.
 5. Keep APK packaging, production API calls, real bets, and wallet mutations out of scope until source recovery and explicit approval.
+
+
+## Payload construction follow-up — verified from call-site Smali
+
+### Bet map value provenance
+
+All four item-selection handlers construct the same three-key map before invoking their bet helper:
+
+| Native dialog | Handler signature | `foodId` source | `gameId` source | `productId` source |
+|---|---|---|---|---|
+| Greedy | `v0(long, GreedyItemView)` | long handler argument | dialog field `a` (String) | dialog field `l` (long) |
+| Fruit Machine | `r0(long, FruitMachineItemView)` | long handler argument | dialog field `a` (String) | dialog field `l` (long) |
+| Tarot Cards | `l0(long, TarotCardsItemView)` | long handler argument | dialog field `a` (String) | dialog field `j` (long) |
+| SMK | `h0(long, PanelItemView)` | long handler argument | dialog field `a` (String) | dialog field `i` (long) |
+
+Each handler also reads another long state field just before constructing the map (`k` for Greedy/Fruit, `i` for Tarot, `h` for SMK), but does not insert that value into this request map at the observed call site. Its semantics remain unknown.
+
+**Important negative finding:** no explicit `amount`, `coin`, `betAmount`, `roundId`, or `sessionId` key is added by these four bet handlers. This does not prove the backend lacks those concepts; values may be encoded by selected IDs, shared headers/state, or server-side context. Do not invent a stake amount or settlement rule.
+
+### Additional request-map details
+
+- Greedy `C0()` sends `gameId` to `gd/user/gameState`; `y0()` sends `gameId` to `gd/gameResult`.
+- Fruit Machine `t0()` sends `gameId` to `wk/gameResult`; `w0()` sends `gameId` to `wk/user/gameState`.
+- Tarot `n0()` sends `gameId` to `smk/gameResult`; `t0()` sends `gameId` to `smk/user/gameState`.
+- SMK `j0()` sends `gameId` to `smk/gameResult`; `n0()` sends `gameId` to `smk/user/gameState`.
+- The info, daily-win, game-state and food-state methods listed above create empty HashMaps at their call sites in this pass.
+- Rank methods insert `gameId` and `size`. In the inspected Greedy, Tarot and SMK Smali, the register sequence appears to assign the literal string `"gameId"` as the `size` value. Treat this as a possible client construction defect/decompilation artifact; verify against original DEX before reproducing. Fruit Machine's rank route/call site remains untraced.
+
+### Game Center network requests — now confirmed
+
+`GameCenterActivity.l0()` creates an empty HashMap and calls the helper that decodes to `api/voicechat/gameCenter/info`.
+
+`GameCenterActivity.m0()` builds the statistics request:
+- `startDate` from activity field `h`
+- `endDate` from activity field `i`
+- optional `gameId` from selected-game field `l`, when non-empty
+
+The activity's date formatter is `yyyy-MM-dd`. The helper methods decode to `getAmeCenterInfo` and `getAmeCenterStat` respectively.
+
+The bill-history request is separate from these two activity calls. Its precise callback/adapter path and payload remain open, as do the level/reward configuration request call sites.
+
+## Remaining unknowns after this pass
+
+1. Meaning of the extra long state field read but not transmitted in each bet handler.
+2. Whether shared interceptors/headers attach account identity, auth, or session state.
+3. Whether product price is used to determine debit amount; the bet map itself only proves `productId`, not a numeric stake.
+4. Fruit Machine ranking request path and exact bill-history request construction.
+5. Result callback semantics: pending versus confirmed result and authoritative result fields.
+6. Server-side authentication, RNG, round lifecycle, payout, ledger settlement, and current route availability.
+
+No live API calls, bets, wallet changes, payments, production operations, code changes, or APK builds were performed.
