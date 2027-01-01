@@ -555,3 +555,75 @@ This confirms the date boundaries are string suffixes in the request, not UTC ti
 The response is consumed by the Game Center bill list adapter using `GameCenterBillEntity` fields `gameName`, `createTime`, `amount`, and `amountText`. No balance mutation is performed by this screen; it is a history query.
 
 No live endpoint was called.
+
+
+## 18. Game Center level-reward request and response — traced (2027-01-01)
+
+### Screen and tabs
+
+- Activity: `GameCenterLevelRewardActivity`.
+- It hosts two `GameCenterLevelRewardFragment` pages in a ViewPager2.
+- The activity's tab-key array is exactly `[6, 7]`. Its tab renderer marks key `6` as the first/input-level tab; the other key `7` is the win-level tab.
+- The selected tab key is passed into each fragment as argument `arg_tab`, stored in fragment field `e`.
+
+### Request
+
+The fragment's request method `w()` creates a new HashMap and adds exactly:
+
+| Key | Value |
+|---|---|
+| `searchValue` | Integer value of fragment field `e` (the selected tab key: 6 for Input Level, 7 for Win Level) |
+
+It then calls `http.c.y1(HashMap)`. The wrapper's Base64 route constant decodes to:
+
+`api/config/getUniversalUserLevelList`
+
+The request is subscribed through the fragment lifecycle transformer. No other request-map field is added by this fragment method.
+
+### Response and rendering
+
+The success observer receives an ArrayList of `VipLevelAwardEntity`, not `GameCenterLevelRewardEntity`. It filters out any level entry whose `awardList` is null or empty, then supplies the remaining list to `GameCenterLevelRewardAdapter`.
+
+Verified `VipLevelAwardEntity` fields:
+
+- `awardList: List<Award>`
+- `endGrowthValue: Long`
+- `icon: String`
+- `id: Long`
+- `nowGrowthValue: Long`
+- `nowLevelFlag: Integer`
+- `startGrowthValue: Long`
+- `userLevel: Integer`
+- `userLevelDescription: String`
+- `userLevelName: String`
+
+The level adapter loads `VipLevelAwardEntity.icon` into the level image, creates a four-column GridLayoutManager for the nested gift list, and passes `awardList` to `GameCenterLevelRewardGiftAdapter`.
+
+Verified `Award` fields:
+
+- `awardId: Long`
+- `awardImgUrl: String`
+- `awardName: String`
+- `awardNum: Integer`
+- `awardType: String`
+- `levelId: Long`
+
+The gift adapter loads `awardImgUrl` as the image. Its label logic uses `awardType` and `awardNum`: types containing `gold`, `diamond`, or `crystal` and type `gift` use the numeric amount without the generic duration suffix; other types display `* <awardNum>Days`. This is UI formatting, not proof of reward delivery or redemption rules.
+
+The fragment layout contains a description panel and a RecyclerView reward table. The activity layout contains Input Level / Win Level tabs and a ViewPager2. The response list is filtered client-side to hide levels with no awards.
+
+### Evidence boundary
+
+The request route, selected-tab values, request key, response model and UI mapping are verified from the imported client Smali and decompiled entity/adapter classes. No server implementation, eligibility calculation, reward grant transaction, or database schema was recovered. No live endpoint was called and no reward was claimed.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/GameCenterLevelRewardFragment.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/GameCenterLevelRewardFragment$b.smali`
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c.smali` (`y1` wrapper)
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/VipLevelAwardEntity.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/Award.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/me/GameCenterLevelRewardAdapter.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/me/GameCenterLevelRewardGiftAdapter.smali`
+- `LaYam-Recovered/app/src/main/res/layout/activity_game_center_level_reward.xml`
+- `LaYam-Recovered/app/src/main/res/layout/fragment_game_center_level_reward.xml`
