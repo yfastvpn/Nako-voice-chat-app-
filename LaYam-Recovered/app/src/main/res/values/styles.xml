@@ -5398,7 +5398,7 @@
         <item name="android:paddingBottom">0dp</item>
         <item name="android:minEms">2</item>
         <item name="android:maxLength">2</item>
-        <item name="android:inputType">0x2</item>
+        <item name="android:inputType">number</item>
         <item name="android:textAlignment">4</item>
         <item name="android:paddingStart">0dp</item>
         <item name="android:paddingEnd">0dp</item>
@@ -6019,7 +6019,7 @@
         <item name="autoSizeTextType">uniform</item>
     </style>
     <style name="Widget.MaterialComponents.MaterialCalendar.HeaderToggleButton" parent="@style/Base.Widget.MaterialComponents.MaterialCalendar.HeaderToggleButton">
-        <item name="android:layout_gravity">0x800055</item>
+        <item name="android:layout_gravity">end|bottom</item>
     </style>
     <style name="Widget.MaterialComponents.MaterialCalendar.Item" parent="">
         <item name="itemFillColor">@android:color/transparent</item>
@@ -6282,7 +6282,7 @@
         <item name="android:paddingBottom">0dp</item>
         <item name="android:minEms">2</item>
         <item name="android:maxLength">2</item>
-        <item name="android:inputType">0x2</item>
+        <item name="android:inputType">number</item>
         <item name="android:textAlignment">4</item>
         <item name="android:paddingStart">0dp</item>
         <item name="android:paddingEnd">0dp</item>
@@ -6357,7 +6357,7 @@
     </style>
     <style name="com_facebook_auth_dialog_instructions_textview" parent="">
         <item name="android:textSize">16sp</item>
-        <item name="android:typeface">1</item>
+        <item name="android:typeface">sans</item>
         <item name="android:textColor">@color/com_facebook_device_auth_text</item>
         <item name="android:gravity">center</item>
         <item name="android:layout_width">wrap_content</item>
@@ -6505,9 +6505,8 @@
     </style>
     <style name="recycler_view" parent="@style/scroll_view">
         <item name="android:focusable">false</item>
-        <item name="android:fadingEdge">0x0</item>
         <item name="android:cacheColorHint">@android:color/transparent</item>
-        <item name="android:overScrollMode">1</item>
+        <item name="android:overScrollMode">ifContentScrolls</item>
     </style>
     <style name="scroll_view" parent="@android:style/Widget.ScrollView">
         <item name="android:scrollbarThumbHorizontal">@drawable/nim_scrollbar_handle_holo_dark</item>
@@ -6524,7 +6523,7 @@
     <style name="tooltip_bubble_text" parent="">
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@android:color/white</item>
-        <item name="android:gravity">0x3</item>
+        <item name="android:gravity">left|top</item>
         <item name="android:shadowColor">#40000000</item>
         <item name="android:shadowDy">-1</item>
         <item name="android:shadowRadius">0.25</item>
@@ -6581,7 +6580,7 @@
         <item name="android:background">@drawable/selector_vdp_login_edittext</item>
     </style>
     <style name="welcomeStyle" parent="@style/Theme.AppCompat.Light.NoActionBar">
-        <item name="android:screenOrientation">1</item>
+        <item name="android:screenOrientation">portrait</item>
         <item name="android:windowBackground">@drawable/ic_splash</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowFullscreen">true</item>
