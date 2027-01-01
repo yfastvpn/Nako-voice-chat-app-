@@ -637,7 +637,7 @@ Conclusion:
 - Every recovered artifact has its exact POM groupId, artifactId, and version checked, packaging read from the POM, ZIP integrity checked, and SHA-256 recorded. Valid metadata-only/KTX AARs with zero class files were retained only after their POM coordinates and AAR structure were verified.
 - The recovered files, POMs, Apache-2.0 license, and full per-artifact manifest are stored under `LaYam-Recovered/dependency-artifacts/androidx-apk-markers/`.
 - **53 verified coordinates:** Activity, Annotation Experimental, AppCompat, AsyncLayoutInflater, Browser, CardView, CoordinatorLayout, Core/Core-KTX/Core-ViewTree, CursorAdapter, CustomView, DocumentFile, DrawerLayout, DynamicAnimation, Emoji2, ExifInterface, Fragment, Interpolator, Legacy Support, Lifecycle Extensions, Loader, LocalBroadcastManager, Media, Print, ProfileInstaller, RecyclerView, Room, SavedState, SlidingPaneLayout, SQLite, Startup, SwipeRefreshLayout, Tracing, Transition, VectorDrawable, VersionedParcelable, ViewPager/ViewPager2, WorkManager, Material Components, and ViewBinding.
-- **Three Data Binding markers remain unresolved:** `androidx.databinding:baseAdapters:8.5.2`, `androidx.databinding:databindingKtx:8.5.2`, and `androidx.databinding:library:8.5.2` did not have POMs at the expected coordinates in either Google Maven or Maven Central. Do not invent substitute artifact IDs or map them to different Data Binding modules without original metadata.
+- Three Data Binding marker names (`baseAdapters`, `databindingKtx`, and `library`) are internal module labels rather than the published Maven artifact IDs. The exact published candidate modules were subsequently mapped by class-path comparison in Section 38; the literal marker-name POM misses in this batch do not mean the Data Binding runtime is unrecovered.
 - At the time of this AndroidX batch, the two Kotlin coroutines markers were left out pending exact coordinate mapping. A later exact embedded-marker comparison resolved and recovered both; see Section 37.
 - Manifest with all 56 marker outcomes and SHA-256 values: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/androidx-apk-markers/RECOVERY-MANIFEST.md`
 - Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/androidx-apk-markers`
@@ -655,6 +655,21 @@ Conclusion:
   - `kotlinx-coroutines-android-1.7.3.jar` — 20,637 bytes; `59fffb26bee12c32dadcfa5d420c2a7db85d3253518128b170efda726613256d`.
   - `kotlinx-coroutines-core-jvm-1.7.3.jar` — 1,551,152 bytes; `1ab3acc38f3e7355c4f9d1ec62107a46fa73c899f3070d055e5d4373dfe67e12`.
 - Marker mapping report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/databinding-coroutines/MARKER-MAPPING-REPORT.md`.
-- The same comparison tested Data Binding 8.5.2 candidates (`databinding-adapters`, `databinding-ktx`, `databinding-runtime`, `viewbinding`, and `databinding-common`). None contained the original APK's exact marker filenames, so this test does not establish their marker-to-coordinate mapping. The three Data Binding marker names remain unresolved; do not treat the candidate AARs as confirmed original dependencies from this test alone.
+- The same comparison tested Data Binding 8.5.2 candidates (`databinding-adapters`, `databinding-ktx`, `databinding-runtime`, `viewbinding`, and `databinding-common`). None contained the original APK's exact marker filenames; however, later class-path comparison established strong module matches for the runtime candidates (Section 38).
 - **Conclusion:** both Kotlin Coroutines 1.7.3 artifacts are now exact marker-confirmed and recovered. Data Binding 8.5.2 still needs original Gradle resolution or stronger artifact metadata.
 - No Gradle dependency declarations or application source were changed. No APK was built.
+
+
+## 38. Data Binding 8.5.2 module candidates matched against original APK classes (2027-01-01)
+
+- The original APK's Data Binding marker names are internal module labels, not the Maven artifact IDs published by Google. The literal marker-name POM lookup therefore returned no artifact for `baseAdapters`, `databindingKtx`, and `library`.
+- Retrieved the official Google Maven candidate artifacts and compared every class path in each AAR/JAR with the original APK's recovered Smali class paths. Every class in the four candidate artifacts was present in the APK:
+  - Marker `baseAdapters` → `androidx.databinding:databinding-adapters:8.5.2`: 85/85 class paths matched.
+  - Marker `databindingKtx` → `androidx.databinding:databinding-ktx:8.5.2`: 5/5 class paths matched.
+  - Marker `library` → `androidx.databinding:databinding-runtime:8.5.2`: 56/56 class paths matched.
+  - Transitive Data Binding common classes → `androidx.databinding:databinding-common:8.5.2`: 20/20 class paths matched.
+- These four candidate AAR/JAR binaries and POMs are stored under `LaYam-Recovered/dependency-artifacts/databinding-8.5.2/`. They are marked as recovery candidates because the APK's marker filenames are project/module labels and do not literally equal the published Maven artifact IDs; the 100% class-path overlap is strong corroborating evidence, not a substitute for the missing original Gradle resolution graph.
+- The separate `androidx.databinding:viewbinding:8.5.2` AAR was already recovered in Section 36 from its direct marker coordinate.
+- Candidate report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/databinding-8.5.2/DATABINDING-8.5.2-CANDIDATE-REPORT.md`
+- **Conclusion:** the Data Binding 8.5.2 module family is now substantially recovered and mapped to official published artifacts with exact class-path overlap. Keep the mapping as high-confidence recovery evidence; do not add dependencies to Gradle until the original dependency graph is reconstructed.
+- No Gradle files or application source were changed. No APK was built.
