@@ -1,0 +1,167 @@
+name: Inspect official Huawei IAP 6.8.0.300 AAR
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-huawei-iap-6.8.0.300.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Inspect Huawei official Maven artifact
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repos = [
+              "https://developer.huawei.com/repo",
+              "https://repo.huaweicloud.com/repository/maven",
+          ]
+          group, artifact, version = "com.huawei.hms", "iap", "6.8.0.300"
+          rel = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}"
+          headers = {"User-Agent": "LaYam-Huawei-IAP-Recovery/1.0"}
+          failures = []
+          chosen = None
+
+          def fetch(url):
+              req = Request(url, headers=headers)
+              with urlopen(req, timeout=90) as response:
+                  data = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}")
+                  return data
+
+          for repo in repos:
+              try:
+                  pom_url = f"{repo}/{rel}.pom"
+                  pom = fetch(pom_url)
+                  aar_url = f"{repo}/{rel}.aar"
+                  aar = fetch(aar_url)
+                  chosen = (repo, pom_url, aar_url, pom, aar)
+                  break
+              except Exception as e:
+                  failures.append(f"{repo}: {type(e).__name__}: {e}")
+
+          out = Path("LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300")
+          out.mkdir(parents=True, exist_ok=True)
+          lines = [
+              "# Huawei IAP 6.8.0.300 official AAR inspection",
+              "",
+              "- Candidate coordinate is taken from Huawei's official IAP version-history/documentation family and is inspected against the original APK class inventory.",
+              "- This does not assume the app actually resolved this version; the original APK does not expose a literal IAP version marker.",
+              "",
+          ]
+
+          if not chosen:
+              lines += ["## Result", "", "Official Huawei Maven artifact retrieval failed:", *[f"- {x}" for x in failures]]
+              (out / "IAP-AAR-INSPECTION.md").write_text("\n".join(lines) + "\n")
+              print("\n".join(lines))
+              raise SystemExit(0)
+
+          repo, pom_url, aar_url, pom, aar = chosen
+          root = ET.fromstring(pom)
+          def val(tag):
+              for e in root.iter():
+                  if e.tag.split("}")[-1] == tag:
+                      return (e.text or "").strip()
+              return None
+          coords = (val("groupId"), val("artifactId"), val("version"))
+          if coords != (group, artifact, version):
+              raise SystemExit(f"POM coordinates mismatch: {coords}")
+          if not aar.startswith(b"PK\x03\x04"):
+              raise SystemExit("Invalid AAR ZIP signature")
+          with zipfile.ZipFile(io.BytesIO(aar)) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt AAR member: {bad}")
+              names = z.namelist()
+              if "classes.jar" not in names:
+                  raise SystemExit("AAR has no classes.jar")
+              jar = z.read("classes.jar")
+          with zipfile.ZipFile(io.BytesIO(jar)) as z:
+              class_names = sorted(n[:-6].replace("/", ".") for n in z.namelist() if n.endswith(".class"))
+          needles = ("iapfull", "payactivity", "IIapFull", "IapFull", "WebProductPayRequest", "IapApi", "IapClient", "Iap")
+          interesting = [n for n in class_names if any(k.lower() in n.lower() for k in needles)]
+          apk_smali = Path("LaYam-Recovered/apktool-smali")
+          apk_iap_classes = []
+          for p in apk_smali.rglob("*.smali"):
+              s = str(p).replace("\\", "/")
+              if any(x in s.lower() for x in ("/com/huawei/hms/iap/", "/com/huawei/hms/support/api/paytask/")):
+                  apk_iap_classes.append(s.split("/smali",1)[-1].replace("/", ".").replace(".smali","").lstrip("."))
+          aar_sha = hashlib.sha256(aar).hexdigest()
+          jar_sha = hashlib.sha256(jar).hexdigest()
+          lines += [
+              "## Artifact",
+              "",
+              f"- Coordinate: \`{group}:{artifact}:{version}\`",
+              f"- Repository: {repo}",
+              f"- POM: {pom_url}",
+              f"- AAR: {aar_url}",
+              f"- AAR size: {len(aar)} bytes",
+              f"- AAR SHA-256: \`{aar_sha}\`",
+              f"- classes.jar size: {len(jar)} bytes",
+              f"- classes.jar SHA-256: \`{jar_sha}\`",
+              f"- Class count: {len(class_names)}",
+              "",
+              "## IAP / Full SDK class inspection",
+              "",
+              f"- Original APK IAP-related Smali classes found: {len(apk_iap_classes)}",
+              f"- Candidate AAR class names matching selected IAP/Full-SDK terms: {len(interesting)}",
+              "",
+              "### Candidate AAR class names",
+              "",
+              *[f"- \`{x}\`" for x in interesting[:200]],
+              "",
+              "### Original APK IAP-related class paths",
+              "",
+              *[f"- \`{x}\`" for x in sorted(apk_iap_classes)[:200]],
+              "",
+              "## POM dependencies",
+              "",
+          ]
+          deps = root.find(".//{*}dependencies")
+          if deps is not None:
+              for d in deps:
+                  def child(name):
+                      e=d.find(f"{{*}}{name}")
+                      return e.text.strip() if e is not None and e.text else ""
+                  lines.append(f"- {child('groupId')}:{child('artifactId')}:{child('version')} ({child('scope') or 'compile'})")
+          else:
+              lines.append("- No dependencies declared.")
+          lines += [
+              "",
+              "## Interpretation",
+              "",
+              "- The official IAP AAR is inspected as a candidate package owner for the wrapper APIs found in LaYam.",
+              "- Presence of standard \`com.huawei.hms.iap\` classes does not prove that the optional IAP Full SDK implementation is included.",
+              "- If \`com.huawei.hms.iapfull.pay.PayActivity\`, \`IIapFullAPIVer4\`, or \`WebProductPayRequest\` are absent from this AAR, that only means this inspected AAR does not contain those definitions; a separate optional artifact or runtime delivery path remains possible.",
+              "- No IAP API calls, purchases, payments, or account operations were performed.",
+              "- No Gradle declarations or app source were changed. No APK was built.",
+          ]
+          (out / "IAP-AAR-INSPECTION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit IAP inspection report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300
+          if git diff --cached --quiet; then
+            echo "No IAP inspection output."
+            exit 0
+          fi
+          git commit -m "Inspect Huawei IAP 6.8.0.300 artifact"
+          git pull --rebase origin main
+          git push origin HEAD:main
