@@ -2,6 +2,6 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:state_checked="true"
-        android:drawable="0x7f080012"/>
-    <item android:drawable="0x7f080011"/>
+        android:drawable="@android:drawable/radiobutton_on_background"/>
+    <item android:drawable="@android:drawable/radiobutton_off_background"/>
 </selector>
