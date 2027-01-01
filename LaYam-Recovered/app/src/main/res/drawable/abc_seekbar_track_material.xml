@@ -2,14 +2,14 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@android:id/background"
-        android:drawable="0x7f08003f"/>
+        android:drawable="@drawable/abc_list_divider_material"/>
     <item android:id="@android:id/secondaryProgress">
         <scale android:scaleWidth="100%">
             <selector>
                 <item android:state_enabled="false">
                     <color android:color="@android:color/transparent"/>
                 </item>
-                <item android:drawable="0x7f08003e"/>
+                <item android:drawable="@drawable/abc_btn_default_mtrl_shape"/>
             </selector>
         </scale>
     </item>
@@ -19,7 +19,7 @@
                 <item android:state_enabled="false">
                     <color android:color="@android:color/transparent"/>
                 </item>
-                <item android:drawable="0x7f08003e"/>
+                <item android:drawable="@drawable/abc_btn_default_mtrl_shape"/>
             </selector>
         </scale>
     </item>
