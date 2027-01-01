@@ -69,7 +69,11 @@ Version evidence: the original SDK metadata audit recovered Firebase Messaging *
 - The original manifest declares the scheduler service and related DataTransport components.
 - The service implementation exists in Smali under `smali_classes2/com/google/android/datatransport/runtime/scheduling/jobscheduling/`; Java source is absent.
 
-Classification: **packaged DataTransport runtime, Java decompilation incomplete**. It is likely part of the Firebase/Google transport stack, but the precise artifact/version and dependency edge are not proven by this class alone. Firebase Messaging 23.0.7 is confirmed separately; do not assume that pins the DataTransport version.
+The original APK-variant `META-INF` component metadata files now confirm the packaged versions directly: `transport-api` **3.0.0**, `transport-backend-cct` **3.1.8**, `transport-runtime` **3.1.8**. The same metadata confirms `firebase-datatransport` **18.1.5**, Firebase Messaging **23.0.7**, Firebase Common **20.1.1**, and Firebase Components **17.0.0**. These are APK-packaged component versions, stronger than transitive POM estimates.
+
+Cross-check: the official Firebase Messaging 23.0.7 POM and Firebase DataTransport 18.1.5 POM each declare `transport-backend-cct` / `transport-runtime` 3.1.6, whereas the recovered APK metadata says 3.1.8. Therefore a version override or another dependency influenced the final resolved APK. The POM baseline must not override the APK evidence.
+
+Classification: **packaged DataTransport versions now confirmed from original APK metadata; Java source remains partially decompiled**. Exact original Gradle dependency edge remains unknown, but the artifact versions above are the correct recovery targets for this APK variant.
 
 ## 4. Cryptography and TLS
 
@@ -117,7 +121,7 @@ Keep these out of the app dependency list unless a concrete runtime class proves
 | Huawei IAP Full | App wrappers call IapFullAPIFactory / Full API | Partial | External SDK boundary |
 | Huawei Analytics | HiAnalyticsInstance calls | Bridge only | External SDK boundary |
 | Firebase Messaging | Constants import, component metadata and BuildConfig marker | Partial | 23.0.7 confirmed; BOM graph incomplete |
-| Google DataTransport | Scheduler service in manifest, code and Smali | Partial | Runtime packaged; exact artifact unresolved |
+| Google DataTransport | Scheduler service in manifest, code and Smali; original APK metadata markers | Partial | transport-api 3.0.0; transport-backend-cct 3.1.8; transport-runtime 3.1.8 confirmed |
 | Bouncy Castle | Optional CTR-DRBG enhancement; catches Throwable and returns JCA SecureRandom fallback | Missing | Optional provider path; exact artifact unresolved |
 | Apache HttpClient verifier | Custom TLS factory references verifier classes; manifest declares org.apache.http.legacy as optional uses-library | Platform library | Optional Android compatibility library |
 | Conscrypt | Optional OkHttp provider adapter | Adapter only | Optional provider, inclusion unproven |
@@ -245,3 +249,29 @@ Official module reference:
 - Apache verifier imports are explained by the manifest's optional Android `org.apache.http.legacy` library declaration. This is not a confirmed external Maven dependency.
 - Bouncy Castle is not found as packaged class definitions in the recovered DEX/Smali. The inspected HTProtect method catches provider failure and returns the pre-existing JCA SecureRandom. Treat BC as optional unless further call-site tracing shows the CTR-DRBG branch is mandatory for a specific feature.
 - These two candidates are removed from the mandatory external-dependency recovery queue.
+## 15. Firebase / Google DataTransport: exact APK metadata confirmation
+
+Directly fetched the original APK-variant component metadata from `base-apk-variants/missing-from-working-tree/unknown/`:
+
+| Packaged artifact | Version | Evidence file |
+|---|---:|---|
+| `firebase-messaging` | 23.0.7 | `firebase-messaging.properties` |
+| `firebase-datatransport` | 18.1.5 | `firebase-datatransport.properties` |
+| `firebase-common` | 20.1.1 | `firebase-common.properties` |
+| `firebase-components` | 17.0.0 | `firebase-components.properties` |
+| `transport-api` | 3.0.0 | `transport-api.properties` |
+| `transport-backend-cct` | 3.1.8 | `transport-backend-cct.properties` |
+| `transport-runtime` | 3.1.8 | `transport-runtime.properties` |
+
+Official Google Maven POM cross-check:
+- `firebase-messaging:23.0.7` declares DataTransport API 3.0.0, backend CCT 3.1.6, runtime 3.1.6 and Firebase DataTransport 18.1.5.
+- `firebase-datatransport:18.1.5` also declares transport API 3.0.0 and backend/runtime 3.1.6.
+- `firebase-crashlytics:18.2.11` declares transport API 3.0.0 and backend/runtime 3.1.5.
+- The APK actually packages backend/runtime 3.1.8. This proves that the final resolved graph differed from at least these individual POM baselines; do not reconstruct the graph by copying one POM's versions.
+
+Official POMs inspected:
+- https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-messaging/23.0.7/firebase-messaging-23.0.7.pom
+- https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-datatransport/18.1.5/firebase-datatransport-18.1.5.pom
+- https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics/18.2.11/firebase-crashlytics-18.2.11.pom
+
+These APK metadata values are safe version pins for restoring this recovered APK variant. They do not prove which dependency declared the 3.1.8 override; the original Gradle dependency declarations remain missing.
