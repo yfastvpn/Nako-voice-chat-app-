@@ -721,3 +721,19 @@ Conclusion:
 - Full version matrix, artifact hashes, and missing-class details: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-VERSION-FAMILY-COMPARISON.md`.
 - A follow-up method-descriptor fingerprint comparison is running against the original APK Smali and official AAR class files to test whether method surfaces can narrow the version range. See the report when committed.
 - No purchase, payment, or wallet operations were performed. No Gradle dependency declaration or application source was changed. No APK was built.
+
+
+## 41. Huawei IAP method fingerprint comparison completed (2027-01-01)
+
+- Compared 742 method signatures across 98 original APK IAP/paytask classes with official Huawei IAP AAR candidates.
+- Results:
+  - 6.8.0.300: 94/98 classes present; 674/742 APK methods matched; 77 classes had identical observed method sets.
+  - 6.9.0.300: 98/98 classes present; 726/742 methods matched; 92 classes had identical observed method sets.
+  - 6.10.0.300: 98/98 classes present; 728/742 methods matched; 93 classes had identical observed method sets.
+  - 6.11.0.300: same measured fingerprint as 6.10.0.300 (728/742; 93 exact class method sets).
+  - 6.13.0.300: same measured fingerprint as 6.10.0.300 (728/742; 93 exact class method sets).
+  - 6.16.6.303: 98/98 classes present; 726/742 methods matched; 91 classes had identical observed method sets.
+- The 6.10/6.11/6.13 candidates are tied under the current class/method-signature comparison. This narrows the likely family to 6.10.0.300–6.13.0.300 among tested candidates, but does **not** prove an exact version.
+- Remaining method differences cluster in obfuscated classes `com.huawei.hms.iap.a`, `com.huawei.hms.iap.f`, `com.huawei.hms.iap.util.a`, `com.huawei.hms.iap.util.b`, plus `PayClientImpl`. Some differences can be caused by R8 removal, dependency-side classes, or signature transformation; further field, superclass/interface, and bytecode fingerprint analysis is needed before pinning a version.
+- Detailed report and artifact hashes: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md`.
+- Workflow completed successfully. No Gradle changes, application source changes, payments, wallet operations, or APK builds were performed.
