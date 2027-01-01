@@ -100,3 +100,12 @@ The official NetEase Yidun organization repository `yidun/alive-detected-android
 Evidence report: [Official Yidun repository audit](dependency-artifacts/netease-htprotect/OFFICIAL-YIDUN-REPOSITORY-AUDIT-2027-01-01.md).
 
 No LaYam source, Gradle configuration, SDK dependency declaration, APK, payment, wallet, or production service was changed. The exact vendor AAR remains a handover/support request blocker.
+
+
+### Additional official Yidun legacy-guide result — 2027-01-01
+
+A focused Chinese-language search surfaced the official Java Android anti-cheat guide marked “已下线” (discontinued). It states that the HTProtect AAR is obtained from the Yidun backend, added as a local `HTProtectLib-x.x.x` AAR, and that developers should contact technical support to confirm the package version and obtain the demo. No public 5.6.7 download or checksum is provided. This supports the vendor-support handover route; it does not supply or authorize a replacement binary.
+
+Official legacy guide: https://support.dun.163.com/documents/413846598587424768?docId=697945646425726976
+
+The detailed repository and guide audit is recorded in [Official Yidun repository audit](dependency-artifacts/netease-htprotect/OFFICIAL-YIDUN-REPOSITORY-AUDIT-2027-01-01.md). The exact `HTProtectLib-5.6.7.aar` remains unrecovered. No Gradle/build/APK changes were made.
