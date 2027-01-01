@@ -18,6 +18,6 @@
     <item>
         <bitmap
             android:gravity="center"
-            android:src="0x7f0803e0"/>
+            android:src="@drawable/googleg_disabled_color_18"/>
     </item>
 </layer-list>
