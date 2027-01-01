@@ -275,3 +275,37 @@ Official POMs inspected:
 - https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-crashlytics/18.2.11/firebase-crashlytics-18.2.11.pom
 
 These APK metadata values are safe version pins for restoring this recovered APK variant. They do not prove which dependency declared the 3.1.8 override; the original Gradle dependency declarations remain missing.
+## 16. Huawei Analytics / HMS artifact version reconciliation
+
+Original APK component metadata confirms:
+- `HMSCore-stats` **6.8.0.300**
+- `HMSCore-hatool` **6.8.0.300**
+- `HMSCore-base`, `HMSCore-log`, `HMSCore-ui`, `HMSCore-device`, `HMSCore-availableupdate`, `HMSCore-baselegacyapi` **6.8.0.300**
+- `agconnect-core` **1.7.2.300**
+- `network-common`, `network-framework-compat`, `network-grs` **6.0.4.300**
+
+Official Huawei Maven POMs fetched from `developer.huawei.com/repo` establish these artifact coordinates at matching version:
+- `com.huawei.hms:stats:6.8.0.300` — its POM declares `hatool:6.8.0.300`, `log:6.8.0.300`, and `network-grs:6.0.2.300`.
+- `com.huawei.hms:hatool:6.8.0.300` — its POM declares Huawei security encryption and SSL support artifacts.
+- Huawei's official Analytics version history identifies `com.huawei.hms:hianalytics:6.8.0.300`; this is the strong version candidate for the `com.huawei.hianalytics.process.HiAnalyticsInstance` API used by recovered Huawei bridge classes.
+
+Important conflict evidence: the APK metadata has `network-grs:6.0.4.300`, while the `stats:6.8.0.300` POM baseline declares 6.0.2.300. This is another confirmed dependency-resolution override. Use the APK metadata version 6.0.4.300 for the recovered APK; do not copy the POM's older transitive version.
+
+Classification:
+- `stats:6.8.0.300` and `hatool:6.8.0.300`: **version confirmed by APK component markers and official Maven POM coordinates**.
+- `hianalytics:6.8.0.300`: **strong version-matched candidate**, based on the external `HiAnalyticsInstance` API and Huawei official version history; no dedicated `hianalytics.properties` marker was found in the recovered APK metadata.
+- `network-grs:6.0.4.300`, `network-common:6.0.4.300`, `network-framework-compat:6.0.4.300`, `agconnect-core:1.7.2.300`: **exact packaged versions confirmed by APK metadata**.
+- `IAP Full` remains unresolved; these Analytics/Stats markers do not establish an IAP artifact version.
+
+Official references:
+- https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/version-change-history-0000001050705116/
+- https://developer.huawei.com/consumer/en/doc/HMSCore-Guides/android-integrating-sdk-0000001050161876
+- https://developer.huawei.com/repo/com/huawei/hms/stats/6.8.0.300/stats-6.8.0.300.pom
+- https://developer.huawei.com/repo/com/huawei/hms/hatool/6.8.0.300/hatool-6.8.0.300.pom
+- https://developer.huawei.com/repo/com/huawei/hms/hianalytics/6.8.0.300/hianalytics-6.8.0.300.pom
+
+## 17. Updated next recovery queue
+1. Resolve exact Huawei IAP Full SDK artifact/version and the missing `com.huawei.hms.iapfull.*` classes.
+2. Resolve BRVAH exact patch (3.0.15 vs 3.0.16) and SmartRefresh exact 2.x patch by instruction-level Smali comparison or original AAR evidence.
+3. Trace any other external namespace/version conflicts against the APK's component `.properties` metadata before reconstructing Gradle.
+4. Retrieve only version-confirmed official AAR/JAR artifacts; keep them in a recovery-only area until original Gradle configuration is reconstructed.
