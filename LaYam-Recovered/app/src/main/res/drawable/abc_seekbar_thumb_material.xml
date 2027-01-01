@@ -5,21 +5,21 @@
         android:state_pressed="true">
         <bitmap
             android:gravity="center"
-            android:src="0x7f08003b"/>
+            android:src="@drawable/abc_btn_default_mtrl_shape"/>
     </item>
     <item android:state_enabled="false">
         <bitmap
             android:gravity="center"
-            android:src="0x7f08003b"/>
+            android:src="@drawable/abc_btn_default_mtrl_shape"/>
     </item>
     <item android:state_pressed="true">
         <bitmap
             android:gravity="center"
-            android:src="0x7f08003d"/>
+            android:src="@drawable/abc_btn_default_mtrl_shape"/>
     </item>
     <item>
         <bitmap
             android:gravity="center"
-            android:src="0x7f08003c"/>
+            android:src="@drawable/abc_btn_default_mtrl_shape"/>
     </item>
 </selector>
