@@ -442,11 +442,6 @@
     </attr>
     <attr name="buttonPanelSideLayout" format="reference">
     </attr>
-    <attr name="buttonSize" format="reference">
-        <enum name="standard" value="0" />
-        <enum name="wide" value="1" />
-        <enum name="icon_only" value="2" />
-    </attr>
     <attr name="buttonStyle" format="reference">
     </attr>
     <attr name="buttonStyleSmall" format="reference">
@@ -1470,10 +1465,6 @@
     </attr>
     <attr name="fontProviderCerts" format="reference">
     </attr>
-    <attr name="fontProviderFetchStrategy" format="enum">
-        <enum name="blocking" value="0" />
-        <enum name="async" value="1" />
-    </attr>
     <attr name="fontProviderFetchTimeout" format="integer">
         <enum name="forever" value="-1" />
     </attr>
@@ -1482,10 +1473,6 @@
     <attr name="fontProviderQuery" format="string">
     </attr>
     <attr name="fontProviderSystemFontFamily" format="string">
-    </attr>
-    <attr name="fontStyle" format="enum">
-        <enum name="normal" value="0" />
-        <enum name="italic" value="1" />
     </attr>
     <attr name="fontVariationSettings" format="string">
     </attr>
@@ -1718,11 +1705,6 @@
     <attr name="ifTagSet" format="reference">
     </attr>
     <attr name="imageAspectRatio" format="float">
-    </attr>
-    <attr name="imageAspectRatioAdjust" format="enum">
-        <enum name="none" value="0" />
-        <enum name="adjust_width" value="1" />
-        <enum name="adjust_height" value="2" />
     </attr>
     <attr name="imageButtonStyle" format="reference">
     </attr>
