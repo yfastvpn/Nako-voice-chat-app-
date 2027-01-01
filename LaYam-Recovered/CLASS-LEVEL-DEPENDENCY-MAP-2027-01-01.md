@@ -391,3 +391,13 @@ Conclusion:
 - No Gradle files or dependency declarations were changed.
 - No APK build was started.
 - SmartRefreshLayout V2.0.3 is now sufficiently fingerprinted to retrieve its exact three AARs into recovery-only storage when a binary-artifact transfer path is available; BRVAH remains a two-patch candidate family pending original build metadata.
+## 23. Maven registry verification for SmartRefreshLayout and BRVAH (2027-01-01)
+
+- Maven Central's official Sonatype index returned zero artifacts for namespace `com.scwang.smart`. The SmartRefreshLayout V2.0.3 README identifies the V2.0.3 module coordinates under group `com.scwang.smart` and shows its JCenter badge/repository era. Thus the exact V2.0.3 coordinates are upstream-documented, but a Maven Central lookup is not a valid confirmation of artifact availability there. Preserve the upstream coordinates/repository context; do not silently rewrite to later `io.github.scwang90` coordinates.
+- Official V2.0.3 module set used by this APK remains: `com.scwang.smart:refresh-layout-kernel:2.0.3`, `com.scwang.smart:refresh-header-material:2.0.3`, and `com.scwang.smart:refresh-footer-classics:2.0.3`.
+- Sonatype Maven Central lists BRVAH AAR versions `io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.15` (published 2025-10-10 06:35:09 UTC) and `3.0.16` (published 2025-10-10 09:20:50 UTC). Both are AAR packaging. Its indexed metadata exposes no class inventory for either version, so it cannot distinguish the runtime class contents.
+- This independently confirms both candidate patches are published artifacts, but the APK's recovered classes still cannot distinguish them. Upstream release notes say 3.0.16's change is DataBinding ProGuard rules only; 3.0.15's notes concern dependency/Gradle/JVM-target updates. Without original build resolution or consumer rules, the exact patch remains unknown.
+- Registry lookup source: `https://central.sonatype.com/artifact/io.github.cymchad/BaseRecyclerViewAdapterHelper/3.0.15` and `https://central.sonatype.com/artifact/io.github.cymchad/BaseRecyclerViewAdapterHelper/3.0.16`.
+
+### Retrieval status
+- No AAR/JAR binary was added in this pass. The original source archive contains no JAR/AAR files, and the original build-resolution metadata is still absent. The SmartRefreshLayout 2.0.3 version and coordinates are now fingerprinted; BRVAH exact patch remains unresolved. Do not invent a replacement binary or insert candidate versions into Gradle.
