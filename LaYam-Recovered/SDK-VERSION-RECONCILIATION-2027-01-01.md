@@ -37,7 +37,7 @@ Recovered Netease code imports:
 - `net.zetetic.database.sqlcipher.SQLiteDatabaseHook`
 - `net.zetetic.database.sqlcipher.SQLiteDatabase`
 
-This identifies the newer SQLCipher Android API namespace, but does not identify an exact artifact version. The `sqlcipherVersion` field in `SqlcipherUpdateHook` is application/Netease migration state, not the library's own version. The inspected sanitized source/JNI paths did not expose a matching AAR/POM/`pom.properties` or standalone SQLCipher native library. Further checks establish a stronger **probable baseline: SQLCipher for Android 4.6.1**. Netease's official Android NIM release notes state that NIM 9.19.4 requires upgrading the encrypted database library to `net.zetetic:sqlcipher-android:4.6.1`; LaYam's embedded NIM core version is 9.21.0, a later release. The official 9.21.0 notes do not announce another SQLCipher version change. The exact Maven POM for `com.netease.nimlib:basesdk:9.21.0` was also inspected: it declares `fusionstorage:9.21.0`, `quic:9.21.0`, `Artemis:4.4.3`, and OkHttp 4.10.0, but no explicit SQLCipher dependency. This suggests SQLCipher was separately included by the app or its vendor package, rather than declared in the basesdk POM. The APK/source archive still lacks SQLCipher AAR/JAR/POM/`pom.properties` or a SQLCipher-specific BuildConfig; the arm64 split has no standalone `libsqlcipher.so`. AndroidX SQLite markers are `2.1.0`, but those are not SQLCipher and must not be substituted. Therefore 4.6.1 is the best vendor-supported restoration target, **not yet binary-proven as the exact LaYam-bundled build**.
+This identifies the newer SQLCipher Android API namespace, but does not identify an exact artifact version. The NIM SQLCipher wrapper path is present, but its activation is conditional. The recovered database factory selects the encrypted helper only when the encryption flag is true; otherwise it selects PlainDBHelper. The encryption selector returns false when SDKOptions.databaseEncryptKey is empty. No assignment to databaseEncryptKey or rollbackSQLCipher was found in the recovered app/SDK DEX. If the encrypted path is selected, the helper calls System.loadLibrary("sqlcipher") and rethrows load failure. The original 19-file ARM64 inventory has no libsqlcipher.so, and the recovered DEX has no net.zetetic.database.sqlcipher vendor class definitions. This evidence indicates that the optional encrypted path was not enabled in the recovered LaYam build; do not treat SQLCipher as a required packaged dependency. Netease's official NIM 9.19.4 release notes require net.zetetic:sqlcipher-android:4.6.1 for apps that enable encrypted database compatibility, so 4.6.1 remains a compatibility baseline only if legitimate configuration evidence later proves this feature was enabled. AndroidX SQLite markers are 2.1.0, but those are not SQLCipher and must not be substituted.
 
 ### Netease IM UIKit
 
@@ -49,7 +49,7 @@ NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent st
 - No original resources or manifests were overwritten.
 - No APK build, signing, or release was started.
 - Keep work in this repository and branch.
-- SQLCipher 4.6.1 may be used as the vendor-supported restoration baseline pending a direct original AAR/native fingerprint. UIKit should be treated as vendored source; only recover its upstream source revision if an exact match can be found. Do not assign AndroidX SQLite 2.1.0 to SQLCipher or NIM core 9.21.0 to UIKit.
+- Treat SQLCipher 4.6.1 only as a vendor-supported compatibility baseline if encrypted database support is explicitly enabled later; current APK evidence points to the plaintext path. UIKit should be treated as vendored source; only recover its upstream source revision if an exact match can be found. Do not assign AndroidX SQLite 2.1.0 to SQLCipher or NIM core 9.21.0 to UIKit.
 
 
 ## Upstream UIKit source search — 2027-01-01 follow-up
@@ -66,7 +66,7 @@ The newer official repository https://github.com/netease-kit/nim-uikit-android i
 
 ### SQLCipher official release-note confirmation
 
-Netease's official Android NIM release notes at https://doc.yunxin.163.com/messaging/concept/DM1MjI5MTE explicitly state under NIM 9.19.4 (2024-12-17): encrypted database compatibility requires upgrading to `net.zetetic:sqlcipher-android:4.6.1`. This makes 4.6.1 a strong official vendor baseline for the later NIM 9.21.0 family. It still does not prove that LaYam 1.7.6 packaged that exact AAR, because the original APK/source archive contains no SQLCipher artifact metadata or binary fingerprint. Keep the classification as **probable restoration baseline, not exact binary confirmation**.
+Netease's official Android NIM release notes at https://doc.yunxin.163.com/messaging/concept/DM1MjI5MTE explicitly state under NIM 9.19.4 (2024-12-17): encrypted database compatibility requires upgrading to `net.zetetic:sqlcipher-android:4.6.1`. This establishes 4.6.1 as the vendor-supported compatibility baseline for NIM's optional encrypted-database path. It does not show that LaYam 1.7.6 enabled or packaged that path; recovered configuration evidence instead selects the plaintext helper when the encryption key is empty. Keep 4.6.1 out of the required dependency set unless the original owner supplies a non-empty databaseEncryptKey or matching build configuration.
 
 No source files were copied from the public demo, no recovered UIKit files were replaced, no Gradle dependencies were changed, and no APK build was run.
 
@@ -93,13 +93,13 @@ Reference files:
 
 ### SQLCipher dependency closure re-check
 
-The current official Netease Android release log states under NIM 9.19.4 (2024-12-17): `加密数据库需要升级至 net.zetetic:sqlcipher-android:4.6.1` (encrypted database requires upgrading to SQLCipher Android 4.6.1). The same official release log lists NIM 9.21.0 on 2025-12-22. This confirms the vendor-supported 4.6.1 baseline across the relevant later 9.x line, but not that LaYam's APK packaged precisely that artifact.
+The current official Netease Android release log states under NIM 9.19.4 (2024-12-17): `加密数据库需要升级至 net.zetetic:sqlcipher-android:4.6.1` (encrypted database requires upgrading to SQLCipher Android 4.6.1). The same official release log lists NIM 9.21.0 on 2025-12-22. This confirms the vendor-supported 4.6.1 compatibility baseline for the optional encrypted path across the relevant later 9.x line, but not that LaYam enabled or packaged that path.
 
 Maven POMs were re-read directly:
 - `com.netease.nimlib:basesdk:9.21.0` declares `fusionstorage:9.21.0`, `quic:9.21.0`, `Artemis:4.4.3`, and OkHttp 4.10.0; it does not declare SQLCipher.
 - `com.netease.nimlib:fusionstorage:9.21.0` declares Gson 2.8.9; it does not declare SQLCipher.
 - `net.zetetic:sqlcipher-android:4.6.1` POM declares AndroidX SQLite 2.2.0 runtime; this does not prove that NIM's POM pulls SQLCipher in.
 
-Thus SQLCipher is not visible as a transitive dependency in the checked 9.21.0 Maven POM chain. LaYam's recovered source imports the SQLCipher API namespace, so the dependency was supplied elsewhere (likely app-level/vendor integration), but exact artifact version remains unproven. Keep **4.6.1 = official compatible baseline, not LaYam binary confirmation**.
+Thus SQLCipher is not visible as a transitive dependency in the checked 9.21.0 Maven POM chain. The recovered NIM source includes an optional encrypted-database branch, but the recovered SDKOptions configuration contains no databaseEncryptKey assignment and the database factory selects PlainDBHelper for an empty key. The 4.6.1 artifact is therefore not established as part of this LaYam APK's required runtime set; retain it only as a compatibility candidate if encryption is explicitly enabled in a future, owner-authorized configuration.
 
 No dependency declaration was added or changed. No APK build was run.
