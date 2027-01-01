@@ -29,3 +29,22 @@ The current scaffold is not evidence of the original build system. Recreating a 
 5. Do not generate a wrapper, alter dependency versions, or attempt APK packaging until the original build inputs have been recovered as far as possible.
 
 No source archive was overwritten, no dependencies were guessed into the build, and no APK was built.
+
+
+## 4. Original APK manifest build-target metadata (2027-01-01)
+
+The decoded original APK manifest at app/src/main/AndroidManifest.xml declares:
+
+- Package: com.bofu.chat.layam
+- Version name/code: 1.7.6 / 119
+- compileSdkVersion: 36
+- compileSdkVersionCodename: 16
+- platformBuildVersionCode/name: 36 / 16
+- minSdkVersion: 23
+- targetSdkVersion: 36
+
+This is direct shipped-APK manifest evidence for the SDK/target levels. It is not a recovered Gradle build file and does not prove the Android Gradle Plugin version or the original dependency declarations.
+
+Separate original APK metadata records Gradle build-system version 8.7, Kotlin Gradle plugin 1.8.0, and Java source/target compatibility 17. Data Binding component markers are 8.5.2. These values must not be collapsed into an assumed AGP version: the exact original AGP plugin declaration is still missing, and compatibility of the observed toolchain/SDK 36 combination must be verified against original build inputs rather than guessed.
+
+No Gradle files or wrapper were changed or generated, and no APK build was started.
