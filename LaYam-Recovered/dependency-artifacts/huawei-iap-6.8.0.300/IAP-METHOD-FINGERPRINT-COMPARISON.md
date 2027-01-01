@@ -6,14 +6,153 @@
 
 | Version | APK classes found | Classes with exact method-set match | APK methods covered | APK methods missing |
 |---|---:|---:|---:|---:|
+| 6.3.0.300 | 64 | 38 | 443 | 299 |
+| 6.4.0.301 | 64 | 38 | 443 | 299 |
 | 6.8.0.300 | 94 | 77 | 674 | 68 |
 | 6.9.0.300 | 98 | 92 | 726 | 16 |
 | 6.10.0.300 | 98 | 93 | 728 | 14 |
 | 6.11.0.300 | 98 | 93 | 728 | 14 |
 | 6.13.0.300 | 98 | 93 | 728 | 14 |
 | 6.16.6.303 | 98 | 91 | 726 | 16 |
+| 6.16.6.306 | 98 | 90 | 726 | 16 |
 
 ## Per-version details
+
+## 6.3.0.300
+
+- AAR bytes: 103888
+- AAR SHA-256: 2fc92d0cdefa404357b3ff9b2cc36faa0f90aadf63f29b61b97aae3143ab539c
+- Original APK classes found in AAR: 64/98
+- Classes with identical method sets: 38
+- APK method signatures matched: 443/742
+- APK method signatures not found: 299
+
+### Classes with missing method signatures (first 100)
+
+- com.huawei.hms.iap.q: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.b: matched 1; missing 2; exact=False
+- com.huawei.hms.iap.k: matched 1; missing 2; exact=False
+- com.huawei.hms.iap.j: matched 1; missing 1; exact=False
+- com.huawei.hms.iap.n: matched 0; missing 8; exact=False
+- com.huawei.hms.iap.l: matched 1; missing 3; exact=False
+- com.huawei.hms.iap.Iap: matched 3; missing 1; exact=False
+- com.huawei.hms.iap.p: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.p$a: matched 0; missing 2; exact=False
+- com.huawei.hms.iap.e: matched 0; missing 18; exact=False
+- com.huawei.hms.iap.c: matched 1; missing 3; exact=False
+- com.huawei.hms.iap.d: matched 14; missing 7; exact=False
+- com.huawei.hms.iap.r: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.o: matched 0; missing 5; exact=False
+- com.huawei.hms.iap.IapClient: matched 12; missing 3; exact=False
+- com.huawei.hms.iap.i: matched 0; missing 1; exact=False
+- com.huawei.hms.iap.h: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.g: matched 0; missing 1; exact=False
+- com.huawei.hms.iap.m: matched 0; missing 2; exact=False
+- com.huawei.hms.iap.a: matched 3; missing 10; exact=False
+- com.huawei.hms.iap.f: matched 0; missing 22; exact=False
+- com.huawei.hms.iap.entity.b: matched 6; missing 3; exact=False
+- com.huawei.hms.iap.entity.RedeemCodeResultInfo: matched 0; missing 5; exact=False
+- com.huawei.hms.iap.entity.BaseReq: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.entity.ScanRedeemCodeResult: matched 0; missing 2; exact=False
+- com.huawei.hms.iap.entity.IsEnvReadyResult: matched 9; missing 2; exact=False
+- com.huawei.hms.iap.entity.IsEnvReadyReq: matched 0; missing 1; exact=False
+- com.huawei.hms.iap.task.ProductInfoTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.IsEnvReadyTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.CreatePurchaseTask: matched 0; missing 5; exact=False
+- com.huawei.hms.iap.task.IapFailureTask: matched 0; missing 12; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchasesTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchasesTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.IsEnvReadyTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.BaseIapFullTask: matched 0; missing 15; exact=False
+- com.huawei.hms.iap.task.ProductInfoTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.util.b: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.util.c: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.util.a: matched 0; missing 6; exact=False
+- com.huawei.hms.support.api.paytask.PayClientImpl: matched 12; missing 1; exact=False
+- com.huawei.hms.support.api.paytask.PayClient: matched 11; missing 1; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.ProductDetailTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FullSdkPayTask: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FailureTask: matched 0; missing 12; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.PurchaseInfoTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.ProductDetailTask: matched 0; missing 17; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.BaseFullSdkTask: matched 0; missing 14; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.PurchaseInfoTask: matched 0; missing 17; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.OrderDetailTask: matched 0; missing 17; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FullSdkProductPayTask: matched 0; missing 4; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FullSdkWithholdTask: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.OrderDetailTask$1: matched 0; missing 3; exact=False
+
+## 6.4.0.301
+
+- AAR bytes: 103184
+- AAR SHA-256: ec34148c1d4d965be07f293ff0014f4dc762c16f4bf85c26be1668860c3b4e93
+- Original APK classes found in AAR: 64/98
+- Classes with identical method sets: 38
+- APK method signatures matched: 443/742
+- APK method signatures not found: 299
+
+### Classes with missing method signatures (first 100)
+
+- com.huawei.hms.iap.q: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.b: matched 1; missing 2; exact=False
+- com.huawei.hms.iap.k: matched 1; missing 2; exact=False
+- com.huawei.hms.iap.j: matched 1; missing 1; exact=False
+- com.huawei.hms.iap.n: matched 0; missing 8; exact=False
+- com.huawei.hms.iap.l: matched 1; missing 3; exact=False
+- com.huawei.hms.iap.Iap: matched 3; missing 1; exact=False
+- com.huawei.hms.iap.p: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.p$a: matched 0; missing 2; exact=False
+- com.huawei.hms.iap.e: matched 0; missing 18; exact=False
+- com.huawei.hms.iap.c: matched 1; missing 3; exact=False
+- com.huawei.hms.iap.d: matched 14; missing 7; exact=False
+- com.huawei.hms.iap.r: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.o: matched 0; missing 5; exact=False
+- com.huawei.hms.iap.IapClient: matched 12; missing 3; exact=False
+- com.huawei.hms.iap.i: matched 0; missing 1; exact=False
+- com.huawei.hms.iap.h: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.g: matched 0; missing 1; exact=False
+- com.huawei.hms.iap.m: matched 0; missing 2; exact=False
+- com.huawei.hms.iap.a: matched 3; missing 10; exact=False
+- com.huawei.hms.iap.f: matched 0; missing 22; exact=False
+- com.huawei.hms.iap.entity.b: matched 6; missing 3; exact=False
+- com.huawei.hms.iap.entity.RedeemCodeResultInfo: matched 0; missing 5; exact=False
+- com.huawei.hms.iap.entity.BaseReq: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.entity.ScanRedeemCodeResult: matched 0; missing 2; exact=False
+- com.huawei.hms.iap.entity.IsEnvReadyResult: matched 9; missing 2; exact=False
+- com.huawei.hms.iap.entity.IsEnvReadyReq: matched 0; missing 1; exact=False
+- com.huawei.hms.iap.task.ProductInfoTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.IsEnvReadyTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.CreatePurchaseTask: matched 0; missing 5; exact=False
+- com.huawei.hms.iap.task.IapFailureTask: matched 0; missing 12; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchasesTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchasesTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.IsEnvReadyTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.iap.task.BaseIapFullTask: matched 0; missing 15; exact=False
+- com.huawei.hms.iap.task.ProductInfoTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.util.b: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.util.c: matched 0; missing 4; exact=False
+- com.huawei.hms.iap.util.a: matched 0; missing 6; exact=False
+- com.huawei.hms.support.api.paytask.PayClientImpl: matched 12; missing 1; exact=False
+- com.huawei.hms.support.api.paytask.PayClient: matched 11; missing 1; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.ProductDetailTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FullSdkPayTask: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FailureTask: matched 0; missing 12; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.PurchaseInfoTask$1: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.ProductDetailTask: matched 0; missing 17; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.BaseFullSdkTask: matched 0; missing 14; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.PurchaseInfoTask: matched 0; missing 17; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.OrderDetailTask: matched 0; missing 17; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FullSdkProductPayTask: matched 0; missing 4; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.FullSdkWithholdTask: matched 0; missing 3; exact=False
+- com.huawei.hms.support.api.paytask.fullsdk.OrderDetailTask$1: matched 0; missing 3; exact=False
 
 ## 6.8.0.300
 
@@ -123,6 +262,23 @@
 - AAR SHA-256: ed4027026124db87129b8cbe272a9be7e571665a5b32dc5ed36e4813f9f0660f
 - Original APK classes found in AAR: 98/98
 - Classes with identical method sets: 91
+- APK method signatures matched: 726/742
+- APK method signatures not found: 16
+
+### Classes with missing method signatures (first 100)
+
+- com.huawei.hms.iap.a: matched 7; missing 6; exact=False
+- com.huawei.hms.iap.f: matched 19; missing 3; exact=False
+- com.huawei.hms.iap.util.b: matched 3; missing 1; exact=False
+- com.huawei.hms.iap.util.a: matched 1; missing 5; exact=False
+- com.huawei.hms.support.api.paytask.PayClientImpl: matched 12; missing 1; exact=False
+
+## 6.16.6.306
+
+- AAR bytes: 137950
+- AAR SHA-256: 9aa87179e4315185899e9fa443424e4879553bc00f49add7278e2659236deadf
+- Original APK classes found in AAR: 98/98
+- Classes with identical method sets: 90
 - APK method signatures matched: 726/742
 - APK method signatures not found: 16
 
