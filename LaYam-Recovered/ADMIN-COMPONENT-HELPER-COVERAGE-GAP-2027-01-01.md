@@ -60,3 +60,24 @@ To validate server behavior and data models, obtain the operator-authorized back
 
 ## Safety boundary
 This analysis used only already-recovered repository reports. No Admin login, protected endpoint, user record, financial record, production configuration or database was accessed or changed.
+
+
+## Follow-up repository source search — 2027-01-01
+
+A targeted GitHub code search was run against this designated repository's main branch for the seven unresolved helper names and likely page paths (name/index.vue, plus component/module wording). Results did not surface any original Vue component, compiled page module, or source archive entry for these seven Admin areas.
+
+| Search target | Result |
+|---|---|
+| commonAward / commonAward/index.vue | Hits were existing route/helper inventory and this recovery report only; no page source. |
+| inviteUser / inviteUser/index.vue | Hits were route/helper inventory; an Android RoomPkInviteUser model is an unrelated lexical match. No Admin page source. |
+| nobleInfo / nobleInfo/index.vue | Existing page-registry note, noble DTOs and Noble Icon report only. The nobleInfo page component itself remains unrecovered. |
+| profitRecord / profitRecord/index.vue | Hits were route/helper inventory and this recovery report only; no page source. |
+| redis | Only API helper/route inventory references; no Redis Admin page source. |
+| unionbillitem / unionbillitem/index.vue | Hits were route/helper inventory and this recovery report only; no page source. |
+| userInviteAwardRecordV2 / userInviteAwardRecordV2/index.vue | Hits were route/helper inventory and this recovery report only; no page source. |
+
+This search is limited to GitHub's indexed file/code results in the designated repository. It is not proof that no copy exists in an unindexed archive, private external source repository, or owner-controlled build system. The existing recovery ZIP import workflow was already verified successful, but its latest successful run reported that recovered source was already present and made no new commit; it did not provide a new missing Admin chunk.
+
+### Updated conclusion
+
+The 7 helper/page mismatches remain unresolved after the repository search. No new Admin source files were found or added. The next valid source is an owner-authorized original Admin frontend source project/build archive or the specific lazy chunk supplied through an authorized export. The published Admin crawler exclusion remains in force.
