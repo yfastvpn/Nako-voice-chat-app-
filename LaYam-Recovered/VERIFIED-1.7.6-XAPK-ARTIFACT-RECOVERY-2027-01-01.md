@@ -83,3 +83,27 @@ Signer certificate:
 - Signature algorithm: SHA256withRSA
 
 The certificate SHA-1 exactly matches the third-party APKPure listing's published signer fingerprint. This independently confirms that the downloaded base APK corresponds to the listing's stated signer. It does **not** recover the private signing key.
+
+## Source-archive resource variant reconciliation (2027-01-01)
+
+Verified the source-archive variant resource directory against the active reconstructed resource tree.
+
+- Exactly **9 nine-patch PNG files** are present in the source-archive variant:
+  - 7 in `drawable-hdpi`
+  - 1 in `drawable-xhdpi`
+  - 1 in `drawable-xxhdpi`
+- All 9 have same-named files in the active reconstructed tree, but **all 9 blob SHAs differ**. They are distinct binary variants and must not be blindly overwritten.
+- Source-archive variant also contains `drawable/com_facebook_button_icon.xml`. Its active counterpart exists, but the XML differs: the source-archive copy uses comma-grouped decimal viewport values (`1,365.3333`), while the active copy uses valid plain decimal values (`1365.3333`). Keep both variants preserved; do not replace the active XML with the source copy.
+- Source-archive variant includes `app/src/main/AndroidManifest.xml` (64,835 bytes; blob `3f58bdeedd000c7b7741abbf86504451ebec6445`). Active reconstructed manifest is 64,713 bytes (blob `1dfc36ad7eb7a1b798249f4075304b8243fc815a`). Both identify versionName 1.7.6 and versionCode 119 in their opening metadata. The source variant remains preserved separately; no manifest overwrite was made.
+- Resource variant SHA references:
+  - `nim_bg_message_tip.9.png`: source `53f9964a2e1457ae6e69ad7a1ef02309e8120a46`; active `64031a09f39e9f17034b8b65e8695b5f7c77db00`
+  - `nim_emoji_ck_bg.9.png`: source `f2d8dd7b147553a1e1929bccd3c388bd51e11196`; active `dfe78911e0069af8c83deba2cd002513525fd2d1`
+  - `nim_popup_menu_bg.9.png`: source `2fe7662d34792dff972692b2679cc0bdf4c52c03`; active `2461c26afa6975d3b10d5201bbf153025bad1342`
+  - `nim_red_round_button.9.png`: source `f989900d6cd3b91af5c46520526437695be5df86`; active `8f53789fb302bb8eb608752c40ce9c4f2acbc2e0`
+  - `nim_red_round_button_pressed.9.png`: source `2ad6f057e7d876b35752b2a5581bfe15310e2492`; active `212dbf014bd7b4792d48b9a014c8b71494901f39`
+  - `nim_watch_video_download_progress_background.9.png`: source `fc2e9728877b2cb8a3aacf4e3c2352c52d144078`; active `cd85cd411469c6c0b96865e1144925995787a7a8`
+  - `nim_watch_video_download_progress_foreground.9.png`: source `9a55eee22fe6cd7370d22e40a4d0c538b85ade8e`; active `f49561310efd2b91ee9410278e14ab3479c6a9b1`
+  - `message_item_right_selector.9.png`: source `33a19846b441242a4ffe638a756774bccaa2d462`; active `e0dd25aa3d7812ef04cc97db46874d79a7a2307c`
+  - `ps_ic_trans_1px.9.png`: source `a58b1622d8a90601db8b80ca6e6160db42441bdb`; active `970a40b511f636adde6d33dfff659e2be6b10903`
+
+Decision: preserve the original source-archive variants as forensic/recovery evidence. No active resource or manifest was overwritten. Next step is inspect binary nine-patch chunk/visual differences and compare manifest attributes beyond version metadata before deciding whether any source variant is appropriate for the build tree.
