@@ -134,3 +134,5 @@ jobs:
         run: exit 1
 
 # CI trigger: rerun resource normalization after the latest preflight adjustments.
+
+# Trigger resource preflight after Material/AppCompat enum repairs.
