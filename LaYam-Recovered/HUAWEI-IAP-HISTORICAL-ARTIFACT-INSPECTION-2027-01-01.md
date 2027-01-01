@@ -92,3 +92,24 @@ The recovered Huawei IAP utility and PayClientEntryImpl were traced to determine
 - The standard Huawei IAP AARs tested above contain the app-side FullSdk task wrappers but do not contain IapFullAPIFactory, IIapFullAPIVer4, WebProductPayRequest or PayActivity.
 
 **Updated classification:** IAP Full is an optional fallback for a special non-HMS-Core environment, not a required dependency for LaYam's normal HMS Core IAP path. Its separate artifact/version remains unresolved, but it should not block recovery of the standard IAP path and must not be guessed into Gradle.
+
+
+## IAP version candidate refinement from official POM closure — 2027-01-01
+
+The original APK metadata files identify both HMSCore-base and HMSCore-availableupdate as 6.8.0.300. Official Huawei IAP POMs show:
+- IAP 6.8.0.300 -> base 6.8.0.300
+- IAP 6.9.0.300 -> base 6.8.0.300
+- IAP 6.10.0.300 -> base 6.8.0.300 and update 4.0.4.301
+- IAP 6.11.0.300 -> base 6.11.0.301
+- IAP 6.13.0.300 -> base 6.11.0.302
+- IAP 6.16.6.303 -> base 6.13.0.303
+
+Official AAR class ownership:
+- The base 6.8.0.300 POM declares availableupdate 6.8.0.300.
+- The availableupdate 6.8.0.300 AAR owns all six original APK classes under com.huawei.hms.update.* (6/6 exact class-name overlap), corroborating the original AvailableUpdate marker.
+- The separate update 4.0.4.301 AAR owns none of those classes; it must not be conflated with availableupdate.
+- The baselegacyapi AAR also owns none of the six classes.
+
+Combined with the earlier method-fingerprint comparison, IAP 6.10.0.300 is now the **best-supported candidate**: it has 98/98 APK class matches and 728/742 method signatures, and its POM dependency closure matches the original Base/AvailableUpdate 6.8.0.300 component markers. IAP 6.9.0.300 remains a weaker compatible-base alternative (726/742). IAP 6.11.0.300 and 6.13.0.300 tie on method fingerprints but require newer Base versions in their official POMs; no original Gradle resolution record proves such an override.
+
+This narrows the candidate but does not prove the exact IAP patch. Keep 6.10.0.300 classified as best-supported candidate, not confirmed version, and do not pin it into Gradle yet.
