@@ -508,3 +508,23 @@ Conclusion:
 - This corroborates the LaYam AAR comparison: the IAP Full classes are an optional external class family, not classes supplied by the standard `com.huawei.hms:iap` AARs inspected in Section 28.
 - This third-party issue does not identify a Maven coordinate or prove the exact distribution mechanism. Do not copy its build workaround into LaYam and do not silence missing-class diagnostics with blanket `-dontwarn`; the original dependency owner/version must still be recovered or the optional integration explicitly disabled with a verified design decision.
 - Source: `https://github.com/osmandapp/OsmAnd/pull/26824` (merged 2026-10-27; issue body records the missing IAP Full package and the optional-SDK context).
+
+
+## 30. BRVAH 3.0.15 vs 3.0.16 — official AAR bytecode and consumer-rule comparison (2027-01-01)
+
+- Retrieved both official Maven Central AAR candidates and verified their POM coordinates, ZIP integrity, and required class files:
+  - `io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.15` — AAR 123,872 bytes; SHA-256 `99c48c751128dc9d689aa0f822a43ac44224e10c4986656beb6cb22faf811ae3`.
+  - `io.github.cymchad:BaseRecyclerViewAdapterHelper:3.0.16` — AAR 123,928 bytes; SHA-256 `a7eaa1e3d13cb2ce88cfd4b5eb900707782c505064a39d45c9ea086aa6d8d8bd`.
+- Both contain `BaseQuickAdapter.class` and `com/chad/library/adapter/base/viewholder/BaseViewHolder.class`. The BaseViewHolder class file is byte-identical across the two AARs.
+- BaseQuickAdapter's raw class-file SHA-256 differs, but a JDK `javap -p -c -s` comparison is identical after normalizing constant-pool indexes. This means the inspected signatures and executable bytecode are equivalent; the raw class-file hash difference alone is not a reliable runtime-version discriminator.
+- The AARs' `proguard.txt` files differ:
+  - 3.0.15 SHA-256: `069be4a3e6f3d80ff302055cc81e5160fb916e489172e4b859084762bb8ed015`
+  - 3.0.16 SHA-256: `1892ec8418ba43ef9a4d5b641cd8568b11a072abc4d85cd715dbd40da78dfdd6`
+- This matches the upstream 3.0.16 release-note distinction: a DataBinding ProGuard/consumer-rule update, rather than an identifiable runtime API change. Consumer rules are build-time metadata and are not generally preserved in the final APK's DEX classes.
+- Comparison report: `LaYam-Recovered/BRVAH-3.0.15-3.0.16-AAR-COMPARISON-2027-01-01.md`.
+- **Conclusion:** the APK's runtime classes cannot distinguish BRVAH 3.0.15 from 3.0.16 based on the verified executable class behavior. The exact patch still requires the original Gradle resolution/POM/lock data or retained consumer-rule evidence. Do not pin either candidate in Gradle.
+- No candidate AAR was added to the app or repository; the report retains hashes and comparison results only.
+
+### Build impact
+- No dependency declaration or application source was changed.
+- No APK build was started.
