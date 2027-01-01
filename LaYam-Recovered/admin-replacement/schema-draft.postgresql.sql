@@ -229,3 +229,22 @@ CREATE TABLE admin_change_requests (
 
 -- No sample customer data or real balances are inserted by this draft.
 COMMIT;
+
+
+-- Enforce append-only financial and audit records at the database boundary.
+-- Corrections must be represented by new compensating records, never UPDATE/DELETE.
+CREATE FUNCTION reject_immutable_row_mutation() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  RAISE EXCEPTION '% is append-only; create a compensating record instead', TG_TABLE_NAME
+    USING ERRCODE = '55000';
+END;
+$$;
+
+CREATE TRIGGER wallet_ledger_append_only
+BEFORE UPDATE OR DELETE ON wallet_ledger
+FOR EACH ROW EXECUTE FUNCTION reject_immutable_row_mutation();
+
+CREATE TRIGGER admin_audit_events_append_only
+BEFORE UPDATE OR DELETE ON admin_audit_events
+FOR EACH ROW EXECUTE FUNCTION reject_immutable_row_mutation();
