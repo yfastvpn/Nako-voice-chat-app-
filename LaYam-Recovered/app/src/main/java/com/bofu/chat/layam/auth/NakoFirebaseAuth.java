@@ -137,6 +137,25 @@ public final class NakoFirebaseAuth {
         return GoogleSignIn.getClient(activity, options);
     }
 
+    /** Convenience bridge for the recovered login flow; never writes ID tokens to logs. */
+    public static void signInGoogleIdToken(@NonNull String idToken) {
+        if (idToken.trim().isEmpty()) {
+            android.util.Log.e("NakoFirebaseAuth", "Google sign-in returned an empty ID token.");
+            return;
+        }
+        signInGoogleIdToken(idToken, new Callback() {
+            @Override
+            public void onSuccess(@NonNull FirebaseUser user) {
+                android.util.Log.i("NakoFirebaseAuth", "Firebase Google sign-in succeeded.");
+            }
+
+            @Override
+            public void onError(@NonNull Exception error) {
+                android.util.Log.e("NakoFirebaseAuth", "Firebase Google sign-in failed.", error);
+            }
+        });
+    }
+
     public static void signInGoogleIdToken(
             @NonNull String idToken,
             @NonNull Callback callback) {
