@@ -76,3 +76,11 @@ Earlier Firecrawl connections returned insufficient-credit errors. Per the user'
 - No SDK was downloaded or substituted. No Gradle files, dependency declarations, APK, payment, wallet, or production service were changed.
 
 The next exact recovery route is to inspect the official Yidun download portal for an authorized historical package or obtain the 5.6.7 AAR from the original app owner's SDK handover/backup. Keep the 5.8.0 documentation as a distribution-format clue only.
+
+
+### Official Yidun download portal inspection
+
+The official download portal was opened through the rotated `Kk` Firecrawl connection. It exposes a generic Android reinforcement tool download (`toolType=1`) and Mac/Windows protection-platform installers; it does not list a direct HTProtectLib AAR or a historical version selector. The portal also lists NetEase Yidun support phone `95163223` and a free-trial registration route. This is now the strongest official vendor handoff route for requesting the historical `HTProtectLib-5.6.7.aar`; the generic reinforcement tool is not the missing runtime AAR and must not be substituted.
+
+Portal: https://support.dun.163.com/download/15588074449563648
+Generic Android reinforcement tool: https://open-isc.dun.163.com/isc/download/packTool?toolType=1
