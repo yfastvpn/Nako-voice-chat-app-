@@ -23,3 +23,29 @@ This is a source/API comparison only. No third-party source was copied into LaYa
 
 ## Recovery decision
 Keep the currently recovered LaYam UIKit source unchanged. Do not replace it with the official demo copy: the API surface differs, and the original app's exact upstream revision remains unproven. Next verification should compare additional core classes (especially `NimUIKitImpl`, session/chatroom APIs, and package-level source fingerprints) against official historical commits/tags, then record the closest matching upstream revision if one can be demonstrated.
+
+## Implementation and related-class comparison
+
+The original APK's decompiled implementation is present as Smali, not as a recovered Java `NimUIKitImpl.java` source file:
+- LaYam Smali blob: `0ef3ec9d5babdedb419c4592f83cdd3f718035df`, 70,819 bytes.
+- Official demo Java implementation blob: `3957625f44d126afed482fc06a982db20c490cd8`, 24,553 bytes.
+- LaYam Smali contains 53 distinct public-static method names (58 declarations including overloads); every one of those names exists in the official demo implementation.
+- The official implementation has 63 distinct public-static method names, including 10 distinct names not present in the LaYam Smali class. The official extras include team/super-team methods and several later navigation/provider helpers.
+- This is a strong API-lineage match, but method-name overlap alone does not prove that the underlying method bodies or exact upstream revision match.
+
+Three related Java source files were compared after removing comments and normalizing whitespace:
+- `ChatRoomSessionCustomization.java`: normalized source is an exact match to the official demo copy.
+- `SessionCustomization.java`: not identical. LaYam's copy includes an additional `CustomProxy` import and `getCustomProxy()` method; the remaining visible API/logic is closely aligned.
+- `DefaultP2PSessionCustomization.java`: normalized source is effectively the same two overrides; differences are parameter names/order and formatting, not behavior.
+
+## Historical boundary / version conclusion
+
+GitHub path history for the official legacy demo's `NimUIKitImpl.java` has five recorded commits, with the latest dated 2021-01-04 (`update to 8.2.0`). The official demo's `NimUIKit.java` has a later 2021-09-17 update (`update for g2`). The recovered LaYam app is associated with NIM Core 9.21.0 evidence, so the public legacy demo is an ancestor/API-lineage reference, not evidence of the exact 9.21.0-era UIKit source used by LaYam.
+
+A Firecrawl search for exact legacy method fingerprints did not surface a verifiable 9.21.0 UIKit source tag or fork. The newer official Android UIKit repository is a reworked modular architecture and is not a drop-in source replacement for this legacy package tree.
+
+## Final decision
+- Keep the existing recovered LaYam UIKit source and Smali unchanged.
+- Do not copy the 2021 demo implementation into the project.
+- Exact LaYam UIKit upstream revision remains unresolved.
+- Continue searching by comparing additional distinctive source fingerprints and, where possible, historical repository commits. No dependency edits, no source replacement, and no APK build were performed.
