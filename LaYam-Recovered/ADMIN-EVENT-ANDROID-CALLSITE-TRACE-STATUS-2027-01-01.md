@@ -835,3 +835,15 @@ Added `ADMIN-COMPONENT-HELPER-COVERAGE-GAP-2027-01-01.md` after comparing the co
 - The helper-only `boomCrystalAwardConfig` remains distinct from `BoomCrystalAwardRecord` and `BoomCrystalLevelConfig` until source evidence proves otherwise.
 
 This is static evidence from already-recovered repository reports only. It does not validate server-side behavior, live data, role permissions or endpoint availability. The Admin host's published crawler exclusion remains in force; no additional Admin-host paths were crawled.
+
+
+## Admin helper/page alias reconciliation — 2027-01-01
+
+Reconciled the 18 helper modules that had no exact component-name match against the earlier Webpack-module alias evidence. The updated dedicated report is `ADMIN-COMPONENT-HELPER-COVERAGE-GAP-2027-01-01.md`.
+
+- 11 of the 18 are now accounted for as confirmed aliases, nested editors, settings modules or a parent page family: `bannerCardRecord`, `bizCollectDayStat`, `boomCrystalAwardConfig`, `giftWeekListAwardConfig`, `luckyBoxAwardPool`, `raffleGameRecordDetail`, `recharge`, `signin`, `statistics`, `windcontrol`, and `winningPublicityConfig`.
+- 7 remain unresolved as page/helper pairings: `commonAward`, `inviteUser`, `nobleInfo`, `profitRecord`, `redis`, `unionbillitem`, and `userInviteAwardRecordV2`.
+- `nobleInfo/index.vue` appears in the page registry, but its lazy page module was not present in the inspected business chunk.
+- This is a more accurate interpretation of the prior mechanical comparison; the 133 frontend identifiers without exact helper-name matches are not 133 missing backend modules.
+
+No further Admin-host paths were crawled because its published robots.txt disallows all crawlers. No protected APIs, login, user data or production state were accessed.
