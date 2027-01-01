@@ -430,7 +430,7 @@ Official Agora Android API documentation describes `RtcEngine.getSdkVersion()` a
 
 ### HTProtect and SQLCipher follow-up observations
 
-- `libNetHTProtect.so` is present in the arm64 native library set. It contains strings `1.3.1` and `5.6.7`, but no reliable call-site or metadata association has yet established either as the HTProtect SDK release number. They remain unclassified and must not be recorded as the SDK version.
+- `libNetHTProtect.so` is present in the arm64 native library set. Its version-like strings include `1.3.1` and `5.6.7`; the SDK release is independently confirmed as **5.6.7** by the original `com.netease.htprotect.BuildConfig.VERSION_NAME` in Java and Smali, and `HTProtect.init(...)` consumes that module constant. Do not treat the separate `1.3.1` string as the SDK version.
 - The recovered Netease database adapter imports `net.zetetic.database.sqlcipher.SQLiteConnection`, `SQLiteDatabaseHook`, and `SQLiteDatabase`. The adapter also contains an integer field named `sqlcipherVersion`, but that field is app/Netease migration state and is not evidence of the SQLCipher library release.
 - No standalone SQLCipher native library or AAR/POM metadata was present in this sanitized source archive's JNI/library paths. Exact SQLCipher dependency version remains unresolved.
 
@@ -453,7 +453,7 @@ A second inspection was performed directly against the preserved original APKPur
 - The APK's AndroidX SQLite version markers report 2.1.0, but those markers identify AndroidX SQLite artifacts, not SQLCipher itself. They cannot be used to infer the SQLCipher release.
 - No reliable SQLCipher AAR/POM version metadata was found in the inspected XAPK. Record the API generation as **new Zetetic SQLCipher API**, but leave the exact artifact version and coordinate unresolved pending original AAR/POM or dependency metadata.
 
-HTProtect's exact release remains unresolved. Its native library is present, but the observed version-like strings have not been tied to the HTProtect release through a version function, package metadata, or matching vendor artifact.
+HTProtect's Android wrapper/library package release is confirmed as **5.6.7** by the original module BuildConfig in Java and Smali (see the section below). The separate native anti-cheat engine runtime version has not been measured.
 
 No Gradle dependency declarations or app source files were changed. No APK build, signing, release, or backend action was performed.
 
