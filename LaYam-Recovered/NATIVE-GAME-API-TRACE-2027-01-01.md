@@ -134,3 +134,31 @@ Do not implement real bets or balances from these client traces alone. A replace
 - No protected endpoint was called.
 - No login, live bet, wallet transaction, payment, or production resource was accessed.
 - No application behavior was modified and no APK was built.
+
+
+## 8. Caller-side request parameter evidence — partial trace (2027-01-01)
+
+A further static pass inspected the four dialog Smali files for calls into the shared game HTTP wrapper (http/b). The following keys/values are directly visible at the caller side:
+
+| Native dialog | Confirmed request-map fields | Notes |
+|---|---|---|
+| Greedy | `gameId` | Used in more than one request map. |
+| Greedy | `lastGameId`, `gameId` | Both keys are added together in a state/round-related call site. |
+| Greedy | `productId` | A Long value is read from the dialog's l field and added under this key. |
+| Greedy | `size=10` | A fixed page-size value is added to a list request. |
+| Fruit Machine | `gameId` | Added to multiple request maps. |
+| Fruit Machine | `productId` | A Long value is read from the dialog's l field and added under this key. |
+| Tarot Cards | `gameId` | Added to multiple request maps. |
+| Tarot Cards | `size=3` | A fixed page-size value is added to a list request. |
+| SMK | `gameId` | Added to multiple request maps. |
+
+All four dialogs also call the shared account-list wrapper with an initially empty HashMap; the caller does not add explicit fields to that map in the inspected initialization call site.
+
+### Important limitations
+
+- This is not yet a complete endpoint-by-endpoint parameter schema. Some call sites pass a key held in a register (p1) rather than a literal key; those dynamic keys must be traced back to their assignment before naming them.
+- The wrapper method identifiers in http/b are compiled helper names. They must be resolved against the decoded route table before assigning every observed map to a specific endpoint.
+- productId is a client request field; this alone does not prove whether it represents a bet selection, catalogue item, or another server-side concept.
+- No bet amount, coin debit, result authority, or settlement rule is claimed from this partial trace.
+
+This section records only directly visible client construction evidence. It does not authorize or imply any live API call, real bet, wallet operation, or production change.
