@@ -435,3 +435,24 @@ Official Agora Android API documentation describes `RtcEngine.getSdkVersion()` a
 - No standalone SQLCipher native library or AAR/POM metadata was present in this sanitized source archive's JNI/library paths. Exact SQLCipher dependency version remains unresolved.
 
 No Gradle dependencies were changed, no original resources were overwritten, and no APK build was started.
+
+
+## Independent Agora verification from the original XAPK split (2027-01-01)
+
+A second inspection was performed directly against the preserved original APKPure XAPK Actions artifact (artifact ID `18296838542`), rather than relying only on the previously recovered sanitized source archive.
+
+- The XAPK contains `bundle/config.arm64_v8a.apk`; its arm64 library is `lib/arm64-v8a/libagora-rtc-sdk.so`.
+- The library's SHA-256 is `2c8dc5ee2d1555c6939c4b444b1df9594ab69abe28cfcd9e7f4e73c444c7422e`, matching the hash recorded in the earlier source-archive audit.
+- ELF symbol `getAgoraSdkVersion` is at `0x1637124`. AArch64 disassembly shows it returns a pointer to the string at `0x26d5d7`; the exact null-terminated return value is `4.5.2`.
+- This independently verifies that the original distributed LaYam 1.7.6 arm64 split packages **Agora RTC SDK 4.5.2**.
+
+## SQLCipher API-generation evidence (exact release still unknown)
+
+- The original Netease database adapter's DEX references include `net.zetetic.database.sqlcipher.SQLiteConnection`, `SQLiteDatabaseHook`, and `SQLiteDatabase`. This is the newer Zetetic package namespace, not the legacy `net.sqlcipher.database` namespace.
+- Zetetic's official migration guide distinguishes the newer `sqlcipher-android` artifact from legacy `android-database-sqlcipher`, and explicitly documents the `net.zetetic.database.sqlcipher` package family: https://www.zetetic.net/sqlcipher/sqlcipher-for-android-migration/
+- The APK's AndroidX SQLite version markers report 2.1.0, but those markers identify AndroidX SQLite artifacts, not SQLCipher itself. They cannot be used to infer the SQLCipher release.
+- No reliable SQLCipher AAR/POM version metadata was found in the inspected XAPK. Record the API generation as **new Zetetic SQLCipher API**, but leave the exact artifact version and coordinate unresolved pending original AAR/POM or dependency metadata.
+
+HTProtect's exact release remains unresolved. Its native library is present, but the observed version-like strings have not been tied to the HTProtect release through a version function, package metadata, or matching vendor artifact.
+
+No Gradle dependency declarations or app source files were changed. No APK build, signing, release, or backend action was performed.
