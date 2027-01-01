@@ -180,3 +180,40 @@ The two later DEX trees contain no paths under `com/bofu/chat/layam`; this is a 
 ### Current conclusion
 
 The additional DEX-2 interface explains more app-side room-event and check-in traffic, but does not expose Admin configuration endpoints or actual configured campaign rows. The primary LaYam helper layer still has no direct invocation of `rocketAactInfo`, `awardInfo`, or `awardGearList`. No production API requests, Admin-host crawling, credentials, or infrastructure changes were made.
+
+## DEX-2 full secondary-helper endpoint inventory (2027-01-01 continuation)
+
+The secondary com.bofu.common.http.ApiService helper q1/c.smali was audited method-by-method from the exact recovered blob (194,269 characters; 10,297 lines). It contains 87 static helper methods, of which 83 invoke the secondary ApiService interface. Each helper's encoded path string was decoded and paired with its invoked Retrofit method. This is a static client inventory only; it is not an Admin API inventory and does not prove that any endpoint is currently live.
+
+### Additional event / task routes and caller evidence
+
+| App route | Retrofit method | Caller evidence / payload |
+|---|---|---|
+| /api/voicechat/checkin/taskList | getSignTask | VptSignTaskDialog.y() calls with no body. |
+| /api/voicechat/checkin/getAward | getSignTaskAward | VptSignTaskDialog builds taskId from Everyday.getTaskId() and taskType from Everyday.getTaskType(). |
+| /api/voicechat/checkin/taskState | getTaskState | HoHomeVoiceChatFragment caller builds searchValue from the logged-in LoginEntity.id. |
+| /api/voicechat/checkin/processor | getDailyTaskProgress | VptTaskCenterNewActivity.n0() calls with no body. |
+| /api/voicechat/checkin/rank | getSignRanking | Helper accepts a map; caller payload not yet traced. |
+| /api/voicechat/mission/sign/listV3 | vptGetSignList | Mission/sign list helper; exact caller and payload not yet traced. |
+| /api/voicechat/mission/signV3 | vptDoSignV2 | Mission/sign action helper; exact caller and payload not yet traced. |
+| /api/voicechat/room/act/list | queryRoomActList | VptActRoomFragment.F() supplies pageNum and pageSize. |
+| /api/voicechat/room/act/subscribe | roomActSubscribe | VptActRoomFragment.M(entity) supplies actId and type; caller selects type 1 or 2 according to entity.subscribeStatus. |
+| /api/app/share/get | getShareInfo | HoInviteFriendActivity.E0() and InviteFriendActivity.c0() call with no body. |
+| /api/app/share/exchange/gear | getShareExchangeGear | Exchange-gold dialog calls helper; no request body. |
+| /api/app/share/share/gear | getShareGear | Share-reward gear helper; caller not yet traced. |
+| /api/app/share/exchange/execute | shareExchangeExecute | Exchange execution helper; exact body fields not yet traced. |
+
+### Other decoded secondary API families
+
+The same helper audit also identifies app-facing endpoints for:
+- Share / invite / red-envelope: /api/app/share/exchange/view, /api/app/share/exchange/list, /api/app/share/invite/list, /api/app/share/receiveRedEnvelope, /api/app/share/redEnvelope/query, /api/app/share/share.
+- User relations: /api/voicechat/userRelation/queryRelationUserList, /api/voicechat/userRelation/queryUserHasRelation, /api/voicechat/userRelation/bindUserRelation, /api/voicechat/userRelation/unBindUserRelation.
+- Room / guild / user profile: /api/voicechat/room/queryMyRoom, /api/voicechat/room/queryRoomTodayData, /api/voicechat/room/queryOnlineUserInfo/relation, /api/voicechat/userinfo/getUserInfoDetail, /api/voicechat/userinfo/getUserInfo/V2, /api/voicechat/guild/myV2, /api/voicechat/guild/levelList.
+- Diamond / payment: /api/diamond/balance/get, /api/diamond/balance/getV2, /api/diamond/order/saveV2, /api/pay/payOrderCreate, /api/pay/payOrderSuccess, /api/pay/crystalPay, /api/pay/simpaisaOrderCreate, /api/pay/dLocalOrderCreate, /api/pay/livPayOrderCreate, /api/pay/dukPayOrderCreateV2, /api/pay/sGateOrderCreateV2, /api/pay/haiPayOrderCreate.
+- Configuration / upload / sign-in: /api/config/global, /api/config/app, /api/config/getConfigByKey, /api/config/getOpenScreenInfo, /api/config/getRegionList, /api/config/getOssUploadParam, /api/signin/detail, /api/signin/perform.
+
+The helper contains no Admin management route family such as /voicechat/.../list from the web Admin panel, no Admin authentication/session implementation, and no server controller/SQL. The secondary routes above are app-facing user operations. Some payment path constants are literal rather than Base64 and are intentionally not interpreted from the Base64 decoder output; their source literals are visible in the smali helper.
+
+### Scope and remaining work
+
+This expands the verified secondary-client route map, but does not close the original Admin/backend recovery. It still does not provide configured event rows, event IDs, dates, tenant values, award tiers, or the original server/database. Caller tracing remains incomplete for check-in rank, mission sign V3, share exchange execution, and other helper methods. The next safe step is to continue static callsite tracing within the recovered repository and search for an owner-authorized original backend/database export; do not crawl additional Admin-host paths while its published robots.txt disallows all crawlers.
