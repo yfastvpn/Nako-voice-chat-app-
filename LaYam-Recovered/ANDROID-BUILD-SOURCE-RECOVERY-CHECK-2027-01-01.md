@@ -61,3 +61,22 @@ The original APK includes META-INF/version-control-info.textproto with:
 This is a valuable source-provenance identifier, but the file does not include a remote URL or repository owner. A public GitHub code search for the exact revision did not identify an independent source repository; the only indexed matches were the recovered LaYam report and the original metadata file in this recovery repository. Do not assume the hash belongs to the current yfastvpn/Nako-voice-chat-app- repository.
 
 The hash should be supplied to the original app owner/source maintainer when requesting the matching source checkout, original Gradle files, and dependency resolution records. It may allow them to locate the exact build commit in their own Git server.
+
+
+## 6. Source revision and preserved-variant follow-up (2027-01-01)
+
+The APK-embedded Git revision was checked directly against the current recovery repository and the publicly indexed GitHub code search:
+
+- Exact revision: `bda862b8d0eebe35dcb17f432e521928bf236d41`.
+- `GET /repos/yfastvpn/Nako-voice-chat-app-/commits/{revision}` returns GitHub 422, `No commit found for SHA`. Therefore this revision is not a commit in the current `yfastvpn/Nako-voice-chat-app-` repository.
+- GitHub code search for the exact revision returns only the recovery report and the preserved APK `version-control-info.textproto`; it does not identify an independent source repository.
+- GitHub repository search for `LaYam voice chat Android` returned no matching public source repository.
+- The preserved `LaYam-Recovered/source-archive-variants/app` Git tree contains 18 entries. It has an Android manifest and a small set of resource files only; no Java/Kotlin source, Gradle build files, wrapper, dependency lockfiles, or bundled AAR/JAR files.
+- The `LaYam-Recovered/app/src` tree contains 21,147 entries, but a full recursive filename audit found no `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts`, `gradlew`, wrapper properties/JAR, `libs.versions.toml`, `pom.xml`, or `.gitmodules`. This remains a decompiled/reconstructed app source tree, not the original Android project.
+- The separate `base-apk-variants` bundle is an APK review bundle; its README explicitly notes that sensitive key-store containers and an SDK verification-token properties file were excluded. It is not a substitute for the original source checkout.
+
+### Result and next action
+
+The embedded revision is useful provenance but cannot be checked out from the current repository. The original owner/maintainer must locate that exact commit in their source-control server and provide the matching project checkout or export, including the root/module Gradle files, wrapper, dependency resolution files, and any local vendor AAR/JARs. Do not initialize a project from this hash in the recovery repository, fabricate a remote, or substitute the current decompiled tree.
+
+No Gradle files or dependencies were changed, no wrapper was generated, and no APK build was started.
