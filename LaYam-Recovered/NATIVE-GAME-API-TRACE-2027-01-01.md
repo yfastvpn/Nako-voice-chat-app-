@@ -207,3 +207,48 @@ The compiled static wrapper methods in `LaYam-Recovered/apktool-smali/smali/com/
 - This table records caller-to-wrapper references visible in the four dialog files and the route literals inside the wrapper class. It is a static client map, not evidence that the endpoints are currently reachable or that server-side game logic has been recovered.
 - The full wrapper class also contains GD/WK/SMK result, daily-win, prize-record, recent-prize, rank, state and provider-token routes. Not every helper is invoked by every dialog.
 - No bet was submitted and no live service was contacted.
+
+
+## 9. Shared HTTP wrapper → exact endpoint resolution (2027-01-01)
+
+The compiled helper class `http/b.smali` was inspected. Each helper embeds a Base64 route constant and calls a named Retrofit `ApiService` method. This resolves the previously opaque helper letters to exact route strings:
+
+| Helper | Retrofit method | Exact route |
+|---|---|---|
+| `h` | `getSmkInfo` | `api/voicechat/games/gd/gameInfo` |
+| `H` | `mainLoop` | `api/voicechat/games/gd/gameState` |
+| `y` | `getUserGameState` | `api/voicechat/games/gd/user/gameState` |
+| `g` | `getGameResult` | `api/voicechat/games/gd/gameResult` |
+| `e` | `getDailyGameWin` | `api/voicechat/games/gd/getDailyGameWin` |
+| `k` | `getTodayRank` | `api/voicechat/games/gd/todayRank` |
+| `a` | `betFood` | `api/voicechat/games/gd/autoBetFood` |
+| `F` | `betFood` | `api/voicechat/games/gd/betFood` |
+| `c` | `foodStateHot` | `api/voicechat/games/gd/foodState` |
+| `C` | `getSmkInfo` | `api/voicechat/games/wk/gameInfo` |
+| `I` | `mainLoop` | `api/voicechat/games/wk/gameState` |
+| `z` | `getUserGameState` | `api/voicechat/games/wk/user/gameState` |
+| `A` | `getGameResult` | `api/voicechat/games/wk/gameResult` |
+| `B` | `getDailyGameWin` | `api/voicechat/games/wk/getDailyGameWin` |
+| `K` | `betFood` | `api/voicechat/games/wk/betFood` |
+| `p` | `getRecentPrize` | `api/voicechat/games/wk/getRecentPrize` |
+| `r` | `getSmkInfo` | `api/voicechat/games/smk/gameInfo` |
+| `G` | `mainLoop` | `api/voicechat/games/smk/gameStateV2` |
+| `x` | `getUserGameState` | `api/voicechat/games/smk/user/gameState` |
+| `f` | `getGameResult` | `api/voicechat/games/smk/gameResult` |
+| `q` | `getDailyGameWin` | `api/voicechat/games/smk/getDailyGameWin` |
+| `t` | `getTodayRank` | `api/voicechat/games/smk/todayRank` |
+| `b` | `betFood` | `api/voicechat/games/smk/betFood` |
+| `d` | `foodStateHot` | `api/voicechat/games/smk/foodState` |
+
+### Dialog call-site resolution
+
+- **Greedy (GD):** observed calls resolve to game info (`h`), game state (`H`), user state (`y`), result (`g`), daily win (`e`), ranking (`k`), auto-bet (`a`), bet (`F`), and food state (`c`).
+- **Fruit Machine (WK):** observed calls resolve to game info (`C`), game state (`I`), user state (`z`), result (`A`), daily win (`B`), bet (`K`), and recent prizes (`p`).
+- **Tarot Cards (SMK):** observed calls resolve to game info (`r`), state V2 (`G`), user state (`x`), result (`f`), daily win (`q`), and ranking (`t`).
+- **SMK dialog (SMK):** observed calls resolve to food state (`d`), result (`f`), info (`r`), state V2 (`G`), user state (`x`), and ranking (`t`).
+
+The earlier route-family identification is therefore confirmed at the exact helper/route level: Greedy uses GD, Fruit Machine uses WK, and Tarot Cards plus the separate SMK dialog use SMK. The same Retrofit method name may serve different route strings, so route identity must be taken from the helper's embedded constant, not the method name alone.
+
+### Scope
+
+This resolves the endpoint mapping for inspected helper call sites, not all request fields. The HTTP wrapper accepts a `HashMap` and passes it to Retrofit as a `Map`; authentication/common headers are handled outside the caller's visible parameter map. No server implementation, balance mutation, payout, random-result algorithm, or settlement behavior is exposed by this client-side trace.
