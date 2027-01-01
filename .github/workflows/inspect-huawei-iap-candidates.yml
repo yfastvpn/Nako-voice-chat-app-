@@ -75,10 +75,16 @@ jobs:
               lines += [f"### `com.huawei.hms:iap:{version}`", "", f"- POM: {pom_status}", f"- AAR: {aar_status}"]
               if pom:
                   text = pom.decode("utf-8", "replace")
+                  root = ET.fromstring(pom)
+                  def xml_value(tag):
+                      for element in root.iter():
+                          if element.tag.split("}")[-1] == tag:
+                              return (element.text or "").strip()
+                      return None
                   checks = {
-                      "groupId": bool(re.search(r"<groupId>com\.huawei\.hms</groupId>", text)),
-                      "artifactId": bool(re.search(r"<artifactId>iap</artifactId>", text)),
-                      "version": bool(re.search(rf"<version>{re.escape(version)}</version>", text)),
+                      "groupId": xml_value("groupId") == "com.huawei.hms",
+                      "artifactId": xml_value("artifactId") == "iap",
+                      "version": xml_value("version") == version,
                   }
                   lines.append("- POM coordinates verified: " + ("yes" if all(checks.values()) else "no; " + str(checks)))
               if aar:
