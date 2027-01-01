@@ -1,0 +1,143 @@
+name: Verify Agora RTC 4.5.2 artifacts against original APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/verify-agora-4.5.2-artifacts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Retrieve official Agora AARs and compare original native libraries
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repo = "https://repo.maven.apache.org/maven2"
+          original = Path("LaYam-Recovered/app/src/main/jniLibs/arm64-v8a")
+          candidates = [
+              ("io.agora.rtc", "full-rtc-basic", "4.5.2", [
+                  "libagora-fdkaac.so",
+                  "libagora-ffmpeg.so",
+                  "libagora-rtc-sdk.so",
+                  "libagora-soundtouch.so",
+              ]),
+              ("io.agora.rtc", "ains", "4.5.2", [
+                  "libagora_ai_noise_suppression_extension.so",
+              ]),
+              ("io.agora.rtc", "aiaec", "4.5.2", [
+                  "libagora_ai_echo_cancellation_extension.so",
+              ]),
+              ("io.agora.infra", "aosl", "1.2.13.1", ["libaosl.so"]),
+              ("io.agora.infra", "aosl", "1.2.13", ["libaosl.so"]),
+          ]
+          lines = [
+              "# Agora RTC 4.5.2 AAR native-library comparison",
+              "",
+              "- The original reference files are the arm64-v8a libraries extracted from the LaYam APK.",
+              "- Candidate AARs were fetched temporarily from Maven Central for verification only.",
+              "- Agora's POM identifies the license as AGORA SDK License; no proprietary AAR binaries are copied into this public repository.",
+              "",
+              "| Coordinate | AAR bytes | SHA-256 | Native library | APK bytes | AAR bytes | Match |",
+              "|---|---:|---|---|---:|---:|---|",
+          ]
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Agora-Recovery-Audit/1.0"})
+              with urlopen(req, timeout=120) as response:
+                  data = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return data
+
+          def xml_value(root, tag):
+              for element in root.iter():
+                  if element.tag.split("}")[-1] == tag:
+                      return (element.text or "").strip()
+              return None
+
+          all_matches = True
+          for group, artifact, version, libs in candidates:
+              group_path = group.replace(".", "/")
+              stem = f"{artifact}-{version}"
+              base = f"{repo}/{group_path}/{artifact}/{version}/{stem}"
+              pom = fetch(f"{base}.pom")
+              aar = fetch(f"{base}.aar")
+              root = ET.fromstring(pom)
+              coords = {
+                  "groupId": xml_value(root, "groupId"),
+                  "artifactId": xml_value(root, "artifactId"),
+                  "version": xml_value(root, "version"),
+                  "packaging": xml_value(root, "packaging") or "jar",
+              }
+              expected = {"groupId": group, "artifactId": artifact, "version": version, "packaging": "aar"}
+              if coords != expected:
+                  raise SystemExit(f"POM coordinates mismatch: {coords} != {expected}")
+              if not aar.startswith(b"PK\x03\x04"):
+                  raise SystemExit(f"Invalid AAR archive: {artifact}:{version}")
+
+              aar_sha = hashlib.sha256(aar).hexdigest()
+              with zipfile.ZipFile(io.BytesIO(aar)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt AAR member {bad}: {artifact}:{version}")
+                  for lib in libs:
+                      member = f"jni/arm64-v8a/{lib}"
+                      if member not in archive.namelist():
+                          if artifact == "aosl" and version == "1.2.13":
+                              lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | n/a | missing | candidate library not packaged |")
+                              continue
+                          raise SystemExit(f"Missing native library {member} in {artifact}:{version}")
+                      aar_bytes = archive.read(member)
+                      apk_path = original / lib
+                      if not apk_path.is_file():
+                          raise SystemExit(f"Original APK native library missing: {apk_path}")
+                      apk_bytes = apk_path.read_bytes()
+                      same = apk_bytes == aar_bytes
+                      if not same:
+                          all_matches = False
+                      lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | {'exact byte match' if same else 'MISMATCH'} |")
+                      if not same:
+                          raise SystemExit(f"Native mismatch: {artifact}:{version}:{lib}")
+
+          lines += [
+              "",
+              "## Result",
+              "",
+              "All required Agora native libraries mapped above match the original APK byte-for-byte. The POM for full-rtc-basic 4.5.2 declares AOSL 1.2.13.1 as a dependency; the 1.2.13 candidate was inspected only as a comparison because Agora release notes describe the embedded AOSL line as 1.2.13.",
+              "",
+              "This verifies the exact AARs supplying the original Agora RTC 4.5.2 core, AINS, AIAEC, and AOSL native libraries. The full-sdk:4.5.2 aggregator POM declares many additional optional extensions not present in the recovered APK's native-library inventory; do not assume the app used the all-extensions aggregator.",
+              "",
+              "Agora's AAR binaries were not committed because their POMs identify the proprietary AGORA SDK License. Only artifact coordinates, checksums, and native-byte comparison results are retained here.",
+              "",
+              "No Gradle dependency declarations or application source were changed. No APK was built.",
+          ]
+          out = Path("LaYam-Recovered/AGORA-RTC-4.5.2-NATIVE-ARTIFACT-COMPARISON-2027-01-01.md")
+          out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit Agora verification report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/AGORA-RTC-4.5.2-NATIVE-ARTIFACT-COMPARISON-2027-01-01.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Verify Agora RTC 4.5.2 native artifacts"
+          git pull --rebase origin main
+          git push origin HEAD:main
