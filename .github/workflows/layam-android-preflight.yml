@@ -1,0 +1,93 @@
+name: LaYam Android Preflight
+
+on:
+  push:
+    branches:
+      - work/layam-android-preflight-2027-01-02
+    paths:
+      - '.github/workflows/layam-android-preflight.yml'
+      - 'app/**'
+      - 'LaYam-Recovered/app/src/main/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Verify recovered source inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/preflight
+          for path in \
+            LaYam-Recovered/app/src/main/AndroidManifest.xml \
+            LaYam-Recovered/app/src/main/java \
+            LaYam-Recovered/app/src/main/res \
+            LaYam-Recovered/app/src/main/assets \
+            LaYam-Recovered/app/src/main/jniLibs; do
+            test -e "$path" || { echo "MISSING: $path"; exit 1; }
+            echo "PRESENT: $path" | tee -a build/preflight/source-inputs.txt
+          done
+          echo "Java files: $(find LaYam-Recovered/app/src/main/java -type f -name '*.java' | wc -l)" | tee -a build/preflight/source-inputs.txt
+          echo "Resource files: $(find LaYam-Recovered/app/src/main/res -type f | wc -l)" | tee -a build/preflight/source-inputs.txt
+          echo "Asset files: $(find LaYam-Recovered/app/src/main/assets -type f | wc -l)" | tee -a build/preflight/source-inputs.txt
+          echo "Native libraries:" | tee -a build/preflight/source-inputs.txt
+          find LaYam-Recovered/app/src/main/jniLibs -type f -name '*.so' -printf '%P\n' | sort | tee -a build/preflight/source-inputs.txt
+          if [ -d LaYam-Recovered/app/libs ]; then
+            echo "Local libs directory present" | tee -a build/preflight/source-inputs.txt
+          else
+            echo "Local libs directory absent (fileTree will be empty)" | tee -a build/preflight/source-inputs.txt
+          fi
+
+      - name: Assemble debug APK (diagnostic only)
+        id: assemble
+        continue-on-error: true
+        run: gradle --no-daemon :app:assembleDebug --stacktrace 2>&1 | tee build/preflight/gradle-build.log
+
+      - name: Record build result
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p build/preflight
+          if [ "${{ steps.assemble.outcome }}" = "success" ]; then
+            echo "ASSEMBLE_DEBUG=SUCCESS" > build/preflight/result.txt
+          else
+            echo "ASSEMBLE_DEBUG=FAILED" > build/preflight/result.txt
+            echo "Review gradle-build.log for the first unresolved dependency/import/resource error." >> build/preflight/result.txt
+          fi
+          find app/build/outputs/apk -type f -name '*.apk' -printf '%p %s bytes\n' 2>/dev/null | tee build/preflight/apk-output.txt || true
+
+      - name: Upload preflight diagnostics and debug APK if produced
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-android-preflight
+          path: |
+            build/preflight/
+            app/build/outputs/apk/
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Fail job when assemble fails
+        if: steps.assemble.outcome != 'success'
+        run: exit 1
