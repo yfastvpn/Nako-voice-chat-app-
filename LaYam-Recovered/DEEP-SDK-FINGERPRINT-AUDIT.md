@@ -448,3 +448,16 @@ No dependency declarations were changed and no APK build was run.
 ### Netease UIKit disposition
 
 The recovered `com.netease.nim.uikit` tree is present as Java source directly under the app's source tree. No UIKit BuildConfig, AAR/JAR, POM, `pom.properties`, or `.version` marker exists in the reviewed source archive/APK. Treat UIKit as vendored source code in this app, not a separately versioned dependency. Its upstream tag/commit remains unidentified.
+
+
+## Follow-up: UIKit lineage and SQLCipher transitive metadata (2027-01-01)
+
+### UIKit
+A third-party public source snapshot at `qq1057119720/nim`, commit `87827f492ba8a8b0ff63714dd51eef1fc8e3ade5` (2020-06-08), contains the legacy `com.netease.nim.uikit.api.NimUIKit` facade and `NimUIKitImpl` architecture. Comparing normalized method signatures: 44 of 51 LaYam facade methods match the candidate snapshot; six LaYam-only and eleven candidate-only signatures remain. This confirms a close API lineage, not exact source identity. The repository is a third-party Flutter plugin, not an official Netease tag; its UIKit directory history goes back to 2019-06-13. Do not replace LaYam's recovered code with this snapshot.
+
+Candidate source: https://github.com/qq1057119720/nim/tree/87827f492ba8a8b0ff63714dd51eef1fc8e3ade5/android/src/com/netease/nim/uikit
+
+### SQLCipher
+Netease's official NIM Android changelog identifies `net.zetetic:sqlcipher-android:4.6.1` as the encrypted-database upgrade required for NIM 9.19.4 (2024-12-17); NIM 9.21.0 is dated 2025-12-22. Direct Maven POM inspection of NIM `basesdk:9.21.0` and `fusionstorage:9.21.0` did not show SQLCipher in their declared dependencies. The SQLCipher 4.6.1 POM itself lists AndroidX SQLite 2.2.0 runtime. The LaYam source imports SQLCipher APIs, but the original APK/source archive has no exact SQLCipher artifact/version metadata. Therefore the 4.6.1 version remains the correct official compatibility baseline, not a proven packaged binary version.
+
+No dependency changes or builds were performed.
