@@ -2,6 +2,6 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:state_selected="true"
-        android:drawable="0x7f08004a"/>
+        android:drawable="@drawable/abc_btn_default_mtrl_shape"/>
     <item android:drawable="@android:color/transparent"/>
 </selector>
