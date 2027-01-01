@@ -32,3 +32,21 @@ No LaYam runtime source, Gradle configuration, dependency declaration, APK, paym
 ## Fork/mirror cross-check
 
 GitHub repository search found one additional repository, `ScamCast/netease_htprotect`, but GitHub identifies it as a fork of `cybernhl/netease_htprotect`. Its default branch and the upstream default branch resolve to the exact same commit `7eb0c0264c894b0ab9e9d2301f5669c734e66757` and tree `bdcc3e7cc693346c8279da54fccf0a8576895a7f`. Therefore it is not an independent source and adds no second artifact/version lead. The mirror does not improve the 5.6.7 recovery position.
+
+
+## Second independent public package lead: HTProtect 5.5.9.4
+
+A broader GitHub repository search found `chenyuanyuan23/htprotect`, a separate public Flutter plugin repository (not a fork of the 5.4.5 repository). Its complete recursive `main` tree contains:
+
+- `android/libs/HTProtectLib-5.5.9.4.aar`
+- Git blob SHA: `03201747cf4431b18b237f4e64aaf969002a37e7`
+- Recorded size: 7,844,982 bytes
+- Tree SHA: `9630d2f724c64b2f4c046329b8fc7d19c3d60b15`
+
+Repository: https://github.com/chenyuanyuan23/htprotect
+AAR path: https://github.com/chenyuanyuan23/htprotect/blob/main/android/libs/HTProtectLib-5.5.9.4.aar
+Android wrapper: https://github.com/chenyuanyuan23/htprotect/blob/main/android/src/main/java/com/netease/htp/HtprotectPlugin.java
+
+This is a distinct, newer public package lead than 5.4.5, but it is still **not 5.6.7**. The plugin wrapper imports the `com.netease.htprotect` API and calls `HTProtect.init`, `setRoleInfo`, `getTokenAsync`, `ioctl`, safe communication, and touch-event APIs. That proves it is an HTProtect integration example, not that its AAR is binary-compatible with LaYam or contains the 5.6.7 runtime. The AAR was not downloaded, copied, or used. No substitution or Gradle change is authorized by this evidence.
+
+The repository's latest tree was committed in 2026 and contains the versioned 5.5.9.4 AAR; GitHub exact-filename search for `HTProtectLib-5.6.7.aar` still surfaced only the LaYam recovery notes. Exact 5.6.7 remains a vendor/original-owner handover requirement.
