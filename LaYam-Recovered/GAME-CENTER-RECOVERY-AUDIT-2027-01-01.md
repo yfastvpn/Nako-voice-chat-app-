@@ -258,3 +258,20 @@ Additional discovery was performed using the alternate connected Firecrawl accou
 
 ### Current recovery conclusion
 The original client-side Game Center contract and the existence of official admin/API/game hostnames are documented. The server-side implementation remains unrecovered. The next valid source of truth must be an owner-provided original server backup/repository export, provider handover package, or authorized database schema export. Without one of those, coin debit/credit and game settlement behavior cannot be faithfully recovered.
+
+
+## 13. Original LaYam source archive located in Google Drive (2027-01-01)
+
+- The repository's existing import workflow `.github/workflows/import-layam-source.yml` identifies the source archive as Google Drive file ID `1HykI8I3B-aV185cbf2ftKh-afTQtxXuX`.
+- Public, unauthenticated inspection of the Drive file page returned the exact filename `LaYam-Recovered-Source.zip`, displayed size `105M`, and a Google Drive virus-scan warning because the file is too large to scan. This is a positive confirmation that the archive page exists and is accessible without signing in; it does not prove that the archive bytes were downloaded or verified in this pass.
+- Direct file page: https://drive.google.com/file/d/1HykI8I3B-aV185cbf2ftKh-afTQtxXuX/view
+- Google Drive's displayed download target: https://drive.usercontent.google.com/open?id=1HykI8I3B-aV185cbf2ftKh-afTQtxXuX
+- Existing workflow's expected archive size: 110,475,240 bytes.
+- Existing workflow's expected SHA-256: `e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d`.
+- Existing workflow already performs a strict byte-count, SHA-256 and ZIP-signature check before extraction, then scans for exposed secrets and commits the recovered source to `main`.
+- Dropbox search for `LaYam Nako voice chat app source backup game server` and `layamteam game center backend database source archive` returned no files.
+- The available browser automation service refused to start because its project has insufficient credits. Firecrawl could read the Drive file page but its file-download scrape failed; no archive bytes were obtained through those tools.
+- No workflow was dispatched, no source files were imported in this pass, and no app source or production service was changed.
+
+### Next exact action
+Run the existing `Import recovered LaYam source` workflow manually from the GitHub Actions tab in `yfastvpn/Nako-voice-chat-app-`. It is a `workflow_dispatch` workflow and is already configured with the Drive file ID and expected SHA-256. After it completes, verify the commit and inspect the imported source before proceeding to backend recovery. Do not build an APK yet.
