@@ -629,3 +629,17 @@ Conclusion:
 - The all-extensions `io.agora.rtc:full-sdk:4.5.2` aggregator declares many optional extensions not represented in the original APK's recovered native-library inventory. The observed library set supports the individual base/AINS/AIAEC module combination rather than assuming the all-extensions aggregator was used.
 - **Conclusion:** Agora RTC 4.5.2 core, AINS 4.5.2, AIAEC 4.5.2, and AOSL 1.2.13.1 are strongly confirmed as the original native-library sources.
 - No Gradle dependency declarations or application source were changed. No APK was built.
+
+
+## 36. 53 exact AndroidX/Material APK-marker AARs recovered (2027-01-01)
+
+- Used the original APK's 56 AndroidX/Material literal version markers as the exact version source. Retrieved and verified **53 of 56** corresponding AARs from Google's official Maven repository; the three unresolved Data Binding marker names are listed below.
+- Every recovered artifact has its exact POM groupId, artifactId, and version checked, packaging read from the POM, ZIP integrity checked, and SHA-256 recorded. Valid metadata-only/KTX AARs with zero class files were retained only after their POM coordinates and AAR structure were verified.
+- The recovered files, POMs, Apache-2.0 license, and full per-artifact manifest are stored under `LaYam-Recovered/dependency-artifacts/androidx-apk-markers/`.
+- **53 verified coordinates:** Activity, Annotation Experimental, AppCompat, AsyncLayoutInflater, Browser, CardView, CoordinatorLayout, Core/Core-KTX/Core-ViewTree, CursorAdapter, CustomView, DocumentFile, DrawerLayout, DynamicAnimation, Emoji2, ExifInterface, Fragment, Interpolator, Legacy Support, Lifecycle Extensions, Loader, LocalBroadcastManager, Media, Print, ProfileInstaller, RecyclerView, Room, SavedState, SlidingPaneLayout, SQLite, Startup, SwipeRefreshLayout, Tracing, Transition, VectorDrawable, VersionedParcelable, ViewPager/ViewPager2, WorkManager, Material Components, and ViewBinding.
+- **Three Data Binding markers remain unresolved:** `androidx.databinding:baseAdapters:8.5.2`, `androidx.databinding:databindingKtx:8.5.2`, and `androidx.databinding:library:8.5.2` did not have POMs at the expected coordinates in either Google Maven or Maven Central. Do not invent substitute artifact IDs or map them to different Data Binding modules without original metadata.
+- The two Kotlin coroutines marker names (`kotlinx_coroutines_android` and `kotlinx_coroutines_core`, both 1.7.3) were deliberately not included because the marker filenames alone do not establish the exact Maven group/artifact mapping; recover them after matching POM or embedded artifact evidence.
+- Manifest with all 56 marker outcomes and SHA-256 values: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/androidx-apk-markers/RECOVERY-MANIFEST.md`
+- Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/androidx-apk-markers`
+- Successful recovery commit: `dd8bd97f91375e54307648a1ebac67988c8b891c`.
+- **Build impact:** these binaries are recovery-only. No Gradle dependency declarations or application source were changed. No APK was built.
