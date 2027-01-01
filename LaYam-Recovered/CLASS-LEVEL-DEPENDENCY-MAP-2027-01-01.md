@@ -747,3 +747,23 @@ Conclusion:
 - Section 39's 6.8.0.300 AAR inventory remains valid as a package/class inventory, but not as evidence that the Full API's `iapfull.*` classes are included.
 - No separate `iapfull` Maven coordinate has been established. Do not invent one, add one to Gradle, or disable missing-class checks with blanket rules. Recover the exact vendor package through original build metadata, a legitimate Huawei/vendor SDK handover, or an exact matching artifact.
 - No payment, purchase, wallet operation, Gradle change, or APK build was performed.
+
+
+## 43. Additional original APK build and SDK metadata recovered (2027-01-01)
+
+Direct metadata files under `base-apk-variants/missing-from-working-tree/unknown/` establish these original packaged component versions:
+
+- Google Play Billing Client: `billing=8.0.0`.
+- Firebase Analytics: `21.1.0`.
+- Firebase Crashlytics: `18.2.11`.
+- Firebase Messaging: `23.0.7` (corroborates the earlier marker inventory).
+
+The recovered `kotlin-tooling-metadata.json` records:
+- Gradle build system version: `8.7`.
+- Kotlin Gradle plugin: `1.8.0` (`KotlinAndroidPluginWrapper`).
+- Android target source and target compatibility: Java `17`.
+- Kotlin multiplatform metadata is present, but `isKPMEnabled=false`; this is an Android target, not evidence of a Kotlin Multiplatform app.
+
+These are original APK-bundled metadata markers and strong version evidence for the packaged components/build toolchain, but they do not recover the original Gradle scripts, plugin declarations, repository configuration, dependency scopes, or lockfiles. Do not treat this as permission to rewrite the reconstructed Gradle scaffold or to assume every metadata component was a direct dependency.
+
+No Gradle files were changed, no APK was built, and no billing/purchase operation was executed.
