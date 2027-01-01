@@ -44,3 +44,24 @@ The actual event list can only be recovered from one of:
 - an authorized read-only admin data export from the system owner.
 
 No authentication was bypassed, no protected admin endpoint was called, no private user or financial records were queried, and no production data was changed.
+
+
+## Additional independent verification (2027-01-01, later pass)
+
+6. **Current repository structure**
+   - Confirmed the exact target repository is still `yfastvpn/Nako-voice-chat-app-`, default branch `main`, and the connected account has repository admin/push permission.
+   - Root contains the Android recovery project, workflow files and a small set of supporting files; no separate Admin/backend project directory is present.
+   - `LaYam-Recovered/` currently has 124 top-level entries and its source directories are Android decompilation/resources/dependency/recovery folders.
+   - The GitHub recursive tree response was explicitly marked truncated (55,795 entries); within the returned matching paths, no backend build descriptor, Spring configuration, SQL dump, migration bundle, or admin server package was identified. Android SDK database classes and room-admin UI classes are not the platform Admin backend.
+
+7. **Original archive workflow re-opened**
+   - Re-read `.github/workflows/import-layam-source.yml` directly from `main`.
+   - It downloads and SHA-256 verifies the 110,475,240-byte Google Drive ZIP, then extracts it into `LaYam-Recovered/`.
+   - Its extraction target and existing recovery manifest confirm this is the Android app source archive, not a separate Admin server archive.
+
+8. **Additional public search**
+   - A separate public web search for the exact package/domain and backend-source combinations returned app-distribution and app-statistics pages, not an original backend repository, database backup, or admin export.
+   - The connected Firecrawl search attempt returned an insufficient-credit error before running; no Firecrawl search result is being treated as evidence.
+
+## Updated conclusion
+The independently rechecked repository and archive still contain Android app recovery material plus the already recovered public Admin frontend analysis. They do not contain the original Admin backend or live event database. No event names, IDs, dates, status or reward values have been fabricated. The next technically valid step remains locating a separate original backend/database artifact or an authorized read-only data source; this is a source-availability limitation, not a reason to stop recovering the app and public Admin frontend artifacts that are available.
