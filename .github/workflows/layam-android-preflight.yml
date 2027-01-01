@@ -150,3 +150,5 @@ jobs:
 # Trigger build after Facebook SDK drawable reference repair.
 
 # Trigger build after remaining AppCompat and Google sign-in resource normalization.
+
+# Trigger build after Google sign-in and Messenger drawable mapping.
