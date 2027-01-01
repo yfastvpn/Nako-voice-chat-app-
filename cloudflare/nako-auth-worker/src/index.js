@@ -22,7 +22,7 @@ export default {
       const password = String(body.password || "");
       const deviceId = String(body.deviceId || "");
       const installId = String(body.installId || "");
-      if (password.length < 8 || password.length > 128) {
+      if (Array.from(password).length < 8 || Array.from(password).length > 128) {
         return json({ ok: false, error: "Password must be 8-128 characters" }, 400);
       }
       if (!/^[a-f0-9]{64}$/i.test(deviceId) || installId.length < 16 || installId.length > 80) {
