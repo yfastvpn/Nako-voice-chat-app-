@@ -133,4 +133,5 @@ jobs:
             exit 0
           fi
           git commit -m "Inspect Huawei IAP historical artifacts"
+          git pull --rebase origin main
           git push origin HEAD:main
