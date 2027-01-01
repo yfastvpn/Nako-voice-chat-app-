@@ -138,3 +138,5 @@ jobs:
 # Trigger resource preflight after Material/AppCompat enum repairs.
 
 # Re-run after remaining style enum normalization.
+
+# Trigger build after Messenger, Google Pay and Material 3 resource fixes.
