@@ -50,3 +50,22 @@ Android wrapper: https://github.com/chenyuanyuan23/htprotect/blob/main/android/s
 This is a distinct, newer public package lead than 5.4.5, but it is still **not 5.6.7**. The plugin wrapper imports the `com.netease.htprotect` API and calls `HTProtect.init`, `setRoleInfo`, `getTokenAsync`, `ioctl`, safe communication, and touch-event APIs. That proves it is an HTProtect integration example, not that its AAR is binary-compatible with LaYam or contains the 5.6.7 runtime. The AAR was not downloaded, copied, or used. No substitution or Gradle change is authorized by this evidence.
 
 The repository's latest tree was committed in 2026 and contains the versioned 5.5.9.4 AAR; GitHub exact-filename search for `HTProtectLib-5.6.7.aar` still surfaced only the LaYam recovery notes. Exact 5.6.7 remains a vendor/original-owner handover requirement.
+
+
+## Expanded GitHub repository-index sweep
+
+A repository-name/description search for `htprotect` returned five public repositories in the connected GitHub index:
+
+1. `cybernhl/netease_htprotect` — contains the 5.4.5 AAR already documented.
+2. `ScamCast/netease_htprotect` — fork of item 1; same commit/tree, not independent.
+3. `chenyuanyuan23/htprotect` — contains the 5.5.9.4 AAR already documented.
+4. `itzpcgamerhasan/htprotection` — inspected complete non-truncated tree; only README.md and abc.js, no Android SDK binary.
+5. `ditoraharjo1/gemgala-token-capture` — name-only search hit; not treated as an SDK source and not inspected for token/security behavior.
+
+Repository searches for `HTProtectLib` and `netease yidun android sdk` returned no additional repositories. Exact filename/version GitHub code searches for `HTProtectLib-5.6.7.aar` and `HTProtectLib-5.6.7` returned only this LaYam recovery repository's own notes, not an external artifact. Thus the current public GitHub index sweep has no exact 5.6.7 package lead. This does not rule out private vendor delivery or unindexed repositories.
+
+A separate indexed third-party article discusses reverse engineering of NetEase Yidun in an unrelated app and contains the numeric version encoding for 5.6.7, but it does not offer the vendor AAR or establish LaYam's build provenance. It is not treated as a package source and no anti-cheat bypass or operational protocol material is imported.
+
+## Result
+
+The exact 5.6.7 archive remains the only HTProtect blocker. Publicly found 5.4.5 and 5.5.9.4 AARs are recorded strictly as provenance leads and remain unused.
