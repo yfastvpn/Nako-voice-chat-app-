@@ -115,6 +115,17 @@ public final class NakoFirebaseAuth {
         return "p" + value.substring(1) + "@phone.nako.invalid";
     }
 
+    /** Uses the OAuth web client ID generated from app/google-services.json. */
+    public static GoogleSignInClient createGoogleSignInClient(@NonNull Activity activity) {
+        int resourceId = activity.getResources().getIdentifier(
+                "default_web_client_id", "string", activity.getPackageName());
+        if (resourceId == 0) {
+            throw new IllegalStateException(
+                    "Firebase config is missing default_web_client_id. Add app/google-services.json.");
+        }
+        return createGoogleSignInClient(activity, activity.getString(resourceId));
+    }
+
     public static GoogleSignInClient createGoogleSignInClient(
             @NonNull Activity activity,
             @NonNull String webClientId) {
