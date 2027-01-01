@@ -29,7 +29,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work/xapk work/apk work/jadx
-          unzip -q input/layam-public-xapk-releases.zip -d work/xapk
+          mkdir -p work/xapk
+          cp input/LaYam-1.7.6-v119.xapk work/xapk/
           unzip -p work/xapk/LaYam-1.7.6-v119.xapk com.bofu.chat.layam.apk > work/apk/layam-1.7.6-v119.apk
           test -s work/apk/layam-1.7.6-v119.apk
           sha256sum work/apk/layam-1.7.6-v119.apk | tee work/base-apk.sha256
