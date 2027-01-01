@@ -140,3 +140,8 @@ This is stronger than the earlier indexed-search result for this specific helper
 - The complete Java/Kotlin and four-Dex file trees have been enumerated, but not all file contents have been downloaded into a local workspace for a repository-wide grep.
 - No live campaign rows, IDs, event names, schedules, rewards, tenant assignments, or current statuses have been recovered.
 - No Admin-host requests, authenticated API calls, production changes, or infrastructure changes were made.
+### Adjacent HTTP helper files checked in the same pass
+
+- `http/a.smali`: 14,468 characters, 3 methods, no `ApiService` interface invocations.
+- `http/b.smali`: 89,413 characters, 39 methods, 36 `ApiService` invocations; the invoked methods are game-result/token/state/prize/rank and food-game operations. No Rocket activity-info, Rocket award-info, or campaign award-tier call was present in this helper file.
+- These checks cover the three recovered `http/a.smali`, `http/b.smali`, and `http/c.smali` helper files in the primary `smali` tree. They do not replace a repository-wide scan across all four DEX trees.
