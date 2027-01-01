@@ -11,8 +11,9 @@
 - Vendor AAR class count: 488
 - Original APK BillingClient classes: 108
 - Exact class-name overlap: 13/108
+- Exact-name overlap is not a full binary-equivalence test: many APK BillingClient internals are renamed to short R8-style class names. The 13 exact matches include ProxyBillingActivity, ProxyBillingActivityV2, Purchase, and ten zz-prefixed classes; do not interpret unmatched obfuscated names as proof those classes are absent from the AAR.
 
-## Original APK classes missing from official AAR
+## APK class names without an exact-name match in the official AAR
 
 - `com.android.billingclient.api.a`
 - `com.android.billingclient.api.a0`
