@@ -1,0 +1,72 @@
+name: Recover public LaYam XAPK releases
+
+on:
+  push:
+    paths:
+      - ".github/workflows/recover-layam-public-xapk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  download-and-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download original public XAPK mirrors
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered-xapk
+          curl -fL --retry 4 --retry-delay 3 \
+            'https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?version=latest' \
+            -o recovered-xapk/LaYam-1.7.6-v119.xapk
+          curl -fL --retry 4 --retry-delay 3 \
+            'https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?versionCode=118&nc=arm64-v8a&sv=23' \
+            -o recovered-xapk/LaYam-1.7.5-v118.xapk
+          curl -fL --retry 4 --retry-delay 3 \
+            'https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?versionCode=117&nc=arm64-v8a&sv=23' \
+            -o recovered-xapk/LaYam-1.7.4-v117.xapk
+
+      - name: Verify published SHA-256 values
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' \
+            'f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546' \
+            'recovered-xapk/LaYam-1.7.6-v119.xapk' \
+            'bd0e404725fcc842e7b474d4a12bede3b165c605b32c51b2c55ef37a3d2e2d59' \
+            'recovered-xapk/LaYam-1.7.5-v118.xapk' \
+            '785e5b1f4afd7bdcffc6f4f6620abac6d23e8ea3fce1c596507e4795d5fac1a4' \
+            'recovered-xapk/LaYam-1.7.4-v117.xapk' > recovered-xapk/SHA256SUMS
+          sha256sum -c recovered-xapk/SHA256SUMS
+
+      - name: Inspect archive contents without installing
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in recovered-xapk/*.xapk; do
+            echo "===== $f ====="
+            unzip -t "$f"
+            unzip -l "$f" | head -n 100
+          done
+          {
+            echo "## Public LaYam XAPK recovery"
+            echo
+            sha256sum recovered-xapk/*.xapk
+            echo
+            echo "Archive contents:"
+            for f in recovered-xapk/*.xapk; do
+              echo "### $f"
+              unzip -Z1 "$f" | head -n 100
+            done
+          } > recovered-xapk/RECOVERY-MANIFEST.md
+
+      - name: Upload verified XAPK files as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-public-xapk-releases
+          path: recovered-xapk/
+          if-no-files-found: error
+          retention-days: 30
