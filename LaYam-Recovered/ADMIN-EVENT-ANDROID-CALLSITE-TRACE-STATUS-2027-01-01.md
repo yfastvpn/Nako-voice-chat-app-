@@ -766,3 +766,40 @@ The full module evidence also records the associated query/form fields and enum 
 ### Remaining boundary
 
 This improves the component-level crosswalk but does not complete the 571-key matrix. The source repository still lacks original editable Vue source and the remaining lazy chunks needed to bind every permission string to a precise button. No authenticated role/menu response or server-side authorization code is available. The recovered Admin host explicitly disallows automated crawling in its robots policy, so no additional host paths were fetched for this pass.
+
+
+## High-impact action-to-permission evidence matrix — 2027-01-01
+
+This matrix joins the recovered high-impact Admin component handlers, API contracts and normalized permission-key inventory. It deliberately distinguishes **observed component directive** from **matching key present in inventory**. The latter is not proof that the key gates that button.
+
+| Admin component/action | Recovered API/UI evidence | Matching inventory key(s) | Permission evidence status |
+|---|---|---|---|
+| DiamondOrder review approve/reject | `POST /voicechat/diamondOrder/review`, body `{id,optType}`; 1 approve, 2 reject | `voicechat:diamondOrder:edit`, `voicechat:diamondOrder:export` | Inventory match only; exact review-button directive not confirmed. |
+| GiftCardRecord audit | `POST /voicechat/giftCardRecord/audit`, body `{id,auditStatus}`; 1 approve, 2 reject | `voicechat:giftCardRecord:export` | Export key only in inventory; no audit-specific permission key/directive confirmed. |
+| WithdrawOrder | list/add/update/delete/export handlers in component | `voicechat:withdrawOrder:edit`, `voicechat:withdrawOrder:export` | Inventory match only; no payout execution/transfer endpoint or approval directive confirmed. |
+| RechargeOrder cancel/drop | `handleDropOrder` handler and `/voicechat/rechargeOrder` helper family | `voicechat:rechargeOrder:dropOrder`, `voicechat:rechargeOrder:edit` | Inventory match only; exact directive and provider reconciliation semantics unknown. |
+| Room live close / room lifecycle | close-live handler; room update state/valid/recommend, top/cancelTop and closeLiveRoom payloads recovered | `voicechat:roomLive:add/edit/export/remove` | Candidate module keys only; exact close-live directive not confirmed. |
+| Room microphone moderation | `roomMic/banMic` and `roomMic/downMic` POST JSON helper calls | `voicechat:roomMic:add/edit/export/remove` | Candidate module keys only; ban/down body keys and action-specific permission directives unknown. |
+| User block/restriction | user-block CRUD family and specialised block-type actions present in inventory | `voicechat:userBlock:add/add2/edit/edit2/remove/remove2/blockType1/4/5/6` | Inventory only; exact UI-to-key binding and server authorization unknown. |
+| User account / ledger export | account and account-log list/export evidence | `voicechat:userAccount:export`, `voicechat:userAccountLog:export` | Export keys only; no balance mutation contract or grant permission inferred. |
+| Virtual asset grant | grant and award-pack record handlers/API helpers | `voicechat:virtualAssetsGrant:add/remove`, `voicechat:awardPackGrantRecord:add/export`, `voicechat:awardPackGrantRecordV2:add/export` | Inventory only; exact grant/reclaim button directives and ledger behavior unknown. |
+| Guild/member operations | guild edit/member update/dismiss handlers | `voicechat:guildInfo:bdUser/recommend/remove/whatsapp`, `voicechat:guildMember:batchRemove/clearDiamond/remove` | Inventory only; exact member-action directive and financial effect of clearDiamond unknown. |
+| Salary settlement | settlement and record CRUD/import/edit helpers | `voicechat:salarySettlement:edit/import`, `voicechat:salarySettlementRecord:add/edit/export/remove` | Inventory only; no evidence CRUD equals payout. |
+| Noble Icon | NobleIcon page add/edit controls | `voicechat:nobleIcon:add/edit` | **Direct component directives confirmed** in Webpack module `10e8`. |
+| Sign-in Award | Award page add/edit/remove/export controls | `system:award:add/edit/remove/export` | **Page-level permission list explicitly recorded** for module `d597`. |
+| Boom Crystal | level and award configuration controls | `voicechat:boomCrystalLevelConfig:add/edit/remove/export`, `voicechat:boomCrystalAwardConfig:award` | **Module-level permission observations explicitly recorded** for module `136f`. |
+| Banner Card | export plus co-located Theme controls | `voicechat:bannerCardRecord:export`, `voicechat:theme:add/edit/remove/export` | **Observed in component template** module `956f`; Theme directives are co-located, not conclusively attributed to individual buttons. |
+| Subscription Recharge | subscription package configuration | `voicechat:subscribeRechargeConfig:add/edit/remove/export`, `voicechat:subscriptRechargeConfig:edit/remove` | **Module-level permission observations explicitly recorded** for module `a57c`; preserve both spellings exactly. |
+| Raffle record export | raffle record detail page/module evidence | `voicechat:raffleGameRecord:export` | **Page-level export key explicitly recorded** for module `c4ee`; the actual raffle game page remains unresolved. |
+
+### Count reconciliation
+
+The older route/component crosswalk reports 573 permission identifiers as a pre-normalization inventory. A strict parse of the dedicated permission section in `ADMIN-PANEL-FULL-FRONTEND-INVENTORY-2027-01-01.md` yields 634 raw rows, excludes two non-permission constants, deduplicates 61 repeated rows, and retains **571 distinct identifiers** across **187 module namespaces**. Use **571 / 187** as the normalized inventory count; do not treat the older 573 count as a distinct-key count.
+
+### Phase 2 / Phase 3 correction
+
+The earlier Phase 2 report said the diamond-review body was not yet established. The later component-level Phase 3 trace resolved it to exactly `{id,optType}`; `optType=1` approves and `optType=2` rejects. Phase 3 is the later, more specific evidence and supersedes that earlier unresolved note.
+
+### Implementation guardrail
+
+For the independent Admin, retain the exact observed identifiers as reference metadata, but do not grant them to roles or rely on client-side directives for authorization. Every high-impact action must have a server-side policy, tenant/object scope, reason/audit trail, idempotency where applicable, and explicit test coverage. Financial transfers, payouts, refunds, wallet changes, user blocks, room moderation and asset grants remain disabled until their server-side contracts are independently verified.
