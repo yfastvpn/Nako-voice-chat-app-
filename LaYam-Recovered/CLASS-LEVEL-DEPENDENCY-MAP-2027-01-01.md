@@ -401,3 +401,18 @@ Conclusion:
 
 ### Retrieval status
 - No AAR/JAR binary was added in this pass. The original source archive contains no JAR/AAR files, and the original build-resolution metadata is still absent. The SmartRefreshLayout 2.0.3 version and coordinates are now fingerprinted; BRVAH exact patch remains unresolved. Do not invent a replacement binary or insert candidate versions into Gradle.
+
+## 24. Huawei IAP / IAP Full — official repository and artifact ownership re-check (2027-01-01)
+
+- Rechecked Huawei's official Android IAP integration guide. It instructs Android projects to use Huawei's Maven repository at `https://developer.huawei.com/repo/` and declares the dependency generically as `com.huawei.hms:iap:{version}`; the guide explicitly notes that the repository cannot be accessed through an ordinary browser and is intended to be configured in the IDE.
+- This confirms the official repository endpoint and the standard IAP artifact coordinate family, but it does **not** identify which IAP version LaYam shipped. The APK's other HMS component markers at `6.8.0.300` cannot be used to infer IAP's version.
+- A public Maven registry index currently exposes only newer IAP versions (6.16.6.301, 6.16.6.303, 6.16.6.305); it does not provide a matching `6.8.0.300` IAP artifact record. This index is secondary and does not establish that Huawei's own repository lacks older artifacts.
+- The recovered app's wrapper code references `IapFullAPIFactory.createIapFullAPIVer4(...)`, `IIapFullAPIVer4`, `WebProductPayRequest`, and conditionally probes `com.huawei.hms.iapfull.pay.PayActivity`. The current evidence still does not establish whether these classes are supplied inside a particular standard `iap` AAR, by a separately delivered vendor component, or by an optional integration that was absent from the shipped APK.
+- The official standard IAP guide and API reference document ordinary IAP integration; the public official search pass did not locate an authoritative artifact coordinate/version specifically for the IAP Full package or the exact `IapFullAPIFactory` family.
+- **Conclusion:** standard IAP coordinate family is confirmed, but the LaYam IAP version and IAP Full binary ownership/version remain unresolved. Do not add `com.huawei.hms:iap:6.8.0.300`, invent an `iapfull` coordinate, or infer IAP's version from neighboring HMS components. Next decisive evidence must come from the original Huawei Maven AAR/POM resolved against the original build, the APK's matching artifact metadata, or a legitimate vendor-provided build/dependency export.
+- Official sources: `https://developer.huawei.com/consumer/en/doc/HMS-Guides/iap-integrating-hms-sdk-v4/` and `https://developer.huawei.com/consumer/en/doc/HMS-3-Guides/iap-integrating-hms-sdk/`. Registry cross-check: `https://mvnrepository.com/artifact/com.huawei.hms/iap/versions`.
+
+### Build impact
+- No Huawei dependencies were added or changed.
+- No Gradle files were changed and no APK build was started.
+- No payment, purchase, or live IAP operation was performed.
