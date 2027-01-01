@@ -500,3 +500,11 @@ Conclusion:
 ### Build impact
 - No Huawei IAP or IAP Full dependency was added to Gradle.
 - No APK build, purchase, payment, or production operation was performed.
+
+
+## 29. Independent Huawei IAP Full optional-class corroboration (2027-01-01)
+
+- An independent OsmAnd Huawei-build issue/PR reports R8 missing `com.huawei.hms.iapfull.IIapFullAPI`, referenced by `com.huawei.hms.support.api.paytask.fullsdk.*`, alongside other absent Huawei firmware and optional SDK classes. The maintainers describe these as optional Huawei SDKs not present on the classpath; their chosen workaround was to disable minification for that Huawei flavor.
+- This corroborates the LaYam AAR comparison: the IAP Full classes are an optional external class family, not classes supplied by the standard `com.huawei.hms:iap` AARs inspected in Section 28.
+- This third-party issue does not identify a Maven coordinate or prove the exact distribution mechanism. Do not copy its build workaround into LaYam and do not silence missing-class diagnostics with blanket `-dontwarn`; the original dependency owner/version must still be recovered or the optional integration explicitly disabled with a verified design decision.
+- Source: `https://github.com/osmandapp/OsmAnd/pull/26824` (merged 2026-10-27; issue body records the missing IAP Full package and the optional-SDK context).
