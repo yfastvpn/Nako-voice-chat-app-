@@ -669,3 +669,62 @@ The following mappings are direct references in the recovered XML layouts. They 
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/me/GameCenterLevelRewardGiftAdapter.smali`
 
 This is a layout-reference mapping, not a visual asset audit. Actual mipmap image bytes, density variants and rendered appearance still need separate inspection.
+
+
+## 20. Native game UI, artwork and audio asset mapping — first verified pass (2027-01-01)
+
+### Greedy Game (gameId 1009 native dispatch)
+
+- Main dialog layout: `dialog_greedy_game.xml`; board layout: `view_greedy_game.xml`; per-cell layout: `view_greedy_game_item.xml`.
+- Board uses nine `GreedyItemView` instances (item1–item9) in a 3×3 perimeter arrangement around the center gap.
+- Main board background: `ic_greedy_game_bg`.
+- Per-cell artwork: `ic_greedy_selected_bg`, `ic_greedy_selected_bg1`, `ic_greedy_gold`, `ic_greedy_hot`, `ic_greedy_hot_text`, `ic_greedy_hand`; overlay is `bg_smk_game_item_overlay`.
+- Dialog controls and artwork include `ic_greedy_back`, `ic_greedy_music`, `ic_greedy_rule`, `ic_greedy_sala`, `ic_greedy_pizza`, `ic_greedy_mor`, `ic_greedy_auto_play`, selected/unselected gold stake backgrounds, and user-panel backgrounds.
+- Audio references verified in Smali: `greedy_game_01.mp3` and `greedy_game_02.mp3` are referenced by `GreedyView`; `greedy_game_03.mp3` is referenced by `GreedyGameDialog`.
+- The custom view retains the associated `Food` object and exposes gift, gold, hot-marker, amount, multiplier, selected/focus/hand states.
+
+### Fruit Machine (gameId 1016 native dispatch)
+
+- Main dialog layout: `dialog_fruit_machine_game.xml`; board layout: `view_fruit_machine_game.xml`; per-cell layout: `view_fruit_machine_game_item.xml`.
+- Board uses nine `FruitMachineItemView` cells in a 3×3 arrangement, with a central timer view `tvTime`.
+- Board/timer artwork: `ic_fruit_machine_game_bg`, `ic_fruit_machine_game_time`.
+- Per-cell artwork: `ic_fruit_machine_game_selected_bg`, `ic_fruit_machine_game_coin`, shared `ic_greedy_hot` / `ic_greedy_hot_text`, `ic_fruit_machine_game_hand`, and `bg_smk_game_item_overlay`.
+- Dialog controls: `ic_fruit_machine_game_record`, `ic_fruit_machine_game_ranking`, `ic_fruit_machine_game_music`, `ic_fruit_machine_game_rule`, `ic_fruit_machine_game_close`, round/bar/lucky artwork, coin icon and stake-selection backgrounds.
+- Audio reference in `FruitMachineGameDialog`: `greedy_game_03.mp3`. This is a shared filename reference; it does not establish that the sound content is identical to any other sound without listening to the asset.
+- Custom view retains `Food`, amount, multiplier, gift/coin/hot-marker views and hand/selection state.
+
+### Tarot Cards (gameId 1013 native dispatch)
+
+- Main dialog layout: `dialog_tarot_cards_game.xml`; per-cell layout: `view_tarot_cards_game_item.xml`.
+- Per-cell view class: `TarotCardsItemView`; it retains a `Food` model, hand indicator, gift and coin image views, amount and multiplier display.
+- Per-cell artwork: `bg_tarot_cards_game_item`, shared `ic_fruit_machine_game_coin`, and `ic_tlp_hand`.
+- Dialog controls and panels: `ic_tlp_back`, `ic_tlp_my_histroy`, `ic_tlp_music`, `ic_tlp_rule`, `bg_tlp_game_history`, `bg_tlp_game_ranking_list`, `bg_tlp_game_gold_selected`, `bg_tlp_game_gold_unselected`, `bg_tlp_game_user`, `bg_tlp_game_add`, plus shared account/coin icons.
+- The Tarot dialog's inspected Smali has no direct `asset:///...mp3` string reference. The presence of a music icon alone does not establish the underlying audio asset or playback behavior; this remains unresolved.
+
+### SMK / Stomach King (separate native dialog; not one of the three dispatch IDs above)
+
+- Main dialog layout: `dialog_smk_game.xml`; board layout: `view_smk_game.xml`; board background `ic_smk_bg`.
+- The board layout contains eight tile backgrounds using `ic_smk_unselected_bg`.
+- Dialog artwork includes `ic_smk_left`, `ic_smk_music`, `ic_smk_rule`, `ic_smk_coin`, `ic_smk_add`, `ic_smk_right`, and drawable backgrounds for round, red, amount, item, user, add and gold-selection states.
+- Audio reference in `SmkGameDialog`: `smk.mp3`.
+- SMK continues to use the SMK API route family documented above. Do not merge this module's identity with Tarot Cards merely because both use that route family.
+
+### Asset-mapping limits
+
+- These are resource-name-to-layout/view references verified from XML and decompiled classes, plus audio filename references verified from Smali.
+- This pass does not visually inspect the binary image/audio contents, validate every density-specific copy, establish animation frame order, or determine the exact semantics of every artwork by filename. Those require direct asset extraction and inspection.
+- No game server logic, RNG, settlement, reward delivery or live gameplay was exercised.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/app/src/main/res/layout/dialog_greedy_game.xml`
+- `LaYam-Recovered/app/src/main/res/layout/view_greedy_game.xml`
+- `LaYam-Recovered/app/src/main/res/layout/view_greedy_game_item.xml`
+- `LaYam-Recovered/app/src/main/res/layout/dialog_fruit_machine_game.xml`
+- `LaYam-Recovered/app/src/main/res/layout/view_fruit_machine_game.xml`
+- `LaYam-Recovered/app/src/main/res/layout/view_fruit_machine_game_item.xml`
+- `LaYam-Recovered/app/src/main/res/layout/dialog_tarot_cards_game.xml`
+- `LaYam-Recovered/app/src/main/res/layout/view_tarot_cards_game_item.xml`
+- `LaYam-Recovered/app/src/main/res/layout/dialog_smk_game.xml`
+- `LaYam-Recovered/app/src/main/res/layout/view_smk_game.xml`
+- Corresponding Greedy, Fruit Machine, Tarot Cards and SMK dialog/view Smali files under `apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/`.
