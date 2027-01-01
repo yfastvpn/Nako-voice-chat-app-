@@ -673,3 +673,17 @@ Conclusion:
 - Candidate report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/databinding-8.5.2/DATABINDING-8.5.2-CANDIDATE-REPORT.md`
 - **Conclusion:** the Data Binding 8.5.2 module family is now substantially recovered and mapped to official published artifacts with exact class-path overlap. Keep the mapping as high-confidence recovery evidence; do not add dependencies to Gradle until the original dependency graph is reconstructed.
 - No Gradle files or application source were changed. No APK was built.
+
+
+## 38. Data Binding 8.5.2 modules matched to original APK class inventory (2027-01-01)
+
+- Compared official Google Maven Data Binding 8.5.2 module binaries against the original APK's recovered Smali class paths. All four inspected candidates had complete class-path overlap:
+  - `androidx.databinding:databinding-adapters:8.5.2`: 85 candidate classes, all 85 found in APK Smali.
+  - `androidx.databinding:databinding-ktx:8.5.2`: 5 candidate classes, all 5 found.
+  - `androidx.databinding:databinding-runtime:8.5.2`: 56 candidate classes, all 56 found.
+  - `androidx.databinding:databinding-common:8.5.2`: 20 candidate classes, all 20 found.
+- The original APK META-INF markers are named `androidx.databinding_baseAdapters.version`, `androidx.databinding_databindingKtx.version`, `androidx.databinding_library.version`, and `androidx.databinding_viewbinding.version`; each contains version 8.5.2. These names are internal module markers, not literal Maven artifact IDs. The first three module candidates align exactly with the expected Data Binding module responsibilities and all their classes are present in the APK, so they are strong version-matched recovery candidates. The class comparison alone does not prove Gradle dependency scope or whether a module was direct/transitive.
+- `androidx.databinding:viewbinding:8.5.2` was separately recovered in the AndroidX marker batch; the candidate AAR contains two classes.
+- Recovery candidates and their POMs are retained under `LaYam-Recovered/dependency-artifacts/databinding-8.5.2/`; details and SHA-256 values: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/databinding-8.5.2/DATABINDING-8.5.2-CANDIDATE-REPORT.md`.
+- This materially narrows the Data Binding marker-to-module mapping, but the report deliberately does not claim an exact original Gradle dependency graph without the missing build files/lockfile.
+- No Gradle dependency declarations or application source were changed. No APK was built.
