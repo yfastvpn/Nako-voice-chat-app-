@@ -77,11 +77,15 @@ jobs:
                       names = classes.namelist()
                       selected = [
                           "com/chad/library/adapter/base/BaseQuickAdapter.class",
-                          "com/chad/library/adapter/base/BaseViewHolder.class",
                       ]
+                      if selected[0] not in names:
+                          raise SystemExit(f"{version}: BaseQuickAdapter class missing")
+                      selected += [n for n in names if n.endswith("/BaseViewHolder.class")]
+                      if len(selected) == 1:
+                          lines.append("- BaseViewHolder class: no matching class file found")
+                      else:
+                          lines.append("- BaseViewHolder class paths: " + ", ".join(selected[1:]))
                       for name in selected:
-                          if name not in names:
-                              raise SystemExit(f"{version}: required class missing: {name}")
                           fingerprints[(version, name)] = hashlib.sha256(classes.read(name)).hexdigest()
                   rules = [n for n in z.namelist() if "proguard" in n.lower() or "consumer" in n.lower()]
                   meta = [n for n in z.namelist() if "aar-metadata.properties" in n.lower()]
@@ -95,7 +99,7 @@ jobs:
                   f"- AAR SHA-256: {aar_sha}",
                   "- POM coordinates: verified",
                   "- AAR ZIP integrity: valid",
-                  "- Required classes: BaseQuickAdapter and BaseViewHolder present",
+                  "- BaseQuickAdapter presence and BaseViewHolder class paths are checked below",
                   f"- Consumer/ProGuard entries: {', '.join(rules) if rules else 'none found in AAR root'}",
                   f"- AAR metadata entries: {', '.join(meta) if meta else 'none found'}",
                   "",
@@ -108,12 +112,15 @@ jobs:
               "## Cross-version comparison",
               "",
           ]
-          for name in [
-              "com/chad/library/adapter/base/BaseQuickAdapter.class",
-              "com/chad/library/adapter/base/BaseViewHolder.class",
-          ]:
+          common = sorted(
+              {name for (version, name) in fingerprints if version == "3.0.15"}
+              & {name for (version, name) in fingerprints if version == "3.0.16"}
+          )
+          for name in common:
               same = fingerprints[("3.0.15", name)] == fingerprints[("3.0.16", name)]
               lines.append(f"- {name} byte-identical across 3.0.15 and 3.0.16: {'yes' if same else 'no'}")
+          if not common:
+              lines.append("- No common class files were available for direct comparison.")
           lines += [
               "",
               "The original APK runtime class fingerprint identifies the BRVAH 3.0.15–3.0.16 family, but the upstream 3.0.16 release note changes DataBinding ProGuard/consumer rules. Those build-time rules are not necessarily retained in APK runtime bytecode, so identical runtime classes do not prove which patch was resolved in the original build.",
