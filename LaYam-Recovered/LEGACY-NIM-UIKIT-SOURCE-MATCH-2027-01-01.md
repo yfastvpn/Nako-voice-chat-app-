@@ -49,3 +49,22 @@ A Firecrawl search for exact legacy method fingerprints did not surface a verifi
 - Do not copy the 2021 demo implementation into the project.
 - Exact LaYam UIKit upstream revision remains unresolved.
 - Continue searching by comparing additional distinctive source fingerprints and, where possible, historical repository commits. No dependency edits, no source replacement, and no APK build were performed.
+
+## Additional historical repository fingerprint
+
+A second legacy repository was located: `JacksonNing/NIM_Android_UIKit` (GitHub repository description: Netease Cloud IM Android UI component source). Its file history ends at the 2019-08-01 source update for the relevant UIKit files, so it is also a historical lineage candidate rather than a 9.21.0-era release.
+
+Compared with LaYam:
+- `NimUIKit.java`: 42 of LaYam's 51 distinct public-static method names are present in this candidate. LaYam-only names include `getCommonP2PSessionCustomization`, `getCommonTeamSessionCustomization`, and `registerMultiRetweetMsgCreator`; the candidate exposes later/different team navigation and provider methods.
+- `NimUIKitImpl.java`: the candidate contains a legacy implementation with 60 distinct public-static method names; 55 of the 58 LaYam Smali public-static declarations have method names represented in the candidate. This is name-level overlap, not proof of exact descriptors or method bodies.
+- `ChatRoomSessionCustomization.java` matches the official legacy demo copy by Git blob SHA, but this class is very small and common to the legacy UIKit lineage.
+- `SessionCustomization.java` differs from LaYam and does not contain LaYam's extra `CustomProxy` hook.
+
+Repository:
+https://github.com/JacksonNing/NIM_Android_UIKit
+
+History:
+- Relevant API/implementation files: latest path commit `101f77faa9d859d640961c733d9d660bec61b638`, dated 2019-08-01.
+- Repository last updated 2021-06-03, but that does not mean these source files were updated then.
+
+This candidate does not improve the exact-version conclusion: it is older than LaYam's recovered app and lacks some LaYam-specific API additions. It must not be copied into the project.
