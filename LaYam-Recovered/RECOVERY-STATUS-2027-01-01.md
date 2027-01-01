@@ -143,3 +143,12 @@ A GitHub-wide source search found a public Flutter plugin repository, `cybernhl/
 Evidence report: [Public HTProtect 5.4.5 artifact lead](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
 
 No LaYam runtime source, build configuration, dependency declaration, APK, payment, wallet, or production service was changed. The exact 5.6.7 vendor archive remains unrecovered.
+
+
+### HTProtect public mirror cross-check — 2027-01-01
+
+A repository search surfaced `ScamCast/netease_htprotect` in addition to the upstream `cybernhl/netease_htprotect`. GitHub marks it as a fork; both default branches resolve to the exact same commit `7eb0c0264c894b0ab9e9d2301f5669c734e66757` and tree `bdcc3e7cc693346c8279da54fccf0a8576895a7f`. It is therefore a duplicate mirror, not an independent copy or additional version lead. The public 5.4.5 artifact remains unsuitable as a substitute for the APK-confirmed 5.6.7. Exact-name code search still returns only the LaYam recovery notes, not a public 5.6.7 AAR.
+
+Updated evidence: [HTProtect 5.4.5 public artifact lead and mirror cross-check](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
+
+Firecrawl's connected accounts tested in this recovery context are currently out of credits; the service reports its next daily allowance reset at 2027-01-02 05:29 UTC. No paid credits were added. Public GitHub searches continued through the connected Yfast GitHub account. No LaYam source/build files or runtime artifacts were changed.
