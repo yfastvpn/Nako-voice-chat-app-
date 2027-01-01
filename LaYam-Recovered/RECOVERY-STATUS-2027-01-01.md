@@ -56,7 +56,7 @@ All paths below are recovery-only. They have not been added to Gradle.
 
 ## Next recovery priorities
 
-1. Obtain the legitimate original vendor archive for HTProtectLib 5.6.7 (container/provenance only) and investigate the separate Huawei IAP Full runtime package.
+1. Obtain the legitimate original vendor archive for HTProtectLib 5.6.7 (container/provenance only); investigate the separate Huawei IAP Full package only if the optional non-HMS-Core fallback is required.
 2. Recover original Gradle files, wrapper, dependency resolution records, and signing configuration from the original project owner/source archive.
 3. Resolve BRVAH exact patch and remaining Data Binding artifact metadata without guessing; investigate whether original build provenance can identify the Lifecycle 2.8.x patch.
 4. Continue exact-version artifact recovery and byte-level comparisons for any remaining APK version markers.
