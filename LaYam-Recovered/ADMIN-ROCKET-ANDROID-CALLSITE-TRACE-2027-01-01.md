@@ -14,7 +14,9 @@ Source:
 - It reads `RocketAactEntity.getRankType()`.
 - It obtains a base string through `Ld2/a;->z0()`, appends the returned `rankType`, and opens `CommonWebViewActivity`.
 - This proves the callback uses the Rocket activity response's `rankType` to construct a WebView URL.
-- It does **not** show the API URL or request body that originally produced `RocketAactEntity`; the enclosing `H1()` caller implementation must be inspected separately.
+- The complete enclosing `MainActivity->H1()V` method was recovered from `MainActivity.smali`: it constructs a new `HashMap` and immediately passes it to `http.c.h1(HashMap)`. No key/value entries are inserted. Thus the Rocket rank-type request is confirmed to use an empty map body at this caller.
+- `http.c.h1(HashMap)` decodes its route to `/api/voicechat/rocket/act/rank/type` and passes the map unchanged to `ApiService.getRankType(url, map)`.
+- `Ld2/a->z0()` only returns the stored field `Ld2/a;->c`; this is used as the base for the WebView URL, not as the Rocket API endpoint.
 
 ### Rocket award response contract
 Source:
@@ -41,7 +43,7 @@ The request body key `rankType` was independently confirmed for the separate Rec
 ## Remaining unresolved work
 1. Inspect the complete `MainActivity->H1()V` method and the helper behind `Ld2/a;->z0()` to resolve the Rocket activity URL and request map.
 2. Locate callers of `ApiService.awardInfo(String, Map)` to resolve Rocket award URL and body keys.
-3. Locate callers of the Rocket rank-type request and verify whether the request is bodyless or uses an empty Map at the Retrofit wrapper layer.
+3. Rocket rank-type caller is now resolved: `MainActivity.H1()` sends an empty `HashMap`; the helper forwards it unchanged to Retrofit.
 4. Continue remaining event request-body call-site tracing, keeping app-facing requests separate from Admin CRUD contracts.
 
 ## Evidence boundary
