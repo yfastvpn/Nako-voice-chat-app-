@@ -64,3 +64,12 @@ All paths below are recovery-only. They have not been added to Gradle.
 5. Only after recovery is as complete as possible, begin build-configuration reconstruction and APK work.
 
 **Status:** source/assets/DEX/Smali recovery imported; major public SDK binaries recovered or byte-matched; proprietary vendor SDKs and original build configuration remain blockers. No APK has been built.
+
+
+## Latest recovery attempt — vendor artifact search availability (2027-01-01)
+
+A focused search was prepared for the exact NetEase `HTProtectLib 5.6.7` vendor AAR and Huawei IAP Full runtime classes (`IapFullAPIFactory`, `IIapFullAPIVer4`, `WebProductPayRequest`). The connected Firecrawl accounts attempted for this task returned an explicit insufficient-credit response before any search ran. No search results were returned, and no new vendor artifact or version claim is made from this attempt.
+
+The next legitimate recovery route remains obtaining the original vendor SDK delivery from the LaYam owner/NetEase integration handover. For Huawei, the official IAP 6.10.0.300 AAR already contains the recovered Full SDK task-package classes, but the separate runtime API types remain unverified. Do not invent a separate Maven coordinate or substitute an unrelated SDK.
+
+No repository source, Gradle configuration, dependency declaration, APK, payment, wallet, or production service was changed by this search attempt.
