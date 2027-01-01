@@ -2887,7 +2887,7 @@
         <item name="android:windowAnimationStyle">@style/MD_WindowAnimation</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:actionModeBackground">@color/primary_material_dark</item>
-        <item name="android:actionModeCloseDrawable">?unknown_ref: 7f08068a</item>
+        <item name="android:actionModeCloseDrawable">@drawable/abc_ic_ab_back_material</item>
         <item name="android:windowMinWidthMajor">@dimen/abc_dialog_min_width_major</item>
         <item name="android:windowMinWidthMinor">@dimen/abc_dialog_min_width_minor</item>
         <item name="md_button_selector">@drawable/md_btn_selector_dark</item>
@@ -2900,12 +2900,12 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
     <style name="MD_Dialog_CheckPrompt" parent="">
-        <item name="android:gravity">0x800013</item>
-        <item name="android:visibility">2</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:visibility">gone</item>
         <item name="android:minHeight">@dimen/md_checkbox_prompt_height</item>
     </style>
     <style name="MD_Dialog_Icon" parent="">
-        <item name="android:visibility">2</item>
+        <item name="android:visibility">gone</item>
         <item name="android:layout_width">56dp</item>
         <item name="android:layout_height">56dp</item>
         <item name="android:scaleType">fitCenter</item>
@@ -2921,7 +2921,7 @@
     </style>
     <style name="MD_Dialog_ScrollView_FrameContent" parent="">
         <item name="android:gravity">center</item>
-        <item name="android:orientation">1</item>
+        <item name="android:orientation">vertical</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
     </style>
@@ -2951,7 +2951,7 @@
         <item name="android:windowAnimationStyle">@style/MD_WindowAnimation</item>
         <item name="android:backgroundDimEnabled">true</item>
         <item name="android:actionModeBackground">@color/primary_material_dark</item>
-        <item name="android:actionModeCloseDrawable">?unknown_ref: 7f08068a</item>
+        <item name="android:actionModeCloseDrawable">@drawable/abc_ic_ab_back_material</item>
         <item name="android:windowMinWidthMajor">@dimen/abc_dialog_min_width_major</item>
         <item name="android:windowMinWidthMinor">@dimen/abc_dialog_min_width_minor</item>
         <item name="md_button_selector">@drawable/md_btn_selector</item>
@@ -2964,8 +2964,8 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
     <style name="MD_ListItem" parent="">
-        <item name="android:gravity">0x800013</item>
-        <item name="android:orientation">1</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:orientation">vertical</item>
         <item name="android:background">@null</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
@@ -2974,18 +2974,18 @@
         <item name="android:minHeight">@dimen/md_listitem_height</item>
     </style>
     <style name="MD_ListItem.Choice" parent="@style/MD_ListItem">
-        <item name="android:orientation">0</item>
+        <item name="android:orientation">horizontal</item>
         <item name="android:background">@null</item>
         <item name="android:paddingLeft">@dimen/md_dialog_frame_margin_horizontal</item>
         <item name="android:paddingRight">@dimen/md_dialog_frame_margin_horizontal</item>
         <item name="android:focusable">true</item>
-        <item name="android:descendantFocusability">2</item>
+        <item name="android:descendantFocusability">blocksDescendants</item>
         <item name="android:minHeight">@dimen/md_listitem_height</item>
     </style>
     <style name="MD_ListItemText" parent="">
         <item name="android:textSize">@dimen/md_listitem_textsize</item>
         <item name="android:textColor">@color/md_list_item_textcolor</item>
-        <item name="android:gravity">0x800013</item>
+        <item name="android:gravity">start|center_vertical</item>
         <item name="android:layout_gravity">0x800013</item>
         <item name="android:background">@null</item>
         <item name="android:layout_width">wrap_content</item>
@@ -3000,7 +3000,7 @@
     <style name="MD_ListItemText.Choice" parent="@style/MD_ListItemText">
         <item name="android:textSize">@dimen/md_listitem_textsize</item>
         <item name="android:textColor">@color/md_list_item_textcolor</item>
-        <item name="android:gravity">0x800013</item>
+        <item name="android:gravity">start|center_vertical</item>
         <item name="android:layout_gravity">0x800013</item>
         <item name="android:background">@null</item>
         <item name="android:paddingLeft">@dimen/md_listitem_control_margin</item>
@@ -3016,7 +3016,7 @@
         <item name="android:layout_marginStart">@dimen/md_listitem_margin_left_choice</item>
     </style>
     <style name="MD_ListItem_Control" parent="">
-        <item name="android:gravity">0x800013</item>
+        <item name="android:gravity">start|center_vertical</item>
         <item name="android:layout_gravity">0x800013</item>
         <item name="android:background">@null</item>
         <item name="android:focusable">false</item>
@@ -3053,7 +3053,7 @@
     <style name="MaterialAlertDialog.Material3.Title.Panel" parent="@style/MaterialAlertDialog.MaterialComponents.Title.Panel">
     </style>
     <style name="MaterialAlertDialog.Material3.Title.Panel.CenterStacked" parent="@style/MaterialAlertDialog.Material3.Title.Panel">
-        <item name="android:orientation">1</item>
+        <item name="android:orientation">vertical</item>
     </style>
     <style name="MaterialAlertDialog.Material3.Title.Text" parent="@style/MaterialAlertDialog.MaterialComponents.Title.Text">
         <item name="android:textAppearance">?attr/textAppearanceHeadlineSmall</item>
@@ -3105,10 +3105,10 @@
         <item name="android:layout_gravity">center</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Title.Panel" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Panel">
-        <item name="android:orientation">0</item>
+        <item name="android:orientation">horizontal</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Title.Panel.CenterStacked" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Panel">
-        <item name="android:orientation">1</item>
+        <item name="android:orientation">vertical</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Title.Text" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Text">
         <item name="android:layout_gravity">0x800013</item>
@@ -5295,7 +5295,7 @@
         <item name="materialThemeOverlay">@style/ThemeOverlay.Material3.MaterialCalendar.HeaderCancelButton</item>
     </style>
     <style name="Widget.Material3.MaterialCalendar.HeaderDivider" parent="@style/Widget.MaterialComponents.MaterialCalendar.HeaderDivider">
-        <item name="android:visibility">2</item>
+        <item name="android:visibility">gone</item>
     </style>
     <style name="Widget.Material3.MaterialCalendar.HeaderLayout" parent="@style/Widget.MaterialComponents.MaterialCalendar.HeaderLayout">
         <item name="android:background">@android:color/transparent</item>
@@ -5900,7 +5900,7 @@
         <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.MaterialComponents.ExtendedFloatingActionButton</item>
     </style>
     <style name="Widget.MaterialComponents.ExtendedFloatingActionButton.Icon" parent="@style/Widget.MaterialComponents.ExtendedFloatingActionButton">
-        <item name="android:gravity">0x800013</item>
+        <item name="android:gravity">start|center_vertical</item>
         <item name="android:paddingLeft">@dimen/mtrl_extended_fab_start_padding_icon</item>
         <item name="android:paddingRight">@dimen/mtrl_extended_fab_end_padding_icon</item>
         <item name="android:paddingStart">@dimen/mtrl_extended_fab_start_padding_icon</item>
@@ -5990,7 +5990,7 @@
     </style>
     <style name="Widget.MaterialComponents.MaterialCalendar.HeaderDivider" parent="@android:style/Widget">
         <item name="android:background">?attr/colorOnPrimary</item>
-        <item name="android:visibility">2</item>
+        <item name="android:visibility">gone</item>
     </style>
     <style name="Widget.MaterialComponents.MaterialCalendar.HeaderLayout" parent="@android:style/Widget">
         <item name="android:background">?attr/colorPrimary</item>
@@ -6564,7 +6564,7 @@
     </style>
     <style name="ucrop_WrapperIconState" parent="">
         <item name="android:gravity">center</item>
-        <item name="android:orientation">1</item>
+        <item name="android:orientation">vertical</item>
         <item name="android:clickable">true</item>
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
