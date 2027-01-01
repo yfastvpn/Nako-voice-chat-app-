@@ -343,3 +343,35 @@ Client DTO fields recovered for CP campaign display include:
 The Rocket nested rank DTO shape was also completed: `RankInfoVO` contains `levelList`, `totalEnergy`, `totalRankVO`; each `LevelVO` contains `detonator`, `level`, `maxEnergy`, `rankList`; `TotalRankVO` contains `myRank` and `rankList`. Both `Detonator` and `Rank` entries include user/dream number, icon, nickname, pretty-number metadata and gold total; `Detonator` additionally has `rankNum`, while `Rank` includes `svipFlag`.
 
 These are app display/request contracts only. They do not prove Admin configuration fields, configured CP event records, or current server values. No API call or production change was made.
+
+## Additional DEX-2 share-exchange caller trace (2027-01-01)
+
+A focused follow-up traced the exchange-gold dialog through its UI caller, helper, and Retrofit interface.
+
+### Confirmed exchange gear request
+
+- UI caller: `InviteFriendActivityExchangeGoldDialog.z()` invokes `q1.c.H()`.
+- Helper: `q1.c.H()` decodes the route constant to `/api/app/share/exchange/gear` and invokes `ApiService.getShareExchangeGear(url)`.
+- The Retrofit method takes only the URL path argument; no request body is declared.
+- The success callback receives a list of strings, wraps each amount in `ShareExchangeGearEntity`, and selects the first returned amount by default.
+- Source files:
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/dialog/invitefriend/InviteFriendActivityExchangeGoldDialog.smali` (method `z()V`)
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/dialog/invitefriend/InviteFriendActivityExchangeGoldDialog$b.smali`
+  - `apktool-smali/smali_classes2/q1/c.smali` (method `H()`)
+  - `apktool-smali/smali_classes2/com/bofu/common/http/ApiService.smali` (`getShareExchangeGear(String)`)
+
+### Confirmed exchange execution request
+
+- UI caller: `InviteFriendActivityExchangeGoldDialog.B()`.
+- It constructs a new `HashMap`, inserts exactly one key/value pair, `coinNumber` = the selected amount stored in the dialog, then calls `q1.c.l0(map)`.
+- Helper: `q1.c.l0(HashMap)` decodes the route to `/api/app/share/exchange/execute` and forwards the map unchanged to `ApiService.shareExchangeExecute(url, map)`.
+- The Retrofit method is a POST to the dynamic URL path with a Map request body.
+- The Swagger catalogue independently documents this route with request DTO `QueryShareExchangeDTO`; the caller trace confirms the concrete field used by this Android dialog is `coinNumber`.
+- Source files:
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/dialog/invitefriend/InviteFriendActivityExchangeGoldDialog.smali` (method `B()V`)
+  - `apktool-smali/smali_classes2/q1/c.smali` (method `l0(HashMap)`)
+  - `apktool-smali/smali_classes2/com/bofu/common/http/ApiService.smali` (`shareExchangeExecute(String, Map)`)
+
+### Scope boundary
+
+These are app-facing share/exchange operations, not Admin management endpoints. They do not reveal Admin campaign configuration, backend controller implementation, database schema, or actual configured event rows. No live API request or production write was made.
