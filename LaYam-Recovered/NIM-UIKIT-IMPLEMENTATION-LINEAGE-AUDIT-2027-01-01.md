@@ -48,3 +48,37 @@ The separate `NimUIKit.java` comparison remains:
 - Official implementation at verified 8.2.0 commit: https://github.com/netease-kit/NIM_Android_Demo/blob/3d9b86443793ce7518aa3452077539ea3faaca36/uikit/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
 - Official API wrapper at same commit: https://github.com/netease-kit/NIM_Android_Demo/blob/3d9b86443793ce7518aa3452077539ea3faaca36/uikit/src/com/netease/nim/uikit/api/NimUIKit.java
 - Official repository: https://github.com/netease-kit/NIM_Android_Demo
+
+
+## Additional legacy fork comparison — 2027-01-01
+
+Two more public legacy UIKit repositories were inspected:
+
+1. `Lifan1998/Gohospital`
+   - Relevant `NimUIKitImpl.java` path history shows commit `2ae28c268cc687a1559077ef936ddb0a5fd26320`, dated 2018-11-14.
+   - The repository's root Gradle file uses Android Gradle Plugin 3.0.0, Kotlin 1.2.71, compile SDK 26 and Java 7 compatibility. This is substantially older than LaYam's recovered toolchain (AGP 8.5.2 / Gradle 8.7 / Java 17).
+2. `farwolf2010/uikit-android`
+   - Relevant `NimUIKitImpl.java` first-commit history is dated 2018-12-14 (`9342a6fe4ce88bed62e6c219a1e7dde2d65a8f45)).
+   - Its Gradle configuration also targets compile SDK 26 and Java 7 compatibility.
+
+The two repositories' fetched `NimUIKitImpl.java` files are byte-for-byte identical (21,572 characters), and their `NimUIKit.java` wrappers are also byte-for-byte identical (17,947 characters). They therefore represent one shared legacy source snapshot, not two independent matches.
+
+### Method-name cross-check against LaYam
+
+- LaYam Smali implementation: 58 public-static declarations / 53 distinct method names.
+- Shared 2018 fork implementation: 57 distinct public-static method names.
+- 50 of LaYam's 53 distinct method names occur in this fork snapshot.
+- The three LaYam method names missing from the 2018 fork are `getCommonP2PSessionCustomization`, `getCommonTeamSessionCustomization`, and `registerMultiRetweetMsgCreator`.
+- Every public-static method name in the 2018 fork is also present in the official Netease 8.2.0 implementation comparison; the official snapshot adds six names beyond the fork, including the same three LaYam-specific names above.
+- The 2018 fork source is therefore an older, close ancestor/reference for much of the legacy implementation, but it is not a complete match for LaYam's implementation surface.
+
+### Decision
+
+These forks do not identify LaYam's exact UIKit source revision. Their old Android toolchain and missing LaYam-specific methods make them unsuitable as replacement source. Keep all current LaYam Java and Smali unchanged. No source files were copied, no dependencies were edited, and no APK was built.
+
+### Candidate links
+
+- Lifan1998/Gohospital implementation: https://github.com/Lifan1998/Gohospital/blob/master/uikit/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
+- Lifan1998/Gohospital API: https://github.com/Lifan1998/Gohospital/blob/master/uikit/src/com/netease/nim/uikit/api/NimUIKit.java
+- farwolf2010/uikit-android implementation: https://github.com/farwolf2010/uikit-android/blob/master/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
+- farwolf2010/uikit-android API: https://github.com/farwolf2010/uikit-android/blob/master/src/com/netease/nim/uikit/api/NimUIKit.java
