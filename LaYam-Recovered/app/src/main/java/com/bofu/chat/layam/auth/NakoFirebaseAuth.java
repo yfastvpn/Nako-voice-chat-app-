@@ -23,8 +23,8 @@ import com.google.android.gms.tasks.Task;
  *
  * Email/password account creation intentionally does not send an email
  * verification message. Google sign-in exchanges a Google ID token for a
- * Firebase credential. Phone-number/password accounts are handled by the
- * Nako backend, not Firebase Phone Auth (which requires SMS verification).
+ * Firebase credential. Phone-number/password accounts use a synthetic Firebase email alias; this does not
+ * verify phone ownership. Firebase Phone Auth itself requires SMS verification.
  */
 public final class NakoFirebaseAuth {
     public interface Callback {
