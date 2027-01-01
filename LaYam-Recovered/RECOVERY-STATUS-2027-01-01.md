@@ -38,6 +38,7 @@ All paths below are recovery-only. They have not been added to Gradle.
 
 - **Huawei IAP:** expanded official AAR sweep found 6.10.0.300, 6.11.0.300 and 6.13.0.300 tied for the strongest tested class/method fingerprint (728/742 method signatures); no exact version is proven. The separate `com.huawei.hms.iapfull.*` implementation remains unresolved and is not included in the tested standard IAP AARs. See [IAP inspection](HUAWEI-IAP-HISTORICAL-ARTIFACT-INSPECTION-2027-01-01.md) and [class-level dependency map](CLASS-LEVEL-DEPENDENCY-MAP-2027-01-01.md).
 - **NetEase HTProtect 5.6.7:** exact version is confirmed by the original `com.netease.htprotect.BuildConfig.VERSION_NAME` in both recovered Java and Smali, and the original app startup initializes this SDK. Its decompiled Java/Smali package and ARM64 native files `libNetHTProtect.so`, `libhtpcrash.so`, and `libhtpcrash_dumper.so` are recovered. The original vendor `HTProtectLib-5.6.7.aar` container is still missing, but this is a packaging/provenance gap, not an unknown SDK version. Do not substitute the unrelated 5.6.3.4 package.
+- **AndroidX Lifecycle:** original APK Smali proves runtime APIs introduced in 2.8.0 or later. Official Maven fingerprints tie 2.8.0, 2.8.4 and 2.8.7; 2.9.0 is a weaker match. The exact patch cannot be distinguished from available class/method evidence, so no version is pinned. See [fingerprint report](dependency-artifacts/androidx-lifecycle-fingerprint/LIFECYCLE-FINGERPRINT-COMPARISON.md).
 - **BRVAH:** official 3.0.15 and 3.0.16 AARs were compared. Runtime bytecode is equivalent after constant-pool normalization; consumer ProGuard rules differ. Exact patch still requires original build metadata. See [comparison](BRVAH-3.0.15-3.0.16-AAR-COMPARISON-2027-01-01.md).
 - **Data Binding markers:** three APK marker labels are internal module names, not Maven artifact IDs. Published candidate modules were matched by 100% class-path overlap, but original Gradle resolution is still missing.
 - **Backend:** public API route names and client request/response behavior are recovered, but the server implementation, database schema, settlement logic, and official backend source remain unavailable.
@@ -56,7 +57,7 @@ All paths below are recovery-only. They have not been added to Gradle.
 
 1. Obtain the legitimate original vendor archive for HTProtectLib 5.6.7 (container/provenance only) and investigate the separate Huawei IAP Full runtime package.
 2. Recover original Gradle files, wrapper, dependency resolution records, and signing configuration from the original project owner/source archive.
-3. Resolve BRVAH exact patch and remaining Data Binding artifact metadata without guessing.
+3. Resolve BRVAH exact patch and remaining Data Binding artifact metadata without guessing; investigate whether original build provenance can identify the Lifecycle 2.8.x patch.
 4. Continue exact-version artifact recovery and byte-level comparisons for any remaining APK version markers.
 5. Only after recovery is as complete as possible, begin build-configuration reconstruction and APK work.
 
