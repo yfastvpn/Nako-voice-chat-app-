@@ -13,7 +13,6 @@
 | io.agora.rtc:ains:4.5.2 | 436520 | f1d0e950010fb22cf4a97eb7e9c63dc53f9066b820fb0dbfa92ab0cf7e0407b3 | libagora_ai_noise_suppression_extension.so | 514144 | 514144 | exact byte match |
 | io.agora.rtc:aiaec:4.5.2 | 623481 | a3b904aae347d397120e3120f735b9a72dc43db9554d1290d8a519b835b5de44 | libagora_ai_echo_cancellation_extension.so | 780824 | 780824 | exact byte match |
 | io.agora.infra:aosl:1.2.13.1 | 853532 | 0fc7c5f5bdfab7ce8c6dcd066dd4ecc5cbeb68cd0d9f3fa83e01857110456584 | libaosl.so | 561176 | 561176 | exact byte match |
-| io.agora.infra:aosl:1.2.13 | 853417 | cdca0a3fca975044b04b02ef4e2006cd71b4767b7317be97552f6b01a08d359c | libaosl.so | 561176 | 561176 | MISMATCH |
 | io.agora.infra:aosl:1.2.13 | 853417 | cdca0a3fca975044b04b02ef4e2006cd71b4767b7317be97552f6b01a08d359c | libaosl.so | 561176 | 561176 | MISMATCH | comparison candidate only; not the POM-resolved version |
 
 ## Result
