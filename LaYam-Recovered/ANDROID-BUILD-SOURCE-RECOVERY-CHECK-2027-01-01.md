@@ -1,0 +1,31 @@
+# LaYam Android Build-Source Recovery Check — 2027-01-01
+
+Repository: `yfastvpn/Nako-voice-chat-app-`
+Branch: `main`
+Scope: verify whether original Gradle build metadata is present in the recovered repository. This is a repository-only check; no build was started.
+
+## 1. Confirmed repository state
+
+The current repository has a reconstructed Gradle scaffold, but not the original LaYam build configuration:
+
+- Root `build.gradle` and `settings.gradle` are reconstruction files.
+- Root `gradle.properties` is reconstructed.
+- No `gradlew`, `gradlew.bat`, `gradle/wrapper/gradle-wrapper.properties`, or wrapper JAR was found by repository search.
+- No original project-level Gradle files or source-controlled `local.properties` were recovered.
+- The module points into `LaYam-Recovered/app/src/main`, which contains JADX-decompiled Java, decoded resources, and APK assets, not an original Gradle module source tree.
+- The currently declared dependency set is incomplete relative to the recovered code and SDK footprint. The repository's earlier audit reports 42,809 import statements and 43 external package candidates requiring classification/SDK resolution.
+- The local `app/libs` folder referenced by the reconstructed dependency fileTree was previously found absent.
+
+## 2. Important distinction
+
+The current scaffold is not evidence of the original build system. Recreating a wrapper or adding guessed dependency versions would not recover the original project and could create misleading build results. The recovered APK/DEX/Smali remain the source of truth for the shipped binary until the original Gradle files, dependency lockfiles, local AAR/JAR bundle, and signing setup are obtained from a legitimate source.
+
+## 3. Next source-recovery targets
+
+1. Search the preserved source-archive variants and XAPK/APK metadata for build files, dependency manifests, Maven coordinates, and bundled JAR/AARs.
+2. Inventory every missing external package against embedded SDK metadata and exact DEX class signatures.
+3. Recover exact matching SDK versions from APK metadata and vendor artifacts where possible; keep uncertain versions clearly marked.
+4. Search only version-matched official/owner-controlled source locations for missing app modules and build scripts.
+5. Do not generate a wrapper, alter dependency versions, or attempt APK packaging until the original build inputs have been recovered as far as possible.
+
+No source archive was overwritten, no dependencies were guessed into the build, and no APK was built.
