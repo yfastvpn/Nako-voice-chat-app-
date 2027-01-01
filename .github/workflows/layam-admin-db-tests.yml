@@ -1,0 +1,49 @@
+name: LaYam Admin database contract tests
+
+on:
+  push:
+    paths:
+      - "LaYam-Recovered/admin-replacement/**"
+      - ".github/workflows/layam-admin-db-tests.yml"
+  pull_request:
+    paths:
+      - "LaYam-Recovered/admin-replacement/**"
+      - ".github/workflows/layam-admin-db-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-contract-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: layam_admin_test
+          POSTGRES_USER: layam_test
+          POSTGRES_PASSWORD: disposable-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U layam_test -d layam_admin_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://layam_test:disposable-test-only@localhost:5432/layam_admin_test
+      LAYAM_TEST_DATABASE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: python -m pip install -r LaYam-Recovered/admin-replacement/requirements-test.txt
+      - name: Apply proposed schema to disposable PostgreSQL
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f LaYam-Recovered/admin-replacement/schema-draft.postgresql.sql
+      - name: Load synthetic fixtures
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f LaYam-Recovered/admin-replacement/fixtures/synthetic-seed.sql
+      - name: Run database contract and security tests
+        run: python -m unittest discover -s LaYam-Recovered/admin-replacement/tests -v
