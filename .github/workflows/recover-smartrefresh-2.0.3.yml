@@ -61,7 +61,7 @@ jobs:
               aar = get(aar_url)
               if len(aar) != expected_size:
                   raise SystemExit(f"{module}: size mismatch; expected {expected_size}, got {len(aar)}")
-              if not aar.startswith(b"PK\\x03\\x04"):
+              if not aar.startswith(b"PK\x03\x04"):
                   raise SystemExit(f"{module}: downloaded file is not a ZIP/AAR")
               with zipfile.ZipFile(io.BytesIO(aar)) as z:
                   bad = z.testzip()
@@ -73,11 +73,11 @@ jobs:
                       if class_path not in classes.namelist():
                           raise SystemExit(f"{module}: expected class missing: {class_path}")
               pom = get(pom_url).decode("utf-8", "strict")
-              if not re.search(r"<groupId>com\\.scwang\\.smart</groupId>", pom):
+              if not re.search(r"<groupId>com\.scwang\.smart</groupId>", pom):
                   raise SystemExit(f"{module}: POM group mismatch")
               if not re.search(rf"<artifactId>{re.escape(module)}</artifactId>", pom):
                   raise SystemExit(f"{module}: POM artifact mismatch")
-              if not re.search(r"<version>2\\.0\\.3</version>", pom):
+              if not re.search(r"<version>2\.0\.3</version>", pom):
                   raise SystemExit(f"{module}: POM version mismatch")
               aar_path = out / f"{module}-2.0.3.aar"
               pom_path = out / f"{module}-2.0.3.pom"
@@ -110,7 +110,7 @@ jobs:
               f"Artifact source base: `{base}`",
               f"Upstream tag: {license_url}",
           ]
-          (out / "RECOVERY-MANIFEST.md").write_text("\\n".join(manifest) + "\\n", encoding="utf-8")
+          (out / "RECOVERY-MANIFEST.md").write_text("\n".join(manifest) + "\n", encoding="utf-8")
           PY
 
       - name: Commit recovered dependency artifacts
