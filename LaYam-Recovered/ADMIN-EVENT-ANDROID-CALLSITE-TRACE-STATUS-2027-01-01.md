@@ -718,3 +718,31 @@ The exact `banMic` and `downMic` JSON keys, enum values, confirmation conditions
 2. Recover the original authorized Vue source export or source archive to inspect microphone moderation and location-display caller bodies.
 3. Obtain original backend controller/service/DTO and DB migration sources to validate the payload and role semantics.
 4. Keep all financial, wallet, user-block and room-moderation actions read-only in any prototype until server-side contracts are independently verified.
+
+
+## Permission inventory normalization and action-class breakdown — 2027-01-01
+
+A fresh parser pass was limited strictly to the `## Permission-key inventory` section in `ADMIN-PANEL-FULL-FRONTEND-INVENTORY-2027-01-01.md`, rather than searching the whole report. This resolves repeated references elsewhere in the document and makes the count reproducible.
+
+- Raw permission-section entries: **634**.
+- Non-permission constants excluded: `HH:mm:ss` and `TENANT:COUNTRY:CODE`.
+- Repeated permission entries deduplicated: **61**.
+- Distinct permission identifiers retained: **571**.
+- Distinct module namespaces (the first two colon-delimited segments): **187**.
+- Prefix distribution: `voicechat:` **503**, `system:` **42**, `monitor:` **14**, `tool:` **5**, `userLevel:` **3**, `expand:` **4**.
+- Generic CRUD-style action identifiers: `add` **124**, `edit` **126**, `export` **157**, `remove` **122** — **529** keys total.
+- The remaining **42** keys use specialised action labels. They must be interpreted from their owning component, not guessed from the label alone.
+
+The earlier status note described the inventory as 189 module/action namespaces. Under the reproducible normalization above, there are **187 distinct module namespaces**. The stable count for distinct permission identifiers remains **571**; use this normalized figure in subsequent work.
+
+### What can safely be mapped
+
+- Exact component-to-permission evidence remains limited to components whose directive was directly preserved in the recovered frontend artifacts. The NobleIcon page explicitly uses `voicechat:nobleIcon:add` and `voicechat:nobleIcon:edit`.
+- The other module/action names are inventory evidence only until the exact page component or template directive is available. A matching module name plus `add/edit/remove/export` is not sufficient proof that a particular button uses that key.
+- Specialised keys requiring direct component evidence include order actions (`diamondOrder:edit`, `rechargeOrder:dropOrder`, `withdrawOrder:edit`), user restrictions (`userBlock:add2/edit2/remove2` and `blockType1/4/5/6`), room moderation (`roomMic`), asset grants (`virtualAssetsGrant`, `awardPackGrantRecord`), guild actions (`guildMember:batchRemove/clearDiamond`), settlement import/edit, noble grants, and room/game configuration actions.
+- The recovered `roomMic` helper exposes `banMic` and `downMic` POST JSON methods, but no exact permission directive or request-body schema has been recovered. Do not equate `roomMic:add/edit/remove` with authorization for those moderation operations.
+- No role-to-permission assignment, tenant-specific grant list, authenticated `getInfo/getRouters` response, backend authorization middleware, or server-side policy was recovered.
+
+### Implementation rule for a replacement Admin
+
+Treat the 571 identifiers as a frontend reference catalogue only. Build an explicit server-side permission registry and role/tenant assignment model independently. Default-deny financial, wallet, user-block, guild-removal, moderation, asset-grant, payout, settlement, and configuration mutations until each action has a verified request contract, authorization rule, audit event, and test. Do not auto-grant permissions merely because a matching frontend identifier exists.
