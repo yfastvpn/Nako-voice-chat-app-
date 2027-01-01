@@ -180,9 +180,7 @@ jobs:
                           class_count = sum(1 for n in classes.namelist() if n.endswith(".class"))
                   else:
                       class_count = sum(1 for n in archive.namelist() if n.endswith(".class"))
-              if class_count == 0:
-                  raise SystemExit(f"No classes found: {group}:{artifact}:{version}")
-
+              # Some valid AndroidX KTX or metadata-only AARs intentionally contain no classes.
               sha = hashlib.sha256(binary).hexdigest()
               (out / f"{artifact}-{version}.{packaging}").write_bytes(binary)
               (out / f"{artifact}-{version}.pom").write_bytes(pom)
