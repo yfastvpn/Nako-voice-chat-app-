@@ -381,3 +381,28 @@ The original Application bytecode uses AndroidX Work's internal process-name hel
 ### Build decision
 
 Still **not build-ready**. Keep the original toolchain facts as recovery evidence; do not invent direct dependency declarations from transitive marker files. No APK build or release was run.
+
+
+## Third-party SDK fingerprint follow-up (2027-01-01)
+
+Continued exact-version inspection using the recovered APK's Java/decompiled classes, Smali, native library inventory, and the authorized Firecrawl account.
+
+### Confirmed / strong evidence
+- Netease IM SDK: embedded SDK user-agent source in `com.netease.nimlib.p.y` identifies `NIM/AOS/.../9.21.0/...`; this supports NIM core SDK 9.21.0. Official Yunxin release notes independently list 9.21.0 dated 2025-12-22. This does not prove the versions of separate Yunxin UIKit artifacts.
+- Netease HTProtect: original APK includes `com.netease.htprotect.HTProtect`, `HTProtectConfig`, `HTPCallback`, factory/JNI classes and native integration. The App initialization sequence and callback signatures are recovered. No reliable embedded HTProtect artifact version or public Maven coordinate has yet been identified.
+- Agora: original APK includes `io.agora.rtc2` Java classes and arm64 `libagora-rtc-sdk.so` (SHA-256 `2c8dc5ee2d1555c6939c4b444b1df9594ab69abe28cfcd9e7f4e73c444c7422e`). The native binary contains candidate strings `4.5.2`, `1.7.6.4`, `1.6.37`, `1.2.12`, and other component versions. These are not sufficient by themselves to assign Agora RTC SDK version 4.5.2. Keep Agora version **unresolved** until the `getAgoraSdkVersion` native function's return value or a version-specific SDK artifact is inspected.
+- SQLCipher: recovered Netease classes import `net.zetetic.database.sqlcipher.SQLiteConnection`, `SQLiteDatabaseHook`, and `SQLiteDatabase`; this proves SQLCipher API family usage, but not its exact version or Maven artifact coordinate. Do not infer it from AndroidX SQLite markers.
+- Huawei IAP/AppGallery: Huawei HMS IAP and IAP Full API classes are present in the recovered source; no complete artifact version set has yet been tied to these classes.
+
+### Vendor documentation search
+- Official Yunxin Android NIM release notes: `https://doc.yunxin.163.com/messaging/concept/DM1MjI5MTE`; the page lists NIM 9.21.0 and subsequent releases. This supports the date/version context but the APK's own embedded SDK string remains the primary version evidence.
+- Official Agora Android quickstart confirms the current integration coordinate family is `io.agora.rtc:voice-sdk` with a separately selected version. It does not establish the version packaged in this APK. Do not substitute current vendor docs' latest version for the recovered binary.
+
+### Next verification tasks
+1. Inspect the native `getAgoraSdkVersion` function body / return string from the exact recovered arm64 library; do not classify generic numeric strings as the SDK version.
+2. Locate exact Maven POM/AAR metadata or original package manifest for `net.zetetic.database:sqlcipher-android` (or legacy SQLCipher artifact) and verify which API generation the APK uses.
+3. Inspect the original Netease UIKit package metadata independently from NIM core 9.21.0.
+4. Find HTProtect version/build metadata in its native library, package resources, or original AAR metadata.
+5. Resolve Huawei IAP dependencies from their embedded version markers and class/module inventory.
+
+No Gradle dependency declarations were changed. No App.java source changes were made in this pass. No APK build, signing, release, or backend action was performed.
