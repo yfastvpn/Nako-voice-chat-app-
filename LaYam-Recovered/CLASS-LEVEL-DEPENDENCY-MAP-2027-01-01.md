@@ -864,3 +864,38 @@ A deeper trace distinguishes the NIM SDK's optional encrypted-database implement
 **Conclusion:** the encrypted SQLCipher branch is an optional NIM capability, but this APK's recovered configuration evidence does not show it enabled; the default/empty-key path selects the plaintext database helper. Do not add a guessed SQLCipher AAR or native library to the reconstructed build. Netease's 4.6.1 SQLCipher baseline remains a compatibility candidate only if legitimate original configuration evidence later proves that database encryption was enabled.
 
 No database was opened, migrated, altered, or tested. No production data was accessed.
+
+
+## 49. Huawei IAP candidate narrowed by official POM closure and component ownership (2027-01-01)
+
+The original APK's Huawei component metadata records both HMSCore-base and HMSCore-availableupdate at 6.8.0.300. Official Huawei POMs show these IAP dependency edges:
+
+| IAP version | Direct base dependency | Additional direct dependency |
+|---|---|---|
+| 6.8.0.300 | base 6.8.0.300 | none |
+| 6.9.0.300 | base 6.8.0.300 | none |
+| 6.10.0.300 | base 6.8.0.300 | update 4.0.4.301 |
+| 6.11.0.300 | base 6.11.0.301 | none |
+| 6.13.0.300 | base 6.11.0.302 | none |
+| 6.16.6.303 | base 6.13.0.303 | none |
+
+Additional official AAR ownership comparison:
+- Huawei base 6.8.0.300 POM declares availableupdate 6.8.0.300.
+- Official availableupdate 6.8.0.300 AAR contains all six original APK classes under com.huawei.hms.update.* (6/6 exact class-name overlap); the APK also has the matching availableupdate=6.8.0.300 metadata marker.
+- The baselegacyapi 6.8.0.300 AAR contains none of those six update-package classes.
+- The separate update 4.0.4.301 AAR also contains none of those six classes and has zero class-name overlap with the original APK's HMS classes. Therefore it must not be confused with the availableupdate module that owns the recovered update classes.
+
+Combining this with the earlier IAP method fingerprint:
+- IAP 6.10.0.300 has the strongest measured method fingerprint among versions whose POM declares base 6.8.0.300: 98/98 APK classes, 93 exact class method sets, 728/742 method signatures.
+- IAP 6.9.0.300 also declares base 6.8.0.300 but has a slightly weaker fingerprint: 98/98 classes, 92 exact method sets, 726/742 methods.
+- IAP 6.11.0.300 and 6.13.0.300 tie the 6.10 method fingerprint, but their official POMs require newer base versions than the original APK's 6.8.0.300 marker. The missing original Gradle files mean a version override cannot be categorically ruled out, but there is no evidence for one.
+- IAP 6.8.0.300 is a substantially weaker class/method match.
+
+**Updated best-supported candidate: com.huawei.hms:iap:6.10.0.300.** This is stronger than the earlier three-way tie because its POM dependency closure matches the original Base/AvailableUpdate component versions. It is still a candidate, not exact binary proof; 6.9.0.300 remains a lower-scoring compatible-base alternative, and an original dependency lockfile or direct IAP version marker would be needed to confirm the exact patch.
+
+Reports:
+- dependency-artifacts/huawei-iap-pom-closure/HUAWEI-IAP-POM-CLOSURE-COMPARISON.md
+- dependency-artifacts/huawei-update-class-ownership/HUAWEI-UPDATE-CLASS-OWNERSHIP.md
+- dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md
+
+No Gradle dependency was changed, no purchase was initiated, and no APK was built.
