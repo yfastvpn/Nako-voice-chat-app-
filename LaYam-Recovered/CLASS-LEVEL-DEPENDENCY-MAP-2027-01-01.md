@@ -476,3 +476,27 @@ Conclusion:
 ### Build impact
 - No Huawei IAP dependency was added to Gradle.
 - No APK build, payment, purchase, or production operation was performed.
+
+
+## 28. Huawei standard IAP AAR class ownership test — IAP Full classes are not in tested IAP AARs (2027-01-01)
+
+- Used the official Huawei Maven repository to retrieve and inspect the standard IAP AARs for versions `6.4.0.301`, `6.10.0.300`, `6.13.0.300`, and `6.16.6.306`. All four POMs and AARs returned HTTP 200; POM coordinates were verified, all AAR ZIPs were valid, and each contained `classes.jar`.
+- All four standard IAP AARs contained the expected `com.huawei.hms.iap.IapClient` classes, but none contained any of the IAP Full class names referenced by LaYam:
+  - `IapFullAPIFactory`
+  - `IIapFullAPIVer4`
+  - `WebProductPayRequest`
+  - `PayActivity`
+- This is a class-inventory comparison, not a proof of the separate artifact's identity. It establishes that those Full API classes are **not supplied by the standard `com.huawei.hms:iap` AARs tested**, across both historical and newer versions.
+- Candidate AAR SHA-256 fingerprints:
+  - `6.4.0.301`: `ec34148c1d4d965be07f293ff0014f4dc762c16f4bf85c26be1668860c3b4e93` (103,184 bytes)
+  - `6.10.0.300`: `8a5489f03bf5e4972706e027e0f619e8cdd7a4d145a46c586eeda2e07005dfa1` (134,930 bytes)
+  - `6.13.0.300`: `0cf91643d04f23b28c71ac2e6766325f9798895ad7acbcd3a5a745f8dbcbbeea` (136,860 bytes)
+  - `6.16.6.306`: `9aa87179e4315185899e9fa443424e4879553bc00f49add7278e2659236deadf` (137,950 bytes)
+- The inspection report is stored at `LaYam-Recovered/HUAWEI-IAP-HISTORICAL-ARTIFACT-INSPECTION-2027-01-01.md`. The candidate AAR binaries themselves were not added to the repository; this pass retained the comparison results only.
+- **Conclusion:** the standard Huawei IAP artifact is not the owner of the referenced IAP Full classes in any of the tested versions. A separate optional/vendor Full SDK, proprietary integration library, or another external component remains possible; no authoritative package coordinate or version has been identified. Do not invent an `iapfull` dependency or add one to Gradle.
+- The official release history lists IAP `6.4.0.301` (2022-03-30), `6.10.0.300` (2023-03-17), and `6.13.0.300` (2023-09-06), but no IAP `6.8.0.300` release entry. `6.4.0.301` remains only the leading historical candidate if LaYam's build date falls between the 2022 and 2023 releases; it is not confirmed as the original version.
+- Sources: official Huawei IAP version history `https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/version-change-history-0000001050065947`, official Maven repository `https://developer.huawei.com/repo/com/huawei/hms/iap/`, and inspection report noted above.
+
+### Build impact
+- No Huawei IAP or IAP Full dependency was added to Gradle.
+- No APK build, purchase, payment, or production operation was performed.
