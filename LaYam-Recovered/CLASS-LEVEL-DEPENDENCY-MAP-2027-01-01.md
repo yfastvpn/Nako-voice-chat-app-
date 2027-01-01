@@ -133,3 +133,39 @@ Keep these out of the app dependency list unless a concrete runtime class proves
 - No Gradle files, manifests, source files, resources, or credentials were changed.
 - No APK build was started.
 - Existing Gitleaks scanning remains enabled.
+
+
+## 9. Upstream source fingerprint checks (2027-01-01)
+
+Public upstream release references were checked only to narrow the compatible major/minor family; they do not prove the exact version packaged by LaYam.
+
+### BRVAH
+- The recovered class descriptor is `com.chad.library.adapter.base.BaseQuickAdapter`, extending AndroidX RecyclerView Adapter and parameterized by `BaseViewHolder`.
+- Its Smali exposes the older API family, including `setData$com_github_CymChad_brvah`.
+- The official upstream repository documents v3.x as a maintained legacy line and v4.x as a rewritten API family; v4 uses the new `com.chad.library.adapter4` namespace and artifact `io.github.cymchad:BaseRecyclerViewAdapterHelper4`.
+- Official release history lists 3.0.15 and 3.0.16. This makes a v3-era source line the compatible family to investigate, but does **not** identify which v3 release LaYam used.
+- Do not restore BRVAH v4: its namespace/API is not the one referenced by this APK.
+
+References:
+- https://github.com/CymChad/BaseRecyclerViewAdapterHelper
+- https://github.com/CymChad/BaseRecyclerViewAdapterHelper/releases
+
+### SmartRefreshLayout
+- Recovered package namespace `com.scwang.smart.refresh.layout` and `SmartRefreshLayout` Smali class identify the 2.x-style split-package API family, not the older `com.scwang.smartrefresh.layout` namespace.
+- The upstream release history includes 2.0.5, 2.0.6, 2.1.0 and 2.1.1. The repository also contains a later 3.0.0-alpha line; do not assume that line is binary/API compatible with the recovered APK.
+- The exact 2.x release remains unconfirmed. Compare the complete Smali method/field descriptors and resource IDs against tagged source before selecting an artifact.
+
+References:
+- https://github.com/scwang90/SmartRefreshLayout
+- https://github.com/scwang90/SmartRefreshLayout/releases
+
+### Bouncy Castle
+- The HTProtect helper's own log message names the legacy `bcprov-jdk15on` family. This is a useful artifact-family clue, not a version pin.
+- Bouncy Castle's upstream repository notes that the old `jdk15on` artifacts were superseded by `jdk15to18` / `jdk18on` naming in later releases. For recovery, first match the original binary/version from APK metadata or vendor bundle; do not silently substitute the current artifact family because that can change provider behavior.
+- Exact version and whether the classes were shipped as a separate AAR/JAR or bundled by HTProtect remain unresolved.
+
+References:
+- https://github.com/bcgit/bc-java
+- https://github.com/bcgit/bc-java/discussions/1435
+
+No upstream release was copied into the project in this pass.
