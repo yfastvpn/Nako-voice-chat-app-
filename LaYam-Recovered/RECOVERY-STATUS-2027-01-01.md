@@ -208,3 +208,12 @@ Report: `ADMIN-API-HELPER-METHOD-PAYLOAD-CATALOGUE-2027-01-01.md`. This is the m
 Added `ADMIN-BACKEND-PUBLIC-SOURCE-SEARCH-AND-BLOCKERS-2027-01-01.md`. Public GitHub repository searches for LaYam/DreamChat/admin identifiers returned no matching original backend repository. Exact code searches only surfaced the current recovery repo's own source/evidence, not a separately identified backend. Three expected public source-map URLs for the admin main/business/vendor bundles returned the generic login HTML shell instead of source-map JSON. Thus original Vue sources are not exposed at those expected paths. This is a bounded public search result, not proof the private source does not exist.
 
 The Admin frontend's RuoYi bootstrap endpoints and generic public test-only Swagger are documented; the actual 112 `/voicechat/...` admin business routes still lack server implementation/schema confirmation. No login, protected API call, production or database change was performed.
+
+
+## Admin route/component crosswalk and action-state update — 2027-01-01
+
+Added:
+- `ADMIN-BUSINESS-ROUTE-COMPONENT-CROSSWALK-2027-01-01.md`: joins the 223 unique `/voicechat/{entity}` names to the 219 component field-map entries. 195 normalized name matches; 28 route entities have no exact component-name match; 24 components have no exact route-entity match. The crosswalk also carries each matched entity's observed methods, query fields, form fields and explicit required rules. It records 573 frontend permission identifiers (503 `voicechat` namespace entries).
+- `ADMIN-HIGH-IMPACT-ACTION-STATE-MAP-2027-01-01.md`: records visible action handlers and confirmation/state evidence for user, room, diamond order, withdrawal, recharge, gift, refund, award, guild and other high-impact modules. DiamondOrder visibly labels pending review, approved and rejected; review client action sends an `id` and `optType` object.
+
+These are static frontend cross-references only; no backend controller, live route, server-side permission, database schema or financial transaction behavior is verified. No login, protected endpoint, personal data or production mutation occurred.
