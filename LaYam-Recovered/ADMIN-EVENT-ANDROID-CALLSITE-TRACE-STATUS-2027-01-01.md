@@ -593,3 +593,77 @@ Source: the existing static frontend route/component crosswalk. These are **fron
 - Reward configuration and award-history screens are not proof that awards were actually granted; actual issuance requires verified backend records/ledger entries.
 - For any future implementation, use server-side validation, operator authorization, idempotent award execution and immutable audit records. Do not copy frontend CRUD methods into a live backend without the original server contract.
 - Android app-facing request/response evidence remains separately documented in the DTO/callsite reports. A frontend admin field does not imply the mobile app sends that field.
+
+
+## Additional Admin account, room, commerce, guild and system contracts — 2027-01-01
+
+Source: the previously recovered static frontend route/component crosswalk. These are frontend-observed fields and validation rules, not backend DTO/schema confirmation or live data. The Admin host's robots.txt disallows crawling; no new Admin-host paths were fetched for this pass.
+
+### User and account administration
+- **AdminCreateUser** — GET/POST; query: `pageNum`, `pageSize`, `userNumber`, `account`; explicit required: `account`, `password`, `countryCode`, `type`.
+- **AdminModifyLevel** — GET/POST; query: `pageNum`, `pageSize`, `userNumber`; required: `userNumber`, `afterLevelId`. Existing detailed type mapping: 1 wealth, 2 charm.
+- **AdminVirtualLevel** — GET/POST; query: `pageNum`, `pageSize`, `userNumber`; required: `userNumber`, `levelId`, `rechargeCoins`.
+- **User** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `userName`, `phonenumber`, `status`, `deptId`; required: `userName`, `nickName`, `password`.
+- **UserInfo** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `yxAccid`, `nickname`, `email`, `phone`, `icon`, `realCountryCode`, `onlineStatus`, `lastLoginTime`, `lastLoginIp`, `imToken`, `appVersion`, `osType`, `levelId`, `gender`, `firstPayTime`, `birthday`, `vipFailureTime`, `richLevelId`, `charmLevelId`, `userNumber`, `tenantId`, `personalProfile`; no explicit required rule found.
+- **UserAccount** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `dataVersion`, `balanceAmount`, `lockAmount`, `userId`, `accountType`; no explicit required rule found.
+- **UserAccountLog** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `userId`, `accountType`, `changeType`, `changeNum`, `beforeNum`, `afterNum`, `billId`, `sourceId`, `dreamNo`, `incrType`; no explicit required rule found.
+- **UserBlock** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `blockType`, `userId`, `deviceId`, `blockIp`, `blockStatus`, `blockStartTime`, `blockEndTime`, `blockDesc`, `blockImg`, `blockTime`, `operator`, `pageSource`; required: `blockType`, `blockTime`, `blockDesc`, `blockImg`.
+- **UserFeedback** — GET/DELETE; query: `pageNum`, `pageSize`, `type`, `userId`, `content`, `email`, `images`, `valid`; required: `type`, `userId`, `content`.
+- **UserReport** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `type`, `userId`, `objectType`, `objectId`, `content`, `images`, `valid`; required: `type`, `userId`, `objectType`, `objectId`.
+- **UserRiskBlock** — GET/DELETE; query: `pageNum`, `pageSize`, `userNumber`, `deviceId`, `blockType`; no explicit required rule found.
+- **UserRiskDevice** — GET only; query: `pageNum`, `pageSize`, `userNumber`, `deviceId`; no explicit required rule found.
+
+### Rooms, microphones and room assets
+- **Room** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `roomName`, `roomLabel`, `roomCode`, `lockFlag`, `password`, `roomState`, `homeownerId`, `backgroundImg`, `yxRoomId`, `coverImg`, `onlineNum`, `charismaShow`, `roomThemeId`; no explicit required rule found. Exact room moderation payloads are separately documented in the Phase 3 report.
+- **RoomMic** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `mikeIndex`, `userId`, `settingTime`, `chatRoomId`, `lockFlag`, `dataVersion`; no explicit required rule found.
+- **RoomBg** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `name`, `sort`, `roomId`, `imageUrl`, `startTime`, `endTime`, `status`, `valid`; required: `name`.
+- **RoomBgApply** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `roomId`, `userId`, `backgroundId`, `imageUrl`, `status`, `remarks`, `valid`, `operator`; required: `roomId`, `userId`, `backgroundId`, `status`.
+- **RoomLive** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `roomId`, `valid`, `state`; required: `roomId`.
+- **RoomAct** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `title`, `intro`, `bannerUrl`, `duration`, `startTime`, `endTime`, `userId`, `roomId`, `reviewStatus`, `reviewTime`, `reviewOperator`, `sort`, `tenantId`, `valid`, `operator`; required: `bannerUrl`, `duration`, `userId`, `roomId`, `reviewStatus`.
+
+### Gifts, orders and payment configuration
+- **Gift** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `giftImg`, `giftName`, `giftPrice`, `giftSmallImg`, `giftType`, `convertGoldAmount`, `convertGoldAmountUser`, `tenantFlag`, `expireTime`; required: `giftImg`, `giftPrice`, `giftSmallImg`, `giftType`, `giftName`.
+- **GiftBill** — GET only; query: `pageNum`, `pageSize`, `sendUserId`, `giftId`, `giftUnitPrice`, `sendNum`, `roomId`, `totalBill`, `payType`, `mqConsume`, `convertCp`, `convertCharisma`, `guildId`, `senderDreamNo`, `receiverDreamNo`, `giftType`, `beginTime`, `endTime`.
+- **GiftCardRecord** — GET/POST; query: `pageNum`, `pageSize`, `dreamNo`; audit body is exactly `{ id, auditStatus }`, with 1 approve and 2 reject (already verified in the prior action-contract report).
+- **GiftConvertCrystalConfig** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `giftType`, `convertAnchor`, `convertAgent`, `convertBd`, `operator`, `tenantId`.
+- **DiamondOrder** — GET/POST; query: `pageNum`, `pageSize`, `type`, `userId`, `amount`, `targetUserId`, `images`, `status`, `valid`; exact review body `{ id, optType }`, where 1 approve and 2 reject.
+- **RechargeOrder** — GET/POST/PUT; query: `pageNum`, `pageSize`, `valid`, `transactionId`, `userId`, `payAmount`, `rechargeListId`, `diamondNum`, `platformType`, `orderState`, `beginDate`, `endDate`; no explicit required rule found.
+- **WithdrawOrder** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `userId`, `type`, `amount`, `balanceAmount`, `exchangeUsd`, `payee`, `payImages`, `status`, `remarks`, `valid`; required: `userId`, `type`, `amount`, `balanceAmount`.
+- **PayCountryChannel** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `countryCode`; required: `countryCode`.
+- **PayTypeChannel** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `payCountry`, `payChannel`; required: `payCountry`, `payChannel`, `payType`.
+
+### Guild, family and salary
+- **SalarySettlement** — GET/POST/PUT/DELETE plus a frontend method marked `NOT_EXPLICIT`; query: `pageNum`, `pageSize`, `totalUserNum`, `totalDiamondNum`, `operator`, `valid`; no explicit required rule found.
+- **SalarySettlementRecord** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `settlementId`, `userId`, `diamondNum`; required: `settlementId`.
+- **AnchorSalary** — GET only; query: `pageNum`, `pageSize`, `guildId`, `userId`, `reduceDiamond`, `beginTime`, `endTime`, `operator`, `type`.
+- **GuildInfo** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `guildId`, `name`, `memberNum`, `imageUrl`, `valid`, `operator`, `guildType`, `pageSource`; required: `guildId`, `name`, `whatsapp`.
+- **GuildMember** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `guildId`, `uid`, `guildLeaderDreamNo`, `operator`, `deviceId`, `beginDate`, `endDate`, `type`, `pageSource`; form exposes `type`; required: `dreamNos`.
+- **FamilyPolicyConfig** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `level`, `onlineDays`, `onlineHours`, `incomeTarget`, `anchorSalary`, `anchorDaysRewards`, `agentSalary`, `bdSalary`; required: `level`, `anchorSalary`.
+
+### App, content, configuration and reward grants
+- **AppVersion** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `platform`, `version`, `status`, `description`, `downloadUrl`, `valid`; required: `version`, `platform`, `status`.
+- **Banner** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `name`, `imageUrl`, `sort`, `skipType`, `skipUri`, `status`, `startTime`, `expireTime`, `modifyTime`; required: `startTime`.
+- **BizConfig** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `configName`, `configKey`, `configValue`, `tenantId`, `operator`, `valid`; required: `configName`, `configKey`.
+- **MessageTemplate** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `templateContent`, `templateCode`, `templateRemark`; no explicit required rule found.
+- **Mission** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `name`, `type`, `goldNum`, `awardId`, `awardParentId`, `awardType`, `bgImageUrl`, `sort`, `valid`, `operator`; required: `name`, `type`, `sort`.
+- **AwardPack** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `name`, `props`, `valid`, `operator`; required: `name`, `type`, `props`.
+- **AwardPackGrantRecord** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `packageId`, `userId`, `props`, `pageSource`; required: `packageId`, `dreamNos`.
+- **VirtualAssetsGrant** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `grantAwardList`, `description`, `operator`; form exposes `awardType`; required: `grantDreamNos`, `grantAwardList`, `description`.
+- **NobleGrant** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `uid`, `nobleId`, `oldLevel`, `newLevel`, `type`, `goldPrice`, `validTime`, `operator`; required: `uid`, `nobleId`, `oldLevel`, `newLevel`, `type`, `validTime`.
+- **NoblePrivilege** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `nobleId`, `keyword`, `title`, `subtitle`, `detail`, `iconUrl`, `iconGrayUrl`, `imageUrl`, `paramValue`, `sort`, `operator`; required: `nobleId`, `keyword`, `title`, `subtitle`, `detail`, `iconUrl`, `iconGrayUrl`, `imageUrl`, `operator`.
+- **RedEnvelope** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `valid`, `redEnvelopeMode`, `redEnvelopeNum`, `redEnvelopeAmount`, `redEnvelopeFailureTime`, `redEnvelopeState`, `roomId`, `senderUserId`; no explicit required rule found.
+- **SvipInfo** — GET only; query: `pageNum`, `pageSize`, `userId`, `subscriptFlag`, `expireTime`, `lastOpenTime`; required: `userId`.
+- **SvipOrderRecord** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `batchNo`, `userId`, `orderId`, `channelOrderId`, `price`, `originalPrice`, `months`, `channel`, `state`, `messageId`; no explicit required rule found.
+- **Whitelist** — GET/POST/PUT/DELETE; query: `pageNum`, `pageSize`, `userId`, `valid`, `operator`; required: `userId`, `operator`.
+
+### Permission and action-mapping boundary
+- The frontend crosswalk establishes component route templates, HTTP methods, visible fields and client-side required rules. It does **not** by itself establish the server-side authorization policy.
+- Previously recovered NobleIcon component explicitly references `voicechat:nobleIcon:add` and `voicechat:nobleIcon:edit`; this remains the only exact business permission-code pair confirmed in the recovered evidence summarized here.
+- Do not infer permission names from route names, menu labels, or CRUD verbs. A complete permission matrix still requires a verified menu/role-permission export or the original authorized backend/menu seed data.
+- High-impact financial and moderation routes must remain disabled in a replacement until server-side authorization, audit logging, idempotency, and backend transaction semantics are independently verified.
+
+### Safety and interpretation
+- No live user/account records, balances, reports, payment details, room data, or event rows were queried.
+- Frontend CRUD support is not proof that each method is enabled or accepted by the current backend.
+- Record/configuration CRUD is not proof of actual payouts, refunds, asset grants, coin changes, or completed reviews.
+- Existing Android client routes remain separately documented; Admin query fields must not be mistaken for Android request payloads.
