@@ -437,3 +437,14 @@ The original-source review archive and original 1.7.6 APK/split metadata were re
 - Exact confirmed versions remain Agora RTC 4.5.2 and Netease HTProtect 5.6.7. NIM core 9.21.0 remains strong evidence from the embedded user-agent.
 
 No dependency declarations were changed and no APK build was run.
+
+
+### SQLCipher follow-up: probable 4.6.1 baseline, not binary-confirmed
+
+- Netease's official NIM Android release notes state that NIM 9.19.4 requires encrypted database SQLCipher upgrade to `net.zetetic:sqlcipher-android:4.6.1`. LaYam's embedded NIM core user-agent reports 9.21.0; the 9.21.0 release notes do not announce a later SQLCipher change.
+- The exact Maven POM for `com.netease.nimlib:basesdk:9.21.0` was inspected. It lists `fusionstorage:9.21.0`, `quic:9.21.0`, `Artemis:4.4.3`, and OkHttp 4.10.0, but does not explicitly declare SQLCipher. This points to an app-level or separately vendor-supplied SQLCipher dependency.
+- The original APK and source archive still do not expose a SQLCipher AAR, POM, `pom.properties`, SQLCipher BuildConfig, or standalone `libsqlcipher.so`. Thus 4.6.1 is the best documented restoration baseline, but the exact packaged LaYam artifact has not been fingerprinted.
+
+### Netease UIKit disposition
+
+The recovered `com.netease.nim.uikit` tree is present as Java source directly under the app's source tree. No UIKit BuildConfig, AAR/JAR, POM, `pom.properties`, or `.version` marker exists in the reviewed source archive/APK. Treat UIKit as vendored source code in this app, not a separately versioned dependency. Its upstream tag/commit remains unidentified.
