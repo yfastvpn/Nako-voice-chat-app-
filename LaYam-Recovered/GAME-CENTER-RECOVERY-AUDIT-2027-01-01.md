@@ -247,3 +247,14 @@ Additional discovery was performed using the alternate connected Firecrawl accou
 1. Search any user-owned original server backup/source archive for the exact domains `api.layamteam.com`, `qk-api.layamteam.com`, and `game.layamteam.com`.
 2. Recover the original admin/backend source or a legitimate exported database/schema from the app owner/provider.
 3. Continue mapping client-side API routes from the recovered APK and compare them only against verified original backend artifacts.
+
+
+## 12. API-host sitemap and public coin top-up research (2027-01-01)
+
+- Firecrawl map was run separately against `https://api.layamteam.com/` and `https://qk-api.layamteam.com/`. Each map exposed only the two sitemap paths (`/sitemap.xml` and `/sitemap-index.xml`); direct retrieval of those paths returned the previously recorded JSON error `1032`. No public OpenAPI/Swagger spec, route index, or source archive was found by these map results.
+- Public web search for the exact legacy client routes (`api/voicechat/gameCenter/info`, `api/voicechat/games/gd`, and `api/voicechat/game/queryUserToken`) did not surface matching official backend documentation or a version-matched source repository.
+- Public third-party top-up listings for “Layam Chat” describe coin credit by public numeric UID and say account password/login is not required. These are reseller product pages, not official technical documentation; they do not identify the original payment provider, admin route, database tables, coin ledger, or settlement algorithm. They must not be used to reconstruct or emulate the legacy transaction flow.
+- No login, credential guessing, protected API access, payment, recharge, or wallet operation was attempted.
+
+### Current recovery conclusion
+The original client-side Game Center contract and the existence of official admin/API/game hostnames are documented. The server-side implementation remains unrecovered. The next valid source of truth must be an owner-provided original server backup/repository export, provider handover package, or authorized database schema export. Without one of those, coin debit/credit and game settlement behavior cannot be faithfully recovered.
