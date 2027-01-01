@@ -41,9 +41,9 @@ Concrete unresolved external API:
 - `com.huawei.hms.iapfull.IIapFullAPIVer4`
 - `com.huawei.hms.iapfull.bean.WebProductPayRequest`
 
-The app wrapper calls `IapFullAPIFactory.isCountryAndCurrencySupport(...)` and `isWebPaySupport(...)`; task classes depend on the Full API interfaces/beans. The recovered app-side glue is not the complete IAP Full SDK.
+PayClientEntryImpl selects PayClientFullImpl only when the Full-SDK utility returns true; otherwise it routes to the normal PayClientImpl path. The utility requires all of the following: HMS Core is not installed, Class.forName("com.huawei.hms.iapfull.pay.PayActivity") succeeds, reservedInfor contains accountInfo, and the relevant country/currency or web-pay capability is supported. In the recovered LaYam APK, PayActivity has no class definition in the DEX trees, so the reflective presence check returns false and the Full-SDK branch is not selected. The standard HMS Core IAP path remains the normal path. The IAP AAR contains the app-side FullSdk task wrappers, but not IapFullAPIFactory, IIapFullAPIVer4, WebProductPayRequest or PayActivity.
 
-Classification: **external Huawei IAP Full SDK required for the full-pay path**. Exact artifact coordinates and version remain unresolved. Do not infer the version from unrelated Huawei core markers.
+Classification: **optional Huawei IAP Full fallback path; not required for the APK's normal HMS Core IAP path**. The separate API implementation's artifact/version remains unresolved. Do not add a guessed IAP Full dependency or infer its version from unrelated Huawei core markers.
 
 ### Huawei Analytics
 - Recovered Huawei bridge code includes `com.huawei.hms.stats.*`, `HMSBIInitializer`, and helper classes.
