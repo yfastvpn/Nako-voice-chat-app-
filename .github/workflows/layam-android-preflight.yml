@@ -72,7 +72,9 @@ jobs:
             LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_red_round_button \
             LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_bg_message_tip \
             LaYam-Recovered/app/src/main/res/drawable-xhdpi/message_item_right_selector \
-            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground; do
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_emoji_ck_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_popup_menu_bg; do
             if [ -f "${base}.9.png" ]; then
               test ! -e "${base}.png"
               mv "${base}.9.png" "${base}.png"
