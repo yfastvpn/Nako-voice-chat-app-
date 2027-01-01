@@ -528,3 +528,24 @@ Conclusion:
 ### Build impact
 - No dependency declaration or application source was changed.
 - No APK build was started.
+
+
+## 31. Exact APK-matched Firebase and DataTransport AARs recovered (2027-01-01)
+
+- Retrieved the exact versions identified in the original APK's Maven metadata from Google's official Maven repository. Each POM coordinate was verified, packaging was read from the POM, each AAR passed ZIP integrity validation, and each contained a valid classes.jar with class files.
+- All seven AARs, their POMs, an Apache-2.0 license copy, and a recovery manifest are now stored in `LaYam-Recovered/dependency-artifacts/firebase-datatransport/`.
+
+| Exact coordinate | AAR size | SHA-256 |
+|---|---:|---|
+| `com.google.firebase:firebase-messaging:23.0.7` | 107,432 bytes | `7e1e156caa9f6dc2a6d8bb441725c61fb5dc17bd90f4baf8878baa641ef2f976` |
+| `com.google.firebase:firebase-datatransport:18.1.5` | 4,859 bytes | `8034945ffbe85f0b49b36b250682dce8204699a88d2a02eb11515c333ade6096` |
+| `com.google.firebase:firebase-common:20.1.1` | 35,975 bytes | `1ab1a5054cb82395487fe0645dcfec6acc94efb9f4972fe717a8bff6905b8ecf` |
+| `com.google.firebase:firebase-components:17.0.0` | 29,250 bytes | `dd678b2e24dd9b3f570196c618b6ffba9ea59b232ae6dce1356b0629ecb6fbf7` |
+| `com.google.android.datatransport:transport-api:3.0.0` | 4,898 bytes | `4e6983c0703b357df6f1c6ceacb1b5dfc2c5006a789c799fec2298b2b5337466` |
+| `com.google.android.datatransport:transport-backend-cct:3.1.8` | 35,074 bytes | `e17edd1ef7fd475c90baa4e39422332f27087d34bcb46cb48ce86af9a54a612e` |
+| `com.google.android.datatransport:transport-runtime:3.1.8` | 112,298 bytes | `cb9353ef1791ae17097d878ca711e25a9c32cec9042adc49b00cadfee1a7290b` |
+
+- Recovery manifest: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/firebase-datatransport/RECOVERY-MANIFEST.md`
+- Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/firebase-datatransport`
+- Successful recovery commit: `0912100b1ced1477d46717d06471ec86e1a3a46e`.
+- **Build impact:** these binaries are recovery-only. No Gradle dependencies were changed, no APK was built, and no production services were touched.
