@@ -940,3 +940,69 @@ The success observer replaces local balance using `SmkGameInfo.balanceAmount`. T
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali` — `l0(long, TarotCardsItemView)`
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog.smali` — `h0(long, PanelItemView)`
 - Earlier evidence: `Product.java`, panel click listeners, `SmkGameInfo.java`, and per-game bet observers.
+
+
+## 26. Round-result model and result-dialog presentation — verified (2027-01-01)
+
+### Shared result payload model
+
+All four native dialogs retain a `SmkGameResultEntity` field. The recovered model contains exactly these six properties:
+
+| Field | Type | Client meaning evidenced |
+|---|---|---|
+| `bigPrizeFood` | String | Identifier/value used by Tarot result highlighting |
+| `firstPlayReturnCoin` | Integer | Present in model; consumption not established in inspected result UI |
+| `prizeFoods` | String | Prize-food identifiers/value; Tarot splits it on comma |
+| `topWinners` | List<TopWinner> | Winner list shown by shared SMK result dialog |
+| `totalBet` | Integer | Present in model; not yet confirmed in visible result dialog binding |
+| `totalWin` | Integer | Drives win/loss presentation and displayed win amount |
+
+Each `TopWinner` contains `icon`, `id`, `nickname`, and `totalWin`.
+
+### Result dialog behavior directly verified
+
+The shared `SmkGameResultDialog.initData()` reads arguments `info` (serialized result entity), `time` (duration in milliseconds), and `icon` (image URL/string). It loads the supplied icon, floors the duration down to a whole-second boundary, displays the duration in seconds, and schedules a Handler message every 1 second. It then reads `totalWin`:
+- If `totalWin > 0`, it shows the win panel, displays `+<totalWin>`, and labels the result as a win.
+- If `totalWin <= 0` (including null treated as zero), it hides the win panel and displays the loss label.
+
+The dialog also reads `topWinners`; when non-empty, it populates winner display elements from each winner's icon/nickname/totalWin fields. This is presentation of the supplied response model, not independent proof of server-side ranking or payout correctness.
+
+### Tarot result-specific highlighting
+
+The Tarot dialog reads `prizeFoods` and `bigPrizeFood`. If `bigPrizeFood` is null/empty, it falls back to `prizeFoods`; it then splits the chosen string on commas and uses the resulting identifiers in the Tarot result/highlight flow. It constructs and shows `TarotCardsGameResultDialog` with the result entity plus additional values from dialog state. Exact visual semantics of each identifier are not inferred beyond this client use.
+
+### Evidence boundary
+
+The model and UI establish the shape and presentation of the round-result response. They do not establish RNG algorithm, result-generation timing, server settlement order, whether `totalWin` is gross or net, or whether `firstPlayReturnCoin`/`totalBet` affect wallet accounting. No live result endpoint was called and no real round was played.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkGameResultEntity.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/TopWinner.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameResultDialog.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameResultDialog.smali`
+- Four native game dialog Smali files containing the shared result-entity field.
+
+## 27. Historical-lottery item model and adapter rendering — verified (2027-01-01)
+
+### Shared history item model
+
+`SmkHistoryEntity` contains only `icon: String` and `id: int`. This model is distinct from `SmkGameResultEntity` and Game Center's financial bill entity. It represents a historical-lottery display item, not a transaction record.
+
+### Adapter behavior
+
+- Greedy historical-lottery adapter binds `icon` into `ivMedal`. It shows `tvNew` only when `id == 0`; otherwise it hides that label.
+- Tarot historical-lottery adapter binds `icon` into `ivMedal`; no additional text or amount is bound in the inspected adapter method.
+- SMK historical-lottery adapter uses the same `SmkHistoryEntity` model; its list item binding is a separate adapter implementation.
+- Fruit Machine also has a dedicated historical-lottery adapter using `SmkHistoryEntity`.
+
+These adapter classes establish how an already-supplied list is rendered. The exact endpoint/response-to-history-list association and whether `id == 0` means a newly arrived/current round remain to be verified from list-loading callbacks; the UI label is called “New”, so no stronger business interpretation is asserted.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkHistoryEntity.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/adapter/GreedyGameHistoricalLotteryAdapter.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/adapter/FruitMachineGameHistoricalLotteryAdapter.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/adapter/TarotCardsGameHistoricalLotteryAdapter.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/adapter/SmkGameHistoricalLotteryAdapter.smali`
