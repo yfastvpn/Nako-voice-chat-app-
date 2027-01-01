@@ -56,65 +56,6 @@ public final class NakoFirebaseAuth {
                 .addOnCompleteListener(task -> deliver(task, callback));
     }
 
-    /**
-     * Creates a no-SMS phone-number/password account using a private synthetic
-     * Firebase email alias. The phone number is NOT verified or proven to belong
-     * to the registrant. Require an E.164 number (for example +968XXXXXXXX).
-     */
-    public static void createPhonePasswordAccount(
-            @NonNull String e164Phone,
-            @NonNull String password,
-            @NonNull Callback callback) {
-        final String alias;
-        try {
-            alias = phoneAlias(e164Phone);
-        } catch (IllegalArgumentException error) {
-            callback.onError(error);
-            return;
-        }
-        AUTH.createUserWithEmailAndPassword(alias, password)
-                .addOnCompleteListener(task -> {
-                    if (!task.isSuccessful() || task.getResult() == null
-                            || task.getResult().getUser() == null) {
-                        Exception error = task.getException();
-                        callback.onError(error != null ? error
-                                : new IllegalStateException("Phone account creation failed."));
-                        return;
-                    }
-                    FirebaseUser user = task.getResult().getUser();
-                    UserProfileChangeRequest profile = new UserProfileChangeRequest.Builder()
-                            .setDisplayName(e164Phone.trim())
-                            .build();
-                    user.updateProfile(profile).addOnCompleteListener(profileTask ->
-                            callback.onSuccess(user));
-                });
-    }
-
-    /** Signs in to the no-SMS phone/password account created above. */
-    public static void signInPhonePassword(
-            @NonNull String e164Phone,
-            @NonNull String password,
-            @NonNull Callback callback) {
-        final String alias;
-        try {
-            alias = phoneAlias(e164Phone);
-        } catch (IllegalArgumentException error) {
-            callback.onError(error);
-            return;
-        }
-        AUTH.signInWithEmailAndPassword(alias, password)
-                .addOnCompleteListener(task -> deliver(task, callback));
-    }
-
-    private static String phoneAlias(@NonNull String e164Phone) {
-        String value = e164Phone.trim();
-        if (!value.matches("^\\+[1-9][0-9]{6,14}$")) {
-            throw new IllegalArgumentException(
-                    "Enter the phone number with country code in E.164 format.");
-        }
-        return "p" + value.substring(1) + "@phone.nako.invalid";
-    }
-
     /** Uses the OAuth web client ID generated from app/google-services.json. */
     public static GoogleSignInClient createGoogleSignInClient(@NonNull Activity activity) {
         int resourceId = activity.getResources().getIdentifier(
