@@ -1,0 +1,176 @@
+name: Recover Firebase and DataTransport dependency artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-firebase-datatransport-artifacts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and verify exact APK-matched Firebase and DataTransport artifacts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repositories = [
+              "https://dl.google.com/dl/android/maven2",
+              "https://repo.maven.apache.org/maven2",
+          ]
+          artifacts = [
+              ("com.google.firebase", "firebase-messaging", "23.0.7"),
+              ("com.google.firebase", "firebase-datatransport", "18.1.5"),
+              ("com.google.firebase", "firebase-common", "20.1.1"),
+              ("com.google.firebase", "firebase-components", "17.0.0"),
+              ("com.google.android.datatransport", "transport-api", "3.0.0"),
+              ("com.google.android.datatransport", "transport-backend-cct", "3.1.8"),
+              ("com.google.android.datatransport", "transport-runtime", "3.1.8"),
+          ]
+          out = Path("LaYam-Recovered/dependency-artifacts/firebase-datatransport")
+          out.mkdir(parents=True, exist_ok=True)
+          manifest = [
+              "# Firebase and DataTransport exact-version artifacts recovered from APK metadata",
+              "",
+              "- These versions match the original APK's embedded Maven metadata markers.",
+              "- Artifacts are stored for recovery/reference only; none is added to Gradle.",
+              "- No APK build or application source modification is performed.",
+              "",
+              "| Coordinate | Packaging | Artifact bytes | SHA-256 | Repository |",
+              "|---|---|---:|---|---|",
+          ]
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Dependency-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  data = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return data
+
+          def xml_value(root, tag):
+              for element in root.iter():
+                  if element.tag.split("}")[-1] == tag:
+                      return (element.text or "").strip()
+              return None
+
+          for group, artifact, version in artifacts:
+              group_path = group.replace(".", "/")
+              base_path = f"{group_path}/{artifact}/{version}/{artifact}-{version}"
+              selected = None
+              errors = []
+              for repo in repositories:
+                  try:
+                      pom_url = f"{repo}/{base_path}.pom"
+                      pom = fetch(pom_url)
+                      selected = (repo, pom_url, pom)
+                      break
+                  except Exception as e:
+                      errors.append(f"{repo}: {type(e).__name__}")
+              if not selected:
+                  raise SystemExit(f"Could not retrieve POM for {group}:{artifact}:{version}: {errors}")
+
+              repo, pom_url, pom = selected
+              root = ET.fromstring(pom)
+              coords = {
+                  "groupId": xml_value(root, "groupId"),
+                  "artifactId": xml_value(root, "artifactId"),
+                  "version": xml_value(root, "version"),
+              }
+              if coords != {"groupId": group, "artifactId": artifact, "version": version}:
+                  raise SystemExit(f"POM coordinates mismatch: {group}:{artifact}:{version}: {coords}")
+
+              packaging = xml_value(root, "packaging") or "jar"
+              if packaging not in ("aar", "jar"):
+                  raise SystemExit(f"Unsupported packaging for {group}:{artifact}:{version}: {packaging}")
+              artifact_url = f"{repo}/{base_path}.{packaging}"
+              binary = fetch(artifact_url)
+
+              if not binary.startswith(b"PK\x03\x04"):
+                  raise SystemExit(f"Artifact is not a ZIP/JAR/AAR: {artifact_url}")
+              with zipfile.ZipFile(io.BytesIO(binary)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt archive member {bad}: {artifact_url}")
+                  if packaging == "aar":
+                      if "classes.jar" not in archive.namelist():
+                          raise SystemExit(f"AAR has no classes.jar: {artifact_url}")
+                      with zipfile.ZipFile(io.BytesIO(archive.read("classes.jar"))) as classes:
+                          class_count = sum(1 for n in classes.namelist() if n.endswith(".class"))
+                  else:
+                      class_count = sum(1 for n in archive.namelist() if n.endswith(".class"))
+                  if class_count == 0:
+                      raise SystemExit(f"No class files found in {artifact_url}")
+
+              license_names = []
+              for element in root.iter():
+                  if element.tag.split("}")[-1] == "license":
+                      name = next((x.text for x in element if x.tag.split("}")[-1] == "name"), None)
+                      url = next((x.text for x in element if x.tag.split("}")[-1] == "url"), None)
+                      if name:
+                          license_names.append(name.strip() + (f" ({url.strip()})" if url else ""))
+
+              prefix = f"{artifact}-{version}"
+              (out / f"{prefix}.{packaging}").write_bytes(binary)
+              (out / f"{prefix}.pom").write_bytes(pom)
+              sha = hashlib.sha256(binary).hexdigest()
+              manifest.append(f"| {group}:{artifact}:{version} | {packaging} | {len(binary)} | {sha} | {repo} |")
+              manifest += [
+                  "",
+                  f"### {group}:{artifact}:{version}",
+                  "",
+                  f"- POM: {pom_url}",
+                  f"- Binary: {artifact_url}",
+                  f"- Class files verified: {class_count}",
+                  f"- License metadata: {', '.join(license_names) if license_names else 'not declared in POM'}",
+                  f"- SHA-256: {sha}",
+                  "",
+              ]
+              print(f"VERIFIED {group}:{artifact}:{version} ({packaging}, {len(binary)} bytes, {class_count} classes)")
+
+          license_url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          license_data = fetch(license_url)
+          if b"Apache License" not in license_data or b"Version 2.0" not in license_data:
+              raise SystemExit("Apache 2.0 license retrieval/verification failed")
+          (out / "LICENSE-Apache-2.0.txt").write_bytes(license_data)
+
+          manifest += [
+              "## Verification",
+              "",
+              "- POM groupId, artifactId, and version were checked for every coordinate.",
+              "- Packaging was read from the POM (or Maven's default JAR packaging).",
+              "- Every archive passed ZIP integrity validation and contained class files.",
+              "- AAR files were checked for classes.jar and its class inventory.",
+              "- SHA-256 values were calculated from the exact downloaded artifact bytes.",
+              "- The exact APK metadata versions were retained; no newer substitute versions were selected.",
+              "- Apache License 2.0 text is included for recovery/reference.",
+              "",
+              "No Gradle dependency declarations, application source, signing configuration, or production services were changed. No APK was built.",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text("\n".join(manifest) + "\n", encoding="utf-8")
+          print("\n".join(manifest))
+          PY
+
+      - name: Commit recovered Firebase and DataTransport artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/firebase-datatransport
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover APK-matched Firebase and DataTransport artifacts"
+          git pull --rebase origin main
+          git push origin HEAD:main
