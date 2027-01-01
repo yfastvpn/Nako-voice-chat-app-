@@ -1,0 +1,98 @@
+name: Verify NIM AAR native libraries against original APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/verify-nim-native-matches.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare recovered AAR native libraries byte-for-byte
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, io, zipfile
+
+          root = Path("LaYam-Recovered")
+          aar_dir = root / "dependency-artifacts/netease-nim-9.21.0"
+          apk_lib_dir = root / "app/src/main/jniLibs/arm64-v8a"
+          mappings = {
+              "basesdk-9.21.0.aar": [
+                  "libhigh_available_android.so",
+                  "libne_audio.so",
+                  "libtraceroute.so",
+              ],
+              "fusionstorage-9.21.0.aar": ["libfusionstorage.so"],
+              "quic-9.21.0.aar": ["libquicclient-jni.so"],
+              "Artemis-4.4.3.aar": ["libartemis.so"],
+          }
+          lines = [
+              "# NIM AAR native library comparison against original APK",
+              "",
+              "- The reference files are the recovered arm64-v8a native libraries extracted from the original LaYam APK.",
+              "- The candidate files are from the recovered exact-version NIM/Artemis AARs.",
+              "- A match means the extracted native library bytes are identical, not merely the same filename or version string.",
+              "",
+              "| AAR | Native library | APK bytes | AAR bytes | SHA-256 | Result |",
+              "|---|---|---:|---:|---|---|",
+          ]
+          total = 0
+          for aar_name, libraries in mappings.items():
+              aar_path = aar_dir / aar_name
+              if not aar_path.is_file():
+                  raise SystemExit(f"Missing recovered AAR: {aar_path}")
+              with zipfile.ZipFile(aar_path) as aar:
+                  names = set(aar.namelist())
+                  for lib in libraries:
+                      member = f"jni/arm64-v8a/{lib}"
+                      if member not in names:
+                          raise SystemExit(f"Missing arm64 library {member} in {aar_name}")
+                      aar_bytes = aar.read(member)
+                      apk_path = apk_lib_dir / lib
+                      if not apk_path.is_file():
+                          raise SystemExit(f"Missing original APK native library: {apk_path}")
+                      apk_bytes = apk_path.read_bytes()
+                      same = apk_bytes == aar_bytes
+                      if not same:
+                          raise SystemExit(f"Native library mismatch: {lib}")
+                      sha = hashlib.sha256(apk_bytes).hexdigest()
+                      lines.append(f"| {aar_name} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | {sha} | exact byte match |")
+                      total += 1
+
+          lines += [
+              "",
+              f"## Result",
+              "",
+              f"All {total} mapped arm64-v8a native libraries match the original APK byte-for-byte.",
+              "",
+              "This provides independent confirmation that the recovered NIM 9.21.0, fusionstorage 9.21.0, quic 9.21.0, and Artemis 4.4.3 AARs supply the exact native binaries present in the original APK.",
+              "",
+              "No Gradle dependency declarations, application source, signing settings, or production services were changed. No APK was built.",
+          ]
+          out = root / "NIM-ARM64-NATIVE-ARTIFACT-MATCH-2027-01-01.md"
+          out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit native-library match report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/NIM-ARM64-NATIVE-ARTIFACT-MATCH-2027-01-01.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Verify NIM AAR native libraries against original APK"
+          git pull --rebase origin main
+          git push origin HEAD:main
