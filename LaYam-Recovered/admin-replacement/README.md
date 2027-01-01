@@ -68,3 +68,13 @@ Documentation/design only. No backend has been deployed, no database has been cr
 - [API test plan](./api-test-plan.md): authentication, RBAC, wallet-ledger invariants, payment transitions, audit atomicity, pagination, UTC and negative test coverage.
 
 These are specifications and fixtures only. The SQL has not been applied to any database, and the API test plan has not been executed against a running service.
+
+
+## PostgreSQL contract test result (2027-01-02)
+
+- Workflow: [LaYam Admin database contract tests](https://github.com/yfastvpn/Nako-voice-chat-app-/actions/runs/53205457749)
+- Result: **success** on GitHub Actions, PostgreSQL 16, isolated disposable database.
+- Executed: schema application, synthetic fixture load, and 7 integration/security contract tests.
+- Verified: synthetic fixture counts, wallet projection vs. ledger arithmetic, append-only wallet ledger, append-only audit events, self-approval rejection, unique idempotency key and locked synthetic admin fixtures.
+
+**Scope limitation:** this is a database foundation and CI contract test, not a running Admin API/backend. No API routes, login/session implementation, real RBAC middleware, production database or real LaYam records were exercised. The proposed schema remains design-only.
