@@ -454,3 +454,25 @@ Conclusion:
 - Recovery manifest: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/smartrefresh-2.0.3/RECOVERY-MANIFEST.md`
 - Successful recovery commit: `5f0435e0c775ce189b1a87e215fe0205cbbab6b2`.
 - **Build impact:** all three exact-version modules are recovered for reference, but they have not been added to Gradle. No APK was built. No application source or production service was changed.
+
+
+## 27. Huawei IAP version history — separate version line from HMS Core component 6.8.0.300 (2027-01-01)
+
+- Huawei's official Android IAP version history lists:
+  - `com.huawei.hms:iap:6.3.0.300` — 2022-01-15
+  - `com.huawei.hms:iap:6.4.0.301` — 2022-03-30
+  - `com.huawei.hms:iap:6.10.0.300` — 2023-03-17
+  - `com.huawei.hms:iap:6.13.0.300` — 2023-09-06
+- The official version-history page does not list an Android IAP release numbered `6.8.0.300`. This is important because LaYam's other Huawei components have `6.8.0.300` markers; those component versions must not be copied over to the independent IAP SDK coordinate.
+- If the LaYam APK was built during the period after 2022-03-30 and before 2023-03-17, `6.4.0.301` is the strongest historical IAP candidate in Huawei's published release history. This is a timeline-based candidate only, not a confirmed LaYam dependency version. The app's exact build date and original resolved dependency graph are not yet established.
+- The current official Huawei Maven `iap/maven-metadata.xml` endpoint advertises `6.16.6.306` as its current version but does not provide the older version list in the response retrieved in this pass. Direct retrieval of historical `6.4.0.301`, `6.10.0.300`, and `6.13.0.300` POM/AAR URLs was not available through the current public fetch path; a GitHub Actions runner inspection has been started separately.
+- Exact IAP Full ownership remains unresolved. The official IAP version-history and public API references inspected here do not document `IapFullAPIFactory`, `IIapFullAPIVer4`, `WebProductPayRequest`, or the optional `com.huawei.hms.iapfull.pay.PayActivity` package. Do not invent a separate `iapfull` coordinate or assume these classes are bundled inside the standard IAP AAR.
+- **Conclusion:** do not label IAP as 6.8.0.300. Keep `6.4.0.301` as the leading historical candidate only if the APK build window is confirmed to overlap its release period; exact version and IAP Full binary owner still require class-level AAR comparison or original dependency metadata.
+- Official sources:
+  - `https://developer.huawei.com/consumer/en/doc/development/HMSCore-Guides/version-change-history-0000001050065947`
+  - `https://developer.huawei.com/consumer/en/doc/hmscore-common-Guides/hmssdk-kit-0000001050042513/`
+  - `https://developer.huawei.com/repo/com/huawei/hms/iap/maven-metadata.xml`
+
+### Build impact
+- No Huawei IAP dependency was added to Gradle.
+- No APK build, payment, purchase, or production operation was performed.
