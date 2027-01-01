@@ -327,3 +327,42 @@ This is a successful import of the recovered client-side archive, not recovery o
 2. Inventory the 19 native libraries and their ABI coverage, and identify missing ABI variants or external SDK artifacts without replacing them with unrelated binaries.
 3. Keep searching for legitimate version-matched backend artifacts; public-source search did not locate the original backend, and unrelated repositories are not acceptable substitutes.
 4. Do not begin APK packaging until source/resource recovery and dependency/build configuration recovery are as complete as possible.
+
+
+## 15. Native Game Center and mini-game module inventory — 2027-01-01
+
+A second pass over the committed Git tree confirmed that the mini-game code is not limited to UI screenshots or resource files. The decompiled Smali tree retains substantial dialog, callback, adapter, view-binding, and helper-class packages:
+
+| Module | Smali files in module package | Main dialog class |
+|---|---:|---|
+| Greedy | 70 | `GreedyGameDialog.smali` |
+| Fruit Machine | 68 | `FruitMachineGameDialog.smali` |
+| Tarot Cards | 72 | `TarotCardsGameDialog.smali` |
+| SMK / Stomach King | 63 | `SmkGameDialog.smali` |
+
+These counts include inner classes and callback classes. They are package inventory counts, not a count of independently playable games.
+
+### Confirmed UI/resource coverage
+
+The app source tree contains:
+- Game Center dashboard, bill, level reward, and game-selection layouts.
+- Dedicated Greedy, Fruit Machine, and Tarot game dialogs, result, rules, betting tips, rankings, lottery records and prize records layouts.
+- Reusable custom game views and their item layouts.
+- Game Center and game-specific drawable/mipmap assets.
+- Three Greedy game audio assets: `greedy_game_01.mp3`, `greedy_game_02.mp3`, and `greedy_game_03.mp3`.
+- Java custom view classes for `GreedyItemView`, `FruitMachineItemView`, and `TarotCardsItemView`.
+
+### Code-preservation boundary
+
+The full dialog/activity behavior is retained in Smali, including the primary dialog classes and their generated inner classes. The Java tree contains the model classes, binding classes, and the three custom item-view classes, but the main game dialog/activity Java files are not present at the expected paths. Treat Smali as the authoritative recovered method-level representation for those classes; do not claim a full original Java/Kotlin source reconstruction.
+
+The separate SMK package is also present. It must not be conflated with the three native mini-game dispatch IDs (Greedy 1009, Fruit Machine 1016, Tarot 1013). The earlier observation that the dialog initialization fetches the user's game-account list is retained; it is not sufficient to infer that the complete game round, RNG, bet validation, or settlement logic runs locally.
+
+### Next trace targets
+
+1. Trace each main dialog's helper/callback invocations into the shared API wrapper and exact Retrofit interface methods.
+2. Map every game-specific layout, drawable, mipmap, audio, and animation reference to its source file.
+3. Separate locally implemented UI/animation from server-authoritative game state, round results, and coin settlement.
+4. Preserve all original code and resources; no new game code or replacement backend is introduced by this audit.
+
+No app source behavior was modified, no APK was built, and no production API or wallet operation was performed.
