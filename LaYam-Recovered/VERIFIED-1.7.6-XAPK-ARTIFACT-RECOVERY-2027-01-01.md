@@ -155,3 +155,40 @@ A targeted repository search found the exact original class in the recovered DEX
 - Do not create a placeholder Application class. Reconstruct Java/Kotlin source from this exact Smali only if needed, preserve its superclass and initialization sequence, then compile and compare behavior. The missing Java decompilation is now a source-recovery task, not an unknown runtime class.
 
 This refines the prior build-blocker note: the manifest target is recoverable from original Smali, but the Java source/buildable implementation still needs careful reconstruction and dependency resolution.
+
+
+## Application inheritance-chain recovery audit (2027-01-01)
+
+Further repository inspection confirmed that two superclass implementations already exist as reconstructed Java source; only the concrete LaYam `App` class lacks Java output.
+
+Verified class chain from original Smali:
+```
+com.bofu.chat.layam.app.App
+  extends com.bofu.common.app.CommonApp
+    extends com.bofu.library.app.LibApp
+      extends android.app.Application
+```
+
+Recovered Java source already present:
+- `LaYam-Recovered/app/src/main/java/com/bofu/common/app/CommonApp.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/library/app/LibApp.java`
+
+Original Smali counterparts are also preserved:
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/common/app/CommonApp.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/library/app/LibApp.smali`
+- Concrete app class: `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/app/App.smali`
+
+The existing `CommonApp.java` contains static application-wide flags and shared collections/timer. The existing `LibApp.java` contains the base Application lifecycle implementation: process-aware WebView data-directory handling, application-context storage, process lifecycle observer, utility/logging initialization, SVGA parser initialization, and memory callbacks. These are already represented in Java and must not be replaced by duplicate implementations.
+
+The concrete `App.java` path does not exist in the repository. Its exact Smali confirms:
+- Kotlin-generated companion object and a coroutine scope built from a supervisor job plus the default dispatcher.
+- Static application singleton and weak reference to the current activity.
+- A `NetworkChangeReceiver` instance field.
+- Constructor delegates to `CommonApp`.
+- Implements `Application.ActivityLifecycleCallbacks`.
+- Further concrete lifecycle and process setup remains in the original Smali and must be translated method-by-method, preserving ordering and null/error handling.
+
+Recovery decision:
+- Do not add a placeholder class and do not duplicate superclass lifecycle initialization.
+- Keep original Smali as the authoritative bytecode evidence.
+- Next implementation step is a line-by-line Java/Kotlin reconstruction of only `com.bofu.chat.layam.app.App`, followed by dependency symbol verification against the DEX and a compile-only validation. No APK build or release is authorized at this recovery stage.
