@@ -275,3 +275,55 @@ The original client-side Game Center contract and the existence of official admi
 
 ### Next exact action
 Run the existing `Import recovered LaYam source` workflow manually from the GitHub Actions tab in `yfastvpn/Nako-voice-chat-app-`. It is a `workflow_dispatch` workflow and is already configured with the Drive file ID and expected SHA-256. After it completes, verify the commit and inspect the imported source before proceeding to backend recovery. Do not build an APK yet.
+
+
+## 14. Verified source-archive import and repository inventory — 2027-01-01
+
+### Import result
+
+The original Google Drive archive was downloaded by the GitHub Actions workflow and verified before extraction:
+- Archive: `LaYam-Recovered-Source.zip`
+- Verified size: `110475240` bytes
+- Verified SHA-256: `e2b5e30aa569b7ed009d2847a518c79519cea362329b2ad62d83bdb9e640d33d`
+- Workflow: Run #69, conclusion `success`
+- Source import commit: `8cc150aa080aae8b0114254bac28dcf90a487552`
+- Branch: `main`
+
+All workflow steps passed: archive download, hash/size verification, extraction, Gitleaks scan, and source commit. The scanner remains enabled; `.gitleaksignore` contains only the 23 exact fingerprints identified as generic-api-key false positives in named vendored SDK/framework files. Other findings remain subject to scanning.
+
+### Repository inventory checked against the committed Git tree
+
+The imported recovery bundle contains:
+- `app/`: 19,055 files (exact subtree count).
+  - Decompiled Java: 12,847 files.
+  - Decoded Android resources: 4,847 files.
+  - APK assets: 1,341 files.
+  - Native libraries under `jniLibs`: 19 shared objects, all observed in `arm64-v8a`.
+- `apktool-smali/`: 34,441 Smali files (exact subtree count).
+- `original-dex/`: four DEX files (`classes.dex` through `classes4.dex`).
+- `base-apk-variants/`: 2,944 files (exact subtree count).
+- `recovery-metadata/`: decoded manifest and APK identity/decompilation metadata.
+- `source-archive-variants/`: retained source/resource variant artifacts.
+
+The `app` subtree is not a complete Android Studio project: its root contains only `src/`; no Gradle wrapper, root build scripts, module build scripts, or signing configuration were present in that subtree. The recovered README correctly identifies this as a JADX-decompiled recovery, not original developer source, and warns that it is not yet verified to compile.
+
+### Game Center source files verified in the committed tree
+
+The imported tree contains the Game Center dashboard and catalogue Smali, the layouts and the model classes. The exact dashboard activity Smali is present at:
+`apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/me/GameCenterActivity.smali`
+
+The exact Home Games fragment Smali is present at:
+`apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/VptHomeGameFragment.smali`
+
+The corresponding Java activity/fragment files are not present at those expected Java paths; do not claim they were recovered as Java. Their executable method-level evidence is currently in Smali. The Game Center entity Java classes and XML layouts are present.
+
+### Recovery boundary
+
+This is a successful import of the recovered client-side archive, not recovery of the original server source. No backend source, database schema, authenticated production catalogue response, or authoritative coin settlement implementation was added by this import. The imported client files are preserved without changing app behavior. No APK build was started, and no production API, game, wallet, or payment operation was performed.
+
+### Next work
+
+1. Continue mapping the exact native mini-game dispatch, helper classes, API call sites, and asset dependencies from the committed Smali/resources.
+2. Inventory the 19 native libraries and their ABI coverage, and identify missing ABI variants or external SDK artifacts without replacing them with unrelated binaries.
+3. Keep searching for legitimate version-matched backend artifacts; public-source search did not locate the original backend, and unrelated repositories are not acceptable substitutes.
+4. Do not begin APK packaging until source/resource recovery and dependency/build configuration recovery are as complete as possible.
