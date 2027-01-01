@@ -791,3 +791,13 @@ A second successful workflow run expanded the official Huawei AAR comparison to 
 - **No exact IAP version is proven.** 6.10.0.300–6.13.0.300 is the strongest candidate family among tested artifacts only. Remaining 14 missing signatures are concentrated in obfuscated implementation/util classes and PayClientImpl; R8/dependency-side transformations may affect comparison.
 - Full per-class details and SHA-256 hashes: `LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md`.
 - Workflow run `53139102004` completed successfully. No Gradle changes, application source changes, payments, wallet operations, or APK build were performed.
+
+
+## 45. Google Play Billing version cross-check against original manifest (2027-01-01)
+
+- The decoded original manifest explicitly sets `com.google.android.play.billingclient.version=8.0.0`.
+- The same manifest declares `com.android.vending.BILLING` and the BillingClient proxy activities `ProxyBillingActivity` and `ProxyBillingActivityV2`.
+- The original embedded `billing.properties` independently records `version=8.0.0` and `billing_client=8.0.0`.
+- Google's official release notes identify Play Billing Library 8.0.0 as released on 2025-06-30 and document its API changes. This corroborates the exact version marker; the official Maven artifact coordinate is `com.android.billingclient:billing:8.0.0`.
+- The official Google Maven AAR/POM binary recovery is tracked by `.github/workflows/recover-google-play-billing-8.0.0.yml`. Do not add the artifact to Gradle until the original project build configuration has been recovered.
+- No billing flow was launched and no purchase, payment, wallet, production, or APK-build operation was performed.
