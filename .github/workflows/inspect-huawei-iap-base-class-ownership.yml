@@ -1,0 +1,159 @@
+name: Inspect Huawei IAP and Base class ownership
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-huawei-iap-base-class-ownership.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare Huawei IAP and Base AAR class ownership
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repos = ["https://developer.huawei.com/repo", "https://repo.huaweicloud.com/repository/maven"]
+          version = "6.8.0.300"
+          group = "com.huawei.hms"
+          artifacts = ["iap", "base"]
+          out = Path("LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300")
+          out.mkdir(parents=True, exist_ok=True)
+          apk_root = Path("LaYam-Recovered/apktool-smali")
+          apk_classes = set()
+          for p in apk_root.rglob("*.smali"):
+              s = str(p).replace("\\", "/")
+              if "/com/huawei/hms/iap/" in s.lower() or "/com/huawei/hms/support/api/paytask/" in s.lower():
+                  name = s.split("/smali",1)[-1].replace("/", ".").replace(".smali","").lstrip(".")
+                  apk_classes.add(name)
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent":"LaYam-Huawei-Class-Ownership/1.0"})
+              with urlopen(req, timeout=90) as r:
+                  return r.read()
+
+          def val(root, tag):
+              for e in root.iter():
+                  if e.tag.split("}")[-1] == tag:
+                      return (e.text or "").strip()
+              return None
+
+          results = {}
+          lines = [
+              "# Huawei IAP/Base class ownership comparison",
+              "",
+              "- Compared official Huawei Maven AAR classes against the original LaYam APK's IAP and paytask Smali class inventory.",
+              "- Exact version 6.8.0.300 is a candidate for both modules; the original APK does not contain a literal IAP version marker.",
+              "",
+              f"- Original APK matching Smali class definitions: {len(apk_classes)}",
+              "",
+          ]
+          for artifact in artifacts:
+              rel = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}"
+              selected = None
+              errors = []
+              for repo in repos:
+                  try:
+                      pom_url = f"{repo}/{rel}.pom"
+                      pom = fetch(pom_url)
+                      aar_url = f"{repo}/{rel}.aar"
+                      aar = fetch(aar_url)
+                      selected = (repo,pom_url,aar_url,pom,aar)
+                      break
+                  except Exception as e:
+                      errors.append(f"{repo}: {type(e).__name__}: {e}")
+              if not selected:
+                  lines += [f"## {artifact}", "", "Could not retrieve:", *[f"- {x}" for x in errors], ""]
+                  continue
+              repo,pom_url,aar_url,pom,aar = selected
+              root = ET.fromstring(pom)
+              coords=(val(root,"groupId"),val(root,"artifactId"),val(root,"version"))
+              if coords != (group,artifact,version):
+                  raise SystemExit(f"POM coordinate mismatch: {coords}")
+              with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                  if z.testzip(): raise SystemExit(f"Corrupt {artifact} AAR")
+                  jar=z.read("classes.jar")
+              with zipfile.ZipFile(io.BytesIO(jar)) as z:
+                  classes=set(n[:-6].replace("/",".") for n in z.namelist() if n.endswith(".class"))
+              relevant={x for x in classes if x.startswith("com.huawei.hms.iap.") or x.startswith("com.huawei.hms.support.api.paytask.")}
+              overlap=relevant & apk_classes
+              results[artifact]=(relevant,overlap,aar,pom,jar,repo,pom_url,aar_url)
+              lines += [
+                  f"## {artifact}:{version}",
+                  "",
+                  f"- Repository: {repo}",
+                  f"- POM: {pom_url}",
+                  f"- AAR: {aar_url}",
+                  f"- AAR size: {len(aar)} bytes",
+                  f"- AAR SHA-256: {hashlib.sha256(aar).hexdigest()}",
+                  f"- classes.jar SHA-256: {hashlib.sha256(jar).hexdigest()}",
+                  f"- All classes.jar class count: {len(classes)}",
+                  f"- Relevant IAP/paytask class count: {len(relevant)}",
+                  f"- Exact class-path matches in APK: {len(overlap)}",
+                  "",
+                  "### Relevant class definitions",
+                  "",
+                  *[f"- {x}" for x in sorted(relevant)],
+                  "",
+                  "### Relevant classes missing from this AAR but present in APK",
+                  "",
+                  *[f"- {x}" for x in sorted(apk_classes - overlap) if x.startswith("com.huawei.hms.iap.") or x.startswith("com.huawei.hms.support.api.paytask.")],
+                  "",
+              ]
+
+          all_aar_classes=set()
+          for relevant,overlap,*_ in results.values():
+              all_aar_classes |= relevant
+          combined=all_aar_classes & apk_classes
+          full_terms=("IapFullAPIFactory","IIapFullAPIVer4","WebProductPayRequest","PayActivity","FullSdkPayTask","FullSdkProductPayTask")
+          lines += [
+              "## Combined IAP + Base result",
+              "",
+              f"- Combined relevant AAR class definitions: {len(all_aar_classes)}",
+              f"- Combined exact class-path matches against APK: {len(combined)}",
+              f"- Original APK IAP/paytask classes not explained by either AAR: {len(apk_classes - combined)}",
+              "",
+              "### Named Full SDK class presence",
+              "",
+          ]
+          for term in full_terms:
+              in_apk=[x for x in apk_classes if term.lower() in x.lower()]
+              in_iap=[x for x in results.get("iap",(set(),))[0] if term.lower() in x.lower()]
+              in_base=[x for x in results.get("base",(set(),))[0] if term.lower() in x.lower()]
+              lines.append(f"- {term}: APK={in_apk}; IAP AAR={in_iap}; Base AAR={in_base}")
+          lines += [
+              "",
+              "## Interpretation",
+              "",
+              "- Class-path presence in an official AAR identifies a candidate owner; it does not alone prove the app's resolved dependency graph.",
+              "- A class present in the original APK but absent from both AARs may have come from another HMS module, an app-bundled class, or a separate optional SDK artifact. Do not assign it to a guessed dependency.",
+              "- The POM for IAP declares Base 6.8.0.300; this comparison tests whether the corresponding classes are actually packaged in either AAR.",
+              "- No purchase, payment, wallet, or live IAP API operations were performed. No Gradle files or app source were changed. No APK was built.",
+          ]
+          (out / "IAP-BASE-CLASS-OWNERSHIP.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit class ownership report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-BASE-CLASS-OWNERSHIP.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Compare Huawei IAP and Base class ownership"
+          git pull --rebase origin main
+          git push origin HEAD:main
