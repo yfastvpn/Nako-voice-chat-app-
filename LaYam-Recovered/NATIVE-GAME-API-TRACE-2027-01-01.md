@@ -810,3 +810,50 @@ The recovered client now establishes both (a) the amount label shown for each fo
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/view/LuckyMonkeyPanelView.smali`
 - `LaYam-Recovered/app/src/main/assets/greedy_game_01.mp3`, `greedy_game_02.mp3`, `greedy_game_03.mp3`, `smk.mp3`, `bg_tlp_game_lottery_draw.svga`
 - Binary PNGs listed in the direct-inspection table above under `app/src/main/res/mipmap-xxhdpi/`.
+
+
+## 23. Bet-response callback behavior — traced (2027-01-01)
+
+### Response type
+
+Each of the four bet wrapper methods is consumed by a per-dialog observer whose success handler casts the response payload to `SmkGameInfo`. This is the same response model used by the game-info initialization call.
+
+| Game | Bet handler | Success observer | Success response type |
+|---|---|---|---|
+| Greedy | `GreedyGameDialog.v0(foodId, GreedyItemView)` | `GreedyGameDialog$c` | `SmkGameInfo` |
+| Fruit Machine | `FruitMachineGameDialog.r0(foodId, FruitMachineItemView)` | `FruitMachineGameDialog$b` | `SmkGameInfo` |
+| Tarot Cards | `TarotCardsGameDialog.l0(foodId, TarotCardsItemView)` | `TarotCardsGameDialog$b` | `SmkGameInfo` |
+| SMK | `SmkGameDialog.h0(foodId, PanelItemView)` | `SmkGameDialog$b` | `SmkGameInfo` |
+
+### Confirmed success-side effects
+
+For each of the four observers, the success path:
+
+1. Reads `SmkGameInfo.foodBetList` and passes it back into that game's board view, refreshing the displayed per-food amount labels.
+2. Calls the board view's result/selection animation method with the clicked item view and the relevant overlay/container views. Greedy calls `GreedyView.o(...)`; Fruit Machine calls `FruitMachineView.n(...)`; Tarot calls `TarotCardsPanelView.n(...)`; SMK calls `LuckyMonkeyPanelView.n(...)`.
+3. Reads `SmkGameInfo.balanceAmount` and writes it into the app's local balance singleton through `d2.a.D2(long)`.
+4. Updates the visible balance TextView using the response balance value.
+
+Greedy and Fruit Machine also clear and repopulate their local cached `FoodBet` list from the response. Tarot/SMK directly refresh the panel and local balance in the observed callback.
+
+### Failure callback
+
+The four bet observers' `onFail(String, String)` methods are empty in the inspected Smali. This is a client implementation fact only; error handling may occur in the shared observer superclass or HTTP layer. Do not interpret the empty override as evidence that the server accepts failed bets or that failures are impossible.
+
+### What this proves — and does not prove
+
+The verified client-side success chain is:
+
+`selected Food.id → POST betFood(foodId, gameId, productId) → SmkGameInfo response → refresh FoodBet labels + animate selected tile + replace cached/displayed balance`.
+
+This confirms the bet endpoint's client response contract is a game-info-shaped payload containing at least the fields consumed here: `foodBetList` and `balanceAmount`. It does not establish that the server debited the displayed amount correctly, whether the balance is authoritative or transactionally committed, what the animation represents (accepted bet vs. settled result), or how failed/timeout requests are reconciled. The client calls this response handler immediately on the endpoint's success callback; no separate settlement receipt or idempotency key is visible in these four handlers.
+
+No live API, real bet, payment, wallet mutation, or production service was accessed.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/dialog/GreedyGameDialog.smali` and `GreedyGameDialog$c.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/dialog/FruitMachineGameDialog.smali` and `FruitMachineGameDialog$b.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali` and `TarotCardsGameDialog$b.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog.smali` and `SmkGameDialog$b.smali`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkGameInfo.java`
