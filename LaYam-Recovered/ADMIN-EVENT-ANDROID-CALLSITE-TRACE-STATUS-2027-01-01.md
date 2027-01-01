@@ -100,3 +100,43 @@ A full checkout or archive extraction in an executable workspace is still requir
 - cross-DEX references to activity and response callback classes.
 
 No production API calls, Admin-host crawling, credentials, DNS, or infrastructure settings were touched.
+## Direct helper-layer audit — 2027-01-01
+
+The full recovered `http/c.smali` file was fetched and inspected as text, rather than relying on GitHub's code-search index.
+
+### Measured coverage
+
+- Source file: `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/http/c.smali`
+- Blob SHA: `004ba4d0ac3f17df84d9b7d0c9ae63081c5d689a`
+- File length: 749,892 characters.
+- Static helper methods: 311.
+- `ApiService` interface invocation instructions in this helper file: 309.
+- Distinct `ApiService` methods invoked: 157.
+
+### Event call mapping confirmed in this helper file
+
+The existing helper-to-route inventory was checked against the actual method bodies. In particular:
+
+- `h1(HashMap)` decodes `/api/voicechat/rocket/act/rank/type` and invokes `ApiService.getRankType(url, params)`.
+- `j1(HashMap)` decodes `/api/voicechat/recharge/act/getRechargeRankList` and invokes `ApiService.getRechargeRankList(url, params)`.
+- `n0(HashMap)` decodes `/api/voicechat/firstRechargeAct/showFlag` and invokes `ApiService.getFirstRechargeState(url, params)`.
+- `R0(HashMap)` decodes `/api/voicechat/newCumulativeAct/detail` and invokes `ApiService.getNewcomerRechargeReward(url, params)`.
+- `W()` decodes `/api/voicechat/anchorAct/list` and invokes `ApiService.getAnchorActList(url)`.
+- `y(HashMap)` and `z(HashMap)` invoke the Daily Task detail and rank methods respectively.
+
+### Negative findings, scoped precisely
+
+A complete scan of the 749,892-character `http/c.smali` file found no invocation of:
+
+- `ApiService.rocketAactInfo(...)`
+- `ApiService.awardInfo(...)`
+- `ApiService.awardGearList(...)`
+
+This is stronger than the earlier indexed-search result for this specific helper file. It still does **not** prove those methods are absent from other DEX trees, other helper classes, or archived app versions. The recovered public Swagger documentation continues to establish only the documented app-facing API contracts, not actual runtime call sites or Admin configuration data.
+
+### Remaining work and boundary
+
+- Continue static inspection of other recovered DEX trees and helper classes for direct `ApiService` invocations and cross-DEX callback references.
+- The complete Java/Kotlin and four-Dex file trees have been enumerated, but not all file contents have been downloaded into a local workspace for a repository-wide grep.
+- No live campaign rows, IDs, event names, schedules, rewards, tenant assignments, or current statuses have been recovered.
+- No Admin-host requests, authenticated API calls, production changes, or infrastructure changes were made.
