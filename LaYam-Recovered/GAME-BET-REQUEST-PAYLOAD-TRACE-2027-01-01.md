@@ -83,3 +83,32 @@ The decoded route constants agree with the route-family inventory in `NATIVE-GAM
 ## 6. Important distinction: displayed bet amount vs submitted map
 
 The four callbacks receive a selected item ID and submit it as `foodId`; they do not directly serialize the visible coin/amount as a separate key in this callback. The selected product/account identifier is serialized as `productId`. Therefore the exact bet denomination/amount may be represented by the selected food/product record or resolved server-side. That relationship has not yet been proven from the model/callback graph and must not be guessed.
+
+
+## 7. Game Center statistics request — exact client payload confirmed
+
+The original `GameCenterActivity.m0()` constructs the statistics request map directly:
+
+| Key | Value | Condition |
+|---|---|---|
+| `startDate` | Activity field `h` (String) | Always inserted |
+| `endDate` | Activity field `i` (String) | Always inserted |
+| `gameId` | Activity field `l`, parsed to Long | Inserted only when non-empty and parse succeeds |
+
+It then calls shared wrapper `http.c.V(HashMap)` and subscribes to the statistics response. The prior route inventory identifies this wrapper as the Game Center statistics operation `api/voicechat/gameCenter/stat`.
+
+The date format is explicitly `yyyy-MM-dd` using a US-locale `SimpleDateFormat`. The date-picker callback stores the selected start/end values, keeps the range ordered, and triggers `m0()` to reload statistics. The game selector stores the selected game's `gameId` as field `l`; selecting “All” clears it and reloads without a `gameId` parameter.
+
+The dashboard summary request is separate: `GameCenterActivity.l0()` creates an empty HashMap and calls `http.c.U(HashMap)`, then updates the dashboard through its response observer. The route inventory maps this to `api/voicechat/gameCenter/info`.
+
+Source: `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/me/GameCenterActivity.smali`, methods `l0()`, `m0()`, `r0(Date, View)`, `t0(GameCenterSelectEntity)`, and `u0(String, String)`.
+
+## 8. Updated confirmed request map inventory
+
+| Flow | Confirmed client request keys |
+|---|---|
+| Native Greedy/Fruit/SMK/Tarot selected-item bet callback | `foodId`, `gameId`, `productId` |
+| Game Center summary info | Empty map |
+| Game Center statistics | `startDate`, `endDate`, optional numeric `gameId` |
+
+Game Center bill history uses a separate account-record history wrapper and filter; this pass has not yet resolved every bill-history request field. Level/reward configuration also remains a separate call path.
