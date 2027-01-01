@@ -296,3 +296,10 @@ The recovered Java/Kotlin source tree was also re-enumerated (21,148 total entri
 Targeted GitHub code-search checks for `ApiService getUniversalActInfo`, `rocketAactInfo awardInfo`, `/api/voicechat/universal/act/info`, and `ApiService getAnchorActList` produced no new concrete Universal-activity or Rocket-info/award caller. Search matches were existing recovery reports and the Retrofit interface declarations only. Therefore no new exact Rocket info/award URL/body or Universal-activity caller is claimed.
 
 No Admin-host paths were crawled, no API requests were made, no credentials were used, and no production or infrastructure state was changed. The original Admin backend/database and actual configured event rows remain unrecovered.
+
+
+## Rocket / campaign DTO reference-search follow-up (2027-01-01)
+
+A repository-scoped code search was run for `RocketAactEntity`, `RocketRewardEntity`, `VptCampaignGiftAwardEntity`, `UniversalActInfoVO`, and `getUniversalAct`. The indexed Rocket matches resolve to the DTO source/smali, the already documented `MainActivity$l` rank-type callback, and existing recovery reports. No additional feature caller or request-building class was surfaced. The `VptCampaignGiftAwardEntity` matches resolve to the DTO and nested award-config DTO, plus the Retrofit interface's generic response signature; no concrete endpoint caller was found. `UniversalActInfoVO` appears only in the Swagger/client crosswalk and public API catalogue; `getUniversalAct` returned no code-search result.
+
+This is a repository code-search result, not a byte-for-byte proof that no invocation exists in every historical APK. It reinforces the existing bounded conclusion: Rocket rank-type is confirmed; Rocket info/award caller details and Universal activity caller details remain unresolved. No server-side campaign records can be reconstructed from these DTO references.
