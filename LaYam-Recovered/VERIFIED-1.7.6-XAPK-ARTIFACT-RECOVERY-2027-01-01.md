@@ -406,3 +406,32 @@ Continued exact-version inspection using the recovered APK's Java/decompiled cla
 5. Resolve Huawei IAP dependencies from their embedded version markers and class/module inventory.
 
 No Gradle dependency declarations were changed. No App.java source changes were made in this pass. No APK build, signing, release, or backend action was performed.
+
+
+## Exact Agora RTC version recovered from the native function (2027-01-01)
+
+The preserved `layam-sanitized-source-review` Actions artifact (artifact ID `18300035995`) was downloaded and extracted for static inspection. Its nested source archive contains the original arm64 Agora native library:
+
+`LaYam-Recovered/app/src/main/jniLibs/arm64-v8a/libagora-rtc-sdk.so`
+
+SHA-256:
+`2c8dc5ee2d1555c6939c4b444b1df9594ab69abe28cfcd9e7f4e73c444c7422e`
+
+This resolves the previous Agora ambiguity conclusively:
+- ELF dynamic symbol table exposes `Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetSdkVersion` at virtual address `0x0b88920`.
+- Disassembly shows this JNI method calls `getAgoraSdkVersion` through the PLT.
+- The dynamic symbol table resolves `getAgoraSdkVersion` to `0x1637124`.
+- Disassembly of `getAgoraSdkVersion` returns a pointer to the string at virtual address `0x26d5d7`.
+- The exact null-terminated string at that address is `4.5.2`.
+
+Therefore the packaged Agora RTC SDK version is **4.5.2**. This is not inferred from generic version-like strings elsewhere in the binary; it is the direct return value of the SDK's own native version function.
+
+Official Agora Android API documentation describes `RtcEngine.getSdkVersion()` as returning the current SDK version string: https://api-ref.agora.io/en/video-sdk/android/4.x/API/class_irtcengine.html
+
+### HTProtect and SQLCipher follow-up observations
+
+- `libNetHTProtect.so` is present in the arm64 native library set. It contains strings `1.3.1` and `5.6.7`, but no reliable call-site or metadata association has yet established either as the HTProtect SDK release number. They remain unclassified and must not be recorded as the SDK version.
+- The recovered Netease database adapter imports `net.zetetic.database.sqlcipher.SQLiteConnection`, `SQLiteDatabaseHook`, and `SQLiteDatabase`. The adapter also contains an integer field named `sqlcipherVersion`, but that field is app/Netease migration state and is not evidence of the SQLCipher library release.
+- No standalone SQLCipher native library or AAR/POM metadata was present in this sanitized source archive's JNI/library paths. Exact SQLCipher dependency version remains unresolved.
+
+No Gradle dependencies were changed, no original resources were overwritten, and no APK build was started.
