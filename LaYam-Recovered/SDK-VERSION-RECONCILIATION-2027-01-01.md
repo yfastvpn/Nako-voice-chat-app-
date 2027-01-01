@@ -24,6 +24,10 @@ Direct native version-return path was inspected:
 
 This is the SDK's own version-return function, not an unrelated version-like string. Therefore Agora RTC SDK 4.5.2 is confirmed for this recovered arm64 binary.
 
+### Netease HTProtect — 5.6.7
+
+The recovered original class `LaYam-Recovered/app/src/main/java/com/netease/htprotect/BuildConfig.java` declares `LIBRARY_PACKAGE_NAME = "com.netease.htprotect"` and `VERSION_NAME = "5.6.7"`. `HTProtect.init(...)` references this exact module BuildConfig constant. This directly ties 5.6.7 to the HTProtect library module; it is stronger evidence than the same version-like string found in the native library. Therefore HTProtect 5.6.7 is confirmed.
+
 ## Still unresolved — do not guess
 
 ### SQLCipher
@@ -35,10 +39,6 @@ Recovered Netease code imports:
 
 This identifies the newer SQLCipher Android API namespace, but does not identify an exact artifact version. The `sqlcipherVersion` field in `SqlcipherUpdateHook` is application/Netease migration state, not the library's own version. The inspected sanitized source/JNI paths did not expose a matching AAR/POM/`pom.properties` or standalone SQLCipher native library. Exact SQLCipher version remains unresolved.
 
-### Netease HTProtect
-
-The APK/source includes `com.netease.htprotect.HTProtect`, `HTProtectConfig`, callback/factory classes, and `libNetHTProtect.so`. The recovered Java `HTProtect.init(...)` passes `BuildConfig.VERSION_NAME` to an internal analytics helper, but that value is the HTProtect module's BuildConfig and has not yet been verified from its original build metadata. Strings such as `1.3.1` and `5.6.7` found in the native library are not sufficient evidence of the SDK release. Exact version remains unresolved.
-
 ### Netease IM UIKit
 
 NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent string. This does not establish a separate UIKit artifact version. No exact UIKit AAR/POM/version marker has been confirmed.
@@ -49,4 +49,4 @@ NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent st
 - No original resources or manifests were overwritten.
 - No APK build, signing, or release was started.
 - Keep work in this repository and branch.
-- Continue recovering original dependency metadata/AARs or inspect exact module BuildConfig constants before assigning unresolved versions.
+- Continue recovering original dependency metadata/AARs and inspect exact library version metadata before assigning unresolved versions.
