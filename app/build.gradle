@@ -50,6 +50,7 @@ android {
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:35.3.0')
     implementation 'com.google.firebase:firebase-auth'
+    // Google ID token sign-in is exchanged for a Firebase Auth credential.
     implementation 'com.google.android.gms:play-services-auth:21.4.0'
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation 'androidx.multidex:multidex:2.0.1'
