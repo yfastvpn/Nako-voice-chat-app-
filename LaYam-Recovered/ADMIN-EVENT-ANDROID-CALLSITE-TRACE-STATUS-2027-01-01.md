@@ -822,3 +822,16 @@ These identifiers are direct frontend permission-string observations in the entr
 ### Control-plane boundary
 
 The entry bundle documents the client request shapes for user/role/menu/dictionary/config/job operations, but the live dynamic menu and permission payloads are obtained through authenticated `/api/getInfo` and `/api/getRouters`. No such authenticated response was retrieved. Therefore the exact production role tree, assigned permission set, tenant scope and menu visibility remain unresolved.
+
+
+## Component-to-helper coverage gap crosswalk — 2027-01-01
+
+Added `ADMIN-COMPONENT-HELPER-COVERAGE-GAP-2027-01-01.md` after comparing the compiled Admin component identifiers against the recovered API helper catalogue:
+- 338 component identifiers and 223 helper-module headings compared.
+- 205 exact normalized-name matches.
+- 18 helper modules have no exact component-name match and are listed with their recovered route templates in the new report.
+- 133 frontend identifiers have no exact helper-module match; many are shared UI/layout/subcomponent names, so this is not a count of missing backend modules.
+- Candidate spelling alias: frontend `BanerCardRecord` vs helper `bannerCardRecord`; not asserted as a proven binding.
+- The helper-only `boomCrystalAwardConfig` remains distinct from `BoomCrystalAwardRecord` and `BoomCrystalLevelConfig` until source evidence proves otherwise.
+
+This is static evidence from already-recovered repository reports only. It does not validate server-side behavior, live data, role permissions or endpoint availability. The Admin host's published crawler exclusion remains in force; no additional Admin-host paths were crawled.
