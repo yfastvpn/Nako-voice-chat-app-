@@ -44,6 +44,11 @@ public final class NakoFirebaseAuth {
             @NonNull String email,
             @NonNull String password,
             @NonNull Callback callback) {
+        if (password == null || password.codePointCount(0, password.length()) < 8) {
+            callback.onError(new IllegalArgumentException(
+                    "Password কমপক্ষে ৮ অক্ষরের হতে হবে।"));
+            return;
+        }
         AUTH.createUserWithEmailAndPassword(email.trim(), password)
                 .addOnCompleteListener(task -> deliver(task, callback));
     }
