@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "90167736340",
+    "project_id": "nako-chat-669fc",
+    "storage_bucket": "nako-chat-669fc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:90167736340:android:fc2245caa1aee5eb630f01",
+        "android_client_info": {
+          "package_name": "com.yfast.nako"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "90167736340-mgcf23ifkcccph92ona9nbp6md40c289.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWZvSCzSNtkkMjzZfVKctJ0PDOIfbjjhw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "90167736340-mgcf23ifkcccph92ona9nbp6md40c289.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
