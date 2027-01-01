@@ -90,7 +90,7 @@ jobs:
           apk_root = Path("LaYam-Recovered/apktool-smali")
           for p in apk_root.rglob("*.smali"):
               text = p.read_text(encoding="utf-8", errors="replace")
-              m = re.search(r"^\\.class\\s+.*?\\s+(L[^;]+;)", text, re.M)
+              m = re.search(r"^\.class\s+.*?\s+(L[^;]+;)", text, re.M)
               if m:
                   apk_classes.add(m.group(1)[1:-1].replace("/", "."))
           billing_apk = sorted(c for c in apk_classes if c.startswith("com.android.billingclient."))
@@ -101,8 +101,8 @@ jobs:
           (out / f"{artifact}-{version}.aar").write_bytes(aar)
           (out / f"{artifact}-{version}.pom").write_bytes(pom)
           (out / "classes.jar").write_bytes(jar_bytes)
-          (out / "vendor-class-inventory.txt").write_text("\\n".join(vendor_classes) + "\\n", encoding="utf-8")
-          (out / "apk-billing-class-inventory.txt").write_text("\\n".join(billing_apk) + "\\n", encoding="utf-8")
+          (out / "vendor-class-inventory.txt").write_text("\n".join(vendor_classes) + "\n", encoding="utf-8")
+          (out / "apk-billing-class-inventory.txt").write_text("\n".join(billing_apk) + "\n", encoding="utf-8")
 
           sha_aar = hashlib.sha256(aar).hexdigest()
           sha_jar = hashlib.sha256(jar_bytes).hexdigest()
@@ -149,8 +149,8 @@ jobs:
               "- Do not add or change Gradle dependencies until the complete original build configuration has been recovered.",
               "- No purchase, billing connection, wallet operation, production action, or APK build was performed.",
           ]
-          (out / "RECOVERY-MANIFEST.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
-          print("\\n".join(report))
+          (out / "RECOVERY-MANIFEST.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+          print("\n".join(report))
           PY
 
       - name: Commit recovered Billing artifact and report
