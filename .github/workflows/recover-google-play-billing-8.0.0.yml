@@ -54,9 +54,24 @@ jobs:
           if actual != expected:
               raise SystemExit(f"POM coordinates mismatch: {actual}")
 
-          aar = fetch(aar_url)
-          if not aar.startswith(b"PK\\x03\\x04"):
-              raise SystemExit("Billing AAR is not a valid ZIP archive")
+          aar = None
+          aar_errors = []
+          for candidate_url in (
+              aar_url,
+              f"https://maven.google.com/{base}.aar",
+              f"https://dl.google.com/android/maven2/{base}.aar",
+          ):
+              try:
+                  candidate = fetch(candidate_url)
+                  if candidate.startswith(b"PK\\x03\\x04"):
+                      aar = candidate
+                      aar_url = candidate_url
+                      break
+                  aar_errors.append(f"{candidate_url}: non-ZIP response ({len(candidate)} bytes, prefix={candidate[:160]!r})")
+              except Exception as exc:
+                  aar_errors.append(f"{candidate_url}: {type(exc).__name__}: {exc}")
+          if aar is None:
+              raise SystemExit("Could not retrieve a valid Billing AAR: " + " | ".join(aar_errors))
           with zipfile.ZipFile(io.BytesIO(aar)) as z:
               bad = z.testzip()
               if bad:
