@@ -90,6 +90,14 @@ jobs:
           set -o pipefail
           gradle --no-daemon :app:assembleDebug --stacktrace 2>&1 | tee build/preflight/gradle-build.log
 
+      - name: Capture merged Android resources for diagnostics
+        if: always() && steps.assemble.outcome != 'success'
+        shell: bash
+        run: |
+          mkdir -p build/preflight/merged-values
+          find app/build/intermediates -type f -path '*mergeDebugResources*' -name 'values.xml' -print -exec cp --parents {} build/preflight/merged-values/ \\; 2>/dev/null || true
+          find app/build/intermediates -type f -path '*mergeDebugResources*' -name '*.xml' | head -40 | tee build/preflight/merged-values-index.txt || true
+
       - name: Record build result
         if: always()
         shell: bash
