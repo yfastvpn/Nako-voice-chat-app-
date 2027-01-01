@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - '.gitleaks.toml'
+      - '.gitleaksignore'
       - '.github/workflows/import-layam-source.yml'
 
 permissions:
