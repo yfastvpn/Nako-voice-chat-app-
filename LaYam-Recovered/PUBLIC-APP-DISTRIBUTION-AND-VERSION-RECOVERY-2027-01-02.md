@@ -84,3 +84,28 @@ The public policy does not identify the actual cloud vendor, hosting account, se
 2. Verify each downloaded package's actual package ID, versionCode/versionName, signing certificate, file hash, split APK contents, DEX, resources, and native libraries.
 3. Compare the newly retrieved versions against the existing recovered source and add only genuinely missing original files/assets. Keep provenance and hashes.
 4. Continue searching public documentation and public source indexes for the server-side implementation. Do not crawl Admin-host paths excluded by its robots policy, bypass authentication, or infer backend/database records from client strings.
+
+
+## Same-publisher sibling app comparison (public evidence)
+The Google Play developer page publicly lists three apps under LI ZHI DEVELOPER: LaYam, HiBO, and Halawa:
+- Developer page: https://play.google.com/store/apps/developer?id=LI+ZHI+DEVELOPER
+- LaYam package: `com.bofu.chat.layam`
+- HiBO package: `com.bofu.voice.hibo`
+- Halawa package: `com.vptrm.vcvroom`
+
+### HiBO — useful comparative candidate
+- APKPure page: https://apkpure.net/hibo-group-voice-chat/com.bofu.voice.hibo/download
+- Latest fetched release: 1.5.6, 126.8 MB, Nov 27, 2026, package `com.bofu.voice.hibo`.
+- APKPure reports signing fingerprint `6b316a51de7e429643e8f336d32170064aae59ea`, the same fingerprint it reports for LaYam 1.7.6/1.7.5 and several earlier LaYam versions.
+- This shared signing fingerprint is strong evidence that the two APK packages were signed with the same signing certificate/key. It makes HiBO a useful comparative client for identifying shared SDKs, assets, API patterns and backend hostnames after the XAPK is lawfully retrieved and inspected. It does **not** by itself prove a shared backend, database, or Admin panel.
+- Direct current XAPK route exposed by the public page: https://d.apkpure.net/b/XAPK/com.bofu.voice.hibo?version=latest
+
+### Halawa — same publisher, different signing fingerprint
+- APKPure page: https://apkpure.net/halawa-group-voice-chat/com.vptrm.vcvroom/download
+- Latest fetched release: 1.18.1, 146.9 MB, Dec 18, 2026, package `com.vptrm.vcvroom`.
+- Version 1.18.0 page: https://apkpure.net/halawa-group-voice-chat/com.vptrm.vcvroom/download/1.18.0
+- APKPure reports version 1.18.0 signing fingerprint `83869c26c9874ad28d6c306f7976dc742cecb302`, which differs from LaYam/HiBO's reported fingerprint. Therefore, same publisher does not mean same signing identity. Halawa is a lower-confidence comparative lead and must remain a separate app until binary analysis establishes code/resource overlap.
+- Direct XAPK route for versionCode 272: https://d.apkpure.net/b/XAPK/com.vptrm.vcvroom?versionCode=272
+
+### Comparison rule
+Keep LaYam as the primary recovery target. Inspect HiBO first for possible shared code/signing lineage, then Halawa only for independently verified shared components. Never copy a sibling app's server configuration, assets, or records into LaYam without binary-level provenance and version comparison.
