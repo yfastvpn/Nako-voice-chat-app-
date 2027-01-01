@@ -26,7 +26,7 @@ jobs:
 
           repo="https://developer.huawei.com/repo"
           group="com.huawei.hms"
-          versions=["6.8.0.300","6.9.0.300","6.10.0.300","6.11.0.300","6.13.0.300","6.16.6.303"]
+          versions=["6.3.0.300","6.4.0.301","6.8.0.300","6.9.0.300","6.10.0.300","6.11.0.300","6.13.0.300","6.16.6.303","6.16.6.306"]
           apk_root=Path("LaYam-Recovered/apktool-smali")
           apk={}
           for p in apk_root.rglob("*.smali"):
