@@ -510,3 +510,37 @@ A separate static cross-check of the Admin frontend component map was completed 
 No explicit required-field validation or complete form-object schema was exposed by the inspected component. The Admin route catalogue separately lists `GET /voicechat/redEnvelope/list`, `GET /voicechat/redEnvelope/getRedEnvelopeReceiverRecordListPage`, plus item-level GET/PUT/DELETE route forms. The receiver-record page uses query parameters, but its exact parameter names were not established in the current static extraction.
 
 This Admin module is distinct from the mobile app's `POST /api/app/share/receiveRedEnvelope` and `POST /api/app/share/redEnvelope/query` routes. The latter are user-facing claim/availability operations and do not establish Admin CRUD semantics or current red-envelope records. No authenticated Admin API was called, no rows were retrieved, and no backend/database implementation was recovered.
+
+
+## Additional Admin campaign and family module cross-check (2027-01-01)
+
+Static Admin component crosswalk yielded the following additional page contracts:
+
+### ShareActInfo
+- Operations exposed by the frontend: GET, POST, PUT, DELETE.
+- Query fields: `pageNum`, `pageSize`.
+- No complete form-object schema or explicit required validation was exposed.
+
+### UniversalAct
+- Operations: GET, POST, PUT, DELETE.
+- Query/filter fields: `pageNum`, `pageSize`, `name`, `startTime`, `endTime`, `giftIds`, `bannerImageUrl`, `rules`, `bgMusicUrl`, `tenantId`, `operator`, `valid`.
+- No complete form-object schema or explicit required validation was exposed.
+- The mobile Swagger catalogue separately documents app-facing Universal activity info/award/rank routes, but no concrete Android caller for the Universal activity info/award methods was established in the current call-site search. Do not equate the app routes with Admin CRUD.
+
+### RocketAct
+- Operations: GET, POST, PUT, DELETE.
+- Query/filter fields: `pageNum`, `pageSize`, `name`, `bannerImageUrl`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`.
+- No complete form-object schema or explicit required validation was exposed.
+- Rocket Android evidence remains limited to the confirmed rank-type caller and response DTO declarations; the exact activity-info and award-info Android caller payloads remain unresolved.
+
+### RoomCupAct
+- Operations: GET, POST, PUT, DELETE.
+- Query/filter fields: `pageNum`, `pageSize`, `name`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`, `adminNum`.
+- No complete form-object schema or explicit required validation was exposed.
+
+### FamilyCrtApplyRecord
+- Operations: GET, POST, PUT, DELETE.
+- Explicit required validation: `userId`, `type`.
+- The inspected component crosswalk did not expose query fields or a complete form-object schema.
+
+These are static frontend contracts only. They do not prove server-side validation, authorization, live campaign rows, application decisions, or database state. No protected API was called and no records were changed.
