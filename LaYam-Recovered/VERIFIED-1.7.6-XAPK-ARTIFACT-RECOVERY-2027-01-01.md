@@ -115,3 +115,31 @@ A normalized line comparison of the original source-archive manifest and the act
 - Active reconstructed manifest contains renamed `com.yfast.nako` identifiers and the label `Nako-voice-chat-app-` in corresponding places.
 - Both files still report versionName `1.7.6` and versionCode `119`.
 - This confirms the source-archive manifest is essential original evidence and the active manifest has already been transformed for the reconstruction repository. Do not replace either copy blindly. Before building, audit consistency among Gradle `applicationId`, Kotlin/Java package declarations, manifest placeholders, Firebase configuration, deep links, provider authorities, and the intended final package identity. The original app identity should remain recoverable even if the eventual product branding changes.
+
+## Gradle / package / Firebase configuration audit (2027-01-01)
+
+Inspected the repository's actual Gradle scaffold and active reconstructed manifest without running an APK build.
+
+### Gradle scaffold
+- Root `build.gradle` declares Android Gradle Plugin `8.13.2`.
+- `settings.gradle` includes only `:app`; repositories are Google and Maven Central.
+- `gradle.properties` enables AndroidX and non-transitive R classes.
+- CI workflow `.github/workflows/layam-android-build.yml` selects JDK 17 and Gradle 8.13.
+- There is no Gradle wrapper in the repository root, and no original project-level Gradle files were recovered. The current Gradle setup is a reconstruction scaffold, not the original LaYam build system.
+- `app/build.gradle` currently sets namespace `com.bofu.chat.layam`, applicationId `com.yfast.nako`, compile/target SDK 36, min SDK 23, versionCode 119, versionName 1.7.6. It compiles Java 17 and points sourceSets into `LaYam-Recovered/app/src/main`.
+- Dependencies currently declared by the module are only a local JAR/AAR fileTree and AndroidX multidex. The referenced `LaYam-Recovered/app/libs` directory is not present in the module root listing. This does not satisfy the recovered app's full dependency surface (Agora, Netease IM, SQLCipher, Huawei/HMS, UI libraries and others).
+
+### Package and manifest
+- The manifest application ID is adapted to `com.yfast.nako` in generated permissions and provider authorities, while the Gradle namespace remains `com.bofu.chat.layam` for decompiled `R` references. This split is intentional in the current scaffold but must be resolved as a documented release identity decision.
+- The active manifest still names `com.bofu.chat.layam.app.App` as its Application class.
+- The reconstructed Java directory `com/bofu/chat/layam/app` contains `c.java`, whose class is `c implements Application.ActivityLifecycleCallbacks`; it is not the Application subclass named in the manifest. A repository-wide source search found no matching `com.bofu.chat.layam.app.App` class. The original manifest also names this Application class. This is a confirmed build/runtime blocker requiring exact class recovery from original DEX/smali or a careful reconstruction based on verified initialization behavior. Do not replace it with an empty Application class.
+- The active manifest contains Facebook app metadata and a callback host adapted to the new applicationId. Facebook app configuration/callback registration must be verified before release.
+
+### Firebase configuration
+- No `google-services.json` is present in the app module's root listing.
+- Recovered `strings.xml` does contain manually embedded Firebase resource metadata (app ID, sender ID, API key, storage bucket and project ID); the API key value is deliberately not reproduced in this report.
+- The resource list does not include `firebase_database_url` or `ga_trackingId` values, although the recovered Firebase options reader looks them up. These may be optional for some services but the original Firebase project configuration is incomplete in the current tree.
+- Firebase resources belong to the original publisher's Firebase project. They must not be treated as the user's own backend. Before a rebranded release, configure a new Firebase project, register the final Android applicationId, add the appropriate configuration/resources, and restrict/rotate the old project's API key as appropriate. Do not publish the original publisher's project credentials as the new app's credentials.
+
+### Build readiness decision
+**Not build-ready.** The unresolved Application class, incomplete third-party dependency set, absent original Gradle project/wrapper, and external Firebase/Facebook configuration prevent a reliable build. No build was started and no APK was generated. Next recovery priority: inspect original DEX/smali for the exact Application implementation and recover the original dependency/build metadata where possible; only then repair the scaffold and run a diagnostic CI build.
