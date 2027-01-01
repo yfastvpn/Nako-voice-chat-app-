@@ -118,3 +118,12 @@ A focused public-source search was completed for the APK-embedded revision `bda8
 Detailed evidence: [Original Android source repository search](ANDROID-ORIGINAL-SOURCE-REPOSITORY-SEARCH-2027-01-01.md).
 
 The exact original Android Studio project and build configuration therefore remain owner/maintainer handover blockers. No Gradle scaffold, wrapper, dependency lock, or source was fabricated. No APK build was started.
+
+
+### NIM UIKit public-source follow-up — 2027-01-01
+
+Checked the current official `netease-kit/nim-uikit-android` repository and releases, and searched public GitHub code for LaYam's unique `startP2PSession(Context, String, long)` / `long, boolean` overloads. The current official repository is a modern modular UIKit with 10.9.x releases, not a match for the legacy source tree vendored by LaYam. Targeted public code search did not identify another source containing LaYam's unusual overloads. Exact upstream UIKit source revision remains unknown; retain the recovered LaYam source unchanged.
+
+Updated evidence: [NIM UIKit lineage expanded verification](NIM-UIKIT-LINEAGE-EXPANDED-VERIFICATION-2027-01-01.md).
+
+No source or build configuration changed; no APK build started.
