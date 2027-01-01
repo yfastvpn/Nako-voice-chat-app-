@@ -40,3 +40,12 @@ LaYam's original APK-derived Java and Smali confirm `com.netease.htprotect.Build
 - Official vendor repository: https://github.com/yidun/alive-detected-android-demo
 - README: https://github.com/yidun/alive-detected-android-demo/blob/master/README.md
 - Current tree: https://api.github.com/repos/yidun/alive-detected-android-demo/git/trees/master?recursive=1
+
+
+## Additional official legacy guide finding
+
+A targeted Chinese-language Firecrawl search surfaced the official NetEase Yidun legacy Java Android anti-cheat guide, marked “反外挂（已下线）” (anti-cheat, discontinued). It states that developers obtain the AAR from Yidun, place it in the local `libs` folder, and must contact technical support to confirm the package version; a demo is also obtained by contacting Yidun. The guide documents the generic dependency name `HTProtectLib-x.x.x`, but provides no historical 5.6.7 binary, download URL, or checksum.
+
+Official guide: https://support.dun.163.com/documents/413846598587424768?docId=697945646425726976
+
+This reinforces that the exact AAR is not a public Maven/GitHub artifact and that the appropriate route is an authorized vendor/support handover. It does not justify using the generic Android reinforcement-tool installer or a different AAR.
