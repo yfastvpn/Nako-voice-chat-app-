@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "90167736340-4rcevmc04anqg58p5m2ajongc3m5l5u4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.yfast.nako",
+            "certificate_hash": "4ed734a8439c1c616087d9a18acf4d78018aa2d0"
+          }
+        },
+        {
           "client_id": "90167736340-mgcf23ifkcccph92ona9nbp6md40c289.apps.googleusercontent.com",
           "client_type": 3
         }
