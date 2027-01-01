@@ -3161,19 +3161,19 @@
         <item name="android:textColor">#ffffff</item>
     </style>
     <style name="MessengerButtonText.Blue.Large" parent="@style/MessengerButtonText.Blue">
-        <item name="android:drawableLeft">?unknown_ref: 7f080693</item>
+        <item name="android:drawableLeft">@drawable/messenger_bubble_large_blue</item>
     </style>
     <style name="MessengerButtonText.Blue.Small" parent="@style/MessengerButtonText.Blue">
-        <item name="android:drawableLeft">?unknown_ref: 7f080695</item>
+        <item name="android:drawableLeft">@drawable/messenger_bubble_small_blue</item>
     </style>
     <style name="MessengerButtonText.White" parent="@style/MessengerButtonText">
         <item name="android:textColor">#0084ff</item>
     </style>
     <style name="MessengerButtonText.White.Large" parent="@style/MessengerButtonText.White">
-        <item name="android:drawableLeft">?unknown_ref: 7f080692</item>
+        <item name="android:drawableLeft">@drawable/messenger_bubble_large_white</item>
     </style>
     <style name="MessengerButtonText.White.Small" parent="@style/MessengerButtonText.White">
-        <item name="android:drawableLeft">?unknown_ref: 7f080694</item>
+        <item name="android:drawableLeft">@drawable/messenger_bubble_small_white</item>
     </style>
     <style name="MyEditText" parent="@style/Theme.AppCompat.Light.DarkActionBar">
         <item name="android:textColorHighlight">#ade1f3</item>
@@ -3182,13 +3182,13 @@
     </style>
     <style name="PayButtonGenericDarkTheme" parent="">
         <item name="payButtonGenericBackground">@drawable/pay_button_generic_background_dark</item>
-        <item name="payButtonGenericLogoImage">?unknown_ref: 7f0803e2</item>
+        <item name="payButtonGenericLogoImage">@drawable/gpay_logo_generic_dark</item>
         <item name="payButtonGenericRippleColor">@color/pay_button_generic_ripple_color_dark</item>
         <item name="payButtonGenericRippleMask">@drawable/pay_button_generic_background_mask_dark</item>
     </style>
     <style name="PayButtonGenericLightTheme" parent="">
         <item name="payButtonGenericBackground">@drawable/pay_button_generic_background_light</item>
-        <item name="payButtonGenericLogoImage">?unknown_ref: 7f0803e3</item>
+        <item name="payButtonGenericLogoImage">@drawable/gpay_logo_generic_light</item>
         <item name="payButtonGenericRippleColor">@color/pay_button_generic_ripple_color_light</item>
         <item name="payButtonGenericRippleMask">@drawable/pay_button_generic_background_mask_light</item>
     </style>
