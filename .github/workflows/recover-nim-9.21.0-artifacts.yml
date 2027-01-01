@@ -1,0 +1,147 @@
+name: Recover exact NIM 9.21.0 dependency artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-nim-9.21.0-artifacts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and verify exact NIM 9.21.0 AARs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repo = "https://repo.maven.apache.org/maven2"
+          artifacts = [
+              ("com.netease.nimlib", "basesdk", "9.21.0"),
+              ("com.netease.nimlib", "fusionstorage", "9.21.0"),
+              ("com.netease.nimlib", "quic", "9.21.0"),
+              ("com.netease.yunxin.artemis", "Artemis", "4.4.3"),
+          ]
+          out = Path("LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0")
+          out.mkdir(parents=True, exist_ok=True)
+          manifest = [
+              "# NetEase NIM 9.21.0 and exact transitive AARs",
+              "",
+              "- NIM Core 9.21.0 is supported by the recovered APK's embedded NIM user-agent/build evidence.",
+              "- The additional modules below are exact compile dependencies declared by the official NIM 9.21.0 POM.",
+              "- These artifacts are recovery-only; no Gradle file or application source is changed.",
+              "",
+              "| Coordinate | Packaging | AAR bytes | SHA-256 | Classes | Native libraries |",
+              "|---|---|---:|---|---:|---:|",
+          ]
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-NIM-Recovery/1.0"})
+              with urlopen(req, timeout=120) as response:
+                  data = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return data
+
+          def xml_value(root, tag):
+              for element in root.iter():
+                  if element.tag.split("}")[-1] == tag:
+                      return (element.text or "").strip()
+              return None
+
+          for group, artifact, version in artifacts:
+              group_path = group.replace(".", "/")
+              stem = f"{artifact}-{version}"
+              base = f"{repo}/{group_path}/{artifact}/{version}/{stem}"
+              pom_url = f"{base}.pom"
+              aar_url = f"{base}.aar"
+              pom = fetch(pom_url)
+              aar = fetch(aar_url)
+              root = ET.fromstring(pom)
+              coords = {
+                  "groupId": xml_value(root, "groupId"),
+                  "artifactId": xml_value(root, "artifactId"),
+                  "version": xml_value(root, "version"),
+                  "packaging": xml_value(root, "packaging") or "jar",
+              }
+              expected = {"groupId": group, "artifactId": artifact, "version": version, "packaging": "aar"}
+              if coords != expected:
+                  raise SystemExit(f"POM coordinates/packaging mismatch for {group}:{artifact}:{version}: {coords}")
+              if not aar.startswith(b"PK\x03\x04"):
+                  raise SystemExit(f"Invalid AAR ZIP signature: {aar_url}")
+
+              with zipfile.ZipFile(io.BytesIO(aar)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt AAR member {bad}: {aar_url}")
+                  if "classes.jar" not in archive.namelist():
+                      raise SystemExit(f"classes.jar missing: {aar_url}")
+                  with zipfile.ZipFile(io.BytesIO(archive.read("classes.jar"))) as classes:
+                      class_count = sum(1 for name in classes.namelist() if name.endswith(".class"))
+                  native_count = sum(1 for name in archive.namelist() if name.endswith(".so"))
+                  native_names = [name for name in archive.namelist() if name.endswith(".so")]
+
+              if class_count == 0:
+                  raise SystemExit(f"No classes found in {aar_url}")
+              (out / f"{stem}.aar").write_bytes(aar)
+              (out / f"{stem}.pom").write_bytes(pom)
+              sha = hashlib.sha256(aar).hexdigest()
+              manifest.append(f"| {group}:{artifact}:{version} | aar | {len(aar)} | {sha} | {class_count} | {native_count} |")
+              manifest += [
+                  "",
+                  f"### {group}:{artifact}:{version}",
+                  "",
+                  f"- POM: {pom_url}",
+                  f"- AAR: {aar_url}",
+                  f"- Classes: {class_count}",
+                  f"- Native libraries: {native_count}",
+              ]
+              if native_names:
+                  manifest += [f"- Native entries: {', '.join(native_names[:30])}"]
+              manifest += [f"- SHA-256: {sha}", ""]
+
+          license_url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          license_data = fetch(license_url)
+          if b"Apache License" not in license_data or b"Version 2.0" not in license_data:
+              raise SystemExit("Apache 2.0 license verification failed")
+          (out / "LICENSE-Apache-2.0.txt").write_bytes(license_data)
+
+          manifest += [
+              "## Verification",
+              "",
+              "- All POM groupId, artifactId, version, and AAR packaging values were checked.",
+              "- All AAR ZIP archives passed integrity validation.",
+              "- Each AAR contains a classes.jar with at least one class.",
+              "- Native library entries and class counts were recorded where present.",
+              "- SHA-256 fingerprints were calculated from the downloaded bytes.",
+              "- Apache License 2.0 text is included.",
+              "",
+              "The official basesdk 9.21.0 POM also declares compile dependencies on fusionstorage 9.21.0, quic 9.21.0, Artemis 4.4.3, and OkHttp 4.10.0. Only the NIM-owned AAR modules and Artemis are stored here; OkHttp resolution must be reconciled separately against the APK's final dependency metadata.",
+              "",
+              "No Gradle dependency declarations, application source, signing settings, or production services were changed. No APK was built.",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text("\n".join(manifest) + "\n", encoding="utf-8")
+          print("\n".join(manifest))
+          PY
+
+      - name: Commit recovered NIM AARs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover exact NetEase NIM 9.21.0 AARs"
+          git pull --rebase origin main
+          git push origin HEAD:main
