@@ -248,3 +248,16 @@ The next caller pass confirmed these app-side request fields:
 | /api/app/share/invite/list | HoInviteFriendActivity | pageNum and pageSize; already recorded above and independently confirmed in the caller. |
 
 This confirms more of the app's sign-in and account-operation request contract. It still provides no Admin credentials, backend source, DB schema, or actual configured event rows. The numeric signInType value is preserved literally without assigning an undocumented meaning.
+
+
+## DEX-2 sign/check-in response DTO field trace
+
+The secondary Retrofit interface and Java DTOs were cross-checked. These are app-side response shapes, not Admin database schemas or live event records:
+
+- Sign task list returns `SignTaskEntity` with `everydayList` and `newcomerList`; each `Everyday` contains `id`, `taskIcon`, `nowValue`, `orders`, `state`, `taskCode`, `taskName`, `taskPage`, `taskTarget`, `taskType`, and `award`.
+- Check-in ranking uses `SignRanEntity`: `exp`, `rank`, `userIcon`, `userId`, `userName`.
+- Daily task progress uses `DailyTaskProgressEntity`: `nowNumber`, `taskAwardList`, `totalNumber`; each `TaskAward` contains `awardId`, `awardNum`, `awardType`, `gear`.
+- Mission sign list uses `VptSignEntity`: `missionList`, `signNum`, `signStatus`; nested mission entries expose `allowSign`, `awardName`, `bgImageUrl`, `isToday`, `missionId`, `missionName`, `missionStatus`.
+- Mission sign success uses `VptSignCheckInSuccessEntity`: `awardImageUrl`, `awardName`, `awardNum`, `goldNum`.
+
+These DTOs help document the Android task/check-in UI and the shape expected from the app API. They do not reveal the Admin configuration records that created those tasks, and they must not be used to fabricate campaign rows or database columns.
