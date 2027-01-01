@@ -900,3 +900,43 @@ The Tarot layout has an `ivMusic` ImageView using `@mipmap/ic_tlp_music`. The Ta
 - `LaYam-Recovered/app/src/main/res/layout/dialog_tarot_cards_game.xml`
 - `LaYam-Recovered/app/src/main/assets/bg_tlp_game_lottery_draw.svga`
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali` and `TarotCardsGameDialog$u.smali`
+
+
+## 25. Four native game tap-to-bet handlers and client-side balance gate — verified (2027-01-01)
+
+### Shared handler structure
+
+The four dialog handlers have the same visible control flow:
+
+1. Read the current local wallet/balance value from singleton `d2.a.N0()`.
+2. Compare it with the dialog's stored selected-product price field.
+3. If current balance is lower, show the localized `insufficient_balance` toast, open `VptPurseActivity` when a Context is available, and return without submitting a bet.
+4. Otherwise create a new HashMap and insert exactly `foodId`, current `gameId`, and selected `productId`.
+5. Invoke the game's mapped bet wrapper, bind the Rx stream to the dialog lifecycle, construct the game-specific success observer with the clicked item view, and subscribe.
+
+| Game | Handler | Local price field used for pre-check | Bet wrapper method | Request fields |
+|---|---|---|---|---|
+| Greedy | `GreedyGameDialog.v0(long foodId, GreedyItemView)` | `k: long` | `http.b.F(HashMap)` | `foodId`, `gameId`, `productId` |
+| Fruit Machine | `FruitMachineGameDialog.r0(long foodId, FruitMachineItemView)` | `k: long` | `http.b.K(HashMap)` | `foodId`, `gameId`, `productId` |
+| Tarot Cards | `TarotCardsGameDialog.l0(long foodId, TarotCardsItemView)` | `i: long` | `http.b.b(HashMap)` | `foodId`, `gameId`, `productId` |
+| SMK | `SmkGameDialog.h0(long foodId, PanelItemView)` | `h: long` | `http.b.b(HashMap)` | `foodId`, `gameId`, `productId` |
+
+The selected-product callback previously traced reads both `Product.id` and `Product.price`; the ID is retained in the product-ID field and sent as `productId`, while the price is retained separately and used by this local balance comparison. This proves the client-side check compares available local balance against the selected Product.price. It does not prove that the backend debits exactly that amount or that `FoodBet.betGold` is the stake multiplier.
+
+### Duplicate-submit / pending-request guard — not found in these handlers
+
+The inspected handler bodies do not set a request-in-flight flag, disable the clicked tile, disable the panel, add an idempotency key, or otherwise prevent a second tap before the Rx response arrives. They create and subscribe to a new request on each invocation that passes the balance check. No duplicate-prevention mechanism is visible in these four handler methods.
+
+This is deliberately scoped: a shared interceptor, server-side lock, or another layer may enforce deduplication. No claim is made about backend duplicate handling. The success observers animate the selected item only after a successful response; they do not establish an in-flight lock before submission.
+
+### Error and reconciliation risk
+
+The success observer replaces local balance using `SmkGameInfo.balanceAmount`. The per-game observer `onFail(String, String)` overrides previously inspected are empty. In these handler methods there is no visible retry policy, idempotency token, or explicit balance refresh on failure. Therefore a lost response / timeout could leave the client uncertain whether the server accepted the request. This is a client-side reliability concern, not proof of an actual double charge.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/dialog/GreedyGameDialog.smali` — `v0(long, GreedyItemView)`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/dialog/FruitMachineGameDialog.smali` — `r0(long, FruitMachineItemView)`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali` — `l0(long, TarotCardsItemView)`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog.smali` — `h0(long, PanelItemView)`
+- Earlier evidence: `Product.java`, panel click listeners, `SmkGameInfo.java`, and per-game bet observers.
