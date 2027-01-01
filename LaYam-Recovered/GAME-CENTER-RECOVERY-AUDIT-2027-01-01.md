@@ -371,3 +371,38 @@ No app source behavior was modified, no APK was built, and no production API or 
 ## 16. Exact native-game API route trace
 
 A method-level trace now maps each native game dialog to its shared HTTP wrapper and exact decoded route family. See [NATIVE-GAME-API-TRACE-2027-01-01.md](NATIVE-GAME-API-TRACE-2027-01-01.md) for the full endpoint tables. The trace confirms Greedy → GD, Fruit Machine → WK, and Tarot Cards plus SmkGameDialog → SMK. It also confirms the shared userAccount/list initialization call and the separate Game Center info/stat, catalogue, bill-history and level-reward routes. This is client evidence only; it does not reveal backend RNG, settlement or coin-ledger implementation.
+
+
+## 17. Game Center request construction trace — 2027-01-01
+
+The dashboard activity's request-building methods were inspected directly in the imported Smali.
+
+### Statistics request — confirmed exact client parameters
+
+```text
+POST wrapper: http.c.V(HashMap)
+startDate = activity.h
+endDate   = activity.i
+gameId    = optional Long parsed from activity.l
+```
+
+- The date strings are formatted/parsed using `yyyy-MM-dd` with `Locale.US`.
+- When the selected game is “All”, the activity clears the selected game ID and does not add `gameId` to the map.
+- When a specific game is selected, its `gameId` string is parsed as a Long and included.
+- The response is passed to the dashboard renderer, which reads the returned games list, avatar/icon, investment/output coin totals, levels/progress, and win-rate/stat fields.
+- The selected game's icon is retained separately for the filter control; it is not sent as a statistics parameter.
+
+### Dashboard info request
+
+The activity's info-loading method constructs an empty `HashMap` and passes it to `http.c.U(HashMap)`. No explicit query/body fields are added by this activity method. The resulting response is subscribed through the activity lifecycle transformer and handled by the Game Center info observer.
+
+### Game selection behavior
+
+- The selector is populated from the `games[]` list returned by the info response.
+- Selecting a specific entry stores its `gameId` and icon, updates the filter icon, then refreshes the statistics request.
+- Selecting “All” clears both selected values and refreshes statistics without `gameId`.
+- Date changes also refresh the statistics request; date parsing rejects empty or invalid date strings before comparison.
+
+### Evidence boundary
+
+These are exact client-side request-construction facts from `GameCenterActivity.smali`. The activity's empty map does not prove that the HTTP layer adds no headers, authentication, or common parameters. This trace does not establish server-side validation, database columns, bill pagination, or coin settlement. No endpoint was called and no account data was accessed.
