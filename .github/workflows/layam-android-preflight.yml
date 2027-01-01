@@ -142,3 +142,5 @@ jobs:
 # Trigger build after Messenger, Google Pay and Material 3 resource fixes.
 
 # Trigger build after Material 3 textStyle enum normalization.
+
+# Trigger build after framework enum normalization in portrait and landscape resources.
