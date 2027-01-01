@@ -746,3 +746,23 @@ The earlier status note described the inventory as 189 module/action namespaces.
 ### Implementation rule for a replacement Admin
 
 Treat the 571 identifiers as a frontend reference catalogue only. Build an explicit server-side permission registry and role/tenant assignment model independently. Default-deny financial, wallet, user-block, guild-removal, moderation, asset-grant, payout, settlement, and configuration mutations until each action has a verified request contract, authorization rule, audit event, and test. Do not auto-grant permissions merely because a matching frontend identifier exists.
+
+
+## Additional component-level permission evidence from recovered unmatched-module report — 2027-01-01
+
+A second pass over the already recovered `ADMIN-UNMATCHED-ROUTE-ALIAS-AND-PAYLOAD-EVIDENCE-2027-01-01.md` found these additional component/module-level permission observations:
+
+| Component/module | Directly observed frontend permission identifiers | Evidence boundary |
+|---|---|---|
+| `BanerCardRecord` (Webpack `956f`) | `voicechat:bannerCardRecord:export`; the same template also contains `voicechat:theme:add/edit/remove/export` directives | Export key belongs to banner-card page; theme directives are co-located in the inspected template, but individual button ownership is not separately proven. |
+| Boom Crystal configuration (`136f`) | `voicechat:boomCrystalLevelConfig:add/edit/remove/export`; `voicechat:boomCrystalAwardConfig:award` | Explicitly listed in the module's permission observations; do not infer server-side enforcement. |
+| Sign-in award (`d597`) | `system:award:add/edit/remove/export` | Explicit page-level permission list. |
+| Subscription recharge configuration (`a57c`) | `voicechat:subscribeRechargeConfig:add/edit/remove/export`; `voicechat:subscriptRechargeConfig:edit/remove` | Both spellings occur in the page evidence; preserve the exact `subscribe` vs `subscript` distinction. |
+| Raffle record details (`c4ee`) | `voicechat:raffleGameRecord:export` | Explicit page-level export key. |
+| Noble Icon (`10e8`) | `voicechat:nobleIcon:add/edit` | Direct Vue component directives confirmed in the previously recovered lazy chunk. |
+
+The full module evidence also records the associated query/form fields and enum labels for Banner Card, Boom Crystal, Gift Weekly Ranking, Recharge submodules, Sign-in Award, Subscription Recharge, Risk Control, Winning Publicity, and Raffle records in `ADMIN-UNMATCHED-ROUTE-ALIAS-AND-PAYLOAD-EVIDENCE-2027-01-01.md`.
+
+### Remaining boundary
+
+This improves the component-level crosswalk but does not complete the 571-key matrix. The source repository still lacks original editable Vue source and the remaining lazy chunks needed to bind every permission string to a precise button. No authenticated role/menu response or server-side authorization code is available. The recovered Admin host explicitly disallows automated crawling in its robots policy, so no additional host paths were fetched for this pass.
