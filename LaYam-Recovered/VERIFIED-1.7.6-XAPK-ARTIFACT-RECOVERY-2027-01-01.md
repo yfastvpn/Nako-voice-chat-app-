@@ -357,3 +357,27 @@ The current App.java draft's helper singleton expressions listed above are confi
 One implementation difference remains to review: the draft uses `Application.getProcessName()` for API 28+, while original bytecode calls AndroidX Work's `androidx.work.impl.utils.d.a()`. Both target process-name retrieval, but the exact original helper should be retained if the recovered Work dependency/version supports it. Do not silently change this during final source reconciliation.
 
 The Java draft remains uncompiled. Full third-party dependency coordinates/versions and the original SDK artifacts are still not sufficiently verified. No APK build, signing, release, or production backend work was performed.
+
+
+## Original APK toolchain and SDK version cross-check (2027-01-01)
+
+Cross-checked the existing original-APK version-marker audit against the App.java reconstruction requirements.
+
+Confirmed from preserved original APK `META-INF/*.version` markers and associated build metadata:
+- Android Gradle Plugin: 8.5.2.
+- Gradle: 8.7.
+- Kotlin Android Gradle plugin: 1.8.0.
+- Kotlin coroutines core/android: 1.7.3.
+- AndroidX Work runtime and Work runtime KTX: 2.7.1.
+- Java compatibility: 17.
+- Netease IM SDK's embedded source reports `NIM/AOS/.../9.21.0/...` in its SDK user-agent string; this is strong evidence for NIM SDK 9.21.0, but it does not independently identify every Netease UI Kit artifact version.
+
+These recovered versions narrow the original toolchain substantially. They do not provide the complete original Gradle dependency graph or Maven coordinates for Agora, Netease UI Kit, HTProtect, RxJava/RxAndroid, SQLCipher, Huawei IAP, and the remaining vendor SDKs. The 69 version-marker inventory covers AndroidX/Kotlin markers, not every third-party dependency.
+
+### App.java source correction still pending
+
+The original Application bytecode uses AndroidX Work's internal process-name helper `androidx.work.impl.utils.d.a()` on API 28+, while the current Java draft uses `Application.getProcessName()`. The original marker identifies Work runtime 2.7.1, so the next source correction should use the matching recovered Work helper only after confirming the exact decompiled Java signature. No change to App.java was made in this pass.
+
+### Build decision
+
+Still **not build-ready**. Keep the original toolchain facts as recovery evidence; do not invent direct dependency declarations from transitive marker files. No APK build or release was run.
