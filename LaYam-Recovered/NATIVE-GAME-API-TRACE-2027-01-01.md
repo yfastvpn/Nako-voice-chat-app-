@@ -478,3 +478,55 @@ The Greedy dialog's result/update callback `GreedyGameDialog$f` reads the curren
 The Greedy auto-bet request builder later sends field `b` under the key `lastGameId`, while field `a` is sent under `gameId`.
 
 Verified: `lastGameId` is not independently generated in the request builder; it is copied from the dialog's current `gameId` when the result/update callback detects a change against cached field `w`. The precise backend interpretation of this pair (including whether the server treats it as a transition token or prior/current game identifier) remains unknown and must not be invented.
+
+
+## 16. Product catalogue response → UI selection — verified (2027-01-01)
+
+The four native dialogs populate their selectable product lists from the `productList` property of the shared response model `SmkGameInfo`.
+
+### Shared response model
+
+File: `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkGameInfo.java`
+
+Verified response properties:
+- `foodList: ArrayList<Food>`
+- `pastPrizeFoodIds: List<Long>`
+- `productList: List<Product>`
+- `todayChampion: TodayChampion`
+- `foodBetList: List<FoodBet>`
+- `dayStat: DayStat`
+- `balanceAmount: Long`
+
+Each `Product` item contains `id: Long`, `name: String`, and `price: Long`.
+
+### Dialog population path
+
+The initial game-info response callback in each dialog reads `SmkGameInfo.getProductList()` and stores that list on the dialog. The corresponding list is then used by the product-selection callback:
+
+| Native dialog | Game-info callback | Dialog product-list setter |
+|---|---|---|
+| Greedy | `GreedyGameDialog$g`, enclosing method `A0()` | `GreedyGameDialog.i0(..., List)`, field `m` |
+| Fruit Machine | `FruitMachineGameDialog$e`, enclosing method `v0()` | `FruitMachineGameDialog.f0(..., List)`, field `m` |
+| Tarot Cards | `TarotCardsGameDialog$e`, enclosing method `r0()` | `TarotCardsGameDialog.b0(..., List)`, field `k` |
+| SMK | `SmkGameDialog$e`, enclosing method `l0()` | `SmkGameDialog.Y(..., List)`, field `j` |
+
+The product-selection callbacks index this stored list, read the selected Product's `id` and `price`, and save them in dialog state. The bet request builder later sends the saved ID as `productId`. Thus the verified data path is:
+
+`gameInfo response → SmkGameInfo.productList → dialog product list → selected Product.id / price → bet request productId`.
+
+The game-info callbacks also use the response's `foodList` for the game board/panel and `pastPrizeFoodIds` for historical-prize display. The response's `balanceAmount` and `foodBetList` are consumed by the corresponding game-state callbacks. This is a client response-model mapping, not proof of backend debit or payout rules.
+
+### Endpoint association
+
+The enclosing methods above are the initial game-info loading methods previously mapped to the respective `games/gd/gameInfo`, `games/wk/gameInfo`, or `games/smk/gameInfo` route family. All use the common `SmkGameInfo` response type. Exact server JSON examples and backend validation rules remain unavailable.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkGameInfo.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/Product.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/dialog/GreedyGameDialog$g.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/dialog/FruitMachineGameDialog$e.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog$e.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog$e.smali`
+
+No live endpoint was called, no bet or wallet operation was made, and no APK was built.
