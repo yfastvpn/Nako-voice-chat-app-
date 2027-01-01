@@ -79,7 +79,7 @@ jobs:
           unzip -q /tmp/LaYam-Recovered-Source.zip -d /tmp/layam
           test -d /tmp/layam/LaYam-Recovered
           mkdir -p LaYam-Recovered
-          cp -a /tmp/layam/LaYam-Recovered/. LaYam-Recovered/
+          cp -an /tmp/layam/LaYam-Recovered/. LaYam-Recovered/
       - name: Install pinned Gitleaks CLI
         run: |
           curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
@@ -89,7 +89,7 @@ jobs:
       - name: Scan recovered source and print safe finding metadata
         run: |
           set +e
-          /tmp/gitleaks dir --config .gitleaks.toml --redact --report-format json --report-path /tmp/gitleaks-report.json --exit-code 1 LaYam-Recovered
+          /tmp/gitleaks dir --config .gitleaks.toml --gitleaks-ignore-path . --redact --report-format json --report-path /tmp/gitleaks-report.json --exit-code 1 LaYam-Recovered
           scan_status=$?
           python - <<'PY'
           import json
