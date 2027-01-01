@@ -456,3 +456,32 @@ A second inspection was performed directly against the preserved original APKPur
 HTProtect's exact release remains unresolved. Its native library is present, but the observed version-like strings have not been tied to the HTProtect release through a version function, package metadata, or matching vendor artifact.
 
 No Gradle dependency declarations or app source files were changed. No APK build, signing, release, or backend action was performed.
+
+
+## HTProtect exact version recovered from BuildConfig (2027-01-01)
+
+The recovered APK-derived Java source contains:
+
+- File: `LaYam-Recovered/app/src/main/java/com/netease/htprotect/BuildConfig.java`
+- `LIBRARY_PACKAGE_NAME = "com.netease.htprotect"`
+- `VERSION_NAME = "5.6.7"`
+- `BUILD_TYPE = "release"`
+- `FLAVOR = "hostCn"`
+
+This is direct package BuildConfig metadata, so the bundled **NetEase HTProtect SDK version is 5.6.7**. It also explains why the native library had a matching-looking `5.6.7` string, but the Java BuildConfig is the stronger attribution evidence.
+
+The official NetEase Yidun Android integration guide (document revision 5.2) describes the same `HTProtect` API family, AAR integration, and runtime version query `HTProtect.ioctl(7, "")`; the guide says that runtime query returns the installed anti-cheat engine version (example `4.15.114`). This documentation revision is not the same thing as the SDK package version. The recovered LaYam source does not call the runtime version query, so the embedded HTProtect library package version is known (5.6.7), while the separate anti-cheat engine runtime version is not.
+
+## HTProtect runtime-version and SDK package distinction
+
+Do not conflate:
+- HTProtect Android wrapper/library package version: **5.6.7** (confirmed by recovered BuildConfig).
+- Anti-cheat engine version returned at runtime by `HTProtect.ioctl(7, "")`: **not yet measured**; the app source does not invoke this query, and static recovery cannot supply its runtime response.
+
+## Remaining dependency gaps
+
+- SQLCipher: newer Zetetic API family is confirmed by the `net.zetetic.database.sqlcipher` package imports. The recovered AndroidX SQLite marker is 2.1.0, but this is not the SQLCipher release and cannot establish its exact AAR version. Leave the SQLCipher version unresolved.
+- Netease UIKit: no version-specific BuildConfig, Maven POM, AAR manifest, or package metadata was recovered. NIM core 9.21.0 does not prove a separate UIKit version. Leave UIKit version unresolved.
+- Huawei HMS: recovered package BuildConfig markers identify `com.huawei.hms.base.device` SDK 6.8.0.300 and HMS framework/network components 6.0.4.300. These are not sufficient to identify the separate Huawei IAP artifact version; IAP version remains unresolved.
+
+No app source, Gradle dependency declaration, or recovered original resource was modified. No APK build was started.
