@@ -37,11 +37,11 @@ Recovered Netease code imports:
 - `net.zetetic.database.sqlcipher.SQLiteDatabaseHook`
 - `net.zetetic.database.sqlcipher.SQLiteDatabase`
 
-This identifies the newer SQLCipher Android API namespace, but does not identify an exact artifact version. The `sqlcipherVersion` field in `SqlcipherUpdateHook` is application/Netease migration state, not the library's own version. The inspected sanitized source/JNI paths did not expose a matching AAR/POM/`pom.properties` or standalone SQLCipher native library. Exact SQLCipher version remains unresolved.
+This identifies the newer SQLCipher Android API namespace, but does not identify an exact artifact version. The `sqlcipherVersion` field in `SqlcipherUpdateHook` is application/Netease migration state, not the library's own version. The inspected sanitized source/JNI paths did not expose a matching AAR/POM/`pom.properties` or standalone SQLCipher native library. Further check of the original APK metadata confirms `META-INF/androidx.sqlite_sqlite.version` and `META-INF/androidx.sqlite_sqlite-framework.version` are both `2.1.0`; these identify AndroidX SQLite artifacts, **not** SQLCipher, and must not be substituted as its version. The original source archive contains no SQLCipher AAR/JAR/POM/`pom.properties` or SQLCipher-specific BuildConfig. The APK's arm64 split also contains no `libsqlcipher.so`; this absence does not prove SQLCipher is unused because the recovered code may rely on a vendor-integrated or separately packaged implementation. Exact SQLCipher version remains unresolved.
 
 ### Netease IM UIKit
 
-NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent string. This does not establish a separate UIKit artifact version. No exact UIKit AAR/POM/version marker has been confirmed.
+NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent string. This does not establish a separate UIKit artifact version. The original source archive includes the `com.netease.nim.uikit` Java source tree, but no UIKit-specific BuildConfig, AAR/JAR, POM, `pom.properties`, or `.version` marker was present. The APK contains `META-INF/com/netease/nimlib/basesdk/verification.properties`, which identifies the NIM `basesdk` verification token and its build timestamp, not a UIKit version. The embedded `NIM/AOS/.../9.21.0/...` user-agent supports the NIM core version only. UIKit may have been source-integrated with the app rather than shipped as a separately versioned artifact; exact UIKit release remains unresolved.
 
 ## Build/recovery guardrails
 
@@ -49,4 +49,4 @@ NIM core SDK 9.21.0 remains strongly supported by the embedded NIM user-agent st
 - No original resources or manifests were overwritten.
 - No APK build, signing, or release was started.
 - Keep work in this repository and branch.
-- Continue recovering original dependency metadata/AARs and inspect exact library version metadata before assigning unresolved versions.
+- Continue looking for original Gradle dependency lockfiles, build caches, publisher SDK archives, or vendor release metadata. Do not assign AndroidX SQLite 2.1.0 to SQLCipher or NIM core 9.21.0 to UIKit.
