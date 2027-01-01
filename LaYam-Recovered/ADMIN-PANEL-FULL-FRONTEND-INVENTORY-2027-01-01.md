@@ -13,7 +13,8 @@ Read-only extraction from the public LaYam Admin frontend. The login page shell 
 
 ## Extraction totals
 - Unique URL-like route/API strings in main + business bundles: **815**
-- Unique three-part permission identifiers: **573**
+- Raw colon-delimited permission-like candidates: **573**
+- Normalized permission identifiers after excluding two non-permission constants and deduplicating: **571**
 - Vue component identifiers: **338**
 - Distinct visible UI labels/titles captured: **1368**
 
