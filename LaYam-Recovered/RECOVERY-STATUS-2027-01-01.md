@@ -84,3 +84,10 @@ The official download portal was opened through the rotated `Kk` Firecrawl conne
 
 Portal: https://support.dun.163.com/download/15588074449563648
 Generic Android reinforcement tool: https://open-isc.dun.163.com/isc/download/packTool?toolType=1
+
+
+### Legacy official HTProtect guide trace
+
+A second official historical Yidun guide was inspected: the Java Android game anti-cheat guide labelled documentation version 5.2. It independently confirms the vendor-local `HTProtectLib-x.x.x.aar` packaging convention, public `com.netease.htprotect.HTProtect` API, ABI variants, and that the SDK sample/demo and exact package version are obtained through Yidun technical support. The “5.2” label is the guide version, not the SDK binary version. The page exposes no 5.6.7 AAR download, version archive, or checksum. A dedicated evidence report is saved at [Historical official HTProtect document trace](dependency-artifacts/netease-htprotect/HISTORICAL-OFFICIAL-DOCUMENT-TRACE-2027-01-01.md).
+
+The Firecrawl account named `Kk` had available credits and successfully inspected the legacy guide. Other tested connected accounts (including Soverixnet and Github yfast) returned insufficient-credit responses. No additional account was assumed to be available. The next recovery step remains a legitimate historical 5.6.7 vendor handover/backup from the original LaYam owner or Yidun support; do not replace it with 5.8.0 or a third-party package.
