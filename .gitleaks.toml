@@ -10,13 +10,13 @@ useDefault = true
 [[allowlists]]
 description = "Verified vendor SDK constant false positives from the original source archive"
 paths = [
-  '''^LaYam-Recovered/apktool-smali/smali_classes3/com/huawei/hms/support/api/pay/HuaweiPay.smali$''',
-  '''^LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.smali$''',
-  '''^LaYam-Recovered/apktool-smali/smali_classes4/okio/internal/ZipKt\$readOrSkipLocalHeader\$1.smali$''',
-  '''^LaYam-Recovered/app/src/main/java/androidx/activity/BackEventCompat.java$''',
-  '''^LaYam-Recovered/app/src/main/java/com/google/android/gms/fido/fido2/api/common/AuthenticatorSelectionCriteria.java$''',
-  '''^LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java$''',
-  '''^LaYam-Recovered/app/src/main/java/com/netease/nimlib/push/packet/symmetry/c.java$''',
-  '''^LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk/ServerAddresses.java$''',
-  '''^LaYam-Recovered/app/src/main/java/io/reactivex/internal/schedulers/SchedulerPoolFactory.java$'''
+  '''LaYam-Recovered/apktool-smali/smali_classes3/com/huawei/hms/support/api/pay/HuaweiPay.smali$''',
+  '''LaYam-Recovered/apktool-smali/smali_classes3/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.smali$''',
+  '''LaYam-Recovered/apktool-smali/smali_classes4/okio/internal/ZipKt\$readOrSkipLocalHeader\$1.smali$''',
+  '''LaYam-Recovered/app/src/main/java/androidx/activity/BackEventCompat.java$''',
+  '''LaYam-Recovered/app/src/main/java/com/google/android/gms/fido/fido2/api/common/AuthenticatorSelectionCriteria.java$''',
+  '''LaYam-Recovered/app/src/main/java/com/netease/nimlib/amazonaws/internal/keyvaluestore/KeyProvider18.java$''',
+  '''LaYam-Recovered/app/src/main/java/com/netease/nimlib/push/packet/symmetry/c.java$''',
+  '''LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk/ServerAddresses.java$''',
+  '''LaYam-Recovered/app/src/main/java/io/reactivex/internal/schedulers/SchedulerPoolFactory.java$'''
 ]
