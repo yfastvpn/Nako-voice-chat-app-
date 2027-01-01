@@ -9,14 +9,14 @@
             android:state_checked="false"
             android:state_pressed="false">
             <layer-list>
-                <item android:drawable="0x7f080050"/>
-                <item android:drawable="0x7f080043"/>
+                <item android:drawable="@drawable/abc_btn_default_mtrl_shape"/>
+                <item android:drawable="@drawable/abc_action_bar_item_background_material"/>
             </layer-list>
         </item>
         <item>
             <layer-list>
-                <item android:drawable="0x7f08004f"/>
-                <item android:drawable="0x7f080043"/>
+                <item android:drawable="@drawable/abc_btn_default_mtrl_shape"/>
+                <item android:drawable="@drawable/abc_action_bar_item_background_material"/>
             </layer-list>
         </item>
     </selector>
