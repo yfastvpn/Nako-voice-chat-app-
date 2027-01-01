@@ -33,10 +33,12 @@ jobs:
           apk_root = Path("LaYam-Recovered/apktool-smali")
           apk_classes = set()
           for p in apk_root.rglob("*.smali"):
-              s = str(p).replace("\\", "/")
-              if "/com/huawei/hms/iap/" in s.lower() or "/com/huawei/hms/support/api/paytask/" in s.lower():
-                  name = s.split("/smali",1)[-1].replace("/", ".").replace(".smali","").lstrip(".")
-                  apk_classes.add(name)
+              for line in p.read_text(encoding="utf-8", errors="replace").splitlines():
+                  if line.startswith(".class "):
+                      descriptor = next((part[1:-1] for part in line.split() if part.startswith("L") and part.endswith(";")), None)
+                      if descriptor and (descriptor.startswith("com/huawei/hms/iap/") or descriptor.startswith("com/huawei/hms/support/api/paytask/")):
+                          apk_classes.add(descriptor.replace("/", "."))
+                      break
 
           def fetch(url):
               req = Request(url, headers={"User-Agent":"LaYam-Huawei-Class-Ownership/1.0"})
