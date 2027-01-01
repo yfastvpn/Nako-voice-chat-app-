@@ -62,14 +62,14 @@ Some Huawei framework, update SDK, and appgallery wrapper classes are already pr
 - Other recovered code scans manifest metadata for `com.google.firebase.components.ComponentRegistrar`.
 - Firebase messaging/component metadata appears in the recovered APK evidence.
 
-Classification: **Firebase runtime is represented in the APK; exact Java artifact/version and complete source recovery remain unresolved**. Do not add an arbitrary current Firebase BOM.
+Version evidence: the original SDK metadata audit recovered Firebase Messaging **23.0.7** from a decompiled BuildConfig/version constant. This pins the Messaging component, not the whole Firebase BOM or DataTransport artifact version.\n\nClassification: **Firebase Messaging 23.0.7 is bytecode-backed; full source/artifact graph remains incomplete**. Do not add an arbitrary current Firebase BOM.
 
 ### Google DataTransport
 - `e6/d.java` imports and instantiates `com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService`.
 - The original manifest declares the scheduler service and related DataTransport components.
 - The service implementation exists in Smali under `smali_classes2/com/google/android/datatransport/runtime/scheduling/jobscheduling/`; Java source is absent.
 
-Classification: **packaged DataTransport runtime, Java decompilation incomplete**. It is likely part of the Firebase/Google transport stack, but the precise artifact/version and dependency edge are not proven by this class alone.
+Classification: **packaged DataTransport runtime, Java decompilation incomplete**. It is likely part of the Firebase/Google transport stack, but the precise artifact/version and dependency edge are not proven by this class alone. Firebase Messaging 23.0.7 is confirmed separately; do not assume that pins the DataTransport version.
 
 ## 4. Cryptography and TLS
 
@@ -112,7 +112,7 @@ Keep these out of the app dependency list unless a concrete runtime class proves
 | SmartRefreshLayout | XML custom views; implementation Smali | Partial | Vendored, incomplete decompilation |
 | Huawei IAP Full | App wrappers call IapFullAPIFactory / Full API | Partial | External SDK boundary |
 | Huawei Analytics | HiAnalyticsInstance calls | Bridge only | External SDK boundary |
-| Firebase Messaging | Constants import and component metadata | Partial | Firebase runtime; version unresolved |
+| Firebase Messaging | Constants import, component metadata and BuildConfig marker | Partial | 23.0.7 confirmed; BOM graph incomplete |
 | Google DataTransport | Scheduler service in manifest, code and Smali | Partial | Runtime packaged; exact artifact unresolved |
 | Bouncy Castle | HTProtect helper directly instantiates AESEngine and SP800SecureRandomBuilder | Missing | Strong external dependency evidence |
 | Apache HttpClient verifier | Custom SSLSocketFactory directly instantiates verifier classes | Missing | External compatibility API evidence |
@@ -169,3 +169,7 @@ References:
 - https://github.com/bcgit/bc-java/discussions/1435
 
 No upstream release was copied into the project in this pass.
+
+
+### Firebase version correction
+The original SDK metadata audit contains a bytecode-backed Firebase Messaging version constant: **23.0.7**. The report's Firebase row is therefore version-confirmed for Messaging, while the related Google DataTransport artifact remains unpinned. This is deliberately not treated as a Firebase BOM or full dependency graph.
