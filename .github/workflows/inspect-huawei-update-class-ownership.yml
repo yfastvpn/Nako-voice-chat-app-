@@ -26,7 +26,12 @@ jobs:
           candidates=[
               ("update","4.0.4.301"),
               ("base","6.8.0.300"),
-              ("availableupdate","6.8.0.300")
+              ("baselegacyapi","6.8.0.300"),
+              ("availableupdate","6.8.0.300"),
+              ("ui","6.8.0.300"),
+              ("stats","6.8.0.300"),
+              ("device","6.8.0.300"),
+              ("log","6.8.0.300")
           ]
           apk_root=Path("LaYam-Recovered/apktool-smali")
           apk_classes=set()
@@ -70,8 +75,8 @@ jobs:
                   with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
                       vendor=sorted(n[:-6].replace("/",".") for n in jar.namelist() if n.endswith(".class") and not n.startswith("META-INF/"))
                   match=sorted(set(vendor)&apk_classes)
-                  package_apk=sorted(x for x in apk_classes if x.startswith("com.huawei.hms.update.")) if artifact=="update" else []
-                  package_vendor=sorted(x for x in vendor if x.startswith("com.huawei.hms.update.")) if artifact=="update" else []
+                  package_apk=sorted(x for x in apk_classes if x.startswith("com.huawei.hms.update."))
+                  package_vendor=sorted(x for x in vendor if x.startswith("com.huawei.hms.update."))
                   root=ET.fromstring(pom)
                   deps=[]
                   for d in root.iter():
@@ -120,7 +125,7 @@ jobs:
               "",
               "## Interpretation",
               "",
-              "- The IAP 6.10.0.300 POM directly declares update 4.0.4.301 and base 6.8.0.300. If the original APK's com.huawei.hms.update class set matches this AAR, that is additional evidence favoring IAP 6.10.0.300 over candidates whose POMs do not declare this update artifact.",
+              "- The IAP 6.10.0.300 POM declares update 4.0.4.301 and base 6.8.0.300. The initial comparison shows update 4.0.4.301 does not own the original com.huawei.hms.update package; the baselegacyapi 6.8.0.300 AAR is now included to identify that package owner.",
               "- Class overlap alone cannot prove the final Gradle resolution; the original Gradle scripts and dependency lockfiles remain missing.",
               "- No Gradle dependency was changed, no purchase was performed, and no APK was built."
           ]
