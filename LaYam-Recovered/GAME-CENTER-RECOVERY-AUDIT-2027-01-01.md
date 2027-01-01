@@ -1,0 +1,145 @@
+# LaYam Game Center Recovery Audit — 2027-01-01
+
+## Result
+
+The original LaYam 1.7.6 Android client contains a substantial Game Center and a separate Home > Games catalogue. The earlier statement that no Game Center was found was incorrect.
+
+This is a source-level recovery audit only. No app code was changed, no APK was built, and no remote game/admin endpoint was called.
+
+## 1. Game Center dashboard
+
+Confirmed from:
+- `app/src/main/res/layout/activity_game_center.xml`
+- `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/me/GameCenterActivity.smali`
+- `app/src/main/java/com/bofu/chat/layam/entity/GameCenterEntity.java`
+- `app/src/main/java/com/bofu/chat/layam/entity/GameCenterStatEntity.java`
+
+The screen contains:
+- Player avatar and game-level badges.
+- Coin input/investment total, output/win total, and win rate.
+- Separate input and output level progress.
+- A selectable game list.
+- Date-range filtering and optional game filtering for statistics.
+- A game bill/history screen and level-reward screens.
+
+The recovered data model includes the game list, player ID, input/invested coins, output coins, input/output levels, and summary stats. The stats model explicitly carries input coins, loss coins, win coins, and win rate.
+
+Confirmed app API paths:
+- `api/voicechat/gameCenter/info`
+- `api/voicechat/gameCenter/stat`
+
+The stat request sends `startDate`, `endDate`, and an optional `gameId`.
+
+## 2. Home > Games catalogue
+
+Confirmed from:
+- `app/src/main/res/layout/fragment_home_game.xml`
+- `apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/VptHomeGameFragment.smali`
+- `app/src/main/java/com/bofu/chat/layam/entity/VptHomeGameEntity.java`
+- `apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/JoyGameAdapter.smali`
+
+The screen has:
+- A vertical game/ranking banner.
+- A Hot Games area with three dedicated tiles: Greedy, Fruit Machine, and Tarot.
+- A scrollable dynamic game catalogue with icon, title, optional tag, company/provider ID, game ID, aspect ratio, and launch/skip URL metadata.
+
+The catalogue is server-driven. The app calls:
+- `api/voicechat/banner/gameList`
+
+The response model `VptHomeGameEntity` includes `companyId`, `gameId`, `name`, `imageUrl`, `tagImageUrl`, `skipUri`, `halfSkipUri`, `skipType`, `aspectRatio`, and related flags. Therefore the exact total game count and current titles cannot be established from the APK alone; the original server supplied that list.
+
+## 3. Embedded/native mini-game dispatch confirmed
+
+Within the special internal provider/company ID `9999`, the recovered home-game dispatcher maps:
+- Game ID `1009` → Greedy Game dialog.
+- Game ID `1016` → Fruit Machine Game dialog.
+- Game ID `1013` → Tarot Cards Game dialog.
+
+Dedicated native Android dialog/view source and Smali are present for these three game experiences. The game UI is therefore not merely a list of remote links.
+
+## 4. Provider/game-type identifiers found
+
+The recovered provider enum contains these identifiers and numeric codes:
+
+| Identifier | Code |
+|---|---:|
+| JOYPLAY | 1000 |
+| MANGO | 1001 |
+| LIN_XIAN | 1002 |
+| BF_GAME | 1003 |
+| BF_GAME_01 | 1004 |
+| HOT_GAME | 1005 |
+| HP_ZI_GO | 1007 |
+| FOODCAROUSEL | 999 |
+| KINGOFWAR | 998 |
+| GREEDY | 997 |
+| FRUIT_MACHINE | 996 |
+| LUDO | 995 |
+| TAROT | 994 |
+
+These are provider/game-type identifiers in the client, not proof that thirteen separate games were enabled in the live catalogue. Which entries appeared to a user depended on the server's game-list response and configuration.
+
+## 5. Game service and gameplay API evidence
+
+The app has a separate game Retrofit service. Its default base URL is:
+- `https://game.layamteam.com/`
+
+The client reads a remote/configured base URL first and falls back to that default when no override is present.
+
+Recovered gameplay API route families include:
+- `api/voicechat/games/gd/*`
+- `api/voicechat/games/smk/*`
+- `api/voicechat/games/wk/*`
+- `api/voicechat/game/queryUserToken`
+- `api/voicechat/game/getUserToken`
+- Provider token routes for `bluestar`, `h5`, `hot`, and `lingxian`.
+
+Specific recovered operations include game info/state, user state, bets, game results, daily wins, prize records, recent prizes, rankings, and user-token retrieval. The route strings and Retrofit method bindings are present in the recovered Smali.
+
+These findings establish the original client/server contract shape; they do not establish that the old host is currently online or that the old backend can still be accessed.
+
+## 6. Admin-side game management evidence
+
+The recovered public admin frontend audit separately identified game-management route families:
+- `/voicechat/gameUserDayStat/*`
+- `/voicechat/stomachKingGame/*`
+- `/voicechat/turntableGame/*`
+- `/voicechat/turntableGameBatch/*`
+- `/voicechat/wkGame/*`
+- `/voicechat/lotteryGameRecordItem/*`
+- `/voicechat/rocketAct/*`
+
+These are route names found in the public admin frontend bundle, not recovered backend implementation or database schema.
+
+## 7. Recovery status and gaps
+
+### Recovered
+- Game Center screen layout and activity Smali.
+- Game Center entities and statistics model.
+- Game-selection dialog and game-bill/level-reward UI components.
+- Home Games screen layout and dynamic game entity.
+- Native dialog/view implementations for Greedy, Fruit Machine, and Tarot.
+- Provider/game-type enum and client dispatch logic.
+- Game service Retrofit interface bindings and encoded route strings.
+- Public admin frontend game-management route inventory.
+
+### Not yet recovered / not proven
+- The original game backend source code.
+- The original game database schema, migrations, and live game data.
+- The complete live server response containing every enabled game, title, icon, company ID, and game ID.
+- Current operational status of `game.layamteam.com`.
+- Whether every provider identifier was active in the final 1.7.6 production configuration.
+
+## 8. Safe next steps
+
+1. Preserve the recovered native client code and assets without replacing them with unrelated game packages.
+2. Recover the exact server-supplied game catalogue and original backend contracts from authorized source archives or a legitimate owner-provided export.
+3. Reconstruct backend game logic and wallet/accounting only from verified source/schema/contract evidence; do not assume a demo coin wallet is equivalent to the original coin ledger.
+4. Before porting to LaYam's new infrastructure, isolate the Game Center dashboard, the three native mini-games, and third-party/provider launches as separate modules.
+5. Keep LaYam Game Center separate from Sharika Game Center.
+
+## Scope
+
+Repository: `yfastvpn/Nako-voice-chat-app-`, branch `main`.
+Original app: LaYam 1.7.6, package `com.bofu.chat.layam`.
+This report records static source/Smali/layout evidence only. No source implementation was modified and no build or deployment was performed.
