@@ -391,3 +391,28 @@ A second share-related GET route was traced beyond the exchange dialog:
   - `apktool-smali/smali_classes2/com/bofu/common/http/ApiService.smali` (`getShareGear(String)`)
 
 This remains an app-facing invite/share configuration contract. It does not expose Admin-side campaign editing APIs, server implementation, or live campaign database rows. No live API request or production write was made.
+
+## Additional DEX-2 share-info response/UI trace (2027-01-01)
+
+The existing `POST /api/app/share/get` mapping was followed through both invite UI consumers and their response callbacks.
+
+### Route and callers
+
+- `HoInviteFriendActivity.E0()` invokes `q1.c.J()`; the helper decodes `/api/app/share/get` and invokes `ApiService.getShareInfo(url)` with no body.
+- `InviteFriendActivity.a0()` invokes the same `q1.c.J()` helper and receives the invite configuration entity.
+- Both callbacks are client-side consumers of the app-facing share information response; neither is an Admin configuration editor.
+
+### Response fields actually consumed
+
+- The `HoInviteFriendActivity$f` callback accepts `ShareActivityEntity` and reads: `beansBalance`, `totalInvite`, `totalBeans`, `totalCoins`, `nickname`, `dreamNo`, `icon`, and `shareNum`. The first four are rendered as numeric totals/balance; nickname, dream number and icon are profile/display fields; shareNum is also read in the callback.
+- The `InviteFriendActivity$b` callback accepts `InviteFriendEntity` and reads: `crystalExchangeRate`, `inviteAwardNum`, `inviteRechargeAwardRate`, `inviteRechargeAwardDay`, `weekStartTime`, `weekEndTime`, `weekAwardConfigs`, `dreamNo`, `weekInviteData`, `totalAwardData`, `icon`, and `nickname`. Nested weekly invite and total award structures are displayed by this screen.
+- Source files:
+  - `apktool-smali/smali_classes2/q1/c.smali` (helper `J()`)
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/HoInviteFriendActivity.smali` (caller `E0()`)
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/HoInviteFriendActivity$f.smali` (response consumer)
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/me/InviteFriendActivity.smali` (caller `a0()`)
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/me/InviteFriendActivity$b.smali` (response consumer)
+
+### Interpretation boundary
+
+These fields establish what the mobile invite/share screens consume from the app API. They are not proof of Admin-editable campaign fields, actual current campaign values, event IDs, or database rows. No live API request or production write was made.
