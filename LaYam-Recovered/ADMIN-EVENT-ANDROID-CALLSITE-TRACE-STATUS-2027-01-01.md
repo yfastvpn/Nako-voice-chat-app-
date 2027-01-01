@@ -491,3 +491,22 @@ Source files rechecked:
 - `InviteFriendActivityRecordDialog$b.smali`
 - `InviteFriendActivityRecordAdapter.smali`
 - `InviteExchangeListEntity.smali`
+
+
+## Admin red-envelope module field cross-check (2027-01-01)
+
+A separate static cross-check of the Admin frontend component map was completed against the Android invite/red-envelope client routes. The Admin module is `redEnvelope → RedEnvelope` and exposes DELETE, GET, POST, and PUT operations. The frontend query/filter fields explicitly recovered are:
+
+- `pageNum`, `pageSize`
+- `valid`
+- `redEnvelopeMode`
+- `redEnvelopeNum`
+- `redEnvelopeAmount`
+- `redEnvelopeFailureTime`
+- `redEnvelopeState`
+- `roomId`
+- `senderUserId`
+
+No explicit required-field validation or complete form-object schema was exposed by the inspected component. The Admin route catalogue separately lists `GET /voicechat/redEnvelope/list`, `GET /voicechat/redEnvelope/getRedEnvelopeReceiverRecordListPage`, plus item-level GET/PUT/DELETE route forms. The receiver-record page uses query parameters, but its exact parameter names were not established in the current static extraction.
+
+This Admin module is distinct from the mobile app's `POST /api/app/share/receiveRedEnvelope` and `POST /api/app/share/redEnvelope/query` routes. The latter are user-facing claim/availability operations and do not establish Admin CRUD semantics or current red-envelope records. No authenticated Admin API was called, no rows were retrieved, and no backend/database implementation was recovered.
