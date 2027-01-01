@@ -69,3 +69,16 @@ This trace does not reveal:
 - whether the original endpoints remain operational.
 
 No protected endpoint was called. No login, bet, payment, wallet mutation, production operation, app modification, or APK build was performed.
+
+
+## 6. Product ID and local stake source — further confirmed
+
+A follow-up trace through each dialog's product-selection handler confirms that the selected `productId` and the client-side required balance are both taken from the same selected `Product` model object:
+
+- `Product.getId()` supplies the Long stored by the dialog and later sent as `productId`.
+- `Product.getPrice()` supplies the Long stored as the local required amount used by the insufficient-balance check.
+- This same `getId()` → `productId` and `getPrice()` → local cost pattern is present in Greedy, Fruit Machine, Tarot Cards, and SMK.
+
+This narrows the client-side interpretation: the UI's selected product record carries both an identifier and a price. The actual server-side price authority is still unknown; the client price must never be trusted for a real debit. The backend must resolve `productId` against its own active product catalogue and calculate the debit from the server-side price.
+
+Evidence: the four dialog Smali files listed above, at their product-selection handlers. This remains static client evidence, not a verified server contract.
