@@ -49,5 +49,5 @@
     <drawable name="notification_template_icon_bg">#3333b5e5</drawable>
     <drawable name="notification_template_icon_low_bg">#0cffffff</drawable>
     <drawable name="abc_action_bar_background_material">@drawable/abc_cab_background_internal_bg</drawable>
-    <drawable name="abc_switch_track_material">@android:drawable/switch_track_material</drawable>
+    <drawable name="abc_switch_track_material">#4d000000</drawable>
 </resources>
