@@ -82,3 +82,29 @@ These forks do not identify LaYam's exact UIKit source revision. Their old Andro
 - Lifan1998/Gohospital API: https://github.com/Lifan1998/Gohospital/blob/master/uikit/src/com/netease/nim/uikit/api/NimUIKit.java
 - farwolf2010/uikit-android implementation: https://github.com/farwolf2010/uikit-android/blob/master/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
 - farwolf2010/uikit-android API: https://github.com/farwolf2010/uikit-android/blob/master/src/com/netease/nim/uikit/api/NimUIKit.java
+
+
+## Later repository cross-check — Hi5App/C3 (2027-01-01)
+
+A more recent public repository search result exposed the same distinctive LaYam API additions:
+- `getCommonP2PSessionCustomization`
+- `getCommonTeamSessionCustomization`
+- `registerMultiRetweetMsgCreator`
+
+Repository: `Hi5App/C3`, source path `MyApplicationVolume/uikit`.
+
+Verified facts:
+- The current source path at commit `4ede5c69c5bbc8a51af6c10b2d225e7b1e5d764e` (merge commit dated 2025-05-12) is byte-for-byte identical to the official Netease legacy demo's 2021-01-04 NIM 8.2.0 snapshot for both `NimUIKitImpl.java` (23,929 characters) and `NimUIKit.java` (19,565 characters).
+- The same implementation file is present unchanged at the path-history commit `e17d81854b1a41b59ef11b2ee4f78662d040f77e`, dated 2020-11-19.
+- The repository's UIKit Gradle file explicitly declares NIM Core, chatroom, push and superteam dependencies at version `8.1.0`; its build uses AGP 4.2.1 and Java 8 compatibility.
+- Therefore the later repository's 2025 merge date must not be mistaken for a 2025 UIKit source update. The relevant UIKit source itself dates to 2020 and exactly matches the public official 8.2.0 snapshot.
+
+This is a useful independently hosted copy confirming the official legacy source lineage and the 8.1.0/8.2.0-era boundary. It is not evidence of the UIKit version used in LaYam 1.7.6, whose NIM Core evidence is 9.21.0. Core SDK version does not automatically establish the version of the separately vendored UIKit source.
+
+Links:
+- Repository: https://github.com/Hi5App/C3
+- Current implementation: https://github.com/Hi5App/C3/blob/4ede5c69c5bbc8a51af6c10b2d225e7b1e5d764e/MyApplicationVolume/uikit/src/com/netease/nim/uikit/impl/NimUIKitImpl.java
+- UIKit Gradle configuration: https://github.com/Hi5App/C3/blob/4ede5c69c5bbc8a51af6c10b2d225e7b1e5d764e/MyApplicationVolume/uikit/build.gradle
+- Relevant UIKit file-history commit: https://github.com/Hi5App/C3/commit/e17d81854b1a41b59ef11b2ee4f78662d040f77e
+
+Decision remains unchanged: preserve LaYam's recovered UIKit files; do not replace them with the public NIM 8.2.0 source. Exact LaYam UIKit upstream revision remains unverified.
