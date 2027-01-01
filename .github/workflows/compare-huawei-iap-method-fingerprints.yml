@@ -39,7 +39,7 @@ jobs:
                   elif line.startswith(".method "):
                       m=re.search(r"\s([^\s(]+)(\(.*)$",line)
                       if m:
-                          methods.add((m.group(1),m.group(2)))
+                          methods.add((m.group(1),re.sub(r"L[^;]+;", "L*;", m.group(2))))
               if desc and (desc.startswith("com/huawei/hms/iap/") or desc.startswith("com/huawei/hms/support/api/paytask/")):
                   apk[desc.replace("/",".")]=methods
 
@@ -102,7 +102,7 @@ jobs:
                               if stripped.startswith("descriptor:"):
                                   descriptor=stripped.split(":",1)[1].strip()
                                   if pending and "(" in descriptor:
-                                      candidate_methods.add((pending,descriptor))
+                                      candidate_methods.add((pending,re.sub(r"L[^;]+;", "L*;", descriptor)))
                                   pending=None
                               elif "(" in stripped and stripped.endswith(";") and not stripped.startswith("descriptor:"):
                                   m=re.search(r"([A-Za-z_$<>][\w$<>]*)\s*\(",stripped)
