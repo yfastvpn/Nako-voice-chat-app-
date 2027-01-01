@@ -544,3 +544,52 @@ Static Admin component crosswalk yielded the following additional page contracts
 - The inspected component crosswalk did not expose query fields or a complete form-object schema.
 
 These are static frontend contracts only. They do not prove server-side validation, authorization, live campaign rows, application decisions, or database state. No protected API was called and no records were changed.
+
+
+## Additional Admin activity, reward, game and task component contracts — 2027-01-01
+
+Source: the existing static frontend route/component crosswalk. These are **frontend-observed query/form/required-rule fields only**; they do not prove backend DTOs, database columns, live endpoints, or actual stored event data. No Admin-host crawling or API writes were performed.
+
+### Anchor and recharge campaigns
+- **AnchorAwardAct** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `name`, `subName`, `startTime`, `endTime`, `bannerImageUrl`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`; no explicit required rule found.
+- **AnchorAwardConfig** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `levelId`, `awardId`, `awardType`, `awardNum`; no explicit required rule found.
+- **AnchorAwardGear** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `maxLevel`, `minLevel`; no explicit required rule found.
+- **AnchorAwardRecord** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `userId`, `award`, `levelConfigD`, `level`; no explicit required rule found.
+- **RechargeAct** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `name`, `subName`, `startTime`, `endTime`, `bannerImageUrl`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`; no explicit required rule found.
+- **RechargeActAwardConfig** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `gearId`, `awardType`, `awardId`, `awardNum`, `operator`, `valid`; explicit required: `gearId`, `awardType`, `awardNum`.
+- **RechargeActAwardGear** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `actId`, `type`, `level`, `goldThreshold`; explicit required: `actId`, `level`.
+- **RechargeActAwdRecord** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `dreamNo`, `userId`, `gearId`, `gearType`, `costIntegral`, `props`, `awardTime`; explicit required: `userId`, `gearId`, `gearType`, `awardTime`.
+- **FirstRechargeAct** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `name`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`; no explicit required rule found.
+- **FirstRechargeAwardDetail** — GET only; query fields: `pageNum`, `pageSize`, `userId`; no explicit required rule found.
+- **NewCumulativeAct** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `status`; explicit required: `status`, `statDays`.
+- **NewCumulativeActGetRecord** — GET only; query fields: `pageNum`, `pageSize`, `dreamNo`, `beginDate`, `endDate`; no explicit required rule found.
+
+### Rocket, room-cup and universal activity settlement
+- **RocketActSchedule** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `actId`, `startTime`, `endTime`, `settlementFlag`, `settlementTime`, `valid`, `operator`; explicit required: `actId`, `startTime`, `endTime`.
+- **RoomCupActAwardRecord** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `settlementId`, `userId`, `awardType`, `awardId`, `awardNum`; explicit required: `settlementId`, `userId`, `awardType`, `awardNum`.
+- **RoomCupActSettlement** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `actId`, `type`, `roomId`, `userId`, `level`, `totalIncome`, `weekDate`, `remarks`; explicit required: `actId`, `type`, `userId`.
+- **UniversalActAwardRecord** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `actId`, `rankType`, `userId`, `awardType`, `awardId`, `awardNum`; explicit required: `actId`, `rankType`, `userId`, `awardType`, `awardNum`.
+- **UniversalAct** — previously cross-checked above; this crosswalk confirms GET/POST/PUT/DELETE and the same query field list; no explicit required rule found.
+
+### Cycle activity and daily task
+- **CycleActivityConfig** — GET/POST/PUT; query fields: `pageNum`, `pageSize`, `valid`, `cycleType`, `settlementDay`, `backgroundMusic`, `activityBannerUrl`, `tenantId`; no explicit required rule found.
+- **CycleActivityGameConfig** — GET/POST/PUT/DELETE; same query fields as CycleActivityConfig; explicit required: `activityType`.
+- **DailyTaskAct** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `name`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`; form object fields exposed: `id`, `name`, `rules`, `bgMusicUrl`, `tenantId`, `status`, `operator`, `valid`, `createTime`, `updateTime`, `tenantIds`, `rankAward`; no explicit required rule found.
+- **DailyTaskAwardRecord** — GET only; query fields: `pageNum`, `pageSize`, `dreamNo`, `dateBegin`, `dateEnd`; no explicit required rule found.
+- **DailyTaskAwardRankRecord** — GET only; query fields: `pageNum`, `pageSize`, `dreamNo`, `actId`, `dateBegin`, `dateEnd`; no explicit required rule found.
+
+### Games, batches, banners and task administration
+- **TurntableGame** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `valid`, `gameName`, `gameFrequency`, `gameIcon`, `gameState`, `gameSku`; form object includes `turntableGamePrizeList`; explicit required: `gameName`, `gameFrequency`, `gameIcon`, `gameState`.
+- **TurntableGameBatch** — GET/POST; query fields: `pageNum`, `pageSize`, `valid`, `batchNo`, `batchBeginTime`, `batchEndTime`, `drawPrizeTime`, `joinAmount`, `prizeAmount`, `turntableGamePrizeId`, `joinNumberPeople`, `turntableGameId`, `batchState`, `prizeJson`; no explicit required rule found.
+- **RaffleGameWhitelist** — GET/POST/DELETE; query fields: `pageNum`, `pageSize`, `dreamNo`, `beginTime`, `endTime`; explicit required: `dreamNo`, `gameId`.
+- **GameBanner** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `name`, `gameId`, `skipType`, `skipUri`, `imageUrl`, `sort`, `status`, `tenantId`, `modifyTime`, `operator`, `companyId`, `roomSwitch`, `recommendSwitch`, `topFlag`; explicit required: `name`, `gameId`, `companyId`.
+- **GameConfig** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `gameId`, `gameName`, `billType`, `companyId`; explicit required: `gameId`, `gameName`, `billType`.
+- **TaskCenter** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `orders`, `tenantId`, `vaild`, `taskName`, `taskIcon`, `taskType`, `taskPage`; explicit required: `orders`, `taskCode`.
+- **TaskAwardGearConfig** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `tenantId`, `vaild`, `gear`, `awardId`, `awardNum`, `awardType`; no explicit required rule found.
+- **TaskFulfilRecord** — GET/POST/PUT/DELETE; query fields: `pageNum`, `pageSize`, `taskIds`, `userId`, `date`, `exp`, `ableCheckIn`, `version`, `userNumber`, `dateStr`; explicit required: `taskIds`, `userId`, `date`.
+
+### Interpretation
+- The recovered frontend exposes separate configuration, schedule, award-tier, award-record and settlement pages. Preserve these as distinct admin modules in a rebuild rather than flattening them into one generic event editor.
+- Reward configuration and award-history screens are not proof that awards were actually granted; actual issuance requires verified backend records/ledger entries.
+- For any future implementation, use server-side validation, operator authorization, idempotent award execution and immutable audit records. Do not copy frontend CRUD methods into a live backend without the original server contract.
+- Android app-facing request/response evidence remains separately documented in the DTO/callsite reports. A frontend admin field does not imply the mobile app sends that field.
