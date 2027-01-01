@@ -63,7 +63,7 @@ jobs:
           ):
               try:
                   candidate = fetch(candidate_url)
-                  if candidate.startswith(b"PK\\x03\\x04"):
+                  if candidate.startswith(b"PK\x03\x04"):
                       aar = candidate
                       aar_url = candidate_url
                       break
