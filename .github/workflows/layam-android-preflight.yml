@@ -136,3 +136,5 @@ jobs:
 # CI trigger: rerun resource normalization after the latest preflight adjustments.
 
 # Trigger resource preflight after Material/AppCompat enum repairs.
+
+# Re-run after remaining style enum normalization.
