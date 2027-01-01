@@ -69,3 +69,8 @@ The newer official repository https://github.com/netease-kit/nim-uikit-android i
 Netease's official Android NIM release notes at https://doc.yunxin.163.com/messaging/concept/DM1MjI5MTE explicitly state under NIM 9.19.4 (2024-12-17): encrypted database compatibility requires upgrading to `net.zetetic:sqlcipher-android:4.6.1`. This makes 4.6.1 a strong official vendor baseline for the later NIM 9.21.0 family. It still does not prove that LaYam 1.7.6 packaged that exact AAR, because the original APK/source archive contains no SQLCipher artifact metadata or binary fingerprint. Keep the classification as **probable restoration baseline, not exact binary confirmation**.
 
 No source files were copied from the public demo, no recovered UIKit files were replaced, no Gradle dependencies were changed, and no APK build was run.
+
+
+### Historical demo version check
+
+The official legacy demo's current checked-in root `build.gradle` sets `nimVersion = '8.5.5'` and `versionName = '8.1.0'`; its most recent commit is dated 2022-03-30. This is useful as an upstream API/layout reference, but it is several SDK generations older than LaYam's NIM Core 9.21.0. It therefore cannot be claimed as LaYam's matching source revision. The newer official UIKit repository is a different modular architecture. Exact matching source remains unrecovered.
