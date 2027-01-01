@@ -40,7 +40,7 @@ Verified extracted split files:
 |---|---:|---|
 | `com.bofu.chat.layam.apk` | 85,037,378 | `8e738f1e5c734406200f56be8268013f8aa61ef5d90bf79c723d7671f77ec5a7` |
 | `config.arm64_v8a.apk` | 67,135,299 | `0007d307d4179492858538bdbd8f00b24c0e00a5696f20c32a06985ed403ae59` |
-| `config.xxhdpi.apk` | 355,667 | SHA-256 not separately recorded in this verification pass |
+| `config.xxhdpi.apk` | 355,667 | `3461e1d4ce8a1fe33fb656f53f1e25cc30eee1d3994f0c0432ecdfa52bb2df11` |
 
 The base APK contains 5,849 ZIP entries, including `classes.dex` through `classes4.dex`, a binary Android manifest, and bundled motion native libraries. The separate ABI split contains the arm64-v8a native payload.
 
@@ -52,7 +52,7 @@ The base APK contains 5,849 ZIP entries, including `classes.dex` through `classe
 
 ## What remains open
 
-- APK signing certificate verification with `apksigner` or an equivalent verifier has not been performed in this pass.
+- The base APK JAR signature was verified with `jarsigner`; the signer certificate fingerprint also matches the APKPure listing. The private signing key remains unavailable.
 - The split APKs have not yet been semantically diffed against every file in the recovered source tree.
 - This artifact is an APK/XAPK distribution, not the original Android Studio project. It cannot restore original Gradle scripts, source comments, backend code, database schema, admin frontend source, or signing private keys.
 - The recovered repository's existing APK-variant comparisons remain valid as preserved evidence; this verification does not authorize blind overwrites.
