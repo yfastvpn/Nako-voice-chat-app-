@@ -134,3 +134,12 @@ No source or build configuration changed; no APK build started.
 Searched the official `gitee.com/netease_yidun` organization for HTProtect / HTProtectLib / Android anti-cheat source. The public-index results surfaced unrelated QuickPass and Alive Detection demos, but no dedicated HTProtect repository or 5.6.7 AAR. This is a bounded public-index result only; it does not rule out a private vendor download. The exact AAR remains a vendor handover blocker.
 
 Updated evidence: [Official Yidun repository audit](dependency-artifacts/netease-htprotect/OFFICIAL-YIDUN-REPOSITORY-AUDIT-2027-01-01.md).
+
+
+### Public historical HTProtect artifact lead — 2027-01-01
+
+A GitHub-wide source search found a public Flutter plugin repository, `cybernhl/netease_htprotect`, whose complete recursive tree contains a committed `plugins/htprotect/android/libs/HTProtectLib-5.4.5.aar` (8,653,447 bytes; blob `edac3b09127f4c8d403111d83bd7d356eb02517a`). Its Android build file declares that exact local 5.4.5 artifact. This is a useful historical vendor-package lead, but it is **not** LaYam's confirmed 5.6.7 and must not be substituted. Exact-name GitHub search for `HTProtectLib-5.6.7` did not surface a public binary. The 5.4.5 AAR was not downloaded, copied, or added to Gradle; no compatibility or equivalence is claimed.
+
+Evidence report: [Public HTProtect 5.4.5 artifact lead](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
+
+No LaYam runtime source, build configuration, dependency declaration, APK, payment, wallet, or production service was changed. The exact 5.6.7 vendor archive remains unrecovered.
