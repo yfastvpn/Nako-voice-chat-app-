@@ -416,3 +416,36 @@ The existing `POST /api/app/share/get` mapping was followed through both invite 
 ### Interpretation boundary
 
 These fields establish what the mobile invite/share screens consume from the app API. They are not proof of Admin-editable campaign fields, actual current campaign values, event IDs, or database rows. No live API request or production write was made.
+
+## Additional DEX-2 invite coin-exchange view and history traces (2027-01-01)
+
+The exchange preview and exchange-history endpoints were decoded from `q1/c.smali` and linked to their UI callers.
+
+### Exchange preview
+
+- Route: `POST /api/app/share/exchange/view`.
+- Helper: `q1.c.A()` → `ApiService.getExchangeView(url)`; no request body.
+- Caller: `InviteFriendActivityExchangeDialog.r()`.
+- Response type: `ExchangeViewEntity`; the callback reads four fields:
+  - `beanNUmber`
+  - `exchangeCoins`
+  - `todayCoins`
+  - `totalCoins`
+- The dialog renders the bean amount, exchange coin amount, today's exchanged coins, and total exchanged coins.
+- Source: `InviteFriendActivityExchangeDialog.smali`, `InviteFriendActivityExchangeDialog$b.smali`, `ExchangeViewEntity.java`, and `q1/c.smali` helper `A()`.
+
+### Exchange history
+
+- Route: `POST /api/app/share/exchange/list`.
+- Helper: `q1.c.D(HashMap)` → `ApiService.getInviteExchangeList(url, map)`.
+- Caller: `InviteFriendActivityRecordDialog.t()`.
+- Exact request map:
+  - `pageNum` = the dialog's current page number.
+  - `pageSize` = integer 20.
+- Response is an `ArrayList<InviteExchangeListEntity>`, appended to the dialog's list and rendered by `InviteFriendActivityRecordAdapter`.
+- Each displayed history row consumes `exchangeTime`, `exchangeCoinNum`, `consumeBeansNum`, and `desc`.
+- Source: `InviteFriendActivityRecordDialog.smali`, `InviteFriendActivityRecordDialog$b.smali`, `InviteFriendActivityRecordAdapter.smali`, `InviteExchangeListEntity.smali`, and `q1/c.smali` helper `D(HashMap)`.
+
+### Scope boundary
+
+These traces establish mobile-side exchange preview and history request/response contracts only. They do not prove Admin-side configuration or expose current server-side exchange records. No live API call or production write was made.
