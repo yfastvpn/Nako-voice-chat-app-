@@ -44,7 +44,7 @@ Do not convert every marker into a Gradle dependency declaration automatically.
 - Netease HTProtect: `5.6.7` is supported by recovered SDK metadata.
 
 ### Probable restoration baseline, not binary-confirmed
-- SQLCipher Android: namespace evidence confirms the modern `net.zetetic.database.sqlcipher.*` API. Netease's official NIM 9.19.4 release notes require `net.zetetic:sqlcipher-android:4.6.1`; NIM 9.21.0 is later. Treat 4.6.1 as the vendor-supported restoration baseline only. The original LaYam AAR/POM/native artifact is still absent, so the exact packaged version is not proven.
+- SQLCipher Android: the NIM 9.21.0 source contains an optional encrypted-database path using `net.zetetic.database.sqlcipher.*`, but its factory selects PlainDBHelper when SDKOptions.databaseEncryptKey is empty. No assignment to that key or rollbackSQLCipher was found in the recovered DEX; the original ARM64 native inventory also lacks libsqlcipher.so and the DEX lacks vendor SQLCipher class definitions. Current evidence indicates the optional encrypted path is not enabled in LaYam 1.7.6. Netease's 4.6.1 requirement is a compatibility baseline only if this option is deliberately enabled later, not a required APK dependency.
 
 ### External libraries still needing exact coordinates/version evidence
 - BaseRecyclerViewAdapterHelper: `com.chad.library.adapter.base`
