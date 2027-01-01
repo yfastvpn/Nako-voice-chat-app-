@@ -627,3 +627,45 @@ The request route, selected-tab values, request key, response model and UI mappi
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/me/GameCenterLevelRewardGiftAdapter.smali`
 - `LaYam-Recovered/app/src/main/res/layout/activity_game_center_level_reward.xml`
 - `LaYam-Recovered/app/src/main/res/layout/fragment_game_center_level_reward.xml`
+
+
+## 19. Game Center layout and image-resource mapping — first pass (2027-01-01)
+
+The following mappings are direct references in the recovered XML layouts. They establish which resource is used by which view; the numeric suffix alone does not establish the artwork's visual meaning.
+
+| Resource | Verified layout use |
+|---|---|
+| `@mipmap/ic_game_center_1` | Level-reward fragment description-panel background |
+| `@mipmap/ic_game_center_2` | Small icon beside the date range / game filter in the Game Center dashboard |
+| `@mipmap/ic_game_center_3` | Game-date statistics panel background |
+| `@mipmap/ic_game_center_4` | Gift icon used in both input-level and win-level dashboard sections (the corresponding views start hidden) |
+| `@mipmap/ic_game_center_5` | Main Game Level panel background |
+| `@mipmap/ic_game_center_6` | Dashboard page-top background image |
+| `@mipmap/ic_game_center_7` | Vertical separators between summary metrics |
+| `@mipmap/ic_game_center_8` | Background/track behind the input and win level progress bars |
+| `@mipmap/ic_game_center_9` | Background of each reward-gift cell |
+| `@mipmap/ic_game_center_10` | Game-selection dialog title background |
+| `@mipmap/ic_game_center_11` | “All games” tile image in the game-selection list |
+
+### Dynamic images and view bindings
+
+- Dashboard avatar: `ivAvatar` is a dynamic ImageView; the activity renderer loads the returned profile/avatar image rather than a fixed mipmap resource.
+- Input and win level badges: `ivInputBadge`, `ivWinBadge`, `ivInputLevelBadge`, and `ivWinLevelBadge` are populated from the relevant level entity's `icon` URL through the shared ImageLoader.
+- Game selection: `item_game_center_select.xml` has an “All” tile using `ic_game_center_11`; the normal game tile uses `ivGame` and is populated dynamically from the selected game entity's icon.
+- Reward level rows: `item_game_center_level_reward.xml` uses `ivLevel` for the dynamic level icon and `rvGift` for the nested award grid.
+- Reward gift cells: `item_game_center_level_reward_gift.xml` uses `ivGift` and `tvName`; the gift adapter loads the award image URL and renders a label from the award type/number.
+- The dashboard summary coin glyphs use `@drawable/icon_vpt_gold_coins_big`, not one of the `ic_game_center_*` mipmap resources.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/app/src/main/res/layout/activity_game_center.xml`
+- `LaYam-Recovered/app/src/main/res/layout/item_game_center_select.xml`
+- `LaYam-Recovered/app/src/main/res/layout/dialog_game_center_select.xml`
+- `LaYam-Recovered/app/src/main/res/layout/activity_game_center_level_reward.xml`
+- `LaYam-Recovered/app/src/main/res/layout/fragment_game_center_level_reward.xml`
+- `LaYam-Recovered/app/src/main/res/layout/item_game_center_level_reward.xml`
+- `LaYam-Recovered/app/src/main/res/layout/item_game_center_level_reward_gift.xml`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/me/GameCenterLevelRewardAdapter.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/adapter/me/GameCenterLevelRewardGiftAdapter.smali`
+
+This is a layout-reference mapping, not a visual asset audit. Actual mipmap image bytes, density variants and rendered appearance still need separate inspection.
