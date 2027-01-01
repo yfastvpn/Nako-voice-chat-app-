@@ -1,0 +1,142 @@
+name: Inspect Huawei Update SDK class ownership
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-huawei-update-class-ownership.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare Huawei Update, Base and AvailableUpdate AARs with original APK classes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import io, zipfile, hashlib, re, json, xml.etree.ElementTree as ET
+
+          repo="https://developer.huawei.com/repo"
+          candidates=[
+              ("update","4.0.4.301"),
+              ("base","6.8.0.300"),
+              ("availableupdate","6.8.0.300")
+          ]
+          apk_root=Path("LaYam-Recovered/apktool-smali")
+          apk_classes=set()
+          for p in apk_root.rglob("*.smali"):
+              try: src=p.read_text(encoding="utf-8",errors="replace")
+              except Exception: continue
+              m=re.search(r"^\.class\s+.*?\s+(L[^;]+;)",src,re.M)
+              if m:
+                  cls=m.group(1)[1:-1].replace("/",".")
+                  if cls.startswith("com.huawei.hms."):
+                      apk_classes.add(cls)
+
+          out=Path("LaYam-Recovered/dependency-artifacts/huawei-update-class-ownership")
+          out.mkdir(parents=True,exist_ok=True)
+          results=[]
+          errors=[]
+
+          def fetch(url):
+              req=Request(url,headers={"User-Agent":"LaYam-Huawei-Class-Recovery/1.0"})
+              with urlopen(req,timeout=90) as r: return r.read()
+
+          def text(root,name):
+              for x in root.iter():
+                  if x.tag.split("}")[-1]==name:
+                      return (x.text or "").strip()
+              return ""
+
+          for artifact,version in candidates:
+              base=f"{repo}/com/huawei/hms/{artifact}/{version}/{artifact}-{version}"
+              try:
+                  pom=fetch(base+".pom")
+                  aar=fetch(base+".aar")
+                  if not aar.startswith(b"PK\x03\x04"):
+                      raise RuntimeError(f"AAR response is not ZIP: {len(aar)} bytes")
+                  with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                      bad=z.testzip()
+                      if bad: raise RuntimeError(f"Corrupt AAR member: {bad}")
+                      if "classes.jar" not in z.namelist():
+                          raise RuntimeError("AAR has no classes.jar")
+                      jar_bytes=z.read("classes.jar")
+                  with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
+                      vendor=sorted(n[:-6].replace("/",".") for n in jar.namelist() if n.endswith(".class") and not n.startswith("META-INF/"))
+                  match=sorted(set(vendor)&apk_classes)
+                  package_apk=sorted(x for x in apk_classes if x.startswith("com.huawei.hms.update.")) if artifact=="update" else []
+                  package_vendor=sorted(x for x in vendor if x.startswith("com.huawei.hms.update.")) if artifact=="update" else []
+                  root=ET.fromstring(pom)
+                  deps=[]
+                  for d in root.iter():
+                      if d.tag.split("}")[-1]=="dependency":
+                          item={}
+                          for ch in d: item[ch.tag.split("}")[-1]]=(ch.text or "").strip()
+                          deps.append(item)
+                  (out/f"{artifact}-{version}.pom").write_bytes(pom)
+                  (out/f"{artifact}-{version}.aar").write_bytes(aar)
+                  results.append({
+                      "artifact":artifact,"version":version,"pom_bytes":len(pom),
+                      "pom_sha256":hashlib.sha256(pom).hexdigest(),
+                      "aar_bytes":len(aar),"aar_sha256":hashlib.sha256(aar).hexdigest(),
+                      "classes_jar_sha256":hashlib.sha256(jar_bytes).hexdigest(),
+                      "vendor_class_count":len(vendor),"apk_hms_classes":len(apk_classes),
+                      "class_overlap":len(match),"vendor_classes_matching_apk":len(match),
+                      "apk_hms_class_coverage":round(len(match)/len(apk_classes),4) if apk_classes else 0,
+                      "update_package_apk_classes":len(package_apk),
+                      "update_package_vendor_classes":len(package_vendor),
+                      "update_package_overlap":len(set(package_apk)&set(package_vendor)),
+                      "update_package_missing":sorted(set(package_apk)-set(package_vendor)),
+                      "update_package_extra":sorted(set(package_vendor)-set(package_apk)),
+                      "dependencies":deps
+                  })
+              except Exception as e:
+                  errors.append({"artifact":artifact,"version":version,"error":f"{type(e).__name__}: {e}"})
+
+          lines=[
+              "# Huawei Update SDK class ownership comparison",
+              "",
+              "Official Huawei Maven AARs were compared against all recovered original APK HMS classes. This is a package/class ownership test, not a proof of the complete Gradle graph.",
+              "",
+              "| Artifact | Version | AAR bytes | Vendor classes | APK HMS class overlaps | Update package matches |",
+              "|---|---|---:|---:|---:|---:|"
+          ]
+          for r in results:
+              lines.append(f"| {r['artifact']} | {r['version']} | {r['aar_bytes']} | {r['vendor_class_count']} | {r['class_overlap']} | {r['update_package_overlap']} |")
+          for r in results:
+              lines += ["",f"## {r['artifact']} {r['version']}","",f"- AAR SHA-256: {r['aar_sha256']}",f"- classes.jar SHA-256: {r['classes_jar_sha256']}",f"- Vendor classes: {r['vendor_class_count']}",f"- APK HMS classes: {r['apk_hms_classes']}",f"- Exact class-name overlap: {r['class_overlap']}",f"- Update-package APK classes: {r['update_package_apk_classes']}",f"- Update-package classes in AAR: {r['update_package_vendor_classes']}",f"- Update-package overlap: {r['update_package_overlap']}","", "### POM dependencies",""]
+              for d in r["dependencies"]:
+                  lines.append(f"- {d.get('groupId')}:{d.get('artifactId')}:{d.get('version') or '(managed)'} scope={d.get('scope') or '(default)'}")
+              if r["artifact"]=="update":
+                  lines += ["","### APK update-package classes missing from this AAR",""]+[f"- {x}" for x in r["update_package_missing"]]
+          lines += ["","## Retrieval errors",""]+[f"- {e['artifact']}:{e['version']}: {e['error']}" for e in errors]
+          lines += [
+              "",
+              "## Interpretation",
+              "",
+              "- The IAP 6.10.0.300 POM directly declares update 4.0.4.301 and base 6.8.0.300. If the original APK's com.huawei.hms.update class set matches this AAR, that is additional evidence favoring IAP 6.10.0.300 over candidates whose POMs do not declare this update artifact.",
+              "- Class overlap alone cannot prove the final Gradle resolution; the original Gradle scripts and dependency lockfiles remain missing.",
+              "- No Gradle dependency was changed, no purchase was performed, and no APK was built."
+          ]
+          (out/"HUAWEI-UPDATE-CLASS-OWNERSHIP.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
+          (out/"comparison.json").write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
+          print("\n".join(lines[:40]))
+          PY
+      - name: Commit Huawei artifacts and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/huawei-update-class-ownership
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Inspect Huawei Update SDK class ownership"
+          git pull --rebase origin main
+          git push origin HEAD:main
