@@ -849,3 +849,18 @@ Official Google Maven fingerprint comparison was run for 2.8.0, 2.8.4, 2.8.7 and
 
 Full report: `dependency-artifacts/androidx-lifecycle-fingerprint/LIFECYCLE-FINGERPRINT-COMPARISON.md`.
 Workflow run 53140832937 completed successfully. No Gradle dependency was changed, no APK was built, and no app/runtime payment action was performed.
+
+
+## 48. NIM SQLCipher path is optional and not shown enabled in this APK (2027-01-01)
+
+A deeper trace distinguishes the NIM SDK's optional encrypted-database implementation from the normal database path:
+
+- NIM database factory com.netease.nimlib.database.d selects com.netease.nimlib.database.encrypt.b only when its Boolean encryption flag is true; otherwise it selects com.netease.nimlib.database.plain.c.
+- The account/database manager com.netease.nimlib.database.f reads SDKOptions.databaseEncryptKey and SDKOptions.rollbackSQLCipher, then calls the encryption-selection helper.
+- com.netease.nimlib.database.encrypt.d.a(String,String,String) returns false immediately when the supplied encryption key is empty. The APK contains the SDKOptions field declaration and reads, but no assignment to databaseEncryptKey or rollbackSQLCipher was found in the recovered app/SDK DEX code.
+- If the encrypted path is selected, com.netease.nimlib.database.encrypt.b calls System.loadLibrary("sqlcipher"); a load failure is reported and rethrown, not silently switched to the plaintext path.
+- The recovered APK contains NIM's SQLCipher adapter/helper code and references to net.zetetic.database.sqlcipher.*, but no definitions of those vendor Java classes were found in the recovered DEX trees. The verified 19-file ARM64 native inventory also contains no libsqlcipher.so.
+
+**Conclusion:** the encrypted SQLCipher branch is an optional NIM capability, but this APK's recovered configuration evidence does not show it enabled; the default/empty-key path selects the plaintext database helper. Do not add a guessed SQLCipher AAR or native library to the reconstructed build. Netease's 4.6.1 SQLCipher baseline remains a compatibility candidate only if legitimate original configuration evidence later proves that database encryption was enabled.
+
+No database was opened, migrated, altered, or tested. No production data was accessed.
