@@ -1,0 +1,109 @@
+name: Compare Huawei IAP version family against original APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/compare-huawei-iap-version-family.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare official IAP versions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import io, zipfile, hashlib, xml.etree.ElementTree as ET
+
+          repo="https://developer.huawei.com/repo"
+          group="com.huawei.hms"
+          versions=["6.8.0.300","6.9.0.300","6.10.0.300","6.11.0.300","6.12.0.300","6.13.0.300","6.14.0.300","6.15.0.300","6.16.6.303"]
+          apk_root=Path("LaYam-Recovered/apktool-smali")
+          apk_classes=set()
+          for p in apk_root.rglob("*.smali"):
+              for line in p.read_text(encoding="utf-8",errors="replace").splitlines():
+                  if line.startswith(".class "):
+                      desc=next((x[1:-1] for x in line.split() if x.startswith("L") and x.endswith(";")),None)
+                      if desc and (desc.startswith("com/huawei/hms/iap/") or desc.startswith("com/huawei/hms/support/api/paytask/")):
+                          apk_classes.add(desc.replace("/","."))
+                      break
+
+          def fetch(url):
+              req=Request(url,headers={"User-Agent":"LaYam-Huawei-IAP-Version-Compare/1.0"})
+              with urlopen(req,timeout=90) as r: return r.read()
+          def val(root,tag):
+              for e in root.iter():
+                  if e.tag.split("}")[-1]==tag: return (e.text or "").strip()
+              return None
+
+          lines=[
+              "# Huawei IAP version-family comparison",
+              "",
+              f"- Original APK IAP/paytask class definitions: {len(apk_classes)}",
+              "- This is a compatibility fingerprint comparison, not a declaration of the app's exact resolved dependency version.",
+              "",
+              "| IAP version | AAR bytes | SHA-256 | Candidate relevant classes | APK class matches | Missing APK classes |",
+              "|---|---:|---|---:|---:|---:|",
+          ]
+          detail=[]
+          for version in versions:
+              rel=f"{group.replace('.','/')}/iap/{version}/iap-{version}"
+              try:
+                  pom=fetch(f"{repo}/{rel}.pom")
+                  root=ET.fromstring(pom)
+                  coords=(val(root,"groupId"),val(root,"artifactId"),val(root,"version"))
+                  if coords!=(group,"iap",version):
+                      raise RuntimeError(f"POM coordinate mismatch {coords}")
+                  aar=fetch(f"{repo}/{rel}.aar")
+                  with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                      bad=z.testzip()
+                      if bad: raise RuntimeError(f"Corrupt member {bad}")
+                      jar=z.read("classes.jar")
+                  with zipfile.ZipFile(io.BytesIO(jar)) as z:
+                      classes={n[:-6].replace("/",".") for n in z.namelist() if n.endswith(".class")}
+                  relevant={x for x in classes if x.startswith("com.huawei.hms.iap.") or x.startswith("com.huawei.hms.support.api.paytask.")}
+                  matches=relevant & apk_classes
+                  missing=apk_classes-matches
+                  lines.append(f"| {version} | {len(aar)} | {hashlib.sha256(aar).hexdigest()} | {len(relevant)} | {len(matches)} | {len(missing)} |")
+                  detail += [
+                      f"## {version}",
+                      "",
+                      f"- Relevant classes: {len(relevant)}",
+                      f"- Exact APK class matches: {len(matches)}",
+                      f"- APK classes absent from this candidate: {len(missing)}",
+                      "- Missing classes: " + (", ".join(sorted(missing)) if missing else "none"),
+                      "",
+                  ]
+              except Exception as e:
+                  lines.append(f"| {version} | — | — | — | — | unavailable ({type(e).__name__}: {e}) |")
+          lines += ["","## Per-version details","",*detail,
+                    "## Interpretation","","- A higher match count can identify a later API family, but it does not prove that version was used in the original APK.",
+                    "- Exact build selection still requires original Gradle resolution evidence, a dependency lock, a version marker, or matching full class/method fingerprints.",
+                    "- No purchases, payment APIs, or wallet actions were performed. No Gradle files or application source were changed. No APK was built."]
+          out=Path("LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-VERSION-FAMILY-COMPARISON.md")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit IAP version comparison
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-VERSION-FAMILY-COMPARISON.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Compare Huawei IAP version family"
+          git pull --rebase origin main
+          git push origin HEAD:main
