@@ -1,0 +1,144 @@
+name: Inspect BRVAH 3.0.15 and 3.0.16 candidates
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-brvah-candidates.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and compare official Maven AAR candidates
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          base = "https://repo.maven.apache.org/maven2/io/github/cymchad/BaseRecyclerViewAdapterHelper"
+          versions = ["3.0.15", "3.0.16"]
+          lines = [
+              "# BRVAH 3.0.15 / 3.0.16 candidate AAR comparison",
+              "",
+              "- Candidate artifacts are inspected for dependency recovery only.",
+              "- Neither version is selected as LaYam's exact dependency.",
+              "- Candidate binaries are not copied into the app or added to Gradle.",
+              "",
+          ]
+          fingerprints = {}
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-BRVAH-Recovery-Audit/1.0"})
+              with urlopen(req, timeout=60) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return response.read()
+
+          for version in versions:
+              stem = f"BaseRecyclerViewAdapterHelper-{version}"
+              pom_url = f"{base}/{version}/{stem}.pom"
+              aar_url = f"{base}/{version}/{stem}.aar"
+              pom = fetch(pom_url)
+              aar = fetch(aar_url)
+              root = ET.fromstring(pom)
+              def xml_value(tag):
+                  for element in root.iter():
+                      if element.tag.split("}")[-1] == tag:
+                          return (element.text or "").strip()
+                  return None
+              coords = {
+                  "groupId": xml_value("groupId"),
+                  "artifactId": xml_value("artifactId"),
+                  "version": xml_value("version"),
+              }
+              if coords != {
+                  "groupId": "io.github.cymchad",
+                  "artifactId": "BaseRecyclerViewAdapterHelper",
+                  "version": version,
+              }:
+                  raise SystemExit(f"POM coordinates mismatch for {version}: {coords}")
+
+              with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                  bad = z.testzip()
+                  if bad:
+                      raise SystemExit(f"{version}: corrupt AAR ZIP member {bad}")
+                  if "classes.jar" not in z.namelist():
+                      raise SystemExit(f"{version}: classes.jar missing")
+                  with zipfile.ZipFile(io.BytesIO(z.read("classes.jar"))) as classes:
+                      names = classes.namelist()
+                      selected = [
+                          "com/chad/library/adapter/base/BaseQuickAdapter.class",
+                          "com/chad/library/adapter/base/BaseViewHolder.class",
+                      ]
+                      for name in selected:
+                          if name not in names:
+                              raise SystemExit(f"{version}: required class missing: {name}")
+                          fingerprints[(version, name)] = hashlib.sha256(classes.read(name)).hexdigest()
+                  rules = [n for n in z.namelist() if "proguard" in n.lower() or "consumer" in n.lower()]
+                  meta = [n for n in z.namelist() if "aar-metadata.properties" in n.lower()]
+
+              aar_sha = hashlib.sha256(aar).hexdigest()
+              lines += [
+                  f"## Version {version}",
+                  "",
+                  f"- Coordinate: io.github.cymchad:BaseRecyclerViewAdapterHelper:{version}",
+                  f"- AAR size: {len(aar)} bytes",
+                  f"- AAR SHA-256: {aar_sha}",
+                  "- POM coordinates: verified",
+                  "- AAR ZIP integrity: valid",
+                  "- Required classes: BaseQuickAdapter and BaseViewHolder present",
+                  f"- Consumer/ProGuard entries: {', '.join(rules) if rules else 'none found in AAR root'}",
+                  f"- AAR metadata entries: {', '.join(meta) if meta else 'none found'}",
+                  "",
+              ]
+              for name in selected:
+                  lines.append(f"- {name} SHA-256: {fingerprints[(version, name)]}")
+              lines.append("")
+
+          lines += [
+              "## Cross-version comparison",
+              "",
+          ]
+          for name in [
+              "com/chad/library/adapter/base/BaseQuickAdapter.class",
+              "com/chad/library/adapter/base/BaseViewHolder.class",
+          ]:
+              same = fingerprints[("3.0.15", name)] == fingerprints[("3.0.16", name)]
+              lines.append(f"- {name} byte-identical across 3.0.15 and 3.0.16: {'yes' if same else 'no'}")
+          lines += [
+              "",
+              "The original APK runtime class fingerprint identifies the BRVAH 3.0.15–3.0.16 family, but the upstream 3.0.16 release note changes DataBinding ProGuard/consumer rules. Those build-time rules are not necessarily retained in APK runtime bytecode, so identical runtime classes do not prove which patch was resolved in the original build.",
+              "",
+              "Official sources:",
+              "- https://github.com/CymChad/BaseRecyclerViewAdapterHelper/tree/3.0.15",
+              "- https://github.com/CymChad/BaseRecyclerViewAdapterHelper/tree/3.0.16",
+              "- https://repo.maven.apache.org/maven2/io/github/cymchad/BaseRecyclerViewAdapterHelper/",
+              "",
+              "No Gradle files or application source were changed. No APK was built.",
+          ]
+          out = Path("LaYam-Recovered/BRVAH-3.0.15-3.0.16-AAR-COMPARISON-2027-01-01.md")
+          out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit BRVAH comparison report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/BRVAH-3.0.15-3.0.16-AAR-COMPARISON-2027-01-01.md
+          if git diff --cached --quiet; then
+            echo "No report changes."
+            exit 0
+          fi
+          git commit -m "Compare BRVAH 3.0.15 and 3.0.16 AARs"
+          git pull --rebase origin main
+          git push origin HEAD:main
