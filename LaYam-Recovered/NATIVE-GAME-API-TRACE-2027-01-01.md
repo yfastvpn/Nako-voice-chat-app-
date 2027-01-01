@@ -309,3 +309,19 @@ The wrapper invocations found in the dialog files now resolve as follows:
 ### Evidence boundary
 
 This establishes the mobile client's exact route strings and Retrofit method names, plus the observed dialog call sites. It does not reveal server implementation, request validation, authentication semantics, random outcome generation, authoritative balance checks, or settlement/ledger rules. The names `betFood` and `autoBetFood` are endpoint/method labels, not proof of how any coin transaction is processed. No live endpoint was called.
+
+
+## 10. Retrofit transport contract — confirmed (2027-01-01)
+
+The native game service interface `ApiService.smali` was inspected for the shared methods used by these routes. The methods `betFood`, `getDailyGameWin`, `getGameResult`, `getSmkInfo`, `getUserGameState`, and `mainLoop` all expose the same transport shape:
+
+- HTTP annotation: `POST` to the path placeholder `{url}`.
+- First argument: route string annotated with Retrofit `@Path("url")`.
+- Second argument: `Map<String,Object>` annotated with Retrofit `@Body`.
+- Return: RxJava `Observable` wrapping the application's `HttpResult<T>` response type.
+
+Therefore, the dialog's HashMap is serialized as the POST request body for these game calls; the one-letter wrapper method supplies the resolved route as the URL path. This is now verified from the interface annotations, not inferred from method names.
+
+### What this does and does not establish
+
+It establishes the client's HTTP verb, route substitution mechanism, and body parameter container. It does not reveal the exact serialized body for every call site, any common headers/interceptors, backend-side validation, balance locking, random outcome generation, or settlement/ledger behavior. No network request was made.
