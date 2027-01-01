@@ -217,3 +217,10 @@ Added:
 - `ADMIN-HIGH-IMPACT-ACTION-STATE-MAP-2027-01-01.md`: records visible action handlers and confirmation/state evidence for user, room, diamond order, withdrawal, recharge, gift, refund, award, guild and other high-impact modules. DiamondOrder visibly labels pending review, approved and rejected; review client action sends an `id` and `optType` object.
 
 These are static frontend cross-references only; no backend controller, live route, server-side permission, database schema or financial transaction behavior is verified. No login, protected endpoint, personal data or production mutation occurred.
+
+
+## Admin unmatched-route alias and payload evidence update — 2027-01-01
+
+Added `ADMIN-UNMATCHED-ROUTE-ALIAS-AND-PAYLOAD-EVIDENCE-2027-01-01.md`. Re-inspected the public compiled business bundle at Webpack-module boundaries (481 modules in the retrieved bundle) and resolved a number of earlier name-only mismatches: e.g. `bannerCardRecord` → `BanerCardRecord` (module 956f), `bizCollectDayStat` → `BizCollectStat` (a0aa), `boomCrystalAwardConfig` → `BoomCrystalLevelConfig` (136f), `giftWeekListAwardConfig` → `GiftWeekListConfig` (7c42), `luckyBoxAwardPool` → nested Gift component (bef9), `signin` → Award (d597), and the recharge prefix is a family of separate pages/helpers. Exact page/module IDs, query/form fields, visible status labels and permissions are documented in the new report.
+
+Notable verified UI contracts include banner review states pending/in-use/rejected/expired; subscription recharge Android/iOS/Huawei platform labels and enabled/disabled states; sign-in award query keys; risk-control profit/loss threshold and replacement-gift fields; winning-publicity virtual SKU and switches; and gift/lucky-box configuration fields. These are frontend-only field/enum observations, not backend validation or DB columns. API-only helper prefixes and lazy-loaded page gaps remain listed separately. No login, protected endpoint, user data or production/financial state was accessed or changed.
