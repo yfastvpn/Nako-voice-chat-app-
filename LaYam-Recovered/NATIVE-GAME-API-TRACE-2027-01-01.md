@@ -325,3 +325,66 @@ Therefore, the dialog's HashMap is serialized as the POST request body for these
 ### What this does and does not establish
 
 It establishes the client's HTTP verb, route substitution mechanism, and body parameter container. It does not reveal the exact serialized body for every call site, any common headers/interceptors, backend-side validation, balance locking, random outcome generation, or settlement/ledger behavior. No network request was made.
+
+
+## 11. Native game POST body construction — call-site verified (2027-01-01)
+
+The dialog call sites were re-read around every invocation of `http/b` to identify the actual map entries before each wrapper call. The entries below are those explicitly inserted by the dialog. Empty-map means the caller creates a new HashMap and invokes the wrapper without adding any key/value before the call; shared interceptors or server defaults may still apply.
+
+### Greedy (GD)
+
+| Endpoint | Caller-built body |
+|---|---|
+| `games/gd/gameInfo` | Empty map |
+| `games/gd/user/gameState` | `gameId` = dialog field `a` (String) |
+| `games/gd/gameState` | Empty map |
+| `games/gd/getDailyGameWin` | Empty map |
+| `games/gd/gameResult` | `gameId` = dialog field `a` (String) |
+| `games/gd/todayRank` | `gameId` = dialog field `a` (String); `size` = integer `10` |
+| `games/gd/autoBetFood` | `lastGameId` = dialog field `b` (String); `gameId` = dialog field `a` (String) |
+| `games/gd/betFood` | `gameId` = dialog field `a` (String); `productId` = dialog field `l` (Long) |
+| `games/gd/foodState` | Empty map |
+
+### Fruit Machine (WK)
+
+| Endpoint | Caller-built body |
+|---|---|
+| `games/wk/gameInfo` | Empty map |
+| `games/wk/gameState` | Empty map |
+| `games/wk/betFood` | `gameId` = dialog field `a` (String); `productId` = dialog field `l` (Long) |
+| `games/wk/getDailyGameWin` | Empty map |
+| `games/wk/gameResult` | `gameId` = dialog field `a` (String) |
+| `games/wk/user/gameState` | `gameId` = dialog field `a` (String) |
+
+### Tarot Cards (SMK route family)
+
+| Endpoint | Caller-built body |
+|---|---|
+| `games/smk/getDailyGameWin` | Empty map |
+| `games/smk/gameResult` | `gameId` = dialog field `a` (String) |
+| `games/smk/gameInfo` | Empty map |
+| `games/smk/getRecentPrize` | Empty map |
+| `games/smk/todayRank` | `gameId` = dialog field `a` (String); `size` = integer `3` |
+| `games/smk/user/gameState` | `gameId` = dialog field `a` (String) |
+| `games/smk/betFood` | `gameId` = dialog field `a` (String); `productId` = dialog field `j` (Long) |
+
+### SMK dialog (same SMK route family)
+
+| Endpoint | Caller-built body |
+|---|---|
+| `games/smk/foodState` | Empty map |
+| `games/smk/gameResult` | `gameId` = dialog field `a` (String) |
+| `games/smk/getRecentPrize` | Empty map |
+| `games/smk/todayRank` | `gameId` = dialog field `a` (String); `size` = integer `10` |
+| `games/smk/user/gameState` | `gameId` = dialog field `a` (String) |
+| `games/smk/gameStateV2` | Empty map |
+| `games/smk/betFood` | `gameId` = dialog field `a` (String); `productId` = dialog field `i` (Long) |
+
+### Interpretation and unresolved values
+
+- `gameId` comes from each dialog's String field `a`; the source of the value is assigned outside the inspected request builder and needs tracing to the dialog constructor/caller.
+- `productId` comes from a Long field on the dialog (`l` in Greedy/Fruit, `j` in Tarot, `i` in SMK). Its origin is likely the selected product/model but must be proven by tracing assignments and UI selection callbacks; no semantic meaning beyond the field name is asserted.
+- `lastGameId` is read from Greedy dialog field `b`; its assignment and lifecycle still need tracing.
+- `size` is a fixed page-size value in the ranking request, not a bet amount.
+- No request body in these inspected call sites explicitly adds a coin amount, stake, user ID, round ID, or session ID. This is not proof those values are absent from shared HTTP interceptors or server-side state.
+- The API response models and server source are not enough to infer settlement logic. No live request, bet, wallet mutation, or production operation was performed.
