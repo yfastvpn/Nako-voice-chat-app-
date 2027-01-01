@@ -303,3 +303,22 @@ No Admin-host paths were crawled, no API requests were made, no credentials were
 A repository-scoped code search was run for `RocketAactEntity`, `RocketRewardEntity`, `VptCampaignGiftAwardEntity`, `UniversalActInfoVO`, and `getUniversalAct`. The indexed Rocket matches resolve to the DTO source/smali, the already documented `MainActivity$l` rank-type callback, and existing recovery reports. No additional feature caller or request-building class was surfaced. The `VptCampaignGiftAwardEntity` matches resolve to the DTO and nested award-config DTO, plus the Retrofit interface's generic response signature; no concrete endpoint caller was found. `UniversalActInfoVO` appears only in the Swagger/client crosswalk and public API catalogue; `getUniversalAct` returned no code-search result.
 
 This is a repository code-search result, not a byte-for-byte proof that no invocation exists in every historical APK. It reinforces the existing bounded conclusion: Rocket rank-type is confirmed; Rocket info/award caller details and Universal activity caller details remain unresolved. No server-side campaign records can be reconstructed from these DTO references.
+
+
+## Additional guild / BD invitation callsite trace (2027-01-01)
+
+A targeted caller pass used the recovered DEX-2 smali and the primary HTTP helper to resolve four further app-facing request contracts. The routes below are decoded from helper constants and cross-checked against the Retrofit declarations:
+
+| Feature / route | Caller | Confirmed request body | Retrofit response |
+|---|---|---|---|
+| `POST /api/voicechat/guild/inviteGuildMember` | `HoFamilyHomePageActivity.x0(String)` | `dreamNo` | `HttpResult<InviteGuildMemberEntity>` |
+| `POST /api/voicechat/guild/queryGuildInvite` | `MsgViewHolderInviteIntoTheFamily.queryGuildInvite(...)` | `searchValue` = invitation ID from the message attachment | `HttpResult<QueryGuildInviteEntity>` |
+| `POST /api/voicechat/guild/handleGuildInvite` | `MsgViewHolderInviteIntoTheFamily.handleGuildInvite(...)` | `inviteId`, `optType` (the caller forwards the selected integer; no undocumented mapping is assigned here) | `HttpResult<Void>` |
+| `POST /api/voicechat/guild/bd/queryGuildApply` | `MsgViewHolderBDCenterFamily.queryGuildInvite(...)` | `searchValue` = BD application ID | `HttpResult<QueryGuildInviteEntity>` |
+| `POST /api/voicechat/guild/bd/optGuildApply` | `MsgViewHolderBDCenterFamily.handleGuildInvite(...)` | `applyId`, `optStatus` (selected integer forwarded by caller) | `HttpResult<Object>` |
+
+The first three are guild-invitation flows; the last two are a separate BD guild-application message flow. They are client-side invitation/acceptance contracts, not Admin panel management endpoints or evidence of live application records.
+
+The helper route `POST /api/voicechat/newCumulativeAct/showFlag` is confirmed by its decoded constant and Retrofit method `queryNewcomerFirstRechargeRewardFlag`. A repository-scoped search for a callsite did not find a matching caller; the earlier confirmed Newcomer detail and reward-claim callers remain `/detail` with an empty map and `/receive` with `gearId`, respectively. Do not claim a showFlag caller or body until an exact caller is found.
+
+All observations are static analysis of recovered client files. No API calls, Admin-host crawling, credentials, or production changes were involved. This work still does not recover the original Admin backend/database or actual configured event rows.
