@@ -11,13 +11,9 @@ This is a source/API comparison only. No third-party source was copied into LaYa
 - Both use the exact package `com.netease.nim.uikit.api`.
 - LaYam file exposes 51 public static method declarations; official legacy demo file exposes 62.
 - All 51 LaYam method names are present in the official file.
-- After normalizing parameter names, 48 of 51 declarations match exact return/parameter type signatures.
-- The remaining 3 signature differences are:
-  1. `login(LoginInfo, RequestCallback<LoginInfo>)`: official source marks the callback parameter `final`; this is not a Java API type difference.
-  2. LaYam has `startP2PSession(Context, String, long)`.
-  3. LaYam has `startP2PSession(Context, String, long, boolean)`.
-     The official source instead exposes an `IMMessage` anchor overload for this entry point.
-- Official file has 14 additional method declarations not exposed by the recovered LaYam wrapper (including team/super-team provider and navigation methods). The source is therefore related and highly compatible at the API surface, but not byte-for-byte or declaration-for-declaration identical.
+- After normalizing parameter names and removing the Java `final` modifier, 49 of 51 declarations match exact return/parameter type signatures.
+- The remaining 2 signature differences are LaYam's overloads `startP2PSession(Context, String, long)` and `startP2PSession(Context, String, long, boolean)`. The official source instead exposes an `IMMessage` anchor overload for this entry point. The `login(LoginInfo, RequestCallback<LoginInfo>)` signature matches after ignoring the source-only Java `final` modifier.
+- Official file has 13 additional distinct method signatures not exposed by the recovered LaYam wrapper (including team/super-team provider and navigation methods). The source is therefore related and highly compatible at the API surface, but not byte-for-byte or declaration-for-declaration identical.
 - The official legacy demo source is a substantially stronger lineage reference than the earlier unrelated 2020 third-party snapshot. It still does not establish the exact UIKit release tag/commit used to build LaYam 1.7.6.
 
 ## Links
