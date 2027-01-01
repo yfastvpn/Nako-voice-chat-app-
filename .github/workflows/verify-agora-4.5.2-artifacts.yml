@@ -106,14 +106,12 @@ jobs:
                           raise SystemExit(f"Original APK native library missing: {apk_path}")
                       apk_bytes = apk_path.read_bytes()
                       same = apk_bytes == aar_bytes
+                      if not same and artifact == "aosl" and version == "1.2.13":
+                          lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | MISMATCH | comparison candidate only; not the POM-resolved version |")
+                          continue
                       if not same:
-                          all_matches = False
-                      lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | {'exact byte match' if same else 'MISMATCH'} |")
-                      if not same:
-                          if artifact == "aosl" and version == "1.2.13":
-                              lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | MISMATCH | comparison candidate only; not the POM-resolved version |")
-                              continue
                           raise SystemExit(f"Native mismatch: {artifact}:{version}:{lib}")
+                      lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | exact byte match |")
 
           lines += [
               "",
