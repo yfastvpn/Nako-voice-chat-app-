@@ -243,3 +243,39 @@ Completed a method-by-method inspection of the full original `App.smali` (base D
 The exact initialization sequence is now documented, but the source tree does not expose Java files for several referenced app helpers under their obvious paths, and the module's third-party dependency declarations are incomplete. The HTProtect, RxJava, Kotlin/coroutines, AndroidX Work, Blankj utilcode and app helper APIs must resolve to the correct recovered classes/artifacts before a buildable `App.java` can be accepted. Therefore no speculative Java/Kotlin source or placeholder was added, and no build was attempted. This is deliberate: preserving the original Smali as executable evidence is safer than committing source that appears complete but cannot compile or changes startup behavior.
 
 Next recovery action: locate each referenced helper's exact source/Smali and dependency metadata, then reconstruct `App.java` and its nested callbacks against those verified signatures.
+
+
+## Original Application Java reconstruction draft (2027-01-01)
+
+Created a first Java reconstruction at:
+`LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/app/App.java`
+
+Source of truth: the original `App.smali` plus its nested `App$b` and `App$c` classes. The reconstruction preserves the verified inheritance, process-name checks, activity lifecycle callbacks, receiver registration/unregistration, and the observed `onCreate()` initialization sequence.
+
+### Confirmed original initialization sequence
+
+1. Call `LibApp.onCreate()` through the superclass chain.
+2. Initialize `w1.b` and store the application singleton.
+3. Install the RxJava global error handler (original nested class `App$b`).
+4. Read `VPT_SP_APP_TOKEN_INFO` and assign `CommonApp.F`.
+5. Register ActivityLifecycleCallbacks.
+6. Create/register `NetworkChangeReceiver` for `CONNECTIVITY_CHANGE`.
+7. Initialize `helper.v`, app helper `i.e()`, and conditionally `i.h()` only in the main process.
+8. Initialize `helper.d`.
+9. Initialize Netease HTProtect with server type 3 and the original callback behavior from `App$c`.
+10. Initialize `helper.o`, `b1.a`, `HomeBackgroundHelper`, and `HomeNavbarHelper`.
+
+Activity behavior confirmed:
+- `onActivityCreated` calls `com.bofu.library.utils.j0.j(activity)`.
+- `onActivityStarted` stores a weak reference to the activity except for Google Play Billing's `ProxyBillingActivity`.
+- Other lifecycle callbacks only enforce non-null Kotlin parameters.
+- `onTerminate` unregisters the network receiver when present.
+
+### Important validation status
+
+This is a **reconstruction draft, not yet compile-verified**. The original Smali is authoritative. Java/Kotlin interop signatures for the obfuscated singleton helpers and coroutine scope need validation against the recovered library artifacts/dependency versions; the current Gradle scaffold still lacks the full original dependency set. No APK build was run. Do not treat the new Java file as release-ready until a compile-only validation confirms all symbols and signatures. The original Smali and nested callback Smali remain preserved unchanged.
+
+Nested classes inspected:
+- `App$b.smali`: RxJava error handler; unwraps `UndeliverableException`, logs, and suppresses the original designated error categories.
+- `App$c.smali`: Netease HTProtect callback; logs callback code and message.
+- `d.smali`: RxJava Consumer adapter to the Kotlin function.
