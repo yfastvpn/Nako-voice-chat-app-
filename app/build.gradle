@@ -24,6 +24,8 @@ android {
         main {
             manifest.srcFile '../LaYam-Recovered/app/src/main/AndroidManifest.xml'
             java.srcDirs = ['../LaYam-Recovered/app/src/main/java']
+        // Use the Maven Play Services Auth implementation instead of duplicate recovered stubs.
+        java.exclude 'com/google/android/gms/auth/api/signin/**'
             res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
             assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
             jniLibs.srcDirs = ['../LaYam-Recovered/app/src/main/jniLibs']
