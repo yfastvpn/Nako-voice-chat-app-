@@ -530,3 +530,28 @@ The enclosing methods above are the initial game-info loading methods previously
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog$e.smali`
 
 No live endpoint was called, no bet or wallet operation was made, and no APK was built.
+
+
+## 17. Game Center bill-history request construction — reverified (2027-01-01)
+
+File: `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/me/GameCenterBillActivity.smali`
+
+The bill-history loader `m0()` constructs a new request map with these exact values and conditions:
+
+| Request key | Construction |
+|---|---|
+| `accountType` | Integer constant `5` |
+| `queryType` | Integer constant `1` |
+| `gameId` | Included only when the activity's selected game-ID string is non-empty and parses as a Long |
+| `startTime` | Selected start-date string + literal ` 00:00` |
+| `endTime` | Selected end-date string + literal ` 23:59` |
+| `pageNum` | Activity field `n` |
+| `pageSize` | Activity field `o` |
+
+The map is passed to HTTP wrapper `c.Y4(HashMap)`, previously mapped to the `walletRecordLog` Retrofit method and route `api/voicechat/userAccount/recordLog/type`.
+
+This confirms the date boundaries are string suffixes in the request, not UTC timestamps constructed by this activity. Timezone conversion or server interpretation is not established by the client code.
+
+The response is consumed by the Game Center bill list adapter using `GameCenterBillEntity` fields `gameName`, `createTime`, `amount`, and `amountText`. No balance mutation is performed by this screen; it is a history query.
+
+No live endpoint was called.
