@@ -549,3 +549,27 @@ Conclusion:
 - Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/firebase-datatransport`
 - Successful recovery commit: `0912100b1ced1477d46717d06471ec86e1a3a46e`.
 - **Build impact:** these binaries are recovery-only. No Gradle dependencies were changed, no APK was built, and no production services were touched.
+
+
+## 32. NetEase NIM Core 9.21.0 and exact POM-declared AARs recovered (2027-01-01)
+
+- The official Maven Central POM for `com.netease.nimlib:basesdk:9.21.0` was retrieved. Its coordinates and AAR packaging are verified, and its license metadata identifies Apache License 2.0. This is consistent with the NIM 9.21.0 user-agent/build fingerprint already recovered from the original APK.
+- The POM declares the following compile dependencies, which were also retrieved at their exact declared versions:
+  - `com.netease.nimlib:fusionstorage:9.21.0`
+  - `com.netease.nimlib:quic:9.21.0`
+  - `com.netease.yunxin.artemis:Artemis:4.4.3`
+- Four AARs and their matching POMs, an Apache-2.0 license copy, and a recovery manifest are now stored under `LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0/`.
+
+| Exact coordinate | AAR size | SHA-256 | Classes | Native libraries |
+|---|---:|---|---:|---:|
+| `com.netease.nimlib:basesdk:9.21.0` | 22,075,791 bytes | `8ab16f0fbf3b6b59976022f87b76d17f8bbf9ee242d6c5502f238b29cd468864` | 2,055 | 12 |
+| `com.netease.nimlib:fusionstorage:9.21.0` | 2,721,558 bytes | `203f5e73bcb17a4f6aff1fdbc2f02ce21ddba07dd1f7dd04a0e31f88f028ec5e` | 1,368 | 4 |
+| `com.netease.nimlib:quic:9.21.0` | 6,947,650 bytes | `58ac428866889cc014de8ea9482b22a66e1ca21d6e5c3108cda8a933cb0ea305` | 1 | 4 |
+| `com.netease.yunxin.artemis:Artemis:4.4.3` | 307,166 bytes | `ca5903e6f36feb2d6737626d79fc93b5612461c7298d5dd008553b7bc3b24fb8` | 51 | 4 |
+
+- The AAR archives passed ZIP integrity checks and each contained a classes.jar. Native-library entries were enumerated for each AAR.
+- Recovery manifest: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0/RECOVERY-MANIFEST.md`
+- Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0`
+- Successful recovery commit: `0e9abd6aee0964d855760d1a820fbf393346bf35`.
+- The NIM POM also declares OkHttp 4.10.0 and Artemis dependencies. OkHttp was not archived in this pass because the APK's final OkHttp resolution still needs reconciliation against other dependency overrides; do not assume the POM's version won the final build.
+- **Build impact:** all four AARs are recovery-only. No Gradle dependency declarations were changed and no APK was built.
