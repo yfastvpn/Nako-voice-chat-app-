@@ -1,0 +1,186 @@
+name: Map Data Binding and Coroutines APK markers
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/map-databinding-coroutines-markers.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  map:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Match candidate AAR/JAR META-INF version markers
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repos = [
+              "https://dl.google.com/dl/android/maven2",
+              "https://repo.maven.apache.org/maven2",
+          ]
+          candidates = [
+              ("androidx.databinding", "databinding-adapters", "8.5.2", [
+                  "androidx.databinding_baseAdapters.version",
+              ]),
+              ("androidx.databinding", "databinding-ktx", "8.5.2", [
+                  "androidx.databinding_databindingKtx.version",
+              ]),
+              ("androidx.databinding", "databinding-runtime", "8.5.2", [
+                  "androidx.databinding_library.version",
+              ]),
+              ("androidx.databinding", "viewbinding", "8.5.2", [
+                  "androidx.databinding_viewbinding.version",
+              ]),
+              ("androidx.databinding", "databinding-common", "8.5.2", [
+                  "androidx.databinding_library.version",
+              ]),
+              ("org.jetbrains.kotlinx", "kotlinx-coroutines-android", "1.7.3", [
+                  "kotlinx_coroutines_android.version",
+              ]),
+              ("org.jetbrains.kotlinx", "kotlinx-coroutines-core-jvm", "1.7.3", [
+                  "kotlinx_coroutines_core.version",
+              ]),
+          ]
+          original_dir = Path("LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF")
+          out = Path("LaYam-Recovered/dependency-artifacts/databinding-coroutines")
+          out.mkdir(parents=True, exist_ok=True)
+          lines = [
+              "# Data Binding and Kotlin Coroutines artifact marker mapping",
+              "",
+              "- The original APK META-INF marker filenames and contents are the source of truth.",
+              "- Candidate artifacts are retained only when an embedded marker filename and version value match the original APK marker exactly.",
+              "- Non-matching candidates are not stored.",
+              "",
+              "| Candidate coordinate | Packaging | Marker match | Binary bytes | SHA-256 |",
+              "|---|---|---|---:|---|",
+          ]
+          retained = []
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Marker-Mapping/1.0"})
+              with urlopen(req, timeout=60) as response:
+                  return response.read()
+
+          def xml_value(root, tag):
+              for element in root.iter():
+                  if element.tag.split("}")[-1] == tag:
+                      return (element.text or "").strip()
+              return None
+
+          for group, artifact, version, marker_names in candidates:
+              gp = group.replace(".", "/")
+              stem = f"{artifact}-{version}"
+              rel = f"{gp}/{artifact}/{version}/{stem}"
+              selected = None
+              for repo in repos:
+                  try:
+                      pom_url = f"{repo}/{rel}.pom"
+                      pom = fetch(pom_url)
+                      selected = (repo, pom_url, pom)
+                      break
+                  except Exception:
+                      pass
+              if not selected:
+                  lines.append(f"| {group}:{artifact}:{version} | — | no POM | — | — |")
+                  continue
+              repo, pom_url, pom = selected
+              root = ET.fromstring(pom)
+              coords = (xml_value(root, "groupId"), xml_value(root, "artifactId"), xml_value(root, "version"))
+              if coords != (group, artifact, version):
+                  lines.append(f"| {group}:{artifact}:{version} | — | POM mismatch {coords} | — | — |")
+                  continue
+              packaging = xml_value(root, "packaging") or "jar"
+              if packaging not in ("aar", "jar"):
+                  lines.append(f"| {group}:{artifact}:{version} | {packaging} | no binary inspected | — | — |")
+                  continue
+              binary = None
+              binary_url = None
+              for candidate_repo in [repo] + [x for x in repos if x != repo]:
+                  try:
+                      binary_url = f"{candidate_repo}/{rel}.{packaging}"
+                      binary = fetch(binary_url)
+                      repo = candidate_repo
+                      break
+                  except Exception:
+                      pass
+              if binary is None or not binary.startswith(b"PK\x03\x04"):
+                  lines.append(f"| {group}:{artifact}:{version} | {packaging} | binary unavailable/invalid | — | — |")
+                  continue
+
+              matches = []
+              with zipfile.ZipFile(io.BytesIO(binary)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt candidate archive: {group}:{artifact}:{version}: {bad}")
+                  for marker in marker_names:
+                      original_path = original_dir / marker
+                      if not original_path.is_file():
+                          continue
+                      original_value = original_path.read_text(encoding="utf-8").strip()
+                      for entry in archive.namelist():
+                          if entry.split("/")[-1] == marker:
+                              value = archive.read(entry).decode("utf-8", "replace").strip()
+                              if value == original_value == version:
+                                  matches.append((marker, entry, value))
+
+              sha = hashlib.sha256(binary).hexdigest()
+              if matches:
+                  (out / f"{stem}.{packaging}").write_bytes(binary)
+                  (out / f"{stem}.pom").write_bytes(pom)
+                  for marker, entry, value in matches:
+                      lines.append(f"| {group}:{artifact}:{version} | {packaging} | exact: {marker} in {entry} = {value} | {len(binary)} | {sha} |")
+                  retained.append((group, artifact, version, packaging, len(binary), sha, pom_url, binary_url, matches))
+              else:
+                  lines.append(f"| {group}:{artifact}:{version} | {packaging} | no exact embedded marker match | {len(binary)} | {sha} |")
+
+          lines += [
+              "",
+              "## Confirmed mappings",
+              "",
+          ]
+          for group, artifact, version, packaging, size, sha, pom_url, binary_url, matches in retained:
+              lines += [
+                  f"### {group}:{artifact}:{version}",
+                  "",
+                  f"- Packaging: {packaging}",
+                  f"- Size: {size} bytes",
+                  f"- SHA-256: {sha}",
+                  f"- POM: {pom_url}",
+                  f"- Binary: {binary_url}",
+                  "- Matched markers: " + ", ".join(f"{m} ({entry})" for m, entry, _ in matches),
+                  "",
+              ]
+          lines += [
+              "## Interpretation",
+              "",
+              "- Only exact embedded marker matches establish the coordinate mapping in this report.",
+              "- The marker filenames baseAdapters, databindingKtx, and library are not assumed to be Maven artifact IDs.",
+              "- The two coroutines coordinates are accepted only if their exact marker file is embedded in the matching candidate artifact.",
+              "- No Gradle files or application source were changed. No APK was built.",
+          ]
+          (out / "MARKER-MAPPING-REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit only marker-matched artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/databinding-coroutines
+          if git diff --cached --quiet; then
+            echo "No exact marker-matched candidates."
+            exit 0
+          fi
+          git commit -m "Map Data Binding and Coroutines dependency markers"
+          git pull --rebase origin main
+          git push origin HEAD:main
