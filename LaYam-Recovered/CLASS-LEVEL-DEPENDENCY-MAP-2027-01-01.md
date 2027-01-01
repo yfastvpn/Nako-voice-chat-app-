@@ -737,3 +737,13 @@ Conclusion:
 - Remaining method differences cluster in obfuscated classes `com.huawei.hms.iap.a`, `com.huawei.hms.iap.f`, `com.huawei.hms.iap.util.a`, `com.huawei.hms.iap.util.b`, plus `PayClientImpl`. Some differences can be caused by R8 removal, dependency-side classes, or signature transformation; further field, superclass/interface, and bytecode fingerprint analysis is needed before pinning a version.
 - Detailed report and artifact hashes: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md`.
 - Workflow completed successfully. No Gradle changes, application source changes, payments, wallet operations, or APK builds were performed.
+
+
+## 42. Huawei IAP Full wording correction and evidence boundary (2027-01-01)
+
+- **Correction to Section 39:** the standard IAP AAR's `com.huawei.hms.support.api.paytask.fullsdk.*` classes (for example `FullSdkPayTask`, `FullSdkProductPayTask`, and `OrderDetailTask`) are wrapper/task implementation classes. Their package name does **not** establish that the separate IAP Full API implementation is bundled in the standard IAP AAR.
+- The distinct Full API names referenced by LaYam include `com.huawei.hms.iapfull.IIapFullAPI`, `IapFullAPIFactory`, `IIapFullAPIVer4`, `WebProductPayRequest`, and the optional activity `com.huawei.hms.iapfull.pay.PayActivity`. The tested standard IAP AARs (6.4.0.301, 6.8.0.300, 6.10.0.300, 6.13.0.300, 6.16.6.303, and 6.16.6.306 where inspected) do not provide this distinct `com.huawei.hms.iapfull.*` API package.
+- Therefore the previous wording that could be read as saying the IAP Full API itself was owned by the standard IAP AAR is withdrawn. The standard AAR owns its own `paytask.fullsdk` wrapper/task classes; the actual optional Full API implementation and its artifact/version remain unresolved.
+- Section 39's 6.8.0.300 AAR inventory remains valid as a package/class inventory, but not as evidence that the Full API's `iapfull.*` classes are included.
+- No separate `iapfull` Maven coordinate has been established. Do not invent one, add one to Gradle, or disable missing-class checks with blanket rules. Recover the exact vendor package through original build metadata, a legitimate Huawei/vendor SDK handover, or an exact matching artifact.
+- No payment, purchase, wallet operation, Gradle change, or APK build was performed.
