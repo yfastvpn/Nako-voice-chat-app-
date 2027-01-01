@@ -331,7 +331,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
-        app:menuRightImg="@null"/>
+        app:menuRightImg="0x7f0803ea"/>
     <LinearLayout
         android:orientation="vertical"
         android:id="@+id/info_ll_bottom"

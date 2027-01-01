@@ -53,7 +53,7 @@
             android:layout_weight="1"/>
     </LinearLayout>
     <LinearLayout
-        android:gravity="bottom|center"
+        android:gravity="bottom|center_horizontal"
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

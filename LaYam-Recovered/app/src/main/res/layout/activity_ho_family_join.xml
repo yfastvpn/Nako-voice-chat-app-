@@ -121,7 +121,7 @@
                 android:layout_marginStart="18dp"/>
         </LinearLayout>
         <ImageView
-            android:layout_gravity="end|center"
+            android:layout_gravity="end|center_vertical"
             android:id="@+id/ivDescription"
             android:layout_width="21dp"
             android:layout_height="21dp"

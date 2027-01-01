@@ -32,7 +32,7 @@
         android:layout_alignParentEnd="true"
         style="@style/ucrop_WrapperRotateButton">
         <ImageView
-            android:src="@null"
+            android:src="0x7f0807b2"
             android:tint="@color/ucrop_color_widget_rotate_angle"
             style="@style/ucrop_ImageViewWidgetIcon"/>
     </FrameLayout>

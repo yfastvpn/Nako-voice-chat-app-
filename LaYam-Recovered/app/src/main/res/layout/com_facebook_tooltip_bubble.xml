@@ -6,7 +6,7 @@
     android:layout_height="wrap_content">
     <RelativeLayout
         android:id="@+id/com_facebook_body_frame"
-        android:background="@null"
+        android:background="0x7f080300"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/com_facebook_tooltip_bubble_view_top_pointer"
@@ -16,7 +16,7 @@
             android:padding="10dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:src="@null"
+            android:src="0x7f080303"
             android:layout_alignParentTop="true"
             android:layout_alignParentRight="true"/>
         <TextView
@@ -34,7 +34,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="-10dp"
-        android:src="@null"
+        android:src="0x7f080302"
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"/>
     <ImageView
@@ -43,7 +43,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="-13dp"
-        android:src="@null"
+        android:src="0x7f080301"
         android:layout_below="@+id/com_facebook_body_frame"
         android:layout_centerHorizontal="true"/>
 </RelativeLayout>

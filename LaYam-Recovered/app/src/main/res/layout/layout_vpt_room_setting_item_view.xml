@@ -23,7 +23,7 @@
     <EditText
         android:textSize="14sp"
         android:textColor="@color/black"
-        android:gravity="center|right"
+        android:gravity="center"
         android:id="@+id/etItemContent"
         android:background="@null"
         android:paddingLeft="20dp"
@@ -36,7 +36,7 @@
     <TextView
         android:textSize="14sp"
         android:textColor="@color/black"
-        android:gravity="center|right"
+        android:gravity="center"
         android:id="@+id/tvItemContent"
         android:paddingLeft="20dp"
         android:paddingRight="20dp"

@@ -73,7 +73,7 @@
     <string name="agency">Trung tâm AGC</string>
     <string name="agency1">Chi tiết Thành viên</string>
     <string name="agency_application">Ứng tuyển Trung tâm AGC</string>
-    <string name="agency_id">"ID Trung tâm AGC: "</string>
+    <string name="agency_id">ID Trung tâm AGC: </string>
     <string name="agency_total_income">Tổng chỉ tiêu</string>
     <string name="agency_total_members">SLOT TV</string>
     <string name="agent_id">ID đại lý:</string>
@@ -99,9 +99,9 @@
     <string name="and">Và</string>
     <string name="app_error">Lỗi ứng dụng</string>
     <string name="application_record">Bản ghi ứng dụng</string>
-    <string name="application_time">"Thời gian ứng dụng: "</string>
+    <string name="application_time">Thời gian ứng dụng: </string>
     <string name="apply_record_video_live">Chúng tôi cần bạn quay video trực tiếp 20 giây, chúng ta bắt đầu ngay bây giờ nhé?</string>
-    <string name="approval_status">"Trạng thái phê duyệt: "</string>
+    <string name="approval_status">Trạng thái phê duyệt: </string>
     <string name="approved">Đã được phê duyệt</string>
     <string name="arabic">عربية</string>
     <string name="are_you_boy_girl">Bạn là trai hay gái?</string>
@@ -694,7 +694,7 @@
     <string name="harassment_or_repulsive_language">Ngôn ngữ quấy rối hoặc phản cảm</string>
     <string name="headwear">Khung</string>
     <string name="hello_i_am_the_official_customer_service">Xin chào, tôi là bộ phận dịch vụ khách hàng chính thức.</string>
-    <string name="hi_i_m_using_dreamchat_my_id_is">"Xin chào~ Tôi đang sử dụng LaYam. ID của tôi là "</string>
+    <string name="hi_i_m_using_dreamchat_my_id_is">Xin chào~ Tôi đang sử dụng LaYam. ID của tôi là </string>
     <string name="hms_apk_not_installed_hints">Một số tính năng trong %1$s có thể không hoạt động bình thường nếu không có HMS Core, dịch vụ này chưa được cài đặt trên thiết bị của bạn.</string>
     <string name="hms_bindfaildlg_message">%1$s không thể sử dụng HMS Core. Vui lòng khởi chạy Trình tối ưu hóa (Quản lý ĐT) hoặc chuyển tới mục Cài đặt để bật tất cả quyền cho %2$s (bao gồm tự động khởi chạy và khởi chạy thứ cấp), sau đó thử lại.</string>
     <string name="hms_confirm">OK</string>
@@ -909,8 +909,8 @@
     <string name="material_timepicker_select_time">Chọn thời gian</string>
     <string name="material_timepicker_text_input_mode_description">Chuyển sang chế độ nhập văn bản để nhập thời gian.</string>
     <string name="max_5_medals">Bạn có thể đeo tối đa 10 HUY CHƯƠNG</string>
-    <string name="maximum_number_of_people_does_not_exceed">"Số lượng Người không vượt quá "</string>
-    <string name="maximum_quantity_does_not_exceed">"Số Lượng Lớn Nhất "</string>
+    <string name="maximum_number_of_people_does_not_exceed">Số lượng Người không vượt quá </string>
+    <string name="maximum_quantity_does_not_exceed">Số Lượng Lớn Nhất </string>
     <string name="may_policy_agent">Đại lý</string>
     <string name="may_policy_host_day_reward">Phần thưởng ngày tổ chức($)</string>
     <string name="may_policy_host_target_salary">Mức lương mục tiêu của chủ nhà($)</string>
@@ -951,7 +951,7 @@
     <string name="mine_option_wallet">Ví</string>
     <string name="mine_photo_album">Album ảnh</string>
     <string name="minimize">Thu nhỏ</string>
-    <string name="minimum_quantity_is_at_least">"Số Lượng Thấp Nhất "</string>
+    <string name="minimum_quantity_is_at_least">Số Lượng Thấp Nhất </string>
     <string name="minute">Phút</string>
     <string name="minute_s">phút</string>
     <string name="missed">Bỏ lỡ</string>
@@ -1393,8 +1393,8 @@
     <string name="room_pk_wating">Đang chờ</string>
     <string name="room_pk_you_are_already_in_pk">Bạn đã tham gia PK</string>
     <string name="room_pk_you_have_initiated_pk">Bạn đã bắt đầu PK</string>
-    <string name="room_query_identity_network_anomaly">"Mạng Kém... "</string>
-    <string name="room_query_identity_network_err">"Lỗi Mạng... "</string>
+    <string name="room_query_identity_network_anomaly">Mạng Kém... </string>
+    <string name="room_query_identity_network_err">Lỗi Mạng... </string>
     <string name="room_setting_please_enter_introduction">Hãy điền văn bản giới thiệu phòng</string>
     <string name="room_setting_please_enter_name">Hãy điền tên phòng</string>
     <string name="room_setting_please_enter_password">Hãy tạo mật khẩu</string>
@@ -1574,10 +1574,10 @@
     <string name="the_data_is_submitted_successfully_please_wait_for_the_platform_review_the_review_will_be_completed_in_1_2_working_days_please_log_in_and_view_it">Dữ liệu được gửi thành công. Vui lòng chờ đánh giá nền tảng. Quá trình xem xét sẽ hoàn tất sau 1-2 ngày làm việc. Hãy đăng nhập và xem nó.</string>
     <string name="the_game_is_not_available_in_this_room">Trò chơi này không có sẵn trong phòng</string>
     <string name="the_maximum_quantity_is_199">Số lượng tối đa là 1000</string>
-    <string name="the_minimum_number_is_at_least">"Số Tối Thiểu Ít Nhất Là "</string>
+    <string name="the_minimum_number_is_at_least">Số Tối Thiểu Ít Nhất Là </string>
     <string name="the_nobility_has_not_yet_been_opened">Giới quý tộc vẫn chưa được mở</string>
     <string name="the_number_must_be_greater_than_the_number_of_people">Con số phải lớn hơn số lượng Người</string>
-    <string name="the_number_of_words_is_limited_to">"Nhập tối đa "</string>
+    <string name="the_number_of_words_is_limited_to">Nhập tối đa </string>
     <string name="the_other_party_canceled">Bên kia đã hủy</string>
     <string name="the_other_party_has_been_unmuted">Bên kia đã được bật tiếng</string>
     <string name="the_other_party_has_refused">Bên kia đã từ chối</string>

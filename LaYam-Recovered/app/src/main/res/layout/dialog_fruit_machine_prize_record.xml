@@ -44,7 +44,7 @@
                 <TextView
                     android:textSize="12sp"
                     android:textColor="#cf99ff"
-                    android:gravity="center|left"
+                    android:gravity="center"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="Bet Time"
@@ -54,7 +54,7 @@
                 <TextView
                     android:textSize="12sp"
                     android:textColor="#cf99ff"
-                    android:gravity="center|left"
+                    android:gravity="center"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="Bet Details"
@@ -63,7 +63,7 @@
                 <TextView
                     android:textSize="12sp"
                     android:textColor="#cf99ff"
-                    android:gravity="center|left"
+                    android:gravity="center"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:text="Reward Details"

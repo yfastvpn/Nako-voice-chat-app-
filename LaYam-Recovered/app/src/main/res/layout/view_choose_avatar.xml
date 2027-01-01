@@ -6,7 +6,7 @@
     android:layout_height="wrap_content">
     <ImageView
         android:id="@+id/iv_avatar"
-        android:background="@null"
+        android:background="0x7f080652"
         android:layout_width="72dp"
         android:layout_height="72dp"
         android:src="@drawable/ic_default_avatar"

@@ -105,7 +105,7 @@
             <TextView
                 android:textSize="10sp"
                 android:textColor="@color/white"
-                android:layout_gravity="center|right"
+                android:layout_gravity="center"
                 android:id="@+id/tvTopTopLevel"
                 android:visibility="gone"
                 android:layout_width="wrap_content"

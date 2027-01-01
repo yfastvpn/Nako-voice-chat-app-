@@ -46,7 +46,7 @@
             android:layout_marginTop="4dp"/>
     </LinearLayout>
     <LinearLayout
-        android:gravity="center|right"
+        android:gravity="center"
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

@@ -7,7 +7,7 @@
     <Button
         android:textSize="@dimen/pickerview_topbar_btn_textsize"
         android:textColor="@drawable/selector_pickerview_btn"
-        android:gravity="center|left"
+        android:gravity="center"
         android:id="@+id/btnCancel"
         android:background="@android:color/transparent"
         android:paddingLeft="@dimen/pickerview_topbar_padding"
@@ -28,7 +28,7 @@
     <Button
         android:textSize="@dimen/pickerview_topbar_btn_textsize"
         android:textColor="@drawable/selector_pickerview_btn"
-        android:gravity="center|right"
+        android:gravity="center"
         android:id="@+id/btnSubmit"
         android:background="@android:color/transparent"
         android:paddingRight="@dimen/pickerview_topbar_padding"

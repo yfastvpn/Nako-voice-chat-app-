@@ -153,14 +153,14 @@
                 android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@null"/>
+                android:src="0x7f080726"/>
             <TextView
                 android:id="@+id/message_item_reply"
                 android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/reply_has_blank"
-                android:drawableStart="@null"/>
+                android:drawableStart="0x7f080727"/>
         </LinearLayout>
     </FrameLayout>
 </RelativeLayout>

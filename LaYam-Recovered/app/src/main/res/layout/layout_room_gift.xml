@@ -427,8 +427,8 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@+id/fl_gift">
                         <LinearLayout
-                            android:gravity="end|center"
-                            android:layout_gravity="end|center"
+                            android:gravity="end|center_vertical"
+                            android:layout_gravity="end|center_vertical"
                             android:orientation="horizontal"
                             android:background="@drawable/bg_room_gift_number"
                             android:layout_width="match_parent"

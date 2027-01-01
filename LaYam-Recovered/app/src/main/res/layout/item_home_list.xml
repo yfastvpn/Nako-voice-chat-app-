@@ -96,7 +96,7 @@
             android:layout_marginBottom="2dp">
             <TextView
                 android:textSize="12sp"
-                android:textStyle="bold|italic"
+                android:textStyle="italic|bold"
                 android:textColor="@color/color_19CE24"
                 android:ellipsize="end"
                 android:id="@+id/tvState"

@@ -199,7 +199,7 @@
     <string name="agency1">Family</string>
     <string name="agency_application">Agency Application</string>
     <string name="agency_customer_service">Agency Responsible</string>
-    <string name="agency_id">"Agency ID: "</string>
+    <string name="agency_id">Agency ID: </string>
     <string name="agency_total_income">Agency Total Income</string>
     <string name="agency_total_members">Agency Total Members</string>
     <string name="agent_id">Agent ID :</string>
@@ -235,9 +235,9 @@
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="application_has_been_submitted">Application has been submitted</string>
     <string name="application_record">Application Record</string>
-    <string name="application_time">"Application Time: "</string>
+    <string name="application_time">Application Time: </string>
     <string name="apply_record_video_live">We need you to record a 20s video live,do we start now?</string>
-    <string name="approval_status">"Approval Status: "</string>
+    <string name="approval_status">Approval Status: </string>
     <string name="approved">Approved</string>
     <string name="arabic">عربية</string>
     <string name="are_you_boy_girl">Are you a boy or a girl?</string>
@@ -907,7 +907,7 @@
     <string name="harassment_or_repulsive_language">Harassment or repulsive Language</string>
     <string name="headwear">Headwear</string>
     <string name="hello_i_am_the_official_customer_service">Hello, I am the official customer service.</string>
-    <string name="hi_i_m_using_dreamchat_my_id_is">"Hi~ I'm using LaYam.my ID is "</string>
+    <string name="hi_i_m_using_dreamchat_my_id_is">Hi~ I\'m using LaYam.my ID is </string>
     <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
     <string name="hms_apk_not_installed_hints">Some features in %1$s may not work properly without HMS Core, which is not installed on your device.</string>
     <string name="hms_bindfaildlg_message">%1$s is unable to use HMS Core. Launch Optimizer (Phone Manager) or go to Settings, enable all permissions for %2$s (including auto-launch and secondary launch), and try again.</string>
@@ -1026,7 +1026,7 @@
     <string name="invited_users">Invited users</string>
     <string name="invites_you_to_join">Invites you to join</string>
     <string name="invites_you_to_on_mic">)invites you to on mic</string>
-    <string name="is_in_the_red_envelope_and_got_a_golds">" is in the red envelope and got a Golds"</string>
+    <string name="is_in_the_red_envelope_and_got_a_golds"> is in the red envelope and got a Golds</string>
     <string name="is_send_video">Do you want to send this video?</string>
     <string name="item_passed">passed</string>
     <string name="item_rejected">rejected</string>
@@ -1166,8 +1166,8 @@
     <string name="material_timepicker_select_time">Select time</string>
     <string name="material_timepicker_text_input_mode_description">Switch to text input mode for the time input.</string>
     <string name="max_5_medals">You can wear up to 10 MEDALS</string>
-    <string name="maximum_number_of_people_does_not_exceed">"Maximum number of people does not exceed "</string>
-    <string name="maximum_quantity_does_not_exceed">"Maximum quantity does not exceed "</string>
+    <string name="maximum_number_of_people_does_not_exceed">Maximum number of people does not exceed </string>
+    <string name="maximum_quantity_does_not_exceed">Maximum quantity does not exceed </string>
     <string name="may_policy_agent">Agent</string>
     <string name="may_policy_host_day_reward">Host day reward($)</string>
     <string name="may_policy_host_target_salary">Host target salary($)</string>
@@ -1209,7 +1209,7 @@
     <string name="mine_option_wallet">Wallet</string>
     <string name="mine_photo_album">PhotoAlbum</string>
     <string name="minimize">Minimize</string>
-    <string name="minimum_quantity_is_at_least">"Minimum quantity is at least "</string>
+    <string name="minimum_quantity_is_at_least">Minimum quantity is at least </string>
     <string name="minimum_transfer_quantity_for_withdrawal_cannot_beless_than">minimum transfer quantity for withdrawal cannot beless than %1$s</string>
     <string name="minute">Minute</string>
     <string name="minute_s">minute(s)</string>
@@ -1801,8 +1801,8 @@
     <string name="room_pk_wating">Wating</string>
     <string name="room_pk_you_are_already_in_pk">You are already in PK</string>
     <string name="room_pk_you_have_initiated_pk">You have initiated a PK</string>
-    <string name="room_query_identity_network_anomaly">"network anomaly... "</string>
-    <string name="room_query_identity_network_err">"network error... "</string>
+    <string name="room_query_identity_network_anomaly">network anomaly... </string>
+    <string name="room_query_identity_network_err">network error... </string>
     <string name="room_rank">Room Rank</string>
     <string name="room_revenue">Room revenue</string>
     <string name="room_setting_please_enter_introduction">Please enter introduction</string>
@@ -2036,10 +2036,10 @@
     <string name="the_game_is_not_available_in_this_room">The game is not available in this room</string>
     <string name="the_log_file_does_not_exist">The log file does not exist</string>
     <string name="the_maximum_quantity_is_199">The maximum quantity is 1000</string>
-    <string name="the_minimum_number_is_at_least">"The minimum number is at least "</string>
+    <string name="the_minimum_number_is_at_least">The minimum number is at least </string>
     <string name="the_nobility_has_not_yet_been_opened">The nobility has not yet been opened</string>
     <string name="the_number_must_be_greater_than_the_number_of_people">The number must be greater than the number of people</string>
-    <string name="the_number_of_words_is_limited_to">"The number of words is limited to "</string>
+    <string name="the_number_of_words_is_limited_to">The number of words is limited to </string>
     <string name="the_other_party_canceled">The other party canceled</string>
     <string name="the_other_party_has_been_unmuted">The other party has been unmuted</string>
     <string name="the_other_party_has_refused">The other party has refused</string>

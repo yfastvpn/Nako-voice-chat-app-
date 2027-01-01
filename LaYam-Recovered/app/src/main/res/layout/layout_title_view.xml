@@ -58,7 +58,7 @@
                 android:layout_marginEnd="8dp"/>
             <TextView
                 android:id="@+id/tv_menu_right_second"
-                android:background="@null"
+                android:background="0x7f0803ea"
                 android:visibility="gone"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
