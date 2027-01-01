@@ -2,6 +2,10 @@ name: Import recovered LaYam source
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.gitleaks.toml'
 
 permissions:
   contents: write
