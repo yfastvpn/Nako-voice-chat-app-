@@ -309,3 +309,19 @@ Official references:
 2. Resolve BRVAH exact patch (3.0.15 vs 3.0.16) and SmartRefresh exact 2.x patch by instruction-level Smali comparison or original AAR evidence.
 3. Trace any other external namespace/version conflicts against the APK's component `.properties` metadata before reconstructing Gradle.
 4. Retrieve only version-confirmed official AAR/JAR artifacts; keep them in a recovery-only area until original Gradle configuration is reconstructed.
+## 18. Huawei IAP Full: optional-path boundary and unresolved packaging
+
+Direct APK evidence:
+- Recovered app-side wrappers in `com.huawei.hms.iap.task.*` and `com.huawei.hms.support.api.paytask.fullsdk.*` call `IapFullAPIFactory.createIapFullAPIVer4(...)` and use `IIapFullAPIVer4` / `WebProductPayRequest`.
+- `com.huawei.hms.iap.util.a` probes `Class.forName("com.huawei.hms.iapfull.pay.PayActivity")` and gates Full SDK availability on whether that class exists.
+- No `com.huawei.hms.iapfull.*` class definitions were found in any recovered DEX/Smali source path. No `iapfull` activity declaration was found in the recovered app manifest. The APK component metadata contains no dedicated IAP or IAP Full version marker.
+
+Official artifact check:
+- Huawei's official standard IAP integration guide documents `com.huawei.hms:iap:{version}`.
+- The official Huawei Maven POM for `com.huawei.hms:iap:6.8.0.300` declares only `com.huawei.hms:base:6.8.0.300` as a dependency; it does not declare a separate `iapfull` artifact.
+- This does not prove that the standard IAP AAR itself contains or omits every `iapfull` class; the AAR binary was not available for inspection in this pass.
+
+Conclusion:
+- The IAP Full code path is **optional/conditional in the recovered app**, and the required `iapfull` class definitions are not present in the recovered APK DEX.
+- Standard IAP Maven coordinates are known, but the LaYam IAP version is still unresolved.
+- Do not add a guessed `iap:6.8.0.300` or invent an `iapfull` artifact. First recover the exact IAP AAR or determine whether the Full SDK is dynamically supplied by Huawei's service/runtime. A third-party decompiled Huawei app was used only to corroborate class names and call shapes; none of its source or binaries were copied into LaYam.
