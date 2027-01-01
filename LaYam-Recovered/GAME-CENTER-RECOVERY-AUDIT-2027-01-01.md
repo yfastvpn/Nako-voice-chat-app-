@@ -366,3 +366,8 @@ The separate SMK package is also present. It must not be conflated with the thre
 4. Preserve all original code and resources; no new game code or replacement backend is introduced by this audit.
 
 No app source behavior was modified, no APK was built, and no production API or wallet operation was performed.
+
+
+## 16. Exact native-game API route trace
+
+A method-level trace now maps each native game dialog to its shared HTTP wrapper and exact decoded route family. See [NATIVE-GAME-API-TRACE-2027-01-01.md](NATIVE-GAME-API-TRACE-2027-01-01.md) for the full endpoint tables. The trace confirms Greedy → GD, Fruit Machine → WK, and Tarot Cards plus SmkGameDialog → SMK. It also confirms the shared userAccount/list initialization call and the separate Game Center info/stat, catalogue, bill-history and level-reward routes. This is client evidence only; it does not reveal backend RNG, settlement or coin-ledger implementation.
