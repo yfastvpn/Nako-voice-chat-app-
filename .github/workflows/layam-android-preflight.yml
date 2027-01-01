@@ -148,3 +148,5 @@ jobs:
 # Trigger build after resolving legacy AppCompat drawable resource IDs.
 
 # Trigger build after Facebook SDK drawable reference repair.
+
+# Trigger build after remaining AppCompat and Google sign-in resource normalization.
