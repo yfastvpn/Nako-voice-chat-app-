@@ -709,3 +709,15 @@ Conclusion:
 - Detailed class ownership report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-BASE-CLASS-OWNERSHIP.md`.
 - The exact IAP version remains classified as a strong 6.8.0.300 candidate, not a fully proven original build coordinate, pending the adjacent-version class fingerprint comparison.
 - No IAP purchase, payment, wallet operation, Gradle change, application source change, or APK build was performed.
+
+
+## 40. Huawei IAP version-family sweep: 6.9.0.300 is the earliest full class-set match (2027-01-01)
+
+- Compared the original APK's 98 IAP/paytask Smali class definitions with official Huawei IAP AAR candidates from 6.8.0.300 through 6.16.6.303.
+- `6.8.0.300` contains 94 of the 98 APK class definitions; four are missing: `RedeemCodeResultInfo`, `ScanRedeemCodeResult`, `com.huawei.hms.iap.r`, and `com.huawei.hms.iap.util.c`.
+- **`6.9.0.300` is the earliest tested version containing all 98/98 APK IAP/paytask class definitions.**
+- Later tested versions `6.10.0.300`, `6.11.0.300`, `6.13.0.300`, and `6.16.6.303` also contain all 98 definitions. Candidate releases 6.12.0.300, 6.14.0.300, and 6.15.0.300 were unavailable at the tested official Maven paths.
+- This changes the best candidate from 6.8.0.300 to **6.9.0.300 or later**. It does not establish the exact version because class presence remains stable across multiple later versions and the APK has no literal IAP version marker.
+- Full version matrix, artifact hashes, and missing-class details: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-VERSION-FAMILY-COMPARISON.md`.
+- A follow-up method-descriptor fingerprint comparison is running against the original APK Smali and official AAR class files to test whether method surfaces can narrow the version range. See the report when committed.
+- No purchase, payment, or wallet operations were performed. No Gradle dependency declaration or application source was changed. No APK was built.
