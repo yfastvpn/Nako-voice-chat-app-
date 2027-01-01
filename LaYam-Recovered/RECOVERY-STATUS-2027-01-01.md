@@ -194,3 +194,10 @@ No login, protected endpoint, account, wallet, database, production configuratio
 A new static route-family report was added: `ADMIN-VOICECHAT-ROUTE-FAMILY-INVENTORY-2027-01-01.md`. It records 1,039 quoted `/voicechat/` route-literal occurrences, 697 unique literal route strings, grouped into 223 path families from the public Admin Vue business bundle. This is frontend evidence only; route strings are not proof of deployed endpoints or server-side behavior. The exact route family list is preserved in the report. No business endpoints were called.
 
 A bounded public-source search was also run for distinctive LaYam admin route/module identifiers (`sysCoinTask`, `salarySettlement`, `userRiskDevice`, `giftConvertCrystalConfig`, `adminModifyLevel`). It found no matching public backend implementation; results were limited to this recovery repository or unrelated projects. This does not rule out private or unindexed repositories.
+
+
+## Exact admin API helper signatures — refined 2027-01-01
+
+The public Admin Vue business bundle was re-parsed using the compiled request-helper object shape, including URL literals concatenated with runtime variables. The refined catalogue now contains **1,041 explicit frontend helper signatures** across **223 module families**: GET 451, POST 243, PUT 171, DELETE 176. Payload mode: 288 query-parameter helpers, 390 request-body helpers, and 363 helpers with no statically captured params/data property. 357 signatures use a static URL prefix concatenated with a runtime value; these are recorded as dynamic path prefixes. These counts describe compiled frontend helper declarations, not verified deployed endpoints or server-side behavior.
+
+Report: `ADMIN-API-HELPER-METHOD-PAYLOAD-CATALOGUE-2027-01-01.md`. This is the more precise static helper extraction; do not treat earlier heuristic method counts as authoritative. No `/voicechat/` business endpoint was called.
