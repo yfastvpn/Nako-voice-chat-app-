@@ -127,3 +127,10 @@ Checked the current official `netease-kit/nim-uikit-android` repository and rele
 Updated evidence: [NIM UIKit lineage expanded verification](NIM-UIKIT-LINEAGE-EXPANDED-VERIFICATION-2027-01-01.md).
 
 No source or build configuration changed; no APK build started.
+
+
+### Official Yidun Gitee organization follow-up — 2027-01-01
+
+Searched the official `gitee.com/netease_yidun` organization for HTProtect / HTProtectLib / Android anti-cheat source. The public-index results surfaced unrelated QuickPass and Alive Detection demos, but no dedicated HTProtect repository or 5.6.7 AAR. This is a bounded public-index result only; it does not rule out a private vendor download. The exact AAR remains a vendor handover blocker.
+
+Updated evidence: [Official Yidun repository audit](dependency-artifacts/netease-htprotect/OFFICIAL-YIDUN-REPOSITORY-AUDIT-2027-01-01.md).
