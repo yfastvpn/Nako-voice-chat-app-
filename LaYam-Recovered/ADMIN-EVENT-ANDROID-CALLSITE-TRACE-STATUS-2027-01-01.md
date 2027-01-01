@@ -375,3 +375,19 @@ A focused follow-up traced the exchange-gold dialog through its UI caller, helpe
 ### Scope boundary
 
 These are app-facing share/exchange operations, not Admin management endpoints. They do not reveal Admin campaign configuration, backend controller implementation, database schema, or actual configured event rows. No live API request or production write was made.
+
+## Additional DEX-2 invite-share gear caller trace (2027-01-01)
+
+A second share-related GET route was traced beyond the exchange dialog:
+
+- UI caller: `HoInviteFriendActivity.D0(J)` invokes `q1.c.I()`.
+- Helper: `q1.c.I()` decodes the route to `/api/app/share/share/gear` and calls `ApiService.getShareGear(url)`.
+- The Retrofit method accepts only the URL path argument; no request body is declared.
+- The callback `HoInviteFriendActivity$e.onSuccess(ArrayList)` reads the returned string list and uses its first three entries as numeric progress thresholds for three invite-level UI indicators, comparing each threshold with the caller-supplied long value.
+- Source files:
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/HoInviteFriendActivity.smali` (method `D0(J)`)
+  - `apktool-smali/smali_classes2/com/bofu/chat/layam/page/activity/HoInviteFriendActivity$e.smali`
+  - `apktool-smali/smali_classes2/q1/c.smali` (method `I()`)
+  - `apktool-smali/smali_classes2/com/bofu/common/http/ApiService.smali` (`getShareGear(String)`)
+
+This remains an app-facing invite/share configuration contract. It does not expose Admin-side campaign editing APIs, server implementation, or live campaign database rows. No live API request or production write was made.
