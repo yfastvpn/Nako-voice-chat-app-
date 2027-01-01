@@ -608,3 +608,24 @@ Conclusion:
 - Full comparison report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/NIM-ARM64-NATIVE-ARTIFACT-MATCH-2027-01-01.md`
 - **Conclusion:** these four recovered AARs are now strongly confirmed as the original runtime native-library sources, not merely POM-declared candidates.
 - No Gradle dependency declarations or application source were changed. No APK was built.
+
+
+## 35. Agora RTC 4.5.2 exact AAR modules confirmed by native byte matches (2027-01-01)
+
+- Retrieved the official Maven Central Agora AAR candidates temporarily and compared their arm64-v8a native libraries with the original LaYam APK's recovered `jniLibs/arm64-v8a` files.
+- All six required Agora native libraries matched byte-for-byte:
+  - `io.agora.rtc:full-rtc-basic:4.5.2` supplied `libagora-fdkaac.so`, `libagora-ffmpeg.so`, `libagora-rtc-sdk.so`, and `libagora-soundtouch.so`.
+  - `io.agora.rtc:ains:4.5.2` supplied `libagora_ai_noise_suppression_extension.so`.
+  - `io.agora.rtc:aiaec:4.5.2` supplied `libagora_ai_echo_cancellation_extension.so`.
+  - The `full-rtc-basic:4.5.2` POM declares `io.agora.infra:aosl:1.2.13.1`; this AAR's `libaosl.so` also matched the original APK byte-for-byte.
+- The alternative `io.agora.infra:aosl:1.2.13` AAR was checked as a comparison candidate and **did not match** the original APK's `libaosl.so`. The POM-resolved `1.2.13.1` is the confirmed version.
+- AAR checksums (temporary verification only):
+  - `io.agora.rtc:full-rtc-basic:4.5.2` — 63,760,729 bytes; SHA-256 `22dd9da8c65f67f122c1350ad59fb821d03c503aa5545b29a75bb67f8d8411c9`.
+  - `io.agora.rtc:ains:4.5.2` — 436,520 bytes; SHA-256 `f1d0e950010fb22cf4a97eb7e9c63dc53f9066b820fb0dbfa92ab0cf7e0407b3`.
+  - `io.agora.rtc:aiaec:4.5.2` — 623,481 bytes; SHA-256 `a3b904aae347d397120e3120f735b9a72dc43db9554d1290d8a519b835b5de44`.
+  - `io.agora.infra:aosl:1.2.13.1` — 853,532 bytes; SHA-256 `0fc7c5f5bdfab7ce8c6dcd066dd4ecc5cbeb68cd0d9f3fa83e01857110456584`.
+- Full report: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/AGORA-RTC-4.5.2-NATIVE-ARTIFACT-COMPARISON-2027-01-01.md`.
+- The Maven POMs identify the proprietary AGORA SDK License. Therefore the AAR binaries were not committed to this public repository; only coordinates, hashes, and byte-match evidence were retained. This avoids redistributing vendor binaries without confirmed redistribution rights.
+- The all-extensions `io.agora.rtc:full-sdk:4.5.2` aggregator declares many optional extensions not represented in the original APK's recovered native-library inventory. The observed library set supports the individual base/AINS/AIAEC module combination rather than assuming the all-extensions aggregator was used.
+- **Conclusion:** Agora RTC 4.5.2 core, AINS 4.5.2, AIAEC 4.5.2, and AOSL 1.2.13.1 are strongly confirmed as the original native-library sources.
+- No Gradle dependency declarations or application source were changed. No APK was built.
