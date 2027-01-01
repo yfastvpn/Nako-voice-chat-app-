@@ -49,3 +49,12 @@ A targeted Chinese-language Firecrawl search surfaced the official NetEase Yidun
 Official guide: https://support.dun.163.com/documents/413846598587424768?docId=697945646425726976
 
 This reinforces that the exact AAR is not a public Maven/GitHub artifact and that the appropriate route is an authorized vendor/support handover. It does not justify using the generic Android reinforcement-tool installer or a different AAR.
+
+
+## Official Gitee organization follow-up
+
+A focused developer-index search of the official NetEase Yidun Gitee organization (`gitee.com/netease_yidun`) for `HTProtect`, `HTProtectLib`, and Android anti-cheat returned only unrelated official Android sample repositories (QuickPass and Alive Detection); it did not surface a dedicated HTProtect source repository or an AAR artifact. The organization profile lists multiple public SDK/demo repositories, but this search did not identify a historical HTProtect package. This is a bounded public-index result, not proof that no private or authenticated vendor download exists.
+
+Official organization: https://gitee.com/netease_yidun
+
+The authorized vendor-support handover remains the only evidence-backed route for the exact 5.6.7 local AAR.
