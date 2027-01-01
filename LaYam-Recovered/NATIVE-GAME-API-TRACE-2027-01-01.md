@@ -447,3 +447,23 @@ This pass confirms the setter destinations and request use, but has not yet esta
 - `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/VptHomeGameFragment.smali`
 
 No live endpoint was called, no bet or wallet operation was made, and no APK was built.
+
+
+## 14. Game ID origin — resolved from MainLoopEntity (2027-01-01)
+
+A follow-up trace inspected the asynchronous callbacks associated with the dialogs' game-state/main-loop calls. In all four native dialogs, the callback receives a `MainLoopEntity`, reads `getGameId()`, and passes that String into the dialog's synthetic setter for field `a`.
+
+| Dialog | Callback class | Source model | Setter used |
+|---|---|---|---|
+| Greedy | `GreedyGameDialog$u` | `MainLoopEntity.getGameId()` | `GreedyGameDialog.d0(..., String)` |
+| Fruit Machine | `FruitMachineGameDialog$q` | `MainLoopEntity.getGameId()` | `FruitMachineGameDialog.a0(..., String)` |
+| Tarot Cards | `TarotCardsGameDialog$t` | `MainLoopEntity.getGameId()` | `TarotCardsGameDialog.X(..., String)` |
+| SMK | `SmkGameDialog$q` | `MainLoopEntity.getGameId()` | `SmkGameDialog.U(..., String)` |
+
+This establishes that the dialog's `gameId` used in later user-state, result, rank, auto-bet and bet request bodies is populated from the game-state/main-loop response model, rather than from the Home > Games tile or a dialog constructor argument.
+
+The callback also reads `MainLoopEntity.getRound()` for round display/state handling. That is a separate field from `gameId`; the inspected request bodies documented in section 11 do not explicitly add a `roundId` key.
+
+### Remaining Greedy lastGameId gap
+
+The Greedy auto-bet body still reads `lastGameId` from dialog field `b`. This pass did not establish the full upstream semantic origin of the value supplied to that field's setter. It remains unresolved; do not equate it with `MainLoopEntity.round` without tracing the relevant callback/accessor chain.
