@@ -83,6 +83,13 @@ jobs:
             fi
           done
 
+      - name: Capture Android signing fingerprints
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/preflight
+          gradle --no-daemon :app:signingReport 2>&1 | tee build/preflight/signing-report.txt
+
       - name: Assemble debug APK (diagnostic only)
         id: assemble
         continue-on-error: true
