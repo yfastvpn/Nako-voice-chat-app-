@@ -1,0 +1,204 @@
+# Huawei IAP 6.8.0.300 official AAR inspection
+
+- Candidate coordinate is taken from Huawei's official IAP version-history/documentation family and is inspected against the original APK class inventory.
+- This does not assume the app actually resolved this version; the original APK does not expose a literal IAP version marker.
+
+## Artifact
+
+- Coordinate: \`com.huawei.hms:iap:6.8.0.300\`
+- Repository: https://developer.huawei.com/repo
+- POM: https://developer.huawei.com/repo/com/huawei/hms/iap/6.8.0.300/iap-6.8.0.300.pom
+- AAR: https://developer.huawei.com/repo/com/huawei/hms/iap/6.8.0.300/iap-6.8.0.300.aar
+- AAR size: 130410 bytes
+- AAR SHA-256: \`cd9bb29ff1d64ca04d7ec907ac96f1cdfb3df7e504df847e9a88ca328733290a\`
+- classes.jar size: 134371 bytes
+- classes.jar SHA-256: \`3fa033a32a654320a2a83c8506801abbae92ee1b6d7ba01ef7d399959ee37ca3\`
+- Class count: 143
+
+## IAP / Full SDK class inspection
+
+- Original APK IAP-related Smali classes found: 98
+- Candidate AAR class names matching selected IAP/Full-SDK terms: 67
+
+### Candidate AAR class names
+
+- \`com.huawei.hms.iap.Iap\`
+- \`com.huawei.hms.iap.IapApiException\`
+- \`com.huawei.hms.iap.IapClient\`
+- \`com.huawei.hms.iap.IapClient$PriceType\`
+- \`com.huawei.hms.iap.a\`
+- \`com.huawei.hms.iap.b\`
+- \`com.huawei.hms.iap.c\`
+- \`com.huawei.hms.iap.d\`
+- \`com.huawei.hms.iap.e\`
+- \`com.huawei.hms.iap.entity.BaseReq\`
+- \`com.huawei.hms.iap.entity.ConsumeOwnedPurchaseReq\`
+- \`com.huawei.hms.iap.entity.ConsumeOwnedPurchaseResult\`
+- \`com.huawei.hms.iap.entity.InAppPurchaseData\`
+- \`com.huawei.hms.iap.entity.InAppPurchaseData$PurchaseState\`
+- \`com.huawei.hms.iap.entity.IsEnvReadyReq\`
+- \`com.huawei.hms.iap.entity.IsEnvReadyResult\`
+- \`com.huawei.hms.iap.entity.IsSandboxActivatedReq\`
+- \`com.huawei.hms.iap.entity.IsSandboxActivatedResult\`
+- \`com.huawei.hms.iap.entity.OrderStatusCode\`
+- \`com.huawei.hms.iap.entity.OwnedPurchasesReq\`
+- \`com.huawei.hms.iap.entity.OwnedPurchasesResult\`
+- \`com.huawei.hms.iap.entity.ProductInfo\`
+- \`com.huawei.hms.iap.entity.ProductInfoReq\`
+- \`com.huawei.hms.iap.entity.ProductInfoResult\`
+- \`com.huawei.hms.iap.entity.PurchaseIntentReq\`
+- \`com.huawei.hms.iap.entity.PurchaseIntentResult\`
+- \`com.huawei.hms.iap.entity.PurchaseIntentWithPriceReq\`
+- \`com.huawei.hms.iap.entity.PurchaseResultInfo\`
+- \`com.huawei.hms.iap.entity.SignAlgorithmConstants\`
+- \`com.huawei.hms.iap.entity.StartIapActivityReq\`
+- \`com.huawei.hms.iap.entity.StartIapActivityResult\`
+- \`com.huawei.hms.iap.entity.a\`
+- \`com.huawei.hms.iap.entity.b\`
+- \`com.huawei.hms.iap.entity.c\`
+- \`com.huawei.hms.iap.entity.d\`
+- \`com.huawei.hms.iap.entity.e\`
+- \`com.huawei.hms.iap.entity.f\`
+- \`com.huawei.hms.iap.entity.g\`
+- \`com.huawei.hms.iap.f\`
+- \`com.huawei.hms.iap.g\`
+- \`com.huawei.hms.iap.h\`
+- \`com.huawei.hms.iap.i\`
+- \`com.huawei.hms.iap.j\`
+- \`com.huawei.hms.iap.k\`
+- \`com.huawei.hms.iap.l\`
+- \`com.huawei.hms.iap.m\`
+- \`com.huawei.hms.iap.n\`
+- \`com.huawei.hms.iap.o\`
+- \`com.huawei.hms.iap.p\`
+- \`com.huawei.hms.iap.p$a\`
+- \`com.huawei.hms.iap.q\`
+- \`com.huawei.hms.iap.task.BaseIapFullTask\`
+- \`com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask\`
+- \`com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask$1\`
+- \`com.huawei.hms.iap.task.CreatePurchaseTask\`
+- \`com.huawei.hms.iap.task.IapFailureTask\`
+- \`com.huawei.hms.iap.task.IsEnvReadyTask\`
+- \`com.huawei.hms.iap.task.IsEnvReadyTask$1\`
+- \`com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask\`
+- \`com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask$1\`
+- \`com.huawei.hms.iap.task.ObtainOwnedPurchasesTask\`
+- \`com.huawei.hms.iap.task.ObtainOwnedPurchasesTask$1\`
+- \`com.huawei.hms.iap.task.ProductInfoTask\`
+- \`com.huawei.hms.iap.task.ProductInfoTask$1\`
+- \`com.huawei.hms.iap.util.IapClientHelper\`
+- \`com.huawei.hms.iap.util.a\`
+- \`com.huawei.hms.iap.util.b\`
+
+### Original APK IAP-related class paths
+
+- \`_classes3.com.huawei.hms.iap.Iap\`
+- \`_classes3.com.huawei.hms.iap.IapApiException\`
+- \`_classes3.com.huawei.hms.iap.IapClient\`
+- \`_classes3.com.huawei.hms.iap.IapClient$PriceType\`
+- \`_classes3.com.huawei.hms.iap.a\`
+- \`_classes3.com.huawei.hms.iap.b\`
+- \`_classes3.com.huawei.hms.iap.c\`
+- \`_classes3.com.huawei.hms.iap.d\`
+- \`_classes3.com.huawei.hms.iap.e\`
+- \`_classes3.com.huawei.hms.iap.entity.BaseReq\`
+- \`_classes3.com.huawei.hms.iap.entity.ConsumeOwnedPurchaseReq\`
+- \`_classes3.com.huawei.hms.iap.entity.ConsumeOwnedPurchaseResult\`
+- \`_classes3.com.huawei.hms.iap.entity.InAppPurchaseData\`
+- \`_classes3.com.huawei.hms.iap.entity.InAppPurchaseData$PurchaseState\`
+- \`_classes3.com.huawei.hms.iap.entity.IsEnvReadyReq\`
+- \`_classes3.com.huawei.hms.iap.entity.IsEnvReadyResult\`
+- \`_classes3.com.huawei.hms.iap.entity.IsSandboxActivatedReq\`
+- \`_classes3.com.huawei.hms.iap.entity.IsSandboxActivatedResult\`
+- \`_classes3.com.huawei.hms.iap.entity.OrderStatusCode\`
+- \`_classes3.com.huawei.hms.iap.entity.OwnedPurchasesReq\`
+- \`_classes3.com.huawei.hms.iap.entity.OwnedPurchasesResult\`
+- \`_classes3.com.huawei.hms.iap.entity.ProductInfo\`
+- \`_classes3.com.huawei.hms.iap.entity.ProductInfoReq\`
+- \`_classes3.com.huawei.hms.iap.entity.ProductInfoResult\`
+- \`_classes3.com.huawei.hms.iap.entity.PurchaseIntentReq\`
+- \`_classes3.com.huawei.hms.iap.entity.PurchaseIntentResult\`
+- \`_classes3.com.huawei.hms.iap.entity.PurchaseIntentWithPriceReq\`
+- \`_classes3.com.huawei.hms.iap.entity.PurchaseResultInfo\`
+- \`_classes3.com.huawei.hms.iap.entity.RedeemCodeResultInfo\`
+- \`_classes3.com.huawei.hms.iap.entity.ScanRedeemCodeResult\`
+- \`_classes3.com.huawei.hms.iap.entity.SignAlgorithmConstants\`
+- \`_classes3.com.huawei.hms.iap.entity.StartIapActivityReq\`
+- \`_classes3.com.huawei.hms.iap.entity.StartIapActivityResult\`
+- \`_classes3.com.huawei.hms.iap.entity.a\`
+- \`_classes3.com.huawei.hms.iap.entity.b\`
+- \`_classes3.com.huawei.hms.iap.entity.c\`
+- \`_classes3.com.huawei.hms.iap.entity.d\`
+- \`_classes3.com.huawei.hms.iap.entity.e\`
+- \`_classes3.com.huawei.hms.iap.entity.f\`
+- \`_classes3.com.huawei.hms.iap.entity.g\`
+- \`_classes3.com.huawei.hms.iap.f\`
+- \`_classes3.com.huawei.hms.iap.g\`
+- \`_classes3.com.huawei.hms.iap.h\`
+- \`_classes3.com.huawei.hms.iap.i\`
+- \`_classes3.com.huawei.hms.iap.j\`
+- \`_classes3.com.huawei.hms.iap.k\`
+- \`_classes3.com.huawei.hms.iap.l\`
+- \`_classes3.com.huawei.hms.iap.m\`
+- \`_classes3.com.huawei.hms.iap.n\`
+- \`_classes3.com.huawei.hms.iap.o\`
+- \`_classes3.com.huawei.hms.iap.p\`
+- \`_classes3.com.huawei.hms.iap.p$a\`
+- \`_classes3.com.huawei.hms.iap.q\`
+- \`_classes3.com.huawei.hms.iap.r\`
+- \`_classes3.com.huawei.hms.iap.task.BaseIapFullTask\`
+- \`_classes3.com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask\`
+- \`_classes3.com.huawei.hms.iap.task.ConsumeOwnedPurchaseTask$1\`
+- \`_classes3.com.huawei.hms.iap.task.CreatePurchaseTask\`
+- \`_classes3.com.huawei.hms.iap.task.IapFailureTask\`
+- \`_classes3.com.huawei.hms.iap.task.IsEnvReadyTask\`
+- \`_classes3.com.huawei.hms.iap.task.IsEnvReadyTask$1\`
+- \`_classes3.com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask\`
+- \`_classes3.com.huawei.hms.iap.task.ObtainOwnedPurchaseRecordTask$1\`
+- \`_classes3.com.huawei.hms.iap.task.ObtainOwnedPurchasesTask\`
+- \`_classes3.com.huawei.hms.iap.task.ObtainOwnedPurchasesTask$1\`
+- \`_classes3.com.huawei.hms.iap.task.ProductInfoTask\`
+- \`_classes3.com.huawei.hms.iap.task.ProductInfoTask$1\`
+- \`_classes3.com.huawei.hms.iap.util.IapClientHelper\`
+- \`_classes3.com.huawei.hms.iap.util.a\`
+- \`_classes3.com.huawei.hms.iap.util.b\`
+- \`_classes3.com.huawei.hms.iap.util.c\`
+- \`_classes3.com.huawei.hms.support.api.paytask.BasePayServiceTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.GetPurchaseInfoTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.GetWalletUiIntentTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.HwWalletInfoTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.HwWalletUiIntentReq\`
+- \`_classes3.com.huawei.hms.support.api.paytask.OrderTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.Pay\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayClient\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayClientEntryImpl\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayClientFullImpl\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayClientImpl\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayHmsClient\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayHmsClientBuilder\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayOptions\`
+- \`_classes3.com.huawei.hms.support.api.paytask.PayTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.ProductDetailTaskApiCall\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.BaseFullSdkTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.FailureTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.FullSdkPayTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.FullSdkProductPayTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.FullSdkWithholdTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.OrderDetailTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.OrderDetailTask$1\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.ProductDetailTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.ProductDetailTask$1\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.PurchaseInfoTask\`
+- \`_classes3.com.huawei.hms.support.api.paytask.fullsdk.PurchaseInfoTask$1\`
+
+## POM dependencies
+
+- com.huawei.hms:base:6.8.0.300 (compile)
+
+## Interpretation
+
+- The official IAP AAR is inspected as a candidate package owner for the wrapper APIs found in LaYam.
+- Presence of standard \`com.huawei.hms.iap\` classes does not prove that the optional IAP Full SDK implementation is included.
+- If \`com.huawei.hms.iapfull.pay.PayActivity\`, \`IIapFullAPIVer4\`, or \`WebProductPayRequest\` are absent from this AAR, that only means this inspected AAR does not contain those definitions; a separate optional artifact or runtime delivery path remains possible.
+- No IAP API calls, purchases, payments, or account operations were performed.
+- No Gradle declarations or app source were changed. No APK was built.
