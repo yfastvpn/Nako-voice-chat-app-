@@ -43,7 +43,7 @@ All paths below are recovery-only. They have not been added to Gradle.
 - **BRVAH:** official 3.0.15 and 3.0.16 AARs were compared. Runtime bytecode is equivalent after constant-pool normalization; consumer ProGuard rules differ. Exact patch still requires original build metadata. See [comparison](BRVAH-3.0.15-3.0.16-AAR-COMPARISON-2027-01-01.md).
 - **Data Binding markers:** three APK marker labels are internal module names, not Maven artifact IDs. Published candidate modules were matched by 100% class-path overlap, but original Gradle resolution is still missing.
 - **Backend:** public API route names and client request/response behavior are recovered, but the server implementation, database schema, settlement logic, and official backend source remain unavailable.
-- **Build system:** no original Gradle wrapper, module build scripts, signing configuration, or dependency lockfiles have been recovered. Do not guess these or start packaging.
+- **Build system:** original APK manifest confirms compileSdk/targetSdk 36, minSdk 23; embedded tooling metadata records Gradle 8.7, Kotlin Gradle plugin 1.8.0 and Java 17. However, no original Gradle wrapper, module build scripts, AGP declaration, signing configuration, or dependency lockfiles have been recovered. Do not guess these or start packaging. See [build-source recovery check](ANDROID-BUILD-SOURCE-RECOVERY-CHECK-2027-01-01.md).
 
 ## Main technical reports
 
