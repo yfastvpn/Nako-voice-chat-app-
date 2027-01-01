@@ -278,3 +278,21 @@ The Retrofit declarations in the secondary `com.bofu.common.http.ApiService` wer
 | /api/voicechat/mission/signV3 | POST | HttpResult<VptSignCheckInSuccessEntity> |
 
 These are static declarations from the recovered client. They do not prove current server availability, nor do they reveal the server-side controller or Admin campaign storage model.
+
+
+## DEX-3 / DEX-4 boundary verification (2027-01-01 continuation)
+
+The recursive Git Trees API inventories for the remaining two APK DEX trees were fetched and checked without truncation:
+
+| DEX tree | Tree entries | Truncated | `com/bofu/chat/layam` paths | `ApiService.smali` matches |
+|---|---:|---|---:|---:|
+| `smali_classes3` | 10,097 | no | 0 | 0 |
+| `smali_classes4` | 6,860 | no | 0 | 0 |
+
+The path filter also found no app-package files in either tree and no file named `ApiService.smali`. The matches in these trees are framework/SDK/dependency code (including Retrofit, Google, and NetEase libraries), not another copy of the LaYam app's own `com.bofu.chat.layam` API helper. This narrows the next static callsite pass to the app-bearing DEX trees already identified (primary `smali` and `smali_classes2`), while not claiming that obfuscated third-party code can never contain relevant behavior.
+
+The recovered Java/Kotlin source tree was also re-enumerated (21,148 total entries, not truncated). A filename filter found the known Rocket and campaign DTOs, but no Java file named `ApiService.java` and no plainly named Rocket/Universal activity class. This is consistent with the recovered helper and callsites being obfuscated in the smali layer; it is not evidence that the underlying feature is absent.
+
+Targeted GitHub code-search checks for `ApiService getUniversalActInfo`, `rocketAactInfo awardInfo`, `/api/voicechat/universal/act/info`, and `ApiService getAnchorActList` produced no new concrete Universal-activity or Rocket-info/award caller. Search matches were existing recovery reports and the Retrofit interface declarations only. Therefore no new exact Rocket info/award URL/body or Universal-activity caller is claimed.
+
+No Admin-host paths were crawled, no API requests were made, no credentials were used, and no production or infrastructure state was changed. The original Admin backend/database and actual configured event rows remain unrecovered.
