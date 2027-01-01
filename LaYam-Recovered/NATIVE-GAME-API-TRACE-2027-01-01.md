@@ -252,3 +252,60 @@ The earlier route-family identification is therefore confirmed at the exact help
 ### Scope
 
 This resolves the endpoint mapping for inspected helper call sites, not all request fields. The HTTP wrapper accepts a `HashMap` and passes it to Retrofit as a `Map`; authentication/common headers are handled outside the caller's visible parameter map. No server implementation, balance mutation, payout, random-result algorithm, or settlement behavior is exposed by this client-side trace.
+
+
+## 9. Shared HTTP wrapper resolution — exact route-to-method map (2027-01-01)
+
+The shared `http/b.smali` wrapper was decoded statically. Each one-letter wrapper method resolves to an `ApiService` method and a Base64-encoded route string. This closes the earlier ambiguity about the wrapper identifiers:
+
+| Wrapper | ApiService method | Exact route |
+|---|---|---|
+| `A` | `getGameResult` | `api/voicechat/games/wk/gameResult` |
+| `B` | `getDailyGameWin` | `api/voicechat/games/wk/getDailyGameWin` |
+| `C` | `getSmkInfo` | `api/voicechat/games/wk/gameInfo` |
+| `D` | `getPrizeRecord` | `api/voicechat/games/wk/user/gameRecord` |
+| `E` | `getTodayRank` | `api/voicechat/games/wk/todayRank` |
+| `F` | `betFood` | `api/voicechat/games/gd/betFood` |
+| `G` | `mainLoop` | `api/voicechat/games/smk/gameStateV2` |
+| `H` | `mainLoop` | `api/voicechat/games/gd/gameState` |
+| `I` | `mainLoop` | `api/voicechat/games/wk/gameState` |
+| `J` | `queryNormalGameUserToken` | `api/voicechat/game/queryUserToken` |
+| `K` | `betFood` | `api/voicechat/games/wk/betFood` |
+| `a` | `betFood` | `api/voicechat/games/gd/autoBetFood` |
+| `b` | `betFood` | `api/voicechat/games/smk/betFood` |
+| `c` | `foodStateHot` | `api/voicechat/games/gd/foodState` |
+| `d` | `foodStateHot` | `api/voicechat/games/smk/foodState` |
+| `e` | `getDailyGameWin` | `api/voicechat/games/gd/getDailyGameWin` |
+| `f` | `getGameResult` | `api/voicechat/games/smk/gameResult` |
+| `g` | `getGameResult` | `api/voicechat/games/gd/gameResult` |
+| `h` | `getSmkInfo` | `api/voicechat/games/gd/gameInfo` |
+| `i` | `getWkRecentPrize` | `api/voicechat/games/gd/getRecentPrize` |
+| `j` | `getPrizeRecord` | `api/voicechat/games/gd/user/gameRecord` |
+| `k` | `getTodayRank` | `api/voicechat/games/gd/todayRank` |
+| `l` | `queryNormalGameUserToken` | `api/voicechat/games/bluestar/queryUserToken` |
+| `n` | `getJoyGameUserToken` | `api/voicechat/game/getUserToken` |
+| `o` | `getPrizeRecord` | `api/voicechat/games/smk/user/gameRecord` |
+| `p` | `getRecentPrize` | `api/voicechat/games/wk/getRecentPrize` |
+| `q` | `getDailyGameWin` | `api/voicechat/games/smk/getDailyGameWin` |
+| `r` | `getSmkInfo` | `api/voicechat/games/smk/gameInfo` |
+| `s` | `getRecentPrize` | `api/voicechat/games/smk/getRecentPrize` |
+| `t` | `getTodayRank` | `api/voicechat/games/smk/todayRank` |
+| `u` | `getTokenLingXian` | `api/voicechat/games/h5/getToken` |
+| `v` | `getTokenLingXian` | `api/voicechat/games/hot/getToken` |
+| `w` | `getTokenLingXian` | `api/voicechat/games/lingxian/getToken` |
+| `x` | `getUserGameState` | `api/voicechat/games/smk/user/gameState` |
+| `y` | `getUserGameState` | `api/voicechat/games/gd/user/gameState` |
+| `z` | `getUserGameState` | `api/voicechat/games/wk/user/gameState` |
+
+### Confirmed dialog-to-route links
+
+The wrapper invocations found in the dialog files now resolve as follows:
+
+- **Greedy (GD):** `h` game info; `y` user game state; `H` game state; `e` daily win; `g` game result; `k` ranking; `a` auto-bet; `F` bet; `c` food state. Greedy's additional `lastGameId` + `gameId` request uses wrapper `a` (auto-bet); the `productId` request uses wrapper `F` (GD betFood).
+- **Fruit Machine (WK):** `C` game info; `I` game state; `K` betFood; `B` daily win; `A` game result; `z` user game state. Its `productId` call resolves to `K` (WK betFood).
+- **Tarot Cards (SMK):** `r` game info; `G` gameStateV2; `b` betFood; `q` daily win; `f` game result; `t` ranking; `x` user game state.
+- **SMK dialog:** `r` game info; `G` gameStateV2; `b` betFood; `q` daily win; `f` game result; `t` ranking; `x` user game state.
+
+### Evidence boundary
+
+This establishes the mobile client's exact route strings and Retrofit method names, plus the observed dialog call sites. It does not reveal server implementation, request validation, authentication semantics, random outcome generation, authoritative balance checks, or settlement/ledger rules. The names `betFood` and `autoBetFood` are endpoint/method labels, not proof of how any coin transaction is processed. No live endpoint was called.
