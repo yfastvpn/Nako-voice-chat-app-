@@ -52,3 +52,22 @@ These are documented app-facing API contracts, not Admin management endpoints an
 ## Next safe recovery step
 
 Use a complete local checkout or a repository tree/archive extraction to search all Java and Smali files for invoke instructions and URL constants, for example references to `ApiService;->dailyTaskDetail`, `ApiService;->getInviteV2`, and the corresponding `const-string` route values. Then map each call's constructed `Map` keys. This must remain static analysis of the recovered client. Do not query the disallowed Admin host, guess credentials, or infer current event rows from client models.
+
+
+## Follow-up search — 2027-01-01 21:27 local
+
+A second targeted pass searched the recovered repository for the remaining event DTO names and Retrofit method references.
+
+### Additional confirmed observations
+
+- `FirstRechargeEntity` is a minimal client model containing only `showFlag`. Recovered callback implementations in `VptRoomActivity$s`, `VptMineFragment$b`, and `HoRoomChatChooseGiftDialog$c` read that flag. This confirms several UI consumers of the first-recharge visibility state; it does not expose first-recharge campaign configuration or reward tiers.
+- `http.c.n0(HashMap)` is already mapped to `/api/voicechat/firstRechargeAct/showFlag` and the inspected `VptMineFragment.K()` caller passes an empty map.
+- The Retrofit interface declares generic `awardGearList(String, Map)` returning `ArrayList<VptCampaignGiftAwardEntity>` and `awardInfo(String, Map)` returning `RocketRewardEntity`. These interface declarations alone do not prove which feature invokes them or the concrete route/body.
+- `RechargeActQueryDTO` and `RechargeActAwardGearQueryDTO` are documented in the recovered Swagger catalogue with an `actId` field. This is API schema evidence only; no Android caller was located in this pass to confirm the actual value or request construction.
+- The public Swagger catalogue documents Universal Activity endpoints (`/api/voicechat/universal/act/info`, `awardGearList`, `rankList`) and their query DTOs. No corresponding Android call-site evidence was found in the targeted search.
+
+### Search boundary
+
+Targeted GitHub code searches for `ApiService;->awardInfo`, `ApiService;->awardGearList`, `ApiService;->getRankType`, `ApiService;->getFirstRechargeState`, `ApiService;->dailyTaskDetail`, and `ApiService;->getInviteV2` returned no indexed invocation results. This is an indexing/search limitation, not proof that those calls do not exist in every archived build. No new Rocket Info/Award caller, Universal Activity caller, or Recharge Activity info/gear caller was established.
+
+No API calls, Admin-host crawling, production changes, or authentication attempts were made.
