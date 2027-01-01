@@ -32,7 +32,7 @@ All paths below are recovery-only. They have not been added to Gradle.
 | Kotlin Coroutines | Exact 1.7.3 Android and Core-JVM JARs confirmed by embedded META-INF marker names and values | [Marker report](dependency-artifacts/databinding-coroutines/MARKER-MAPPING-REPORT.md) |
 | Data Binding | 8.5.2 adapters, ktx, runtime and common candidates; every candidate class path overlaps the original APK; viewbinding 8.5.2 recovered separately | [Candidate report](dependency-artifacts/databinding-8.5.2/DATABINDING-8.5.2-CANDIDATE-REPORT.md) |
 | Agora RTC | Core 4.5.2, AINS 4.5.2, AIAEC 4.5.2, and AOSL 1.2.13.1 native libraries match original APK byte-for-byte; AARs not committed because Agora POM identifies proprietary license | [Comparison report](AGORA-RTC-4.5.2-NATIVE-ARTIFACT-COMPARISON-2027-01-01.md) |
-| Google Play Billing | Exact 8.0.0 AAR, POM, extracted classes.jar and class inventories recovered; original manifest metadata and `billing.properties` both say 8.0.0. Exact class-name overlap is partial due to R8-obfuscated internals. | [Artifacts](dependency-artifacts/google-play-billing-8.0.0/) |
+| Google Play Billing | Exact 8.0.0 AAR, POM, extracted classes.jar and class inventories recovered; original manifest metadata and `billing.properties` both say 8.0.0. Exact class-name overlap is partial due to R8-obfuscated internals. Final recovery workflow run `53140007532` completed successfully (all steps successful). | [Artifacts](dependency-artifacts/google-play-billing-8.0.0/) |
 
 ## Dependencies still unresolved
 
