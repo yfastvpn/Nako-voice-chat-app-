@@ -75,7 +75,8 @@ jobs:
             LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground \
             LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_emoji_ck_bg \
             LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_popup_menu_bg \
-            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box_pressed; do
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box_pressed \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box; do
             if [ -f "${base}.9.png" ]; then
               test ! -e "${base}.png"
               mv "${base}.9.png" "${base}.png"
