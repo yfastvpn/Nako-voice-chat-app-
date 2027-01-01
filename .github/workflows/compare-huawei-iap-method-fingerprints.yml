@@ -1,0 +1,161 @@
+name: Compare Huawei IAP method fingerprints
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/compare-huawei-iap-method-fingerprints.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  fingerprint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare original APK methods with official IAP AARs
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import io, zipfile, re, subprocess, tempfile, hashlib, xml.etree.ElementTree as ET
+
+          repo="https://developer.huawei.com/repo"
+          group="com.huawei.hms"
+          versions=["6.8.0.300","6.9.0.300","6.10.0.300","6.11.0.300","6.13.0.300","6.16.6.303"]
+          apk_root=Path("LaYam-Recovered/apktool-smali")
+          apk={}
+          for p in apk_root.rglob("*.smali"):
+              content=p.read_text(encoding="utf-8",errors="replace")
+              desc=None
+              methods=set()
+              for line in content.splitlines():
+                  if line.startswith(".class "):
+                      desc=next((x[1:-1] for x in line.split() if x.startswith("L") and x.endswith(";")),None)
+                  elif line.startswith(".method "):
+                      m=re.search(r"\s([^\s(]+)(\(.*)$",line)
+                      if m:
+                          methods.add((m.group(1),m.group(2)))
+              if desc and (desc.startswith("com/huawei/hms/iap/") or desc.startswith("com/huawei/hms/support/api/paytask/")):
+                  apk[desc.replace("/",".")]=methods
+
+          def fetch(url):
+              req=Request(url,headers={"User-Agent":"LaYam-Huawei-IAP-Method-Fingerprint/1.0"})
+              with urlopen(req,timeout=90) as r: return r.read()
+          def val(root,tag):
+              for e in root.iter():
+                  if e.tag.split("}")[-1]==tag: return (e.text or "").strip()
+              return None
+
+          lines=[
+              "# Huawei IAP method fingerprint comparison",
+              "",
+              f"- Original APK classes: {len(apk)}",
+              f"- Original APK methods across those classes: {sum(len(v) for v in apk.values())}",
+              "- Comparison uses class names and Smali method descriptors against methods exposed by javap from official Huawei AAR classes.jar files.",
+              "",
+              "| Version | APK classes found | Classes with exact method-set match | APK methods covered | APK methods missing |",
+              "|---|---:|---:|---:|---:|",
+          ]
+          details=[]
+          with tempfile.TemporaryDirectory() as td:
+              td=Path(td)
+              for version in versions:
+                  rel=f"{group.replace('.','/')}/iap/{version}/iap-{version}"
+                  try:
+                      pom=fetch(f"{repo}/{rel}.pom")
+                      root=ET.fromstring(pom)
+                      if (val(root,"groupId"),val(root,"artifactId"),val(root,"version"))!=(group,"iap",version):
+                          raise RuntimeError("POM coordinates mismatch")
+                      aar=fetch(f"{repo}/{rel}.aar")
+                      with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                          jar=z.read("classes.jar")
+                      jar_path=td/f"iap-{version}.jar"
+                      jar_path.write_bytes(jar)
+                      with zipfile.ZipFile(io.BytesIO(jar)) as z:
+                          candidates={n[:-6].replace("/",".") for n in z.namelist() if n.endswith(".class")}
+                      class_found=0
+                      exact=0
+                      covered=0
+                      missing_total=0
+                      per_class=[]
+                      for cls, apk_methods in apk.items():
+                          if cls not in candidates:
+                              missing_total += len(apk_methods)
+                              per_class.append((cls,0,len(apk_methods),False))
+                              continue
+                          class_found += 1
+                          cp=subprocess.run(["javap","-p","-s","-classpath",str(jar_path),cls],capture_output=True,text=True)
+                          if cp.returncode != 0:
+                              missing_total += len(apk_methods)
+                              per_class.append((cls,0,len(apk_methods),False))
+                              continue
+                          lines_out=cp.stdout.splitlines()
+                          candidate_methods=set()
+                          pending=None
+                          for line in lines_out:
+                              stripped=line.strip()
+                              if stripped.startswith("descriptor:"):
+                                  descriptor=stripped.split(":",1)[1].strip()
+                                  if pending and "(" in descriptor:
+                                      candidate_methods.add((pending,descriptor))
+                                  pending=None
+                              elif "(" in stripped and stripped.endswith(";") and not stripped.startswith("descriptor:"):
+                                  m=re.search(r"([A-Za-z_$<>][\w$<>]*)\s*\(",stripped)
+                                  if m:
+                                      pending=m.group(1)
+                                      if pending==cls.rsplit(".",1)[-1]:
+                                          pending="<init>"
+                          matched=apk_methods & candidate_methods
+                          covered += len(matched)
+                          missing=len(apk_methods-matched)
+                          missing_total += missing
+                          is_exact=(apk_methods==candidate_methods)
+                          if is_exact: exact += 1
+                          if missing:
+                              per_class.append((cls,len(matched),missing,is_exact))
+                      lines.append(f"| {version} | {class_found} | {exact} | {covered} | {missing_total} |")
+                      details += [
+                          f"## {version}",
+                          "",
+                          f"- AAR bytes: {len(aar)}",
+                          f"- AAR SHA-256: {hashlib.sha256(aar).hexdigest()}",
+                          f"- Original APK classes found in AAR: {class_found}/{len(apk)}",
+                          f"- Classes with identical method sets: {exact}",
+                          f"- APK method signatures matched: {covered}/{sum(len(v) for v in apk.values())}",
+                          f"- APK method signatures not found: {missing_total}",
+                          "",
+                          "### Classes with missing method signatures (first 100)",
+                          "",
+                      ]
+                      for cls,matched,missing,is_exact in per_class[:100]:
+                          if missing:
+                              details.append(f"- {cls}: matched {matched}; missing {missing}; exact={is_exact}")
+                      details.append("")
+                  except Exception as e:
+                      lines.append(f"| {version} | — | — | — | unavailable ({type(e).__name__}: {e}) |")
+          lines += ["","## Per-version details","",*details,
+                    "## Interpretation","","- A method-signature match is stronger than class-name overlap, but a version is not proven unless the observed APK method surface uniquely identifies it and the dependency context agrees.",
+                    "- Extra candidate methods may be removed by R8 during APK packaging; absent methods may indicate version drift or transformation.",
+                    "- No payment or IAP service operations were executed. No Gradle or app source changes were made. No APK was built."]
+          out=Path("LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md")
+          out.write_text("\n".join(lines)+"\n",encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit method fingerprint report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/huawei-iap-6.8.0.300/IAP-METHOD-FINGERPRINT-COMPARISON.md
+          if git diff --cached --quiet; then
+            echo "No method fingerprint report changes."
+            exit 0
+          fi
+          git commit -m "Compare Huawei IAP method fingerprints"
+          git pull --rebase origin main
+          git push origin HEAD:main
