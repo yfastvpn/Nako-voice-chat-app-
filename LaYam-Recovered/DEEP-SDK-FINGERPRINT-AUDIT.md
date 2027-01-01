@@ -412,3 +412,16 @@ LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/an
 LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/com.google.android.material_material.version: 1.6.0
 LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/kotlinx_coroutines_android.version: 1.7.3
 LaYam-Recovered/base-apk-variants/missing-from-working-tree/original/META-INF/kotlinx_coroutines_core.version: 1.7.3
+
+
+## Verified follow-up — 2027-01-01
+
+The earlier candidate-only notes above are superseded for Agora and HTProtect by direct version-return/build metadata inspection:
+
+- **Agora RTC 4.5.2 confirmed**: the original arm64 library's exported `Java_io_agora_rtc2_internal_RtcEngineImpl_nativeGetSdkVersion` calls `getAgoraSdkVersion`; that routine returns the exact NUL-terminated string `4.5.2`.
+- **Netease HTProtect 5.6.7 confirmed**: the original `com.netease.htprotect.BuildConfig` class declares `VERSION_NAME = "5.6.7"`, and `HTProtect.init(...)` consumes that module constant.
+- **Netease IM Core 9.21.0** remains strongly supported by its embedded SDK user-agent.
+- **SQLCipher exact version** remains unresolved; package namespace alone is not a version.
+- **Netease IM UIKit exact version** remains unresolved independently of NIM core.
+
+See `LaYam-Recovered/SDK-VERSION-RECONCILIATION-2027-01-01.md` for evidence and scope.
