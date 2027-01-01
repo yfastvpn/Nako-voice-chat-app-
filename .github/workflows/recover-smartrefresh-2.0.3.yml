@@ -1,0 +1,126 @@
+name: Recover SmartRefreshLayout 2.0.3 artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-smartrefresh-2.0.3.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and verify exact SmartRefreshLayout 2.0.3 artifacts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import hashlib, io, json, zipfile, re
+
+          base = "http://maven.xdja.com:8081/nexus3/repository/aliyun/com/scwang/smart"
+          out = Path("LaYam-Recovered/dependency-artifacts/smartrefresh-2.0.3")
+          out.mkdir(parents=True, exist_ok=True)
+
+          artifacts = [
+              ("refresh-layout-kernel", 83169, "com/scwang/smart/refresh/layout/SmartRefreshLayout.class"),
+              ("refresh-header-material", 20917, "com/scwang/smart/refresh/header/MaterialHeader.class"),
+              ("refresh-footer-classics", 14322, "com/scwang/smart/refresh/footer/ClassicsFooter.class"),
+          ]
+          manifest = [
+              "# SmartRefreshLayout 2.0.3 — recovered Maven artifacts",
+              "",
+              "- Version: 2.0.3",
+              "- Upstream project: https://github.com/scwang90/SmartRefreshLayout/tree/V2.0.3",
+              "- License: Apache License 2.0 (see LICENSE-SmartRefreshLayout-2.0.3.txt)",
+              "- Recovery mirror: maven.xdja.com Nexus public mirror (repository path: aliyun)",
+              "- These are recovery-only files. No Gradle dependency declaration was changed and no APK was built.",
+              "",
+              "| Module | Coordinate | Size (bytes) | SHA-256 | Verified class |",
+              "|---|---|---:|---|---|",
+          ]
+
+          def get(url):
+              req = Request(url, headers={"User-Agent": "LaYam-SDK-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  data = response.read()
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return data
+
+          for module, expected_size, class_path in artifacts:
+              rel = f"{module}/2.0.3/{module}-2.0.3"
+              aar_url = f"{base}/{module}/2.0.3/{module}-2.0.3.aar"
+              pom_url = f"{base}/{module}/2.0.3/{module}-2.0.3.pom"
+              aar = get(aar_url)
+              if len(aar) != expected_size:
+                  raise SystemExit(f"{module}: size mismatch; expected {expected_size}, got {len(aar)}")
+              if not aar.startswith(b"PK\\x03\\x04"):
+                  raise SystemExit(f"{module}: downloaded file is not a ZIP/AAR")
+              with zipfile.ZipFile(io.BytesIO(aar)) as z:
+                  bad = z.testzip()
+                  if bad:
+                      raise SystemExit(f"{module}: corrupt ZIP member {bad}")
+                  if "classes.jar" not in z.namelist():
+                      raise SystemExit(f"{module}: classes.jar missing")
+                  with zipfile.ZipFile(io.BytesIO(z.read("classes.jar"))) as classes:
+                      if class_path not in classes.namelist():
+                          raise SystemExit(f"{module}: expected class missing: {class_path}")
+              pom = get(pom_url).decode("utf-8", "strict")
+              if not re.search(r"<groupId>com\\.scwang\\.smart</groupId>", pom):
+                  raise SystemExit(f"{module}: POM group mismatch")
+              if not re.search(rf"<artifactId>{re.escape(module)}</artifactId>", pom):
+                  raise SystemExit(f"{module}: POM artifact mismatch")
+              if not re.search(r"<version>2\\.0\\.3</version>", pom):
+                  raise SystemExit(f"{module}: POM version mismatch")
+              aar_path = out / f"{module}-2.0.3.aar"
+              pom_path = out / f"{module}-2.0.3.pom"
+              aar_path.write_bytes(aar)
+              pom_path.write_text(pom, encoding="utf-8")
+              sha = hashlib.sha256(aar).hexdigest()
+              manifest.append(f"| {module} | `com.scwang.smart:{module}:2.0.3` | {len(aar)} | `{sha}` | `{class_path}` |")
+              print(f"VERIFIED {module}: {len(aar)} bytes, SHA-256 {sha}")
+
+          license_url = "https://raw.githubusercontent.com/scwang90/SmartRefreshLayout/V2.0.3/LICENSE"
+          license_data = get(license_url)
+          if b"Apache License" not in license_data or b"Version 2.0" not in license_data:
+              raise SystemExit("Upstream Apache-2.0 license verification failed")
+          (out / "LICENSE-SmartRefreshLayout-2.0.3.txt").write_bytes(license_data)
+
+          manifest += [
+              "",
+              "## Verification",
+              "",
+              "- Each AAR was downloaded from the listed public Maven mirror.",
+              "- File size was checked against the mirror's published directory listing.",
+              "- ZIP integrity was checked with Python zipfile.testzip().",
+              "- The expected module class was confirmed inside classes.jar.",
+              "- Each POM was checked for the exact groupId, artifactId, and version.",
+              "- SHA-256 values above were calculated from the downloaded AAR bytes.",
+              "- No source archive, Gradle file, build configuration, or application code was changed by this recovery step.",
+              "",
+              "The mirror does not expose a checksum sidecar for every module; SHA-256 values are therefore recorded as locally calculated integrity fingerprints, not represented as upstream-published checksums.",
+              "",
+              f"Artifact source base: `{base}`",
+              f"Upstream tag: {license_url}",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text("\\n".join(manifest) + "\\n", encoding="utf-8")
+          PY
+
+      - name: Commit recovered dependency artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/smartrefresh-2.0.3
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover SmartRefreshLayout 2.0.3 AAR artifacts"
+          git push origin HEAD:main
