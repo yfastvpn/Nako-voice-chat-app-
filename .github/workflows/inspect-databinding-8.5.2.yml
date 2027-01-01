@@ -1,0 +1,130 @@
+name: Inspect Data Binding 8.5.2 candidate artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/inspect-databinding-8.5.2.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare official Data Binding artifacts with original APK classes
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repo = "https://dl.google.com/dl/android/maven2"
+          candidates = [
+              ("androidx.databinding", "databinding-adapters", "8.5.2", "aar", "baseAdapters"),
+              ("androidx.databinding", "databinding-ktx", "8.5.2", "aar", "databindingKtx"),
+              ("androidx.databinding", "databinding-runtime", "8.5.2", "aar", "library"),
+              ("androidx.databinding", "databinding-common", "8.5.2", "jar", "transitive-common"),
+          ]
+          smali_root = Path("LaYam-Recovered/apktool-smali")
+          out = Path("LaYam-Recovered/dependency-artifacts/databinding-8.5.2")
+          out.mkdir(parents=True, exist_ok=True)
+          lines = [
+              "# Data Binding 8.5.2 candidate artifact inspection",
+              "",
+              "- The original APK has Data Binding 8.5.2 markers named baseAdapters, databindingKtx, library, and viewbinding.",
+              "- These are compared with the official published module artifacts; the marker names are internal module labels and are not assumed to be Maven artifact IDs.",
+              "- Candidate binaries are stored only when POM coordinates are exact and runtime class paths overlap the original APK's recovered Smali classes.",
+              "",
+              "| Candidate coordinate | Packaging | Bytes | SHA-256 | Candidate classes | APK class matches |",
+              "|---|---|---:|---|---:|---:|",
+          ]
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-DataBinding-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  return response.read()
+
+          def xml_value(root, tag):
+              for element in root.iter():
+                  if element.tag.split("}")[-1] == tag:
+                      return (element.text or "").strip()
+              return None
+
+          def apk_has_class(class_path):
+              rel = class_path[:-6] + ".smali"
+              return any(smali_root.glob(f"smali*/{rel}"))
+
+          for group, artifact, version, packaging, marker_label in candidates:
+              gp = group.replace(".", "/")
+              stem = f"{artifact}-{version}"
+              base = f"{repo}/{gp}/{artifact}/{version}/{stem}"
+              pom = fetch(f"{base}.pom")
+              root = ET.fromstring(pom)
+              coords = (xml_value(root, "groupId"), xml_value(root, "artifactId"), xml_value(root, "version"))
+              if coords != (group, artifact, version):
+                  raise SystemExit(f"POM mismatch for {artifact}: {coords}")
+              pom_packaging = xml_value(root, "packaging") or "jar"
+              if pom_packaging != packaging:
+                  raise SystemExit(f"Packaging mismatch for {artifact}: {pom_packaging} != {packaging}")
+              binary = fetch(f"{base}.{packaging}")
+              if not binary.startswith(b"PK\x03\x04"):
+                  raise SystemExit(f"Invalid archive: {artifact}")
+              with zipfile.ZipFile(io.BytesIO(binary)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt archive {artifact}: {bad}")
+                  if packaging == "aar":
+                      if "classes.jar" not in archive.namelist():
+                          raise SystemExit(f"Missing classes.jar in {artifact}")
+                      class_bytes = archive.read("classes.jar")
+                  else:
+                      class_bytes = binary
+              with zipfile.ZipFile(io.BytesIO(class_bytes)) as classes:
+                  class_names = [n for n in classes.namelist() if n.endswith(".class")]
+              matches = [name for name in class_names if apk_has_class(name)]
+              sha = hashlib.sha256(binary).hexdigest()
+              lines.append(f"| {group}:{artifact}:{version} | {packaging} | {len(binary)} | {sha} | {len(class_names)} | {len(matches)} |")
+              lines.append(f"- Marker association under investigation: {marker_label}; exact marker-to-coordinate mapping is not asserted.")
+              if matches:
+                  (out / f"{stem}.{packaging}").write_bytes(binary)
+                  (out / f"{stem}.pom").write_bytes(pom)
+                  lines.append(f"- Matching APK classes (sample): {', '.join(matches[:12])}")
+                  lines.append(f"- Stored as a recovery candidate because {len(matches)} class paths overlap the original APK.")
+              else:
+                  lines.append("- Not stored: no class path overlap with the original APK was found.")
+              lines.append("")
+
+          lines += [
+              "## ViewBinding",
+              "",
+              "- The separate exact marker coordinate androidx.databinding:viewbinding:8.5.2 was already recovered in the AndroidX marker batch. Its candidate AAR contains two classes.",
+              "",
+              "## Interpretation",
+              "",
+              "- A class-path overlap supports module-family identification but does not by itself prove the original Gradle coordinate or dependency scope.",
+              "- The original APK's exact marker names and values remain the primary evidence; no unverified Maven coordinate is inserted into Gradle.",
+              "- Any retained AARs are explicitly recovery candidates pending original Gradle resolution metadata.",
+              "- No Gradle files or application source were changed. No APK was built.",
+          ]
+          (out / "DATABINDING-8.5.2-CANDIDATE-REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
+          PY
+
+      - name: Commit Data Binding recovery candidates and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/databinding-8.5.2
+          if git diff --cached --quiet; then
+            echo "No Data Binding candidates matched."
+            exit 0
+          fi
+          git commit -m "Inspect Data Binding 8.5.2 recovery candidates"
+          git pull --rebase origin main
+          git push origin HEAD:main
