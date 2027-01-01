@@ -1,0 +1,152 @@
+name: Recover Google Play Billing 8.0.0 artifact
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-google-play-billing-8.0.0.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and fingerprint exact APK-marked Billing artifact
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from pathlib import Path
+          import hashlib, io, zipfile, re, xml.etree.ElementTree as ET
+
+          group = "com.android.billingclient"
+          artifact = "billing"
+          version = "8.0.0"
+          repo = "https://dl.google.com/dl/android/maven2"
+          base = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}"
+          out = Path("LaYam-Recovered/dependency-artifacts/google-play-billing-8.0.0")
+          out.mkdir(parents=True, exist_ok=True)
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Dependency-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return response.read()
+
+          def value(root, name):
+              for node in root.iter():
+                  if node.tag.split("}")[-1] == name:
+                      return (node.text or "").strip()
+              return None
+
+          pom_url = f"{repo}/{base}.pom"
+          aar_url = f"{repo}/{base}.aar"
+          pom = fetch(pom_url)
+          root = ET.fromstring(pom)
+          expected = {"groupId": group, "artifactId": artifact, "version": version}
+          actual = {k: value(root, k) for k in expected}
+          if actual != expected:
+              raise SystemExit(f"POM coordinates mismatch: {actual}")
+
+          aar = fetch(aar_url)
+          if not aar.startswith(b"PK\\x03\\x04"):
+              raise SystemExit("Billing AAR is not a valid ZIP archive")
+          with zipfile.ZipFile(io.BytesIO(aar)) as z:
+              bad = z.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt AAR member: {bad}")
+              names = z.namelist()
+              if "classes.jar" not in names:
+                  raise SystemExit("Billing AAR has no classes.jar")
+              jar_bytes = z.read("classes.jar")
+          with zipfile.ZipFile(io.BytesIO(jar_bytes)) as jar:
+              bad = jar.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt classes.jar member: {bad}")
+              vendor_classes = sorted(n[:-6].replace("/", ".") for n in jar.namelist() if n.endswith(".class"))
+
+          apk_classes = set()
+          apk_root = Path("LaYam-Recovered/apktool-smali")
+          for p in apk_root.rglob("*.smali"):
+              text = p.read_text(encoding="utf-8", errors="replace")
+              m = re.search(r"^\\.class\\s+.*?\\s+(L[^;]+;)", text, re.M)
+              if m:
+                  apk_classes.add(m.group(1)[1:-1].replace("/", "."))
+          billing_apk = sorted(c for c in apk_classes if c.startswith("com.android.billingclient."))
+          matched = sorted(set(billing_apk) & set(vendor_classes))
+          missing = sorted(set(billing_apk) - set(vendor_classes))
+          extra = sorted(set(vendor_classes) - set(billing_apk))
+
+          (out / f"{artifact}-{version}.aar").write_bytes(aar)
+          (out / f"{artifact}-{version}.pom").write_bytes(pom)
+          (out / "classes.jar").write_bytes(jar_bytes)
+          (out / "vendor-class-inventory.txt").write_text("\\n".join(vendor_classes) + "\\n", encoding="utf-8")
+          (out / "apk-billing-class-inventory.txt").write_text("\\n".join(billing_apk) + "\\n", encoding="utf-8")
+
+          sha_aar = hashlib.sha256(aar).hexdigest()
+          sha_jar = hashlib.sha256(jar_bytes).hexdigest()
+          deps = []
+          for dep in root.iter():
+              if dep.tag.split("}")[-1] == "dependency":
+                  item = {}
+                  for child in dep:
+                      item[child.tag.split("}")[-1]] = (child.text or "").strip()
+                  deps.append(item)
+
+          report = [
+              "# Google Play Billing 8.0.0 — exact APK-marked artifact recovery",
+              "",
+              "- Original APK metadata marker: `billing=8.0.0`.",
+              "- Original manifest contains `com.android.vending.BILLING` and BillingClient proxy activities.",
+              f"- Official Google Maven POM: {pom_url}",
+              f"- Official Google Maven AAR: {aar_url}",
+              f"- Verified POM coordinates: `{actual}`",
+              f"- AAR bytes: {len(aar)}",
+              f"- AAR SHA-256: `{sha_aar}`",
+              f"- classes.jar SHA-256: `{sha_jar}`",
+              f"- Vendor AAR class count: {len(vendor_classes)}",
+              f"- Original APK BillingClient classes: {len(billing_apk)}",
+              f"- Exact class-name overlap: {len(matched)}/{len(billing_apk)}",
+              "",
+              "## Original APK classes missing from official AAR",
+              "",
+              *([f"- `{x}`" for x in missing] or ["- None."]),
+              "",
+              "## Additional official AAR classes not present in the recovered APK",
+              "",
+              *([f"- `{x}`" for x in extra] or ["- None."]),
+              "",
+              "## POM dependencies",
+              "",
+              *([f"- `{d.get('groupId')}:{d.get('artifactId')}:{d.get('version') or '(managed)'}` scope=`{d.get('scope','compile')}` optional=`{d.get('optional','false')}`" for d in deps] or ["- No dependency entries."]),
+              "",
+              "## Interpretation",
+              "",
+              "- The exact 8.0.0 version is supported by the APK's embedded billing.properties marker and official Google Maven artifact coordinates.",
+              "- Class-name overlap is a consistency check, not by itself proof of the complete original dependency graph.",
+              "- The AAR, POM, extracted classes.jar, and class inventories are retained for recovery/reference only.",
+              "- Do not add or change Gradle dependencies until the complete original build configuration has been recovered.",
+              "- No purchase, billing connection, wallet operation, production action, or APK build was performed.",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text("\\n".join(report) + "\\n", encoding="utf-8")
+          print("\\n".join(report))
+          PY
+
+      - name: Commit recovered Billing artifact and report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add LaYam-Recovered/dependency-artifacts/google-play-billing-8.0.0
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover exact Google Play Billing 8.0.0 artifact"
+          git pull --rebase origin main
+          git push origin HEAD:main
