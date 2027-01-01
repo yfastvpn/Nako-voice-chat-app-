@@ -1,0 +1,71 @@
+name: Decompile LaYam public APK for static recovery
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/decompile-layam-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download verified XAPK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: layam-public-xapk-releases
+          path: input
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 53198604719
+          repository: yfastvpn/Nako-voice-chat-app-
+
+      - name: Extract latest base APK
+        run: |
+          set -euo pipefail
+          mkdir -p work/xapk work/apk work/jadx
+          unzip -q input/layam-public-xapk-releases.zip -d work/xapk
+          unzip -p work/xapk/LaYam-1.7.6-v119.xapk com.bofu.chat.layam.apk > work/apk/layam-1.7.6-v119.apk
+          test -s work/apk/layam-1.7.6-v119.apk
+          sha256sum work/apk/layam-1.7.6-v119.apk | tee work/base-apk.sha256
+
+      - name: Install JADX
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.2/jadx-1.5.2.zip -o /tmp/jadx.zip
+          mkdir -p /opt/jadx
+          unzip -q /tmp/jadx.zip -d /opt/jadx
+          chmod +x /opt/jadx/bin/jadx
+          /opt/jadx/bin/jadx --version
+
+      - name: Decompile latest base APK
+        run: |
+          set -euo pipefail
+          /opt/jadx/bin/jadx --no-res --show-bad-code --threads-count 2 -d work/jadx/LaYam-1.7.6 work/apk/layam-1.7.6-v119.apk
+          find work/jadx/LaYam-1.7.6 -type f | sort > work/decompiled-file-list.txt
+          grep -RhoE 'https?://[^"[:space:]]+' work/jadx/LaYam-1.7.6/sources 2>/dev/null | sort -u > work/decompiled-urls.txt || true
+          grep -RhoE '([A-Za-z0-9_./-]+/){1,}[A-Za-z0-9_./-]+' work/jadx/LaYam-1.7.6/sources 2>/dev/null | grep -Ei '(^|/)(api|voicechat|room|login|gift|pay|guild|family|anchor|activity)' | sort -u > work/decompiled-api-path-candidates.txt || true
+
+      - name: Package decompiled sources
+        run: |
+          set -euo pipefail
+          tar -czf layam-jadx-1.7.6-sources.tar.gz -C work/jadx LaYam-1.7.6
+          sha256sum layam-jadx-1.7.6-sources.tar.gz > layam-jadx-1.7.6-sources.tar.gz.sha256
+
+      - name: Upload static analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-jadx-1.7.6-static-source
+          path: |
+            layam-jadx-1.7.6-sources.tar.gz
+            layam-jadx-1.7.6-sources.tar.gz.sha256
+            work/base-apk.sha256
+            work/decompiled-file-list.txt
+            work/decompiled-urls.txt
+            work/decompiled-api-path-candidates.txt
+          retention-days: 30
