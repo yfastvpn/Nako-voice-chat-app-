@@ -145,3 +145,38 @@ This is stronger than the earlier indexed-search result for this specific helper
 - `http/a.smali`: 14,468 characters, 3 methods, no `ApiService` interface invocations.
 - `http/b.smali`: 89,413 characters, 39 methods, 36 `ApiService` invocations; the invoked methods are game-result/token/state/prize/rank and food-game operations. No Rocket activity-info, Rocket award-info, or campaign award-tier call was present in this helper file.
 - These checks cover the three recovered `http/a.smali`, `http/b.smali`, and `http/c.smali` helper files in the primary `smali` tree. They do not replace a repository-wide scan across all four DEX trees.
+## Secondary app API service discovered in DEX 2 — 2027-01-01
+
+Further tree inspection found a second Retrofit interface, `com/bofu/common/http/ApiService.smali`, in `smali_classes2`, separate from `com/bofu/chat/layam/http/ApiService.smali` in the primary `smali` tree.
+
+- Interface blob SHA: `726173f865150001c0bd7ea22222928e1bb9ed86`; 83,140 characters.
+- Its single helper implementation/call-dispatch class is `smali_classes2/q1/c.smali`, blob SHA `a9846c69254ad3fecb7bd1cc9841064e9aa93665`; 194,269 characters, 87 methods, 83 `ApiService` calls.
+- `q1/c$a.smali` and `q1/c$b.smali` are tiny companion classes with no direct `ApiService` invocations.
+
+### Additional event/task routes confirmed from actual helper bodies
+
+- `q1/c.W(HashMap)` → `POST /api/voicechat/room/act/list`; caller `VptActRoomFragment.F()` sends `pageNum` and `pageSize`.
+- `q1/c.i0(HashMap)` → `POST /api/voicechat/room/act/subscribe`; caller `VptActRoomFragment.M(entity)` sends `actId` and `type`. The caller sets `type=1` when `subscribeStatus==0`, and `type=2` when `subscribeStatus==1`; no further semantic assumption is made here.
+- `q1/c.z()` → `/api/voicechat/checkin/processor`; called by `VptTaskCenterNewActivity.n0()` with no request body.
+- `q1/c.N(HashMap)` → `/api/voicechat/checkin/taskState`; helper accepts a map. Its precise caller payload was not established in this pass.
+- `q1/c.L()` → `/api/voicechat/checkin/taskList`; called by `VptSignTaskDialog.y()` with no request body.
+- `q1/c.M(HashMap)` → `/api/voicechat/checkin/getAward`; caller `VptSignTaskDialog.t(Everyday, ...)` sends `taskId` and `taskType`.
+- `q1/c.J()` → `/api/app/share/get`; called by `HoInviteFriendActivity.E0()` with no request body. This is distinct from the `/api/app/share/inviteV2/info` route documented elsewhere.
+- `q1/c` also wraps `/api/voicechat/room/act/list`, room subscribe, daily check-in/task, recharge, sign-in, and sharing endpoints. These are app-facing client APIs, not Admin management routes.
+
+### DEX tree coverage rechecked
+
+All four recovered DEX trees were fetched recursively from GitHub Git Trees API; each response reported `truncated=false`:
+
+| DEX tree | Tree entries | `.smali` files | `com/bofu/chat/layam` `.smali` files |
+|---|---:|---:|---:|
+| `smali` | 8,991 | 8,590 | 1,776 |
+| `smali_classes2` | 10,573 | 10,146 | 4,715 |
+| `smali_classes3` | 10,097 | 9,314 | 0 |
+| `smali_classes4` | 6,860 | 6,391 | 0 |
+
+The two later DEX trees contain no paths under `com/bofu/chat/layam`; this is a path/package observation, not proof they contain no relevant obfuscated or third-party code. `smali_classes2` also contains other `com/bofu` packages, including the second API interface described above.
+
+### Current conclusion
+
+The additional DEX-2 interface explains more app-side room-event and check-in traffic, but does not expose Admin configuration endpoints or actual configured campaign rows. The primary LaYam helper layer still has no direct invocation of `rocketAactInfo`, `awardInfo`, or `awardGearList`. No production API requests, Admin-host crawling, credentials, or infrastructure changes were made.
