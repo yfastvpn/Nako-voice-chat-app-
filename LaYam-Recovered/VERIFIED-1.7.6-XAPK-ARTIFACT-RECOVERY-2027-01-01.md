@@ -65,3 +65,21 @@ The base APK contains 5,849 ZIP entries, including `classes.dex` through `classe
 - No authenticated admin login or protected API was accessed.
 - Continue recovery and reconciliation before any build.
 
+
+## Additional split and signing-certificate verification
+
+Additional SHA-256 values:
+- `config.xxhdpi.apk`: `3461e1d4ce8a1fe33fb656f53f1e25cc30eee1d3994f0c0432ecdfa52bb2df11`
+- `icon.png`: `267d1e3e191c1e672f31f0f79ef4a0f003078e64cc6d80490c6d1247fd92a2a7`
+- `manifest.json`: `dc19cd6cd886c4c65f7ae6c74055afaf2e6401b8bf067d5f185550533e2b2766`
+
+The base APK's JAR signature verification returned `jar verified`. The signer is self-signed, so the certificate chain is not trusted by the system trust store; this is expected for a private app signing certificate and does not invalidate the signature's internal consistency.
+
+Signer certificate:
+- Subject: `CN=tt, OU=tt, O=tt, L=tt, ST=tt, C=tt`
+- SHA-1: `6B:31:6A:51:DE:7E:42:96:43:E8:F3:36:D3:21:70:06:4A:AE:59:EA`
+- SHA-256: `5F:87:A0:16:1C:5E:06:48:F7:A7:77:7D:BF:2C:6E:AA:5E:48:9C:86:76:4B:12:46:D7:8F:FE:74:49:4C:0E:BF`
+- Validity: 2023-01-04 through 2047-12-29
+- Signature algorithm: SHA256withRSA
+
+The certificate SHA-1 exactly matches the third-party APKPure listing's published signer fingerprint. This independently confirms that the downloaded base APK corresponds to the listing's stated signer. It does **not** recover the private signing key.
