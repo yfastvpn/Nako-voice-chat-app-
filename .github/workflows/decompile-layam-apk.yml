@@ -47,7 +47,9 @@ jobs:
       - name: Decompile latest base APK
         run: |
           set -euo pipefail
-          /opt/jadx/bin/jadx --no-res --show-bad-code --threads-count 2 -d work/jadx/LaYam-1.7.6 work/apk/layam-1.7.6-v119.apk
+          /opt/jadx/bin/jadx --no-res --show-bad-code --threads-count 2 -d work/jadx/LaYam-1.7.6 work/apk/layam-1.7.6-v119.apk || test -d work/jadx/LaYam-1.7.6
+          test -d work/jadx/LaYam-1.7.6
+          test -n "$(find work/jadx/LaYam-1.7.6 -type f -print -quit)"
           find work/jadx/LaYam-1.7.6 -type f | sort > work/decompiled-file-list.txt
           grep -RhoE 'https?://[^"[:space:]]+' work/jadx/LaYam-1.7.6/sources 2>/dev/null | sort -u > work/decompiled-urls.txt || true
           grep -RhoE '([A-Za-z0-9_./-]+/){1,}[A-Za-z0-9_./-]+' work/jadx/LaYam-1.7.6/sources 2>/dev/null | grep -Ei '(^|/)(api|voicechat|room|login|gift|pay|guild|family|anchor|activity)' | sort -u > work/decompiled-api-path-candidates.txt || true
