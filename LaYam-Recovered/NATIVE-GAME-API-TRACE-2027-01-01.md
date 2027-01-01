@@ -388,3 +388,62 @@ The dialog call sites were re-read around every invocation of `http/b` to identi
 - `size` is a fixed page-size value in the ranking request, not a bet amount.
 - No request body in these inspected call sites explicitly adds a coin amount, stake, user ID, round ID, or session ID. This is not proof those values are absent from shared HTTP interceptors or server-side state.
 - The API response models and server source are not enough to infer settlement logic. No live request, bet, wallet mutation, or production operation was performed.
+
+
+## 12. Product selection → productId and price — verified (2027-01-01)
+
+The origin of the native bet request's `productId` was traced through the dialog selection callbacks and the recovered `Product` model.
+
+### Recovered Product model
+
+File: `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/Product.java`
+
+The model has exactly three data properties:
+
+- `id: Long`
+- `name: String`
+- `price: Long`
+
+Its constructor is `Product(Long id, String name, Long price)`; the corresponding getters are `getId()`, `getName()`, and `getPrice()`.
+
+### Selection callback evidence
+
+Each dialog's product-selection callback indexes its current product list, casts the selected element to `Product`, reads `getId()`, and stores that Long as the dialog's product-ID field. It also reads `getPrice()` and stores the selected product price in a separate dialog field.
+
+| Dialog | Selected product list | Product ID stored for bet body | Price also read |
+|---|---|---|---|
+| Greedy | dialog field `m` | field `l: Long` | Yes |
+| Fruit Machine | dialog field `m` | field `l: Long` | Yes |
+| Tarot Cards | dialog field `k` | field `j: Long` | Yes |
+| SMK | dialog field `j` | field `i: Long` | Yes |
+
+The request builders then insert the stored Long into the POST body under the literal key `productId`. This directly connects the selected `Product.id` to the bet request's `productId` for all four dialogs.
+
+### What can be concluded about stake/amount
+
+- The client has a selected `Product.price` value available in each dialog's selection flow.
+- The bet request body builders inspected earlier explicitly send `gameId` and `productId`; they do not explicitly insert a separate `amount`, `coin`, or `stake` key.
+- The client-side relationship between `Product.price` and any displayed/selected amount is present, but this pass does not establish that the backend debits exactly that value, nor its unit or settlement meaning. The server may resolve price and eligibility from the product ID or apply other rules.
+- Do not construct a balance debit or payout rule from the client price field alone.
+
+## 13. Game ID and Greedy lastGameId — assignment status
+
+The dialog classes are instantiated through their no-argument companion/factory methods. The home game fragment opens the dialogs, but those factory methods do not pass a game ID constructor argument.
+
+Each dialog exposes a synthetic setter that writes the game ID string into its field `a`. Greedy also exposes a synthetic setter that writes the previous/last game identifier into field `b`. The request builders use these stored values as documented in section 11.
+
+This pass confirms the setter destinations and request use, but has not yet established the upstream source of the values passed to those setters (for example, the exact response/model callback or navigation payload). Therefore:
+- `gameId` origin remains unresolved for all four dialogs.
+- Greedy `lastGameId` origin remains unresolved.
+- No literal game IDs or round IDs are inferred.
+
+### Evidence files inspected for this pass
+
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/dialog/GreedyGameDialog.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/dialog/FruitMachineGameDialog.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/dialog/TarotCardsGameDialog.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/dialog/SmkGameDialog.smali`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/Product.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/page/fragment/VptHomeGameFragment.smali`
+
+No live endpoint was called, no bet or wallet operation was made, and no APK was built.
