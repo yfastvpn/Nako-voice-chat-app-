@@ -76,7 +76,7 @@ jobs:
               if pom:
                   text = pom.decode("utf-8", "replace")
                   checks = {
-                      "groupId": bool(re.search(r"<groupId>com\\.huawei\\.hms</groupId>", text)),
+                      "groupId": bool(re.search(r"<groupId>com\.huawei\.hms</groupId>", text)),
                       "artifactId": bool(re.search(r"<artifactId>iap</artifactId>", text)),
                       "version": bool(re.search(rf"<version>{re.escape(version)}</version>", text)),
                   }
@@ -119,8 +119,8 @@ jobs:
               "No Gradle files or application source were changed. No APK was built and no purchase/payment operation was performed.",
           ]
           out = Path("LaYam-Recovered/HUAWEI-IAP-HISTORICAL-ARTIFACT-INSPECTION-2027-01-01.md")
-          out.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
-          print("\\n".join(lines))
+          out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+          print("\n".join(lines))
           PY
 
       - name: Commit IAP artifact inspection report
