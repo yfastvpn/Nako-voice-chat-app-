@@ -723,7 +723,7 @@
     move-result-object v0
 
     .line 12
-    const-string v1, "735215318756-oa3pigit8tu584iqvj961672286erd8g.apps.googleusercontent.com"
+    const-string v1, "90167736340-mgcf23ifkcccph92ona9nbp6md40c289.apps.googleusercontent.com"
 
     .line 13
     .line 14
@@ -1203,7 +1203,7 @@
     .line 6
     .line 7
     .line 8
-    const-string v1, "735215318756-oa3pigit8tu584iqvj961672286erd8g.apps.googleusercontent.com"
+    const-string v1, "90167736340-mgcf23ifkcccph92ona9nbp6md40c289.apps.googleusercontent.com"
 
     .line 9
     .line 10
@@ -2053,7 +2053,7 @@
     .line 139
     .line 140
     .line 141
-    invoke-virtual/range {p6 .. p6}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->q()Ljava/lang/String;
+    invoke-virtual/range {p6 .. p6}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getId()Ljava/lang/String;
 
     .line 142
     .line 143
@@ -2066,7 +2066,7 @@
     .line 146
     .line 147
     .line 148
-    invoke-virtual/range {p6 .. p6}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->k()Ljava/lang/String;
+    invoke-virtual/range {p6 .. p6}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getDisplayName()Ljava/lang/String;
 
     .line 149
     .line 150
@@ -2079,7 +2079,7 @@
     .line 153
     .line 154
     .line 155
-    invoke-virtual/range {p6 .. p6}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->n()Ljava/lang/String;
+    invoke-virtual/range {p6 .. p6}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getEmail()Ljava/lang/String;
 
     .line 156
     .line 157
@@ -7560,7 +7560,7 @@
     .line 36
     .line 37
     .line 38
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->k()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getDisplayName()Ljava/lang/String;
 
     .line 39
     .line 40
@@ -7616,7 +7616,7 @@
     .line 66
     .line 67
     .line 68
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->q()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getId()Ljava/lang/String;
 
     .line 69
     .line 70
@@ -7672,7 +7672,7 @@
     .line 96
     .line 97
     .line 98
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->n()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getEmail()Ljava/lang/String;
 
     .line 99
     .line 100
@@ -7728,7 +7728,7 @@
     .line 126
     .line 127
     .line 128
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->r()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getIdToken()Ljava/lang/String;
 
     .line 129
     .line 130
@@ -7766,7 +7766,7 @@
     .line 146
     .line 147
     .line 148
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->s()Landroid/net/Uri;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getPhotoUrl()Landroid/net/Uri;
 
     .line 149
     .line 150
@@ -7868,7 +7868,7 @@
 
     .line 191
     :cond_2
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->n()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getEmail()Ljava/lang/String;
 
     .line 192
     .line 193
@@ -7880,7 +7880,7 @@
 
     .line 196
     .line 197
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->r()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getIdToken()Ljava/lang/String;
 
     .line 198
     .line 199
@@ -7888,7 +7888,7 @@
     move-result-object v4
 
     .line 201
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->q()Ljava/lang/String;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getId()Ljava/lang/String;
 
     .line 202
     .line 203
@@ -7907,6 +7907,12 @@
     const/4 v6, 0x1
 
     .line 210
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getIdToken()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInGoogleIdToken(Ljava/lang/String;)V
+
     const/4 v8, 0x0
 
     .line 211
