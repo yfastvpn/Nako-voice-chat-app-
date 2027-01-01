@@ -667,3 +667,54 @@ Source: the previously recovered static frontend route/component crosswalk. Thes
 - Frontend CRUD support is not proof that each method is enabled or accepted by the current backend.
 - Record/configuration CRUD is not proof of actual payouts, refunds, asset grants, coin changes, or completed reviews.
 - Existing Android client routes remain separately documented; Admin query fields must not be mistaken for Android request payloads.
+
+
+## Admin permission inventory and remaining action-payload trace — 2027-01-01
+
+### Permission inventory cross-check
+The separately recovered full frontend inventory records 573 colon-delimited permission-like strings. A syntax review finds two non-permission constants among those strings — `HH:mm:ss` and `TENANT:COUNTRY:CODE` — so the defensible permission-key count is **571**. The inventory groups these across **189 module/action namespaces**; 503 entries use the `voicechat:` prefix, with the remainder in `system:`, `monitor:`, `tool:`, `userLevel:`, and `expand:` families. The exact raw list remains in `ADMIN-PANEL-FULL-FRONTEND-INVENTORY-2027-01-01.md`.
+
+Important distinction: these are frontend permission identifiers/directives. They show what the compiled client may hide or show, not which permissions are granted to any role and not what the server enforces.
+
+### High-impact permission/action pairs found
+- `voicechat:diamondOrder:edit`, `voicechat:diamondOrder:export`; the review action uses `POST /voicechat/diamondOrder/review` with exact body `{ id, optType }`; 1=approve, 2=reject.
+- `voicechat:withdrawOrder:edit`, `voicechat:withdrawOrder:export`; no actual payout/transfer endpoint was confirmed by this frontend evidence.
+- `voicechat:rechargeOrder:edit`, `voicechat:rechargeOrder:dropOrder`; do not infer payment capture/refund behavior from these UI permission labels.
+- `voicechat:userInfo:edit`, `voicechat:userInfo:editCountry`, `voicechat:userInfo:getUserToken`, `voicechat:userInfo:export`.
+- `voicechat:userBlock:add`, `add2`, `edit`, `edit2`, `remove`, `remove2`, `export`, `export2`, and block-type-specific keys `blockType1/4/5/6`.
+- `voicechat:userAccount:export`, `voicechat:userAccountLog:export`; no account-balance mutation permission key was identified in this inventory.
+- `voicechat:roomMic:add/edit/export/remove`; the route helper additionally exposes `POST /voicechat/roomMic/banMic` and `POST /voicechat/roomMic/downMic`, but no distinct `banMic` or `downMic` permission key was found. Do not assume the CRUD permissions authorize moderation.
+- `voicechat:roomLive:add/edit/export/remove`; no independent live-session force-close permission key was identified in the inventory.
+- `voicechat:virtualAssetsGrant:add/remove`, `voicechat:awardPackGrantRecord:add/export`, `voicechat:awardPackGrantRecordV2:add/export`; these are grant-related UI gates, not proof of completed grants or wallet ledger behavior.
+- `voicechat:guildInfo:bdUser/recommend/remove/whatsapp`, `voicechat:guildMember:batchRemove/clearDiamond/remove`.
+- `voicechat:salarySettlement:edit/import`, `voicechat:salarySettlementRecord:add/edit/export/remove`; no verified external payout action was found.
+- `voicechat:redEnvelope:export`; the export key alone does not expose a red-envelope mutation approval permission.
+- `voicechat:nobleGrant:add`, `voicechat:nobleIcon:add/edit`, `voicechat:noblePrivilege:add/edit/remove`.
+
+### Room microphone API transport cross-check
+The saved helper-method catalogue confirms:
+- `GET /voicechat/roomMic/list` — query parameters.
+- `POST /voicechat/roomMic` and `PUT /voicechat/roomMic` — JSON request bodies.
+- `GET /voicechat/roomMic/{id}` and `DELETE /voicechat/roomMic/{id}` — path identifier.
+- `POST /voicechat/roomMic/banMic` — JSON request body.
+- `POST /voicechat/roomMic/downMic` — JSON request body.
+- Component crosswalk fields include `mikeIndex`, `userId`, `settingTime`, `chatRoomId`, `lockFlag`, `dataVersion`, and `valid`.
+
+The exact `banMic` and `downMic` JSON keys, enum values, confirmation conditions, and permission directives are **not established** by the currently saved evidence. The exact caller component was not preserved in the recovery reports. No attempt was made to infer a body from Android client entities or similarly named fields.
+
+### Room location-display action
+- `POST /voicechat/room/showLocation` accepts a JSON request body according to the saved helper catalogue.
+- Exact body keys, UI caller, permission directive, and state effect remain unknown.
+- It is kept in the unresolved list rather than guessed.
+
+### Permission mapping quality and remaining gaps
+- Exact permission directives were directly recovered for the NobleIcon module and several modules documented in the unmatched-module report (including BannerCard, Theme, Boom Crystal, and Raffle export).
+- The broad 571-key inventory is not yet a full component-to-button matrix: for most modules, the permission key exists in the bundle but the exact component button using it has not been individually paired.
+- No role-to-permission assignments, tenant scoping rules, server authorization middleware, or active account role grants were recovered.
+- A replacement Admin must default-deny all high-impact actions until independently implemented server authorization and audit trails exist. Do not translate every frontend `add/edit/remove` string into a live backend permission automatically.
+
+### Next safe recovery targets
+1. Pair remaining permission identifiers with their exact component and button only from already-authorized recovered source/artifacts; do not crawl further Admin-host paths while its robots policy disallows crawling.
+2. Recover the original authorized Vue source export or source archive to inspect microphone moderation and location-display caller bodies.
+3. Obtain original backend controller/service/DTO and DB migration sources to validate the payload and role semantics.
+4. Keep all financial, wallet, user-block and room-moderation actions read-only in any prototype until server-side contracts are independently verified.
