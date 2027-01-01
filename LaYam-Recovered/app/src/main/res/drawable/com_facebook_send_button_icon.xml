@@ -3,6 +3,6 @@
     <item
         android:state_focused="true"
         android:state_enabled="true"
-        android:drawable="0x7f0802f5"/>
-    <item android:drawable="0x7f0802f6"/>
+        android:drawable="@drawable/com_facebook_button_send_icon_blue"/>
+    <item android:drawable="@drawable/com_facebook_button_send_icon_white"/>
 </selector>
