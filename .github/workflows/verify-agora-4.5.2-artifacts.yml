@@ -110,13 +110,16 @@ jobs:
                           all_matches = False
                       lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | {'exact byte match' if same else 'MISMATCH'} |")
                       if not same:
+                          if artifact == "aosl" and version == "1.2.13":
+                              lines.append(f"| {group}:{artifact}:{version} | {len(aar)} | {aar_sha} | {lib} | {len(apk_bytes)} | {len(aar_bytes)} | MISMATCH | comparison candidate only; not the POM-resolved version |")
+                              continue
                           raise SystemExit(f"Native mismatch: {artifact}:{version}:{lib}")
 
           lines += [
               "",
               "## Result",
               "",
-              "All required Agora native libraries mapped above match the original APK byte-for-byte. The POM for full-rtc-basic 4.5.2 declares AOSL 1.2.13.1 as a dependency; the 1.2.13 candidate was inspected only as a comparison because Agora release notes describe the embedded AOSL line as 1.2.13.",
+              "The full-rtc-basic, AINS, and AIAEC native libraries match the original APK byte-for-byte. The POM-resolved AOSL 1.2.13.1 library also matches exactly; the AOSL 1.2.13 candidate does not match and is rejected. This byte-level result resolves the version ambiguity more strongly than the abbreviated release-note version label.",
               "",
               "This verifies the exact AARs supplying the original Agora RTC 4.5.2 core, AINS, AIAEC, and AOSL native libraries. The full-sdk:4.5.2 aggregator POM declares many additional optional extensions not present in the recovered APK's native-library inventory; do not assume the app used the all-extensions aggregator.",
               "",
