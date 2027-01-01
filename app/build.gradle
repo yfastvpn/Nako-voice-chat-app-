@@ -2,6 +2,11 @@ plugins {
     id 'com.android.application'
 }
 
+// Apply Firebase configuration only after Muse supplies app/google-services.json.
+if (file("$projectDir/google-services.json").exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
 android {
     namespace 'com.bofu.chat.layam'
     compileSdk 36
@@ -41,6 +46,9 @@ android {
 }
 
 dependencies {
+    implementation platform('com.google.firebase:firebase-bom:35.3.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.android.gms:play-services-auth:21.4.0'
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation 'androidx.multidex:multidex:2.0.1'
 }
