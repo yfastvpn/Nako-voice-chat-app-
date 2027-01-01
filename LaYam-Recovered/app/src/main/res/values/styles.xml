@@ -2986,7 +2986,7 @@
         <item name="android:textSize">@dimen/md_listitem_textsize</item>
         <item name="android:textColor">@color/md_list_item_textcolor</item>
         <item name="android:gravity">start|center_vertical</item>
-        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:background">@null</item>
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -3001,7 +3001,7 @@
         <item name="android:textSize">@dimen/md_listitem_textsize</item>
         <item name="android:textColor">@color/md_list_item_textcolor</item>
         <item name="android:gravity">start|center_vertical</item>
-        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:background">@null</item>
         <item name="android:paddingLeft">@dimen/md_listitem_control_margin</item>
         <item name="android:paddingTop">@dimen/md_listitem_vertical_margin_choice</item>
@@ -3017,7 +3017,7 @@
     </style>
     <style name="MD_ListItem_Control" parent="">
         <item name="android:gravity">start|center_vertical</item>
-        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:background">@null</item>
         <item name="android:focusable">false</item>
         <item name="android:clickable">false</item>
@@ -3085,19 +3085,19 @@
         <item name="android:headerDayOfMonthTextAppearance">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.Picker.Date.Header.Text.Day</item>
         <item name="android:headerYearTextAppearance">@style/ThemeOverlay.MaterialComponents.MaterialAlertDialog.Picker.Date.Header.Text</item>
         <item name="android:calendarTextColor">?attr/colorOnSurface</item>
-        <item name="android:datePickerMode">2</item>
+        <item name="android:datePickerMode">calendar</item>
         <item name="backgroundInsetBottom">@dimen/mtrl_alert_dialog_picker_background_inset</item>
         <item name="backgroundInsetTop">@dimen/mtrl_alert_dialog_picker_background_inset</item>
         <item name="shapeAppearance">?attr/shapeAppearanceMediumComponent</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Picker.Date.Spinner" parent="@android:style/Widget.DeviceDefault.DatePicker">
-        <item name="android:datePickerMode">1</item>
+        <item name="android:datePickerMode">spinner</item>
         <item name="backgroundInsetBottom">@dimen/mtrl_alert_dialog_picker_background_inset</item>
         <item name="backgroundInsetTop">@dimen/mtrl_alert_dialog_picker_background_inset</item>
         <item name="shapeAppearance">?attr/shapeAppearanceMediumComponent</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Title.Icon" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Icon">
-        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:layout_marginRight">8dp</item>
         <item name="android:layout_marginEnd">8dp</item>
     </style>
@@ -3111,7 +3111,7 @@
         <item name="android:orientation">vertical</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Title.Text" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Text">
-        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:textAlignment">5</item>
     </style>
     <style name="MaterialAlertDialog.MaterialComponents.Title.Text.CenterStacked" parent="@style/Base.MaterialAlertDialog.MaterialComponents.Title.Text">
@@ -3274,7 +3274,7 @@
         <item name="android:textAlignment">5</item>
     </style>
     <style name="RtlOverlay.Widget.AppCompat.ActionBar.TitleItem" parent="@android:style/Widget">
-        <item name="android:layout_gravity">0x800013</item>
+        <item name="android:layout_gravity">start|center_vertical</item>
         <item name="android:paddingEnd">8dp</item>
     </style>
     <style name="RtlOverlay.Widget.AppCompat.PopupMenuItem" parent="@android:style/Widget">
