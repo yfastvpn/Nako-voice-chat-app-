@@ -261,3 +261,20 @@ The secondary Retrofit interface and Java DTOs were cross-checked. These are app
 - Mission sign success uses `VptSignCheckInSuccessEntity`: `awardImageUrl`, `awardName`, `awardNum`, `goldNum`.
 
 These DTOs help document the Android task/check-in UI and the shape expected from the app API. They do not reveal the Admin configuration records that created those tasks, and they must not be used to fabricate campaign rows or database columns.
+
+
+## DEX-2 sign/check-in HTTP verb and response contract
+
+The Retrofit declarations in the secondary `com.bofu.common.http.ApiService` were checked directly. This confirms the client HTTP verb and response model for the recovered task endpoints:
+
+| Route | HTTP | Response type |
+|---|---|---|
+| /api/voicechat/checkin/taskList | GET | HttpResult<SignTaskEntity> |
+| /api/voicechat/checkin/getAward | POST | HttpResult<Object> |
+| /api/voicechat/checkin/taskState | POST | HttpResult<Boolean> |
+| /api/voicechat/checkin/rank | POST | HttpResult<ArrayList<SignRanEntity>> |
+| /api/voicechat/checkin/processor | GET | HttpResult<DailyTaskProgressEntity> |
+| /api/voicechat/mission/sign/listV3 | POST | HttpResult<VptSignEntity> |
+| /api/voicechat/mission/signV3 | POST | HttpResult<VptSignCheckInSuccessEntity> |
+
+These are static declarations from the recovered client. They do not prove current server availability, nor do they reveal the server-side controller or Admin campaign storage model.
