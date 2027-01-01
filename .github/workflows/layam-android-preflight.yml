@@ -62,7 +62,9 @@ jobs:
       - name: Assemble debug APK (diagnostic only)
         id: assemble
         continue-on-error: true
-        run: gradle --no-daemon :app:assembleDebug --stacktrace 2>&1 | tee build/preflight/gradle-build.log
+        run: |
+          set -o pipefail
+          gradle --no-daemon :app:assembleDebug --stacktrace 2>&1 | tee build/preflight/gradle-build.log
 
       - name: Record build result
         if: always()
