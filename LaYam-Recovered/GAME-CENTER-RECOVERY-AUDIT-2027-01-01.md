@@ -143,3 +143,49 @@ These are route names found in the public admin frontend bundle, not recovered b
 Repository: `yfastvpn/Nako-voice-chat-app-`, branch `main`.
 Original app: LaYam 1.7.6, package `com.bofu.chat.layam`.
 This report records static source/Smali/layout evidence only. No source implementation was modified and no build or deployment was performed.
+
+
+## 9. Deeper client contract extraction (follow-up)
+
+Additional entity files were fetched and field definitions checked directly.
+
+### Exact Game Center response shapes inferred from client models
+
+- `GameCenterEntity`: `games[]`, `icon`, `investCoin`, `investLevel`, `outputCoin`, `outputLevel`, `stat`, `userId`, `winRate`.
+- `GameCenterGameEntity`: `gameId`, `icon`, `name`.
+- `GameCenterStatEntity`: `inputCoin`, `lossCoin`, `winCoin`, `winRate`.
+- `GameCenterInvestLevelEntity`: `currentExp`, `currentLevelStartExp`, `icon`, `level`, `nextLevel`, `nextLevelStartExp`.
+- `GameCenterBillEntity`: `amount`, `amountText`, `createTime`, `gameName`.
+- `GameCenterLevelRewardEntity`: `levelIcon`, `awardList[]`.
+- `GameCenterLevelRewardGiftEntity`: `icon`, `name`.
+- `GameCenterSelectEntity`: `isAll`, `gameId`, `icon`, `name`.
+
+The dashboard's selection state uses a game ID and icon/name, and the statistics query takes a date range plus optional game ID. These are client data-contract observations, not a server schema.
+
+### Exact Home Games catalogue response shape
+
+`VptHomeGameEntity` exposes:
+`aspectRatio`, `companyId`, `gameId`, `halfSkipUri`, `ids`, `imageUrl`, `ludoGameFlag`, `name`, `optUserId`, `recommendSwitch`, `skipType`, `skipUri`, `tagImageUrl`.
+
+This proves the catalogue can contain multiple launch modes/URLs and provider identifiers. It does not reveal the live values or the complete title list.
+
+### Wallet evidence and important limitation
+
+The app has a separate `MyWalletEntity` with `diamondAmount`, `diamondRate`, `weekIncomeDiamond`, `canWithdrawalAmount`, `description`, and withdrawal-account metadata. `WalletCommonRecordEntity` contains `billId`, `changeNum`, `changeType`, `createTime`, and timestamp.
+
+The client exposes a `walletRecordLog` POST wrapper that returns wallet record rows, and `getMyWallet` returns `MyWalletEntity`. The Game Center's coin investment/output statistics are a separate model. There is not enough recovered evidence to equate game coins, diamonds, wallet balance, or withdrawals, or to infer the authoritative debit/credit rules.
+
+**Migration safety rule:** do not let a game client directly set a balance. Any replacement backend must verify user identity, game session, bet limits, idempotency, result authenticity, and balance changes in one server-side transaction, with an immutable ledger. Keep demo/test balances separate from production. This is a recommended safety design, not a claim about the legacy implementation.
+
+### Remaining blocker
+
+The old app client is a contract reference, not a replacement for the original game server. The exact game list, provider enablement, current game assets, actual bet/result payloads, coin conversion rules, and server-side settlement logic remain unverified until a legitimate backend export, source archive, database schema, or owner-authorized API response is available. The public service host was not treated as an accessible API contract merely because its base URL is embedded in the APK.
+
+## 10. Work performed in this follow-up
+
+- Re-fetched the seven core Game Center and Home Games entity definitions.
+- Re-fetched the wallet and wallet-record entity definitions.
+- Verified the Retrofit declarations for Game Center info/stat and wallet records.
+- Verified the dynamic catalogue method binding for `vptGameList`.
+- No authenticated endpoints were called, no user records were accessed, and no live bet/wallet operation was attempted.
+- No application code, wallet, Cloudflare resource, or production service was changed.
