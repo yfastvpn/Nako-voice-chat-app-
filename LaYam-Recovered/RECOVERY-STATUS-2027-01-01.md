@@ -172,3 +172,18 @@ A separate indexed third-party article mentions the 5.6.7 numeric version encodi
 Detailed sweep: [HTProtect public artifact leads and expanded repository audit](dependency-artifacts/netease-htprotect/THIRD-PARTY-5.4.5-ARTIFACT-LEAD-2027-01-01.md).
 
 No source/build files, SDK binaries, dependency declarations, APKs, wallet/payment systems, or production services were changed.
+
+
+## Admin Panel priority update — 2027-01-01
+
+Admin Panel discovery is now the primary recovery workstream. Additional public documentation findings are recorded in:
+- `ADMIN-BACKEND-OPENAPI-TRACE-2027-01-01.md`
+- `PUBLIC-SWAGGER-APP-API-ROUTE-AND-DTO-CATALOGUE-2027-01-01.md`
+- `ADMIN-PANEL-FULL-FRONTEND-INVENTORY-2027-01-01.md`
+- `ADMIN-PANEL-API-METHOD-CATALOGUE-2027-01-01.md`
+- `ADMIN-PANEL-COMPONENT-FIELD-VALIDATION-MAP-2027-01-01.md`
+- `ADMIN-PANEL-HIGH-IMPACT-MODULE-FIELDS-2027-01-01.md`
+
+Verified admin frontend base path is same-origin `/api`; public frontend references `/login`, `/getInfo`, `/logout`, `/captchaImage`, and dynamic `/getRouters`. Public admin Swagger metadata exists under `/api/swagger-resources`, but its OpenAPI 3.0.3 spec documents only five generic `/dev-api/test/user` operations, not the actual admin business API. Separately, `api.layamteam.com` publishes an app-facing Swagger 2.0 spec with 481 paths, 524 operations, 70 tags and 795 model definitions; it is not the admin API spec. The 112 admin `/voicechat/...` route strings remain frontend-derived evidence pending backend validation.
+
+No login, protected endpoint, account, wallet, database, production configuration or deployment was changed. Original admin backend source, full admin API contract, schema/migrations and dynamic role/menu payload remain outstanding.
