@@ -728,3 +728,85 @@ This is a layout-reference mapping, not a visual asset audit. Actual mipmap imag
 - `LaYam-Recovered/app/src/main/res/layout/dialog_smk_game.xml`
 - `LaYam-Recovered/app/src/main/res/layout/view_smk_game.xml`
 - Corresponding Greedy, Fruit Machine, Tarot Cards and SMK dialog/view Smali files under `apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/`.
+
+
+## 21. Direct binary asset inspection and audio-file presence — verified (2027-01-01)
+
+The image files were fetched from the repository at `mipmap-xxhdpi` and decoded as PNGs for direct visual inspection. Dimensions below come from the PNG IHDR header; byte counts are the exact Git blob payload sizes returned by GitHub.
+
+| File | Dimensions | Bytes | Visual identification from inspected image |
+|---|---:|---:|---|
+| `ic_greedy_game_bg.png` | 750×1256 | 221,382 | Dark jungle/stone game scene with a central red-spoked food wheel, raised orange panel and green lower panel |
+| `ic_fruit_machine_game_bg.png` | 1126×1674 | 296,879 | Purple-and-gold fruit-machine cabinet with fruit header and central play window |
+| `ic_tlp_bg.png` | 750×1382 | 418,237 | Blue-violet star/fortune-telling stage with luminous central crystal and hanging lanterns |
+| `ic_smk_bg.png` | 941×1166 | 36,329 | Simple blue/red food-wheel machine with eight spokes and lower platform |
+| `bg_tlp_game_logo.png` | 601×600 | 151,668 | Tarot/fortune game logo artwork over card imagery |
+| `ic_tlp_betting_tips_bg.png` | 593×527 | 82,151 | Tarot betting-tip panel background |
+| `ic_fruit_machine_game_result.png` | 871×1069 | 130,746 | Fruit Machine result-screen artwork |
+| `ic_greedy_hand.png` | 44×36 | 1,937 | Small hand/pointer cue |
+| `ic_smk_hand.png` | 108×111 | 5,537 | SMK hand/pointer cue |
+
+These visual checks confirm that the four named background resources are distinct and actually present as binary artwork; filenames and XML references alone were not used to infer their appearance.
+
+### Exact audio files present in the recovered app assets
+
+GitHub's asset directory listing confirms these original files and exact sizes:
+
+| File | Bytes | Static Smali reference |
+|---|---:|---|
+| `greedy_game_01.mp3` | 10,059 | `GreedyView` |
+| `greedy_game_02.mp3` | 13,395 | `GreedyView` |
+| `greedy_game_03.mp3` | 16,314 | `GreedyGameDialog`; also `FruitMachineGameDialog` |
+| `smk.mp3` | 373,490 | `SmkGameDialog` |
+
+All four are located at `LaYam-Recovered/app/src/main/assets/`. The app package also contains `bg_tlp_game_lottery_draw.svga` (300,993 bytes), an animation asset whose filename associates it with the TLP/Tarot game; this is not evidence of an MP3 soundtrack. The Tarot dialog has a music control icon, but the inspected Tarot dialog Smali has no direct `asset:///...mp3` reference. Its music playback target remains unverified.
+
+## 22. FoodBet model closes the displayed-denomination mapping (2027-01-01)
+
+### Model fields
+
+The recovered `FoodBet` class contains exactly:
+- `betGold: String`
+- `foodId: Long`
+
+This is distinct from `Product`, which contains `id: Long`, `name: String`, and `price: Long`.
+
+### Game-info response → visible item amount
+
+`SmkGameInfo.foodBetList` is a `List<FoodBet>`. The game-info success callbacks pass this list to the corresponding custom board view:
+
+| Game | Callback | Board view method |
+|---|---|---|
+| Greedy | `GreedyGameDialog$i` | `GreedyView.n(List)` |
+| Fruit Machine | `FruitMachineGameDialog$f` | `FruitMachineView.m(List)` |
+| Tarot Cards | `TarotCardsGameDialog$g` | `TarotCardsPanelView.m(List)` |
+| SMK | `SmkGameDialog$g` | `LuckyMonkeyPanelView.m(List)` |
+
+The board views iterate over the supplied `FoodBet` list, read `foodId` and `betGold`, match each `foodId` against the corresponding `Food.id`, and place the matched `betGold` string into that cell's amount TextView. An empty `betGold` string is rendered as `0` in the inspected Greedy and Fruit Machine view logic; matching amount rendering is present in Tarot and SMK as well.
+
+This establishes the visible denomination/amount label path:
+
+`gameInfo response → SmkGameInfo.foodBetList → FoodBet(foodId, betGold) → match Food.id → board cell amount label`.
+
+### Bet request connection
+
+The item click/selection callback passes the selected item's `Food.id` as the request's `foodId`. The bet request map then includes `foodId`, current `gameId`, and selected `productId`.
+
+Therefore, the UI's displayed per-food amount is associated with the selected `foodId` through the `FoodBet` response list, while the submitted body carries that `foodId` and a separate selected `productId`. The client does **not** copy `FoodBet.betGold` as a standalone amount field into the bet map at the inspected callback. Do not claim that `betGold` is sent verbatim or that `Product.price` is the stake; those semantics require server contract/source evidence.
+
+### Updated evidence boundary
+
+The recovered client now establishes both (a) the amount label shown for each food tile and (b) the identifiers submitted when a tile is selected. It still does not establish how the server resolves the debit amount, whether it multiplies/combines product price and betGold, or when balance changes are committed. The local balance pre-check remains non-authoritative. No live endpoint, bet, payment, wallet mutation, or settlement was executed.
+
+### Evidence files inspected
+
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/FoodBet.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/Food.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/Product.java`
+- `LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/entity/game/SmkGameInfo.java`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/greedy/view/GreedyView.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/fruitmachine/view/FruitMachineView.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/tarotcards/view/TarotCardsPanelView.smali`
+- `LaYam-Recovered/apktool-smali/smali_classes2/com/bofu/chat/layam/widget/game/smk/view/LuckyMonkeyPanelView.smali`
+- `LaYam-Recovered/app/src/main/assets/greedy_game_01.mp3`, `greedy_game_02.mp3`, `greedy_game_03.mp3`, `smk.mp3`, `bg_tlp_game_lottery_draw.svga`
+- Binary PNGs listed in the direct-inspection table above under `app/src/main/res/mipmap-xxhdpi/`.
