@@ -15,6 +15,7 @@
 - BaseQuickAdapter presence and BaseViewHolder class paths are checked below
 - Consumer/ProGuard entries: proguard.txt
 - AAR metadata entries: META-INF/com/android/build/gradle/aar-metadata.properties
+- ProGuard/consumer rules: proguard.txt; SHA-256: 069be4a3e6f3d80ff302055cc81e5160fb916e489172e4b859084762bb8ed015
 
 - com/chad/library/adapter/base/BaseQuickAdapter.class SHA-256: f1447db61c3298a9a654d929ef5893e3188cf0203d6368acfed7cd16d796db3f
 - com/chad/library/adapter/base/viewholder/BaseViewHolder.class SHA-256: 3b0eed1c5c3dd4e5df7b9a741613ed8a399ab57744f32a8812d19fbf3b58586e
@@ -30,11 +31,15 @@
 - BaseQuickAdapter presence and BaseViewHolder class paths are checked below
 - Consumer/ProGuard entries: proguard.txt
 - AAR metadata entries: META-INF/com/android/build/gradle/aar-metadata.properties
+- ProGuard/consumer rules: proguard.txt; SHA-256: 1892ec8418ba43ef9a4d5b641cd8568b11a072abc4d85cd715dbd40da78dfdd6
 
 - com/chad/library/adapter/base/BaseQuickAdapter.class SHA-256: 15a056d7629bd81c4661e4cf3a70ec9700eee47363b3ccfec7f99943b04e1dd5
 - com/chad/library/adapter/base/viewholder/BaseViewHolder.class SHA-256: 3b0eed1c5c3dd4e5df7b9a741613ed8a399ab57744f32a8812d19fbf3b58586e
 
 ## Cross-version comparison
+
+- BaseQuickAdapter javap signature/bytecode output identical after constant-pool index normalization: yes
+- ProGuard/consumer rules byte-identical: no
 
 - com/chad/library/adapter/base/BaseQuickAdapter.class byte-identical across 3.0.15 and 3.0.16: no
 - com/chad/library/adapter/base/viewholder/BaseViewHolder.class byte-identical across 3.0.15 and 3.0.16: yes
