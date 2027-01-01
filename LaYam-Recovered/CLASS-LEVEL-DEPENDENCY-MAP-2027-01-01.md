@@ -351,3 +351,43 @@ Conclusion:
 ### Component artifacts
 - The app initializer uses `MaterialHeader` and `ClassicsFooter`; therefore a future Maven restoration must include the kernel plus the exact corresponding Material header and Classics footer artifacts, all on the same verified release tag. The official 2.1.x README documents the split-module pattern; do not infer that the app used 2.1.x merely from those module names.
 - No Gradle dependency was changed in this pass.
+## 20. SmartRefreshLayout exact release fingerprint — V2.0.3 (2027-01-01 correction)
+
+### Exact discriminator found
+- The recovered `SmartRefreshLayout.smali` contains the API 28+ `startFlingIfNeed` branch: it checks `Build.VERSION.SDK_INT > 27`, obtains the layout and content `getScaleY()`, tests both against `-1.0f`, and negates fling velocity when both are vertically inverted.
+- Official V2.0.3 `SmartRefreshLayout.java` contains this exact behavior.
+- Official V2.0.5 source explicitly comments out/removes this API 27+ scaleY inversion fix. This is a behavioral discriminator, not just a source-formatting difference.
+- The recovered `MaterialHeader` also matches the older `onReleased`/`onFinish` callback shape and lacks V2.0.6's `onStartAnimator`/`autoOpen`/`onAnimationEnd` additions.
+- The V2.1.0+ `dispatchTouchEvent` click-replay additions are absent from the recovered class.
+
+### Version conclusion and exact module coordinates
+- **SmartRefreshLayout V2.0.3 is now the high-confidence exact version match** for the recovered APK classes; this supersedes the earlier tentative V2.0.5 candidate.
+- Official V2.0.3 README gives the original coordinates and module split:
+  - `com.scwang.smart:refresh-layout-kernel:2.0.3`
+  - `com.scwang.smart:refresh-header-material:2.0.3`
+  - `com.scwang.smart:refresh-footer-classics:2.0.3`
+- These are the three modules indicated by the app's recovered initializer and class usage. Do not substitute `io.github.scwang90:*` coordinates from the later Maven Central publication family without checking the original repository configuration.
+- The V2.0.3 sources use legacy support-library references in places; the recovered APK contains AndroidX references, consistent with dependency transformation/Jetifier. This is not evidence to change the artifact version.
+- Official tag sources: `https://github.com/scwang90/SmartRefreshLayout/tree/V2.0.3`; V2.0.3 README dependency section: `https://github.com/scwang90/SmartRefreshLayout/blob/V2.0.3/README.md`.
+
+## 21. BRVAH 3.0.15 versus 3.0.16 — runtime patch not distinguishable
+
+- Recovered `BaseQuickAdapter.smali` is under `LaYam-Recovered/apktool-smali/smali_classes2/com/chad/library/adapter/base/BaseQuickAdapter.smali`; it matches the BRVAH 3.x source/API family, including constructors `(I)` and `(I,List)`, `BaseViewHolder`, `addData`, `setList`, `setNewData`, `setDiffNewData`, headers/footers/empty view, load-more/up-fetch and the Kotlin-generated `setData$com_github_CymChad_brvah` method.
+- Official upstream `BaseQuickAdapter.kt` and `BaseViewHolder.kt` from tags 3.0.15 and 3.0.16 have the same executable method/API behavior for the inspected files. The apparent constructor differences are formatting only.
+- Upstream 3.0.15 release notes state dependency/Gradle/JVM-target updates; 3.0.16 states only a DataBinding ProGuard-rule update (#6764). Such a consumer ProGuard rule change is not recoverable from the app's runtime class bytecode if no corresponding DataBinding keep-rule metadata survives.
+- **Conclusion:** high-confidence BRVAH 3.0.15–3.0.16 family match; exact patch cannot be determined from current APK runtime classes. Do not label 3.0.16 exact or arbitrarily pin either version. Need original dependency lock/POM/Gradle resolution metadata or original AAR/consumer rules to resolve.
+- Official sources: `https://github.com/CymChad/BaseRecyclerViewAdapterHelper/tree/3.0.15`, `https://github.com/CymChad/BaseRecyclerViewAdapterHelper/tree/3.0.16`, and upstream release notes `https://github.com/CymChad/BaseRecyclerViewAdapterHelper/releases`.
+
+## 22. TLS provider namespaces and Bouncy Castle crypto helper — optional dependency classification
+
+- OkHttp's recovered `ConscryptPlatform` checks `Class.forName("org.conscrypt.Conscrypt$Version")`, catches `ClassNotFoundException`/`NoClassDefFoundError`, then requires `Conscrypt.isAvailable()` and version >= 2.1.0 before enabling the platform. This is an optional runtime provider adapter, not proof that Conscrypt is bundled.
+- Recovered `OpenJSSEPlatform` similarly probes `org.openjsse.net.ssl.OpenJSSE` and only constructs the provider adapter if the class is available. This is optional; no OpenJSSE classes or version marker were found in the recovered DEX inventory.
+- Recovered OkHttp `BouncyCastlePlatform` probes `org.bouncycastle.jsse.provider.BouncyCastleJsseProvider` and conditionally builds the provider adapter. This does not establish that the Bouncy Castle JSSE provider is bundled.
+- Separately, `wb/b.smali` (decompiled `wb/b.java`) attempts to construct `org.bouncycastle.crypto.engines.AESEngine` and `SP800SecureRandomBuilder` to create a CTR-DRBG-backed `SecureRandom`. A broad `Throwable` catch logs the explicit message that `bcprov-jdk15on` should be implemented, then returns the previously created JCA `SecureRandom`. This confirms an intended optional enhancement/fallback path; it does not prove a specific bcprov version or that the artifact was present in the shipped APK.
+- No `org/conscrypt/*`, `org/openjsse/*`, or `org/bouncycastle/*` provider implementation class definitions were found in the recovered DEX trees in this pass. Do not add these optional providers as baseline dependencies without further artifact evidence.
+- Official OkHttp source documents the Conscrypt provider requirement and runtime version gate: `https://github.com/square/okhttp/blob/4a67f2b6ccdd6679ebaf5a3d081322f2298ab543/okhttp/src/jvmMain/kotlin/okhttp3/internal/platform/ConscryptPlatform.kt`. Conscrypt's official Android artifact guidance lists `org.conscrypt:conscrypt-android:2.5.2`, but that is only an example/current official artifact and is not an APK version match: `https://android.googlesource.com/platform/external/conscrypt/`.
+
+### Build impact
+- No Gradle files or dependency declarations were changed.
+- No APK build was started.
+- SmartRefreshLayout V2.0.3 is now sufficiently fingerprinted to retrieve its exact three AARs into recovery-only storage when a binary-artifact transfer path is available; BRVAH remains a two-patch candidate family pending original build metadata.
