@@ -436,3 +436,21 @@ Conclusion:
 - No AAR/JAR binary was recovered or committed in this pass.
 - No Gradle files or dependency declarations were changed.
 - No APK build was started.
+
+
+## 26. SmartRefreshLayout 2.0.3 — exact AAR/POM binaries recovered and verified (2027-01-01)
+
+- Follow-up to Section 25: the old JCenter and Verve download endpoints could not be used directly, but a public Nexus mirror was found at `http://maven.xdja.com:8081/nexus3/repository/aliyun/`. GitHub Actions successfully downloaded the exact `com.scwang.smart` 2.0.3 coordinates from that mirror.
+- Three AARs and their matching POMs are now stored in `LaYam-Recovered/dependency-artifacts/smartrefresh-2.0.3/`, alongside the upstream Apache-2.0 license and a recovery manifest.
+- Each AAR was checked against the mirror's published byte size, ZIP integrity, presence of `classes.jar`, and the expected primary class. Each POM was checked for the exact groupId, artifactId and version. The manifest records locally calculated SHA-256 fingerprints; these are not claimed to be upstream-published checksums.
+
+| Module | AAR size | SHA-256 | Class verified |
+|---|---:|---|---|
+| `refresh-layout-kernel` | 83,169 bytes | `32ac477ae024a26ebab5d0bd9a326a1046ecd5d4d3948d351afe243540e09d68` | `SmartRefreshLayout.class` |
+| `refresh-header-material` | 20,917 bytes | `38b5015f8ea044ad10151c4a018bd456a6c552229edf3f2bdc9337d32b03c2d4` | `MaterialHeader.class` |
+| `refresh-footer-classics` | 14,322 bytes | `fdef25fc77ef20c89faf02c562d1d22cab84b6e2b1716c282e962e4adb418ff7` | `ClassicsFooter.class` |
+
+- Artifact directory: `https://github.com/yfastvpn/Nako-voice-chat-app-/tree/main/LaYam-Recovered/dependency-artifacts/smartrefresh-2.0.3`
+- Recovery manifest: `https://github.com/yfastvpn/Nako-voice-chat-app-/blob/main/LaYam-Recovered/dependency-artifacts/smartrefresh-2.0.3/RECOVERY-MANIFEST.md`
+- Successful recovery commit: `5f0435e0c775ce189b1a87e215fe0205cbbab6b2`.
+- **Build impact:** all three exact-version modules are recovered for reference, but they have not been added to Gradle. No APK was built. No application source or production service was changed.
