@@ -143,3 +143,15 @@ Inspected the repository's actual Gradle scaffold and active reconstructed manif
 
 ### Build readiness decision
 **Not build-ready.** The unresolved Application class, incomplete third-party dependency set, absent original Gradle project/wrapper, and external Firebase/Facebook configuration prevent a reliable build. No build was started and no APK was generated. Next recovery priority: inspect original DEX/smali for the exact Application implementation and recover the original dependency/build metadata where possible; only then repair the scaffold and run a diagnostic CI build.
+
+### Follow-up: original Application class located in Smali
+
+A targeted repository search found the exact original class in the recovered DEX disassembly:
+- `LaYam-Recovered/apktool-smali/smali/com/bofu/chat/layam/app/App.smali`
+- Blob SHA: `0dac5d89ddfab3d1f5b904bdc5702144e440204c`
+- The class is `com.bofu.chat.layam.app.App`, extends `com.bofu.common.app.CommonApp`, and implements `Application.ActivityLifecycleCallbacks`.
+- Its constructor, static coroutine scope, singleton/current-activity state, process-name checks, `onCreate()`, network receiver registration, and other initialization calls are present in Smali.
+- The matching Java source file is absent from the JADX output; the only Java file in that package is `c.java`, a separate ActivityLifecycleCallbacks helper. Therefore the class was not lost from the original APK evidence: JADX failed to emit its Java source, but the original bytecode-level implementation is preserved.
+- Do not create a placeholder Application class. Reconstruct Java/Kotlin source from this exact Smali only if needed, preserve its superclass and initialization sequence, then compile and compare behavior. The missing Java decompilation is now a source-recovery task, not an unknown runtime class.
+
+This refines the prior build-blocker note: the manifest target is recoverable from original Smali, but the Java source/buildable implementation still needs careful reconstruction and dependency resolution.
