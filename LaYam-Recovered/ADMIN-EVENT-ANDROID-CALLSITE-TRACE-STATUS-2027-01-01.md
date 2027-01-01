@@ -232,3 +232,19 @@ Further caller inspection of the same secondary helper established these exact r
 | /api/app/share/invite/list | HoInviteFriendActivity | pageNum and pageSize. |
 
 The mission-sign endpoints are distinct from the daily check-in endpoints under /api/voicechat/checkin/. The app uses separate UI flows and separate Retrofit methods for them. This is useful for reconstructing the client event/task experience, but still does not expose Admin-side campaign configuration or configured live records.
+
+
+## DEX-2 additional sign-in and account-operation callsites
+
+The next caller pass confirmed these app-side request fields:
+
+| App route | Caller | Confirmed request data |
+|---|---|---|
+| /api/signin/detail | HoNotEnoughDialog.x() | no request body. |
+| /api/signin/perform | HoNotEnoughDialog | signInCycle from HoChargeEntity.getFreeSignInCycle(), plus signInType set to integer 1 in this caller. The numeric value is recorded as observed; its business meaning is not inferred. |
+| /api/diamond/balance/getV2 | VptCrystalsFragment | userId from the logged-in LoginEntity. |
+| /api/voicechat/userRelation/queryUserHasRelation | NIMMessageActivity | relationType set to 2 and targetUserId. |
+| /api/diamond/order/saveV2 | NIMMessageActivity.f0(type, amount, targetUserId) | type, amount, targetUserId. This is a user-side diamond operation, not an Admin order-review API. |
+| /api/app/share/invite/list | HoInviteFriendActivity | pageNum and pageSize; already recorded above and independently confirmed in the caller. |
+
+This confirms more of the app's sign-in and account-operation request contract. It still provides no Admin credentials, backend source, DB schema, or actual configured event rows. The numeric signInType value is preserved literally without assigning an undocumented meaning.
