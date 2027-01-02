@@ -107,9 +107,10 @@ jobs:
                   if exc.code != 404:
                       raise
                   sources = None
+              if sources is not None and sources[:4] != bytes.fromhex("504b0304"):
+                  # Huawei's repository sometimes returns its HTML landing page for absent source JARs.
+                  sources = None
               if sources is not None:
-                  if sources[:4] != bytes.fromhex("504b0304"):
-                      raise SystemExit(f"Not a ZIP source JAR: {sources_url}")
                   with zipfile.ZipFile(io.BytesIO(sources)) as source_archive:
                       bad = source_archive.testzip()
                       if bad:
