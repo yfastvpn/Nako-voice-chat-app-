@@ -90,7 +90,7 @@ jobs:
       - name: Compile only the five new Cloudflare Kotlin classes
         run: |
           set -euo pipefail
-          gradle --no-daemon :app:compileDebugKotlin
+          gradle --no-daemon :app:compileDebugKotlin -x :app:mergeDebugResources
           test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.class
           test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareSfuMediaClient.class
           test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareRealtimeApi.class
