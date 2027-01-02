@@ -80,7 +80,7 @@ public final class NakoPhoneAuthClient {
                 StringBuilder raw = new StringBuilder();
                 if (stream != null) {
                     try (BufferedReader reader = new BufferedReader(
-                            new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                            new InputStreamReader(stream, Charset.forName("UTF-8")))) {
                         String line;
                         while ((line = reader.readLine()) != null) raw.append(line);
                     }
@@ -144,7 +144,7 @@ public final class NakoPhoneAuthClient {
                 connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
                 connection.setRequestProperty("Accept", "application/json");
                 try (OutputStream output = connection.getOutputStream()) {
-                    output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                    output.write(body.toString().getBytes(Charset.forName("UTF-8")));
                 }
                 int status = connection.getResponseCode();
                 InputStream stream = status >= 200 && status < 300
@@ -152,7 +152,7 @@ public final class NakoPhoneAuthClient {
                 StringBuilder raw = new StringBuilder();
                 if (stream != null) {
                     try (BufferedReader reader = new BufferedReader(
-                            new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                            new InputStreamReader(stream, Charset.forName("UTF-8")))) {
                         String line;
                         while ((line = reader.readLine()) != null) raw.append(line);
                     }
@@ -207,7 +207,7 @@ public final class NakoPhoneAuthClient {
 
     private static String sha256(String value) throws Exception {
         byte[] digest = MessageDigest.getInstance("SHA-256")
-                .digest(value.getBytes(StandardCharsets.UTF_8));
+                .digest(value.getBytes(Charset.forName("UTF-8")));
         StringBuilder result = new StringBuilder(digest.length * 2);
         for (byte b : digest) result.append(String.format(java.util.Locale.US, "%02x", b & 0xff));
         return result.toString();
