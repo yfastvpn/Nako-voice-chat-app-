@@ -34,6 +34,8 @@
 
 .field public m:Z
 
+.field public n:Ljava/lang/String;
+
 
 # direct methods
 .method public constructor <init>()V
@@ -366,6 +368,15 @@
 .end method
 
 .method private D0()V
+    .locals 3
+    iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->f:Ljava/lang/String;
+    iget-object v1, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->n:Ljava/lang/String;
+    iget-object v2, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->g:Ljava/lang/String;
+    invoke-static {p0, v0, v1, v2}, Lcom/bofu/chat/layam/auth/NakoRegistrationFlow;->register(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    return-void
+.end method
+
+.method private D0Legacy()V
     .locals 4
 
     .line 1
@@ -925,6 +936,19 @@
     .line 51
 .end method
 
+.method public static F0(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 2
+    new-instance v0, Landroid/content/Intent;
+    const-class v1, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    const-string v1, "email"
+    invoke-virtual {v0, v1, p1}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    const-string v1, "phone_country_code"
+    invoke-virtual {v0, v1, p2}, Landroid/content/Intent;->putExtra(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    return-void
+.end method
+
 .method public static synthetic m0(Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;Landroid/view/View;)V
     .locals 0
 
@@ -1249,6 +1273,11 @@
     .line 20
     .line 21
     .line 22
+    const-string v0, "phone_country_code"
+    invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    iput-object v0, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->n:Ljava/lang/String;
+
 .end method
 
 .method public initView()V
