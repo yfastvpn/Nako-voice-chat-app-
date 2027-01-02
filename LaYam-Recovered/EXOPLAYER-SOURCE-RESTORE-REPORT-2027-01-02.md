@@ -1,3 +1,7 @@
+## Current status — 2027-01-02
+
+The 764 exact source files were extracted and hashed for recovery analysis, but the temporary import into app/src/main/java was reverted to the APK-decompilation baseline after the build exposed duplicate vendor classes. The exact 10 source JARs and their file inventories remain preserved under dependency-artifacts/exoplayer-2.18.1/. This report is a source inventory, not a claim that those sources remain in the app compile tree.
+
 # ExoPlayer 2.18.1 exact source restoration
 
 - Source files were extracted only from official Google Maven source JAR artifacts for version 2.18.1.
