@@ -327,7 +327,7 @@ jobs:
               if changed: rt.write(resource_file,encoding="utf-8",xml_declaration=True)
           if not found:
               values=res/"values"; values.mkdir(parents=True,exist_ok=True)
-              (values/"nako_brand.xml").write_text('''<?xml version="1.0" encoding="utf-8"?>\n<resources><string name="app_name">Nako Chat</string></resources>\n''')
+          (values/"nako_brand.xml").write_text('<?xml version="1.0" encoding="utf-8"?>' + chr(10) + '<resources><string name="app_name">Nako Chat</string></resources>' + chr(10))
           icon_src=Path("LaYam-Recovered/app/src/main/res/drawable/nako_launcher.xml")
           icon_dst=res/"drawable"/"nako_launcher.xml"
           icon_dst.parent.mkdir(parents=True,exist_ok=True)
