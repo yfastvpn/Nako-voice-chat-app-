@@ -1,0 +1,63 @@
+name: Validate and sign LaYam 1.7.6 recovered test APK
+
+on:
+  push:
+    branches: [feature/nako-cloudflare-realtime-primary]
+    paths:
+      - ".github/workflows/validate-layam-test-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout recovery project
+        uses: actions/checkout@v4
+      - name: Download verified original recovery
+        uses: actions/download-artifact@v4
+        with:
+          name: layam-1.7.6-decoded-source-recovery
+          repository: yfastvpn/Nako-voice-chat-app-
+          run-id: 53269400418
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: original-recovery
+      - name: Install APK validation tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y default-jre-headless apksigner zipalign aapt zip curl
+          apksigner version
+          aapt version
+      - name: Rebuild recovered base APK with AAPT2
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
+          java -jar /tmp/apktool.jar b --use-aapt2 original-recovery/decoded/com.bofu.chat.layam -o /tmp/layam-unsigned.apk
+          test -s /tmp/layam-unsigned.apk
+          mkdir -p output
+          zipalign -f 4 /tmp/layam-unsigned.apk output/LaYam-1.7.6-test-aligned-unsigned.apk
+          unzip -t output/LaYam-1.7.6-test-aligned-unsigned.apk > output/ZIP-INTEGRITY.txt
+      - name: Sign test APK with temporary CI debug key
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v -keystore /tmp/layam-ci-debug.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LaYam CI Test,O=Local Test,C=US"
+          apksigner sign --ks /tmp/layam-ci-debug.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out output/LaYam-1.7.6-test-debug-signed.apk output/LaYam-1.7.6-test-aligned-unsigned.apk
+          apksigner verify --verbose --print-certs output/LaYam-1.7.6-test-debug-signed.apk | tee output/SIGNATURE-VERIFICATION.txt
+          aapt dump badging output/LaYam-1.7.6-test-debug-signed.apk | tee output/APK-BADGING.txt
+          grep -F "package: name='com.bofu.chat.layam' versionCode='119' versionName='1.7.6'" output/APK-BADGING.txt
+          unzip -t output/LaYam-1.7.6-test-debug-signed.apk > output/SIGNED-ZIP-INTEGRITY.txt
+          sha256sum output/LaYam-1.7.6-test-debug-signed.apk | tee output/APK-SHA256.txt
+          echo "WARNING: CI debug signature only. Not the original developer signature and not a production release." > output/RELEASE-LIMITATION.txt
+      - name: Upload validated test APK and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaYam-1.7.6-Validated-Debug-Test-APK
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
