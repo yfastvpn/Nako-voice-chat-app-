@@ -21,11 +21,11 @@ import java.util.concurrent.Executors;
  * Phone + password authentication against the Nako Cloudflare Worker.
  * This deliberately does not use Firebase Phone Auth or SMS OTP.
  *
- * Muse must replace the endpoint below with the deployed Worker URL.
+ * Deployed Worker: nako-auth-api.soverixnet.workers.dev.
  */
 public final class NakoPhoneAuthClient {
     private static final String API_BASE_URL =
-            "https://nako-auth-api.YOUR-CLOUDFLARE-SUBDOMAIN.workers.dev";
+            "https://nako-auth-api.soverixnet.workers.dev";
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
     public interface Callback {
@@ -119,11 +119,13 @@ public final class NakoPhoneAuthClient {
 
     /** Install identifier is supplementary; clearing app data may regenerate it. */
     private static String installId(Context context) {
-        return context.getSharedPreferences("nako_device_identity", Context.MODE_PRIVATE)
-                .getString("install_id", null) != null
-                ? context.getSharedPreferences("nako_device_identity", Context.MODE_PRIVATE)
-                    .getString("install_id", null)
-                : createInstallId(context);
+        android.content.SharedPreferences prefs = context.getSharedPreferences(
+                "nako_device_identity", Context.MODE_PRIVATE);
+        String value = prefs.getString("install_id", null);
+        if (value != null && !value.trim().isEmpty()) return value;
+        value = UUID.randomUUID().toString();
+        prefs.edit().putString("install_id", value).apply();
+        return value;
     }
 
     private static String createInstallId(Context context) {
