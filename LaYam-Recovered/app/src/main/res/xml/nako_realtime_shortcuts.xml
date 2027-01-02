@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="nako_realtime"
+        android:enabled="true"
+        android:shortcutShortLabel="Realtime Room"
+        android:shortcutLongLabel="Open Nako Realtime Room">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.bofu.chat.layam"
+            android:targetClass="com.bofu.chat.layam.page.activity.NakoRealtimeRoomActivity"
+            android:data="nako://realtime" />
+    </shortcut>
+</shortcuts>
