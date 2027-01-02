@@ -195,7 +195,7 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data
                     android:scheme="fbconnect"
-                    android:host="cct.com.bofu.chat.layam"/>
+                    android:host="cct.com.yfast.nako"/>
             </intent-filter>
         </activity>
         <meta-data
@@ -1125,7 +1125,7 @@
         <provider
             android:name="com.facebook.internal.FacebookInitProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.FacebookInitProvider"/>
+            android:authorities="${applicationId}.FacebookInitProvider"/>
         <receiver
             android:name="com.facebook.CurrentAccessTokenExpirationBroadcastReceiver"
             android:exported="false">
