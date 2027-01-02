@@ -31,6 +31,10 @@ android {
                          'io/agora/**',
                          // Use the byte-for-byte verified official NIM 9.21.0 SDK AARs.
                          'com/netease/nimlib/**',
+                         // Android platform already provides org.json; use verified Maven OkHttp/Okio binaries.
+                         'org/json/**', 'okhttp3/**', 'okio/**',
+                         // These obfuscated NIM protection classes include a class/package name collision; NIM AAR supplies runtime bytecode.
+                         'com/netease/htprotect/**',
                          'com/google/android/datatransport/**',
                          'android/app/**',
                          'android/graphics/**',
@@ -172,6 +176,8 @@ dependencies {
     implementation 'com.netease.nimlib:fusionstorage:9.21.0'
     implementation 'com.netease.nimlib:quic:9.21.0'
     implementation 'com.netease.yunxin.artemis:Artemis:4.4.3'
+    // OkHttp 4.12.0 and its matching Okio 3.6.0 dependency replace decompiler-generated Kotlin stubs.
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     // Native WebRTC endpoint for Cloudflare Realtime SFU; Agora remains untouched.
     implementation 'io.github.webrtc-sdk:android:150.7871.10'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
