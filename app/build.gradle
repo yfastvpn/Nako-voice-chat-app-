@@ -88,6 +88,10 @@ android {
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     exclude 'com/facebook/**'
     exclude 'com/google/firebase/**'
+    exclude 'org/json/**'
+    exclude 'okhttp3/**'
+    exclude 'okio/**'
+    exclude 'com/netease/htprotect/**'
 }
 
 dependencies {
