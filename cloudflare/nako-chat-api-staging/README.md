@@ -10,7 +10,7 @@ Database: the staging `nako-chat-api-staging` D1 binding.
 Add this under Worker Settings → Variables and Secrets → Secrets:
 
 - Name: `REALTIME_SFU_BEARER_TOKEN`
-- Value: the App Secret for SFU app `nako-chat-staging-primary` (App ID `a37b818d0a1dbce1600e98387d0629c3`).
+- Value: the App Secret for SFU app `nako-chat-staging-direct` (App ID `1c4229597e08c3c127f5f834f1b595e5`).
 
 Never use a plaintext variable for the App Secret. Never commit it to Git or place it in the Android app.
 
