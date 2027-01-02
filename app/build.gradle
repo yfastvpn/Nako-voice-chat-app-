@@ -34,7 +34,7 @@ android {
                          // Android platform already provides org.json; use verified Maven OkHttp/Okio binaries.
                          'org/json/**', 'okhttp3/**', 'okio/**',
                          // These obfuscated NIM protection classes include a class/package name collision; NIM AAR supplies runtime bytecode.
-                         'com/netease/htprotect/**',
+                         'com/netease/htprotect/O000000o/O00000o/O000000o.java',
                          'com/google/android/datatransport/**',
                          'android/app/**',
                          'android/graphics/**',
@@ -91,7 +91,7 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     exclude 'org/json/**'
     exclude 'okhttp3/**'
     exclude 'okio/**'
-    exclude 'com/netease/htprotect/**'
+    exclude 'com/netease/htprotect/O000000o/O00000o/O000000o.java'
 }
 
 dependencies {
