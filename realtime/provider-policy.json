@@ -1,9 +1,16 @@
 {
   "environment": "staging",
   "mediaArchitecture": {
-    "cloudflareRealtimeSfu": "deployed-staging-experiment",
-    "livekit": "integration-pending-architecture-selection",
-    "directConnectionBetweenCloudflareSfuAndLivekitSfu": false
+    "primaryProvider": "livekit-server",
+    "clientSdk": "io.livekit:livekit-android:2.32.0",
+    "cloudflareRole": [
+      "authentication",
+      "room-authorization",
+      "token-issuance",
+      "optional-turn-relay"
+    ],
+    "cloudflareRealtimeSfu": "staging-prototype-not-used-by-livekit",
+    "directConnectionBetweenCloudflareRealtimeSfuAndLivekit": false
   },
   "agora": {
     "status": "leave-existing-system-untouched",
@@ -12,12 +19,21 @@
     "configureFallback": false,
     "addNewIntegration": false
   },
-  "cloudflare": {
-    "sfuAppName": "nako-chat-staging-primary",
-    "sfuAppId": "a37b818d0a1dbce1600e98387d0629c3",
-    "apiWorker": "nako-chat-api-staging",
-    "authWorker": "nako-auth-api",
-    "connectionApiBaseUrl": "https://rtc.live.cloudflare.com/v1",
+  "livekit": {
+    "serverDeployment": "pending-dedicated-host",
+    "tokenWorker": "nako-livekit-token-staging",
+    "requiredServerSideSettings": [
+      "LIVEKIT_URL",
+      "LIVEKIT_API_KEY",
+      "LIVEKIT_API_SECRET"
+    ],
     "credentialsLocation": "cloudflare-worker-secrets-only"
+  },
+  "cloudflare": {
+    "authWorker": "nako-auth-api",
+    "tokenWorker": "nako-livekit-token-staging",
+    "existingRealtimeSfuWorker": "nako-chat-api-staging",
+    "existingRealtimeSfuAppId": "a37b818d0a1dbce1600e98387d0629c3",
+    "turn": "not-yet-configured"
   }
 }
