@@ -1,6 +1,0 @@
-name = "nako-livekit-token-staging"
-main = "worker.js"
-compatibility_date = "2026-12-01"
-
-[vars]
-AUTH_VERIFY_URL = "https://nako-auth-api.soverixnet.workers.dev/v1/realtime/verify"
