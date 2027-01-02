@@ -1,0 +1,94 @@
+name: Restore exact NIM 9.21.0 public SDK sources
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/restore-nim-9.21.0-original-sources.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore official NIM SDK sources
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+
+          jar = Path("LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0/basesdk-9.21.0-sources.jar")
+          if not jar.is_file():
+              raise SystemExit("Exact NIM 9.21.0 source JAR not found.")
+          root = Path("LaYam-Recovered/app/src/main/java")
+          prefix = "com/netease/nimlib/sdk/"
+          staged = {}
+          with zipfile.ZipFile(jar) as archive:
+              bad = archive.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt NIM source JAR: {bad}")
+              for member in archive.namelist():
+                  if not member.endswith(".java") or not member.startswith(prefix):
+                      continue
+                  if member.rsplit("/", 1)[-1] in ("R.java", "BuildConfig.java", "Manifest.java"):
+                      continue
+                  data = archive.read(member)
+                  staged[member] = data
+
+          restored, unchanged = [], []
+          for member, data in sorted(staged.items()):
+              target = root / member
+              target.parent.mkdir(parents=True, exist_ok=True)
+              digest = hashlib.sha256(data).hexdigest()
+              old = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+              if old == digest:
+                  unchanged.append(member)
+                  continue
+              target.write_bytes(data)
+              restored.append((member, old, digest))
+
+          report = [
+              "# NIM 9.21.0 exact source restoration",
+              "",
+              "- Source files come from the official Maven-published NIM basesdk 9.21.0 source JAR.",
+              "- The source JAR contains the public SDK namespace com/netease/nimlib/sdk only.",
+              "- Restored only that exact namespace; NIM UIKit, private implementation packages, Agora, and app-owned code were not touched.",
+              "- No Gradle dependency declarations were changed.",
+              "",
+              f"- Exact source files inspected: {len(staged)}",
+              f"- Recovered/replaced files: {len(restored)}",
+              f"- Already byte-identical files: {len(unchanged)}",
+              "",
+              "| File | Previous SHA-256 | Recovered SHA-256 |",
+              "|---|---|---|",
+          ]
+          for member, old, new in restored:
+              report.append(f"| {member} | {old or 'not-present'} | {new} |")
+          report += ["", "- No APK was built by this source-restoration workflow."]
+          Path("LaYam-Recovered/NIM-SOURCE-RESTORE-REPORT-2027-01-02.md").write_text(chr(10).join(report) + chr(10), encoding="utf-8")
+          print(f"RESTORED {len(restored)} exact NIM public SDK sources; unchanged={len(unchanged)}; total={len(staged)}")
+          PY
+
+      - name: Commit restored exact NIM sources
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk LaYam-Recovered/NIM-SOURCE-RESTORE-REPORT-2027-01-02.md
+          if git diff --cached --quiet; then
+            echo "No source changes."
+            exit 0
+          fi
+          git commit -m "Restore exact NIM 9.21.0 public SDK sources"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
