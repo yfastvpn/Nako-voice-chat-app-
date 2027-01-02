@@ -10,8 +10,8 @@ android {
         applicationId 'com.yfast.nako'
         minSdk 23
         targetSdk 36
-        versionCode 119
-        versionName '1.7.6'
+        versionCode 1
+        versionName '1.0.0'
         multiDexEnabled true
     }
 
