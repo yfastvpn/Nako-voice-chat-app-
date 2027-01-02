@@ -37,56 +37,42 @@ public abstract class b {
     /* JADX WARN: Type inference failed for: r0v0 */
     /* JADX WARN: Type inference failed for: r0v1 */
     /* JADX WARN: Type inference failed for: r0v2, types: [java.io.InputStream] */
-    public static byte[] b(Context context, int i10) throws Throwable {
-        InputStream inputStreamOpenRawResource;
-        ?? r10 = 0;
-        if (context != null) {
-            try {
-                if (i10 != 0) {
-                    try {
-                        inputStreamOpenRawResource = context.getResources().openRawResource(i10);
-                        try {
-                            byte[] bArr = new byte[inputStreamOpenRawResource.available()];
-                            inputStreamOpenRawResource.read(bArr);
-                            try {
-                                inputStreamOpenRawResource.close();
-                            } catch (Exception e10) {
-                                e10.printStackTrace();
-                            }
-                            return bArr;
-                        } catch (Exception e11) {
-                            e = e11;
-                            e.printStackTrace();
-                            if (inputStreamOpenRawResource != null) {
-                                try {
-                                    inputStreamOpenRawResource.close();
-                                } catch (Exception e12) {
-                                    e12.printStackTrace();
-                                }
-                            }
-                            return null;
-                        }
-                    } catch (Exception e13) {
-                        e = e13;
-                        inputStreamOpenRawResource = null;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (r10 != 0) {
-                            try {
-                                r10.close();
-                            } catch (Exception e14) {
-                                e14.printStackTrace();
-                            }
-                        }
-                        throw th;
-                    }
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                r10 = context;
-            }
+    public static byte[] b(Context context, int resourceId) throws Throwable {
+        if (context == null || resourceId == 0) {
+            return null;
         }
-        return null;
+
+        InputStream inputStream = null;
+        try {
+            inputStream = context.getResources().openRawResource(resourceId);
+            byte[] bytes = new byte[inputStream.available()];
+            inputStream.read(bytes);
+            try {
+                inputStream.close();
+            } catch (Exception closeError) {
+                closeError.printStackTrace();
+            }
+            return bytes;
+        } catch (Exception error) {
+            error.printStackTrace();
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (Exception closeError) {
+                    closeError.printStackTrace();
+                }
+            }
+            return null;
+        } catch (Throwable error) {
+            if (inputStream != null) {
+                try {
+                    inputStream.close();
+                } catch (Exception closeError) {
+                    closeError.printStackTrace();
+                }
+            }
+            throw error;
+        }
     }
 
     public static boolean c(Object obj) {
