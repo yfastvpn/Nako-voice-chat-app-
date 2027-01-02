@@ -32,6 +32,8 @@ javac -encoding UTF-8 -source 8 -target 8 \
   LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/auth/NakoRegistrationFlow.java
 
 jar cf build/auth-helpers.jar -C "$HELPER_CLASSES" .
+JSON_JAR="$(find "$DEPS_DIR" -maxdepth 1 -type f -name 'json-*.jar' -print -quit)"
+test -n "$JSON_JAR"
 D8="$ANDROID_BUILD_TOOLS/d8"
 test -x "$D8"
 python3 scripts/merge-auth-dex.py \
@@ -39,5 +41,6 @@ python3 scripts/merge-auth-dex.py \
   "$DEPS_DIR" \
   build/auth-helpers.jar \
   "$ANDROID_JAR" \
+  "$JSON_JAR" \
   "$D8" \
   build/auth-dex-work
