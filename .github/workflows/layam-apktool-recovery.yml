@@ -38,6 +38,7 @@ jobs:
           curl -fL --retry 3 \
             https://dl.google.com/android/repository/build-tools_r35_linux.zip \
             -o "$RUNNER_TEMP/build-tools.zip"
+          echo "2cfaa0bbb2336e9ec18ed3ecea84fa2e2af607bc  $RUNNER_TEMP/build-tools.zip" | sha1sum -c -
           unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$RUNNER_TEMP/android-build-tools"
           BT_DIR="$(dirname "$(find "$RUNNER_TEMP/android-build-tools" -type f -name apksigner -print -quit)")"
           test -n "$BT_DIR"
