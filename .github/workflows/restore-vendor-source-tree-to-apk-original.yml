@@ -21,6 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           BASE="6e3a3d30c93a8fe73261766d5fd0bf1b891988bb"
+          git fetch --no-tags origin "$BASE"
           git cat-file -e "${BASE}^{commit}"
           git checkout "${BASE}" -- \
             LaYam-Recovered/app/src/main/java/com/google/android/exoplayer2 \
