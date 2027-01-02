@@ -50,9 +50,12 @@ class CloudflareSfuMediaClient(
     private var videoSource: VideoSource? = null
     private var videoTrack: VideoTrack? = null
     private var cameraCapturer: CameraVideoCapturer? = null
+    private var cameraTextureHelper: SurfaceTextureHelper? = null
     private var publisher: PeerConnection? = null
     private var publisherSessionId: String? = null
+    private var publisherRoomId: String? = null
     private val subscribers = LinkedHashMap<String, PeerConnection>()
+    private val subscriberSessionIds = LinkedHashMap<String, String>()
     private var bearerToken: String? = null
     private var closed = false
 
@@ -124,6 +127,7 @@ class CloudflareSfuMediaClient(
             )
         )
         publisherSessionId = session.sessionId
+        publisherRoomId = roomId
         return session.sessionId
     }
 
@@ -139,7 +143,9 @@ class CloudflareSfuMediaClient(
         check(!closed) { "Media client is closed" }
         val session = api.createSession(nakoRealtimeBearerToken, roomId, "voice")
         val peer = createPeer(session.iceServers)
-        subscribers[publication.sessionId + ":" + publication.trackName] = peer
+        val publicationKey = publication.sessionId + ":" + publication.trackName
+        subscribers[publicationKey] = peer
+        subscriberSessionIds[publicationKey] = session.sessionId
 
         val response = api.subscribe(nakoRealtimeBearerToken, session.sessionId, publication)
         val offer = response.optJSONObject("sessionDescription")
@@ -173,6 +179,18 @@ class CloudflareSfuMediaClient(
     }
 
     fun publisherSessionId(): String? = publisherSessionId
+
+    /** Close every active SFU session and remove this participant from the room. */
+    suspend fun leaveRoom(roomId: String) {
+        val token = bearerToken ?: return
+        publisherSessionId?.let { api.leaveSession(token, it) }
+        publisherSessionId = null
+        publisherRoomId = null
+        subscriberSessionIds.values.toList().forEach { api.leaveSession(token, it) }
+        subscriberSessionIds.clear()
+        subscribers.clear()
+        api.leaveRoom(token, roomId)
+    }
 
     private fun createPeer(iceServersJson: org.json.JSONArray): PeerConnection {
         val iceServers = mutableListOf<PeerConnection.IceServer>()
@@ -232,6 +250,7 @@ class CloudflareSfuMediaClient(
         val capturer = enumerator.createCapturer(deviceName, null) as? CameraVideoCapturer ?: return null
         val source = factory.createVideoSource(false)
         val helper = SurfaceTextureHelper.create("NakoCameraCapture", egl.eglBaseContext)
+        cameraTextureHelper = helper
         capturer.initialize(helper, appContext, source.capturerObserver)
         capturer.startCapture(1280, 720, 24)
         cameraCapturer = capturer
@@ -310,10 +329,12 @@ class CloudflareSfuMediaClient(
         closed = true
         try { cameraCapturer?.stopCapture() } catch (_: Exception) {}
         cameraCapturer?.dispose()
+        cameraTextureHelper?.dispose()
         publisher?.close()
         publisher?.dispose()
         subscribers.values.forEach { it.close(); it.dispose() }
         subscribers.clear()
+        subscriberSessionIds.clear()
         videoTrack?.dispose()
         videoSource?.dispose()
         audioTrack.dispose()
