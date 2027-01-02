@@ -34,6 +34,9 @@ android {
             java.exclude 'com/android/billingclient/**'
             java.exclude 'com/google/android/gms/auth/api/signin/**'
             java.exclude 'com/google/android/gms/dynamite/**'
+            java.exclude 'com/google/android/gms/internal/measurement/**'
+            java.exclude 'com/google/android/gms/measurement/**'
+            java.exclude 'com/google/firebase/analytics/**'
 
             res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
             assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
