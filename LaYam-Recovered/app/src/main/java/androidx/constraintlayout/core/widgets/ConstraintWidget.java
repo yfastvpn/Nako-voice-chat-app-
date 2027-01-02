@@ -1749,7 +1749,7 @@ public class ConstraintWidget {
                             }
                             if (i17 == 0 && !r16.resolvedVertical) {
                                 boolean r10 = r16.mListDimensionBehaviors[i15] == dimensionBehaviour2 && (r16 instanceof ConstraintWidgetContainer);
-                                if (r10 != 0) {
+                                if (r10) {
                                     i10 = i14;
                                 }
                                 ConstraintWidget constraintWidget7 = r16.mParent;
@@ -1761,7 +1761,7 @@ public class ConstraintWidget {
                                     if (constraintAnchor5.mTarget != null) {
                                         linearSystem.addEquality(solverVariable3, solverVariable5, getBaselineDistance(), i13);
                                         linearSystem.addEquality(solverVariable3, linearSystem.createObjectVariable(r16.mBaseline.mTarget), r16.mBaseline.getMargin(), i13);
-                                        if (z12 != 0) {
+                                        if (z12) {
                                             linearSystem.addGreaterThan(solverVariableCreateObjectVariable8, linearSystem.createObjectVariable(r16.mBottom), i14, 5);
                                         }
                                         r27 = false;
