@@ -108,7 +108,7 @@ public abstract class w {
     /* JADX WARN: Type inference failed for: r9v9, types: [java.io.Closeable] */
     public static n0 a(String str, byte[] bArr, Map<String, String> map, String str2) throws Throwable {
         HttpURLConnection httpURLConnectionA;
-        ?? bufferedOutputStream;
+        BufferedOutputStream bufferedOutputStream = null;
         HttpURLConnection httpURLConnection;
         HttpURLConnection httpURLConnection2;
         HttpURLConnection httpURLConnection3;
