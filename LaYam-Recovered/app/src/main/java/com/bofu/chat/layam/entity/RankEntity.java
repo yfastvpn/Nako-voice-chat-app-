@@ -155,10 +155,7 @@ public final class RankEntity {
     public int hashCode() {
         int iA = ((((a.a(this.userId) * 31) + this.yxAccid.hashCode()) * 31) + this.rank) * 31;
         boolean z10 = this.onRank;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         int iHashCode = (((iA + r10) * 31) + this.nickname.hashCode()) * 31;
         Integer num = this.gender;
         int iHashCode2 = (iHashCode + (num == null ? 0 : num.hashCode())) * 31;
