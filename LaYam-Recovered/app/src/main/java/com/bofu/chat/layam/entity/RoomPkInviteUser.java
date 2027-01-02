@@ -267,10 +267,7 @@ public final class RoomPkInviteUser {
         String str10 = this.yxAccid;
         int iHashCode19 = (iHashCode18 + (str10 != null ? str10.hashCode() : 0)) * 31;
         boolean z10 = this.isSelect;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode19 + r10;
     }
 
