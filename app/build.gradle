@@ -8,13 +8,13 @@ android {
     compileSdk 36
 
     defaultConfig {
-        // Exact package identity recovered from the original APK.
-        applicationId 'com.bofu.chat.layam'
+        // Independent Nako application identity; recovered Java namespace stays internal.
+        applicationId 'com.yfast.nako'
         minSdk 23
         targetSdk 36
-        // Original APK metadata: version 1.7.6 / versionCode 119.
-        versionCode 119
-        versionName '1.7.6'
+        // New independent Nako release line.
+        versionCode 1
+        versionName '1.0.0'
         multiDexEnabled true
     }
 
