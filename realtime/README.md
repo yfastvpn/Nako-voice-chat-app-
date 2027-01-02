@@ -45,9 +45,9 @@ All realtime routes require a short-lived token issued by Nako Auth. The SFU App
 
 ## Android integration status
 
-The LiveKit Android SDK dependency and an isolated `NakoLiveKitClient` Kotlin wrapper have been added. The wrapper accepts a short-lived participant JWT from the Nako token Worker, connects to the LiveKit server, and exposes microphone, camera, and disconnect controls. It does not read or modify Agora classes.
+The LiveKit Android SDK dependency, isolated `NakoLiveKitClient`, and `NakoLiveKitTokenProvider` have been added. The token provider calls the staging token Worker with the user's short-lived Nako realtime bearer token and returns the LiveKit server URL/JWT; the room client connects and exposes microphone, camera, and disconnect controls. Neither class reads or modifies Agora classes.
 
-The wrapper is not yet wired into the existing room/call screens. The UI must request Android runtime `RECORD_AUDIO` and `CAMERA` permissions before publishing tracks, call the token Worker using the user's existing Nako bearer token, and pass the returned `serverUrl` and `token` to the wrapper. Do not claim calls are working until the screens are wired and two physical devices pass end-to-end tests.
+The two classes are not yet wired into the existing room/call screens. The UI must obtain the user's short-lived Nako realtime bearer token, request Android runtime `RECORD_AUDIO` and `CAMERA` permissions before publishing tracks, call `NakoLiveKitTokenProvider.fetch(...)`, and pass the returned `serverUrl` and `participantToken` to `NakoLiveKitClient.connect(...)`. Do not claim calls are working until the screens are wired and two physical devices pass end-to-end tests.
 
 ## Cost protection
 
@@ -130,6 +130,7 @@ Official references:
 - [x] Added LiveKit Android SDK 2.32.0 to `app/build.gradle`.
 - [x] Enabled Kotlin Android compilation for the recovered Android source tree.
 - [x] Added isolated `NakoLiveKitClient` connect/microphone/camera/disconnect wrapper; existing Agora implementation remains untouched.
+- [x] Added `NakoLiveKitTokenProvider` to fetch room-scoped JWTs from the staging Worker without embedding server secrets.
 - [x] Added the short-lived, room-scoped LiveKit token issuer source.
 - [x] Deployed `nako-livekit-token-staging` to Cloudflare and enabled its workers.dev endpoint.
 - [x] Added a dedicated LiveKit Server configuration template; it does not reuse other projects' VPS resources.
