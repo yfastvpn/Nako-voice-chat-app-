@@ -11,11 +11,11 @@ public interface Operation {
 
     @SuppressLint({"SyntheticAccessor"})
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-    public static final State.IN_PROGRESS IN_PROGRESS;
+    public static final State.IN_PROGRESS IN_PROGRESS = new State.IN_PROGRESS();
 
     @SuppressLint({"SyntheticAccessor"})
     @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
-    public static final State.SUCCESS SUCCESS;
+    public static final State.SUCCESS SUCCESS = new State.SUCCESS();
 
     public static abstract class State {
 
@@ -61,13 +61,7 @@ public interface Operation {
         public State() {
         }
     }
-
-    static {
-        SUCCESS = new State.SUCCESS();
-        IN_PROGRESS = new State.IN_PROGRESS();
-    }
-
-    @NonNull
+@NonNull
     b getResult();
 
     @NonNull
