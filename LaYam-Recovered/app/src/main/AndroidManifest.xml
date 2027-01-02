@@ -989,10 +989,11 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:name="com.google.android.gms.common.api.GoogleApiActivity"
             android:exported="false"/>
+        <!-- Keep this literal: FirebaseInitProvider.smali checks it in attachInfo. -->
         <provider
             android:name="com.google.firebase.provider.FirebaseInitProvider"
             android:exported="false"
-            android:authorities="com.yfast.nako.firebaseinitprovider"
+            android:authorities="com.google.firebase.firebaseinitprovider"
             tools:replace="android:authorities"
             android:initOrder="100"
             android:directBootAware="true"/>
