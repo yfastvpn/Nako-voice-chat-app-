@@ -10,6 +10,7 @@ dependencies {
     // Google Sign-In and Facebook SDK implementations are already recovered in the original DEX.
     authDexDeps 'com.google.firebase:firebase-common:20.1.1'
     authDexDeps('com.google.android:android:4.1.1.4') { transitive = false }
+    authDexDeps 'org.json:json:20240303'
 }
 tasks.register('copyAuthDexDeps', Copy) {
     from configurations.authDexDeps
