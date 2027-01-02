@@ -120,3 +120,21 @@ Official references:
 - LiveKit self-host deployment: https://docs.livekit.io/transport/self-hosting/deployment/
 - LiveKit access tokens: https://docs.livekit.io/frontends/reference/tokens-grants/
 - Cloudflare TURN with an external SFU: https://developers.cloudflare.com/realtime/turn/
+
+
+## LiveKit staging progress
+
+- [x] Selected LiveKit Server as the media plane; Cloudflare Workers remain the control plane.
+- [x] Added LiveKit Android SDK 2.32.0 to `app/build.gradle`.
+- [x] Added the short-lived, room-scoped LiveKit token issuer source.
+- [x] Deployed `nako-livekit-token-staging` to Cloudflare and enabled its workers.dev endpoint.
+- [x] Added a dedicated LiveKit Server configuration template; it does not reuse other projects' VPS resources.
+- [ ] Deploy a dedicated Nako LiveKit Server with public TLS and UDP media ports.
+- [ ] Securely set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` on the staging token Worker.
+- [ ] Wire the SDK into the existing Nako room/call screens and request Android runtime camera/microphone permissions.
+- [ ] Build and run two-device end-to-end tests.
+
+The token Worker currently returns `livekit_not_configured` until its required server settings are provided. This is deliberate fail-closed behavior; it must not issue fake tokens or expose secrets. The deployed Worker endpoint is:
+`https://nako-livekit-token-staging.soverixnet.workers.dev`.
+
+The Android dependency being present does not by itself mean the call UI is integrated or that calls work. No production cutover was made.
