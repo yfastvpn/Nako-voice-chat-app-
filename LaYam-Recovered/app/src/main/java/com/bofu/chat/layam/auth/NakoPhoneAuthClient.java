@@ -11,7 +11,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
+import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.util.UUID;
 import java.util.concurrent.ExecutorService;
@@ -72,7 +72,7 @@ public final class NakoPhoneAuthClient {
                 connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
                 connection.setRequestProperty("Accept", "application/json");
                 try (OutputStream output = connection.getOutputStream()) {
-                    output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                    output.write(body.toString().getBytes(Charset.forName("UTF-8")));
                 }
                 int status = connection.getResponseCode();
                 InputStream stream = status >= 200 && status < 300
