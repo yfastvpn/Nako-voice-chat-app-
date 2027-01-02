@@ -80,3 +80,18 @@ The APK-embedded Git revision was checked directly against the current recovery 
 The embedded revision is useful provenance but cannot be checked out from the current repository. The original owner/maintainer must locate that exact commit in their source-control server and provide the matching project checkout or export, including the root/module Gradle files, wrapper, dependency resolution files, and any local vendor AAR/JARs. Do not initialize a project from this hash in the recovery repository, fabricate a remote, or substitute the current decompiled tree.
 
 No Gradle files or dependencies were changed, no wrapper was generated, and no APK build was started.
+
+
+## 7. Build validation after Cloudflare Realtime SFU integration (2027-01-02)
+
+A staging CI build was attempted on `feature/nako-cloudflare-realtime-primary` after adding the direct Cloudflare Realtime SFU Kotlin client and room Activity.
+
+- Resource processing completed after restoring the affected resource files byte-for-byte from the preserved `base-apk-variants/differing-originals` source archive.
+- `:app:compileDebugKotlin` succeeded. The newly added Cloudflare Realtime Kotlin classes and Activity produced no Kotlin compiler errors.
+- `:app:compileDebugJavaWithJavac` failed on pre-existing JADX-decompiled Java source files, including invalid/incomplete classes under `h4`, `td`, `o2`, `u1`, `com.esafirm.imagepicker`, `com.google.common`, `com.google.android.gms`, `com.netease`, `com.android.billingclient`, and framework-stub files under `android.*`. The compiler also reports invalid decompiled files under `io.agora`.
+- No Agora source, SDK configuration, or native library was edited to work around those failures.
+- The repository's source-recovery audit still applies: the original Gradle files, wrapper, lockfiles and full local vendor AAR/JAR bundle have not been recovered. The APK-embedded source revision remains `bda862b8d0eebe35dcb17f432e521928bf236d41`, which is not a commit in this repository.
+
+### Result
+
+The new Cloudflare SFU Kotlin integration compiles, but the recovered whole-app Java source tree cannot currently produce an APK. Do not claim an installable APK or end-to-end calls until the exact original project/build inputs are recovered, the full app build succeeds, and two physical devices complete call tests.
