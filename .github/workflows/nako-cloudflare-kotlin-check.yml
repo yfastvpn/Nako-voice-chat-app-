@@ -1,0 +1,76 @@
+name: Nako Cloudflare Realtime Kotlin Check
+
+on:
+  push:
+    branches:
+      - feature/nako-cloudflare-realtime-primary
+    paths:
+      - 'LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/realtime/**'
+      - 'LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.kt'
+      - 'LaYam-Recovered/app/src/main/res/**'
+      - 'LaYam-Recovered/app/src/main/AndroidManifest.xml'
+      - 'app/build.gradle'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - '.github/workflows/nako-cloudflare-kotlin-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kotlin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Normalize APK-extracted Android resource filenames
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("LaYam-Recovered/app/src/main/res")
+          dollar = chr(36)
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and dollar in path.name:
+                  target = path.with_name(path.name.replace(dollar, "_"))
+                  if target.exists():
+                      raise SystemExit(f"Resource rename collision: {target}")
+                  path.rename(target)
+          PY
+      - name: Resolve APK-extracted nine-patch duplicates
+        shell: bash
+        run: |
+          set -euo pipefail
+          find LaYam-Recovered/app/src/main/res -type f -name '*.9.png' -print0 |
+            while IFS= read -r -d '' file; do
+              base="${file%.9.png}"
+              if [ -f "${base}.png" ]; then
+                if cmp -s "$file" "${base}.png"; then rm "$file"; else exit 1; fi
+              fi
+            done
+          for base in \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_background \
+            LaYam-Recovered/app/src/main/res/drawable-xxhdpi/ps_ic_trans_1px \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_red_round_button \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_bg_message_tip \
+            LaYam-Recovered/app/src/main/res/drawable-xhdpi/message_item_right_selector \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_emoji_ck_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_popup_menu_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box_pressed \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box; do
+            if [ -f "$base.9.png" ] && [ ! -f "$base.png" ]; then mv "$base.9.png" "$base.png"; fi
+          done
+      - name: Compile Cloudflare Realtime Kotlin sources
+        run: gradle --no-daemon :app:compileDebugKotlin --stacktrace
