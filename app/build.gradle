@@ -27,6 +27,10 @@ android {
 
             // Platform API stubs recovered by JADX are not app source.
             java.exclude 'android/**'
+            // Use recovered exact-version AndroidX AARs instead of invalid JADX Java reconstructions.
+            java.exclude 'androidx/**'
+            // Google measurement implementation is supplied by the exact-version Play services artifact.
+            java.exclude 'com/google/android/gms/internal/measurement/**'
 
             // These SDK classes are restored from exact-version vendor artifacts below.
             java.exclude 'io/agora/**'
@@ -109,5 +113,10 @@ dependencies {
     implementation 'com.google.android.exoplayer:exoplayer-dash:2.18.1'
     implementation 'com.google.android.exoplayer:exoplayer-hls:2.18.1'
     implementation 'com.google.android.exoplayer:exoplayer-smoothstreaming:2.18.1'
+    implementation fileTree(dir: '../LaYam-Recovered/dependency-artifacts/androidx-apk-markers', include: ['*.aar'])
+    implementation 'androidx.annotation:annotation:1.8.2'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.concurrent:concurrent-futures:1.1.0'
+    implementation 'com.google.android.gms:play-services-measurement:21.1.0'
     implementation 'androidx.multidex:multidex:2.0.1'
 }
