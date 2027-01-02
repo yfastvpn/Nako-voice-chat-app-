@@ -34,7 +34,7 @@ export default {
 
         const now = Math.floor(Date.now() / 1000);
         const inserted = await env.DB.prepare(`
-          INSERT INTO firebase_device_accounts
+          INSERT OR IGNORE INTO firebase_device_accounts
             (device_hash, install_hash, firebase_uid, email, created_at)
           SELECT ?, ?, ?, ?, ?
           WHERE (
