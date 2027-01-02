@@ -103,6 +103,15 @@ jobs:
           # The rebuilt install package is Nako; all component class names in the
           # recovered manifest are fully-qualified LaYam classes and stay intact.
           sed -i 's/^  renameManifestPackage: null$/  renameManifestPackage: com.yfast.nako/' "$PROJECT/apktool.yml"
+          python3 - <<'PY'
+          from pathlib import Path
+          manifest = Path("build/layam-apktool-project/AndroidManifest.xml")
+          content = manifest.read_text(encoding="utf-8")
+          content = content.replace(chr(36) + "{applicationId}", "com.yfast.nako")
+          if chr(36) + "{applicationId}" in content:
+              raise SystemExit("Unresolved applicationId manifest placeholder")
+          manifest.write_text(content, encoding="utf-8")
+          PY
           echo "Smali roots: $(find "$PROJECT" -maxdepth 1 -type d -name 'smali*' | wc -l)"
           echo "Smali classes: $(find "$PROJECT"/smali* -type f -name '*.smali' | wc -l)"
           echo "Resource files: $(find "$PROJECT/res" -type f | wc -l)"
