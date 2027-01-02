@@ -22,8 +22,12 @@ export default {
       const password = String(body.password || "");
       const deviceId = String(body.deviceId || "");
       const installId = String(body.installId || "");
-      if (Array.from(password).length < 8 || Array.from(password).length > 128) {
+      if (url.pathname.endsWith("/register") &&
+          (Array.from(password).length < 8 || Array.from(password).length > 128)) {
         return json({ ok: false, error: "Password must be 8-128 characters" }, 400);
+      }
+      if (url.pathname.endsWith("/login") && Array.from(password).length > 128) {
+        return json({ ok: false, error: "Invalid password" }, 400);
       }
       if (!/^[a-f0-9]{64}$/i.test(deviceId) || installId.length < 16 || installId.length > 80) {
         return json({ ok: false, error: "Invalid device identity" }, 400);
@@ -90,6 +94,9 @@ export default {
         user: { id: row.id, phone: row.phone_e164, authProvider: "cloudflare_phone" } });
     } catch (error) {
       if (error instanceof SyntaxError) return json({ ok: false, error: "Invalid JSON body" }, 400);
+      if (String(error && error.message || "").startsWith("Phone must use E.164")) {
+        return json({ ok: false, error: "Phone number must include a valid country code" }, 400);
+      }
       return json({ ok: false, error: "Authentication service error" }, 500);
     }
   }
