@@ -19,8 +19,10 @@
     "automaticAgoraFallback": false
   },
   "cloudflare": {
-    "sfuAppName": "nako-chat-staging",
-    "sfuAppId": "dfec32979d9decf726065c079e180f5d",
+    "sfuAppName": "nako-chat-staging-primary",
+    "sfuAppId": "a37b818d0a1dbce1600e98387d0629c3",
+    "apiWorker": "nako-chat-api-staging",
+    "authWorker": "nako-auth-api",
     "connectionApiBaseUrl": "https://rtc.live.cloudflare.com/v1",
     "credentialsLocation": "cloudflare-worker-secrets-only"
   }
