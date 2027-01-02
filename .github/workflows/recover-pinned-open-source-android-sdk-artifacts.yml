@@ -23,6 +23,7 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
           import hashlib, io, zipfile, xml.etree.ElementTree as ET
+          from urllib.error import HTTPError
 
           repositories = [
               "https://repo.maven.apache.org/maven2",
@@ -114,6 +115,25 @@ jobs:
               (out / f"{prefix}.{packaging}").write_bytes(binary)
               (out / f"{prefix}.pom").write_bytes(pom)
               (out / f"{prefix}-classes.txt").write_text(chr(10).join(classes) + (chr(10) if classes else ""), encoding="utf-8")
+              sources_url = f"{repo}/{stem}-sources.jar"
+              source_count = 0
+              try:
+                  sources = fetch(sources_url)
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise
+                  sources = None
+              if sources is not None:
+                  if sources[:4] != bytes.fromhex("504b0304"):
+                      raise SystemExit(f"Not a ZIP source JAR: {sources_url}")
+                  with zipfile.ZipFile(io.BytesIO(sources)) as source_archive:
+                      bad = source_archive.testzip()
+                      if bad:
+                          raise SystemExit(f"Corrupt source JAR member {bad}: {sources_url}")
+                      source_files = sorted(n for n in source_archive.namelist() if n.endswith((".java", ".kt")))
+                      source_count = len(source_files)
+                  (out / f"{prefix}-sources.jar").write_bytes(sources)
+                  (out / f"{prefix}-sources.txt").write_text(chr(10).join(source_files) + (chr(10) if source_files else ""), encoding="utf-8")
               lines += [
                   f"| {group}:{artifact}:{version} | {packaging} | {len(binary)} | {len(classes)} | {sha} | {repo} |",
                   "",
@@ -122,10 +142,12 @@ jobs:
                   f"- POM: {pom_url}",
                   f"- Binary: {binary_url}",
                   f"- Class files: {len(classes)}",
+                  f"- Published source files: {source_count}",
+                  (f"- Source JAR: {sources_url}" if source_count else "- Published source JAR: not available"),
                   f"- SHA-256: {sha}",
                   "",
               ]
-              print(f"VERIFIED {group}:{artifact}:{version} packaging={packaging} bytes={len(binary)} classes={len(classes)} sha256={sha}")
+              print(f"VERIFIED {group}:{artifact}:{version} packaging={packaging} bytes={len(binary)} classes={len(classes)} sources={source_count} sha256={sha}")
 
           # The upstream Daimajia POM defaults to JAR packaging, but its published Gradle integration explicitly uses @aar.
           # Preserve and verify the actual AAR as a separate variant; do not mistake the empty POM-default JAR for the Android library.
