@@ -109,10 +109,7 @@ public final class RaffleGameSku {
         Long l13 = this.skuPrice;
         int iHashCode4 = (iHashCode3 + (l13 != null ? l13.hashCode() : 0)) * 31;
         boolean z10 = this.isChoose;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode4 + r10;
     }
 
