@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APK="${1:-build/LaYam-Nako-recovered-debug.apk}"
+APK="${1:-build/NakoChat-recovered-debug.apk}"
 test -f "$APK"
 
 RESOURCES="$(unzip -p "$APK" resources.arsc | strings)"
@@ -34,7 +34,8 @@ if grep -Fq "com.google.firebase.firebaseinitprovider" <<< "$MANIFEST_TREE" ||
 fi
 
 BADGING="$("$ANDROID_BUILD_TOOLS/aapt" dump badging "$APK")"
-grep -Fq "package: name='com.yfast.nako'" <<< "$BADGING"
+grep -Fq "package: name='com.yfast.nako' versionCode='1' versionName='1.0.0'" <<< "$BADGING"
+grep -Fq "application-label:'Nako Chat'" <<< "$BADGING"
 
 DEX_STRINGS="$(for dex in $(unzip -Z1 "$APK" | grep -E '^classes([0-9]+)?\.dex$'); do unzip -p "$APK" "$dex" | strings; done)"
 if grep -Fq "google signInResult:success token:" <<< "$DEX_STRINGS"; then
@@ -42,4 +43,4 @@ if grep -Fq "google signInResult:success token:" <<< "$DEX_STRINGS"; then
   exit 1
 fi
 
-echo "Firebase project, OAuth IDs, Facebook app config, provider authority, package name and token-log checks passed."
+echo "Firebase project, OAuth IDs, Facebook app config, provider authority, package name, version 1.0.0 (code 1), Nako Chat label and token-log checks passed."
