@@ -575,7 +575,7 @@
     <string name="draw">Draw</string>
     <string name="dream_id_big">Dream ID</string>
     <string name="dream_tree">Dream Tree</string>
-    <string name="dreamchat_reserves_the_right_to_interpret_this_activity">LaYam reserves the right to interpret this activity</string>
+    <string name="dreamchat_reserves_the_right_to_interpret_this_activity">Nako Chat reserves the right to interpret this activity</string>
     <string name="duke">Duke</string>
     <string name="duration">Duration</string>
     <string name="duration_not_empty">Please set the event duration</string>
@@ -907,7 +907,7 @@
     <string name="harassment_or_repulsive_language">Harassment or repulsive Language</string>
     <string name="headwear">Headwear</string>
     <string name="hello_i_am_the_official_customer_service">Hello, I am the official customer service.</string>
-    <string name="hi_i_m_using_dreamchat_my_id_is">Hi~ I\'m using LaYam.my ID is </string>
+    <string name="hi_i_m_using_dreamchat_my_id_is">Hi~ I\'m using Nako Chat.my ID is </string>
     <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
     <string name="hms_apk_not_installed_hints">Some features in %1$s may not work properly without HMS Core, which is not installed on your device.</string>
     <string name="hms_bindfaildlg_message">%1$s is unable to use HMS Core. Launch Optimizer (Phone Manager) or go to Settings, enable all permissions for %2$s (including auto-launch and secondary launch), and try again.</string>
@@ -933,7 +933,7 @@
     <string name="host_daily_task">Host daily task</string>
     <string name="host_rewards">Host rewards</string>
     <string name="host_target_number">host target number</string>
-    <string name="hosting_policy">LaYam Hosting policy</string>
+    <string name="hosting_policy">Nako Chat Hosting policy</string>
     <string name="hot">Hot</string>
     <string name="hot_events">Hot Events</string>
     <string name="hot_games">Hot games</string>
@@ -1000,7 +1000,7 @@
     <string name="invite_reward">Invite Reward</string>
     <string name="invite_reward_beans">Beans</string>
     <string name="invite_reward_beans_gold_coin">%1$s Beans = 1 Gold Coin</string>
-    <string name="invite_reward_can_be_withdraw_to_wallet">Can be withdraw to LaYam wallet</string>
+    <string name="invite_reward_can_be_withdraw_to_wallet">Can be withdraw to Nako Chat wallet</string>
     <string name="invite_reward_click_to_get_coin">Get it</string>
     <string name="invite_reward_confirm_exchange">Confirm Exchange</string>
     <string name="invite_reward_congratulations">Congratulations</string>
@@ -1970,7 +1970,7 @@
     <string name="surface_has_not_been_created">Surface not created yet</string>
     <string name="svip_activate">Activate SVIP</string>
     <string name="svip_activate_now">Activate now (%1$s)</string>
-    <string name="svip_activate_rule">Payment will be charged to your Google account at confirmation of purchase. Automatically renewing Google accounts will be charged within 24 hours before expiration. Until then, you can manually turn off automatic renewal in Google Settings Management. This project is provided by LaYam.</string>
+    <string name="svip_activate_rule">Payment will be charged to your Google account at confirmation of purchase. Automatically renewing Google accounts will be charged within 24 hours before expiration. Until then, you can manually turn off automatic renewal in Google Settings Management. This project is provided by Nako Chat.</string>
     <string name="svip_activate_svip_enjoy_the_privileges">Activate SVlP, enjoy the privileges</string>
     <string name="svip_check_in">SVIP check-in</string>
     <string name="svip_check_in_rewards">Check-in rewards</string>
