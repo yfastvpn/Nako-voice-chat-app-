@@ -1,11 +1,13 @@
-# Nako Chat — Cloudflare Realtime SFU migration
+# Nako Chat — LiveKit media integration with Cloudflare control plane
 
 Updated: 2027-01-02
 
 ## Provider decision
 
-- Primary provider for voice rooms, one-to-one voice calls, and video calls: **Cloudflare Realtime SFU**.
-- **Agora is out of scope for this change.** Existing Agora SDK, native code, configuration, and behavior are left untouched. No new Agora integration, fallback, or paid plan is being configured.
+- Primary media plane for voice rooms, one-to-one voice calls, and video calls: **dedicated LiveKit Server**.
+- Cloudflare Workers/D1 provide Nako authentication, room authorization, and short-lived LiveKit token issuance. Cloudflare TURN may be evaluated as an ICE relay; it is not an SFU.
+- The existing Cloudflare Realtime SFU staging prototype is retained unchanged and is not connected directly to LiveKit.
+- **Agora is out of scope for this change.** Existing Agora SDK, native code, configuration, and behavior are left untouched.
 
 ## Dedicated Cloudflare staging resources
 
@@ -41,11 +43,11 @@ Updated: 2027-01-02
 
 All realtime routes require a short-lived token issued by Nako Auth. The SFU App Secret remains server-side.
 
-## Android integration still required
+## Android integration status
 
-The recovered Android project contains Agora SDK/RTC code and audio-engine components, but no standalone native WebRTC PeerConnection client was found in the app's current source inventory. The client must add a supported Android WebRTC implementation and connect it to the backend routes above for microphone/camera capture, SDP offer/answer, audio routing, video rendering, network recovery, and lifecycle cleanup.
+The LiveKit Android SDK dependency and an isolated `NakoLiveKitClient` Kotlin wrapper have been added. The wrapper accepts a short-lived participant JWT from the Nako token Worker, connects to the LiveKit server, and exposes microphone, camera, and disconnect controls. It does not read or modify Agora classes.
 
-Do not claim calls are working in the Android app until that integration is complete and two physical devices pass end-to-end tests. Existing Agora code should remain isolated behind the backup/testing adapter.
+The wrapper is not yet wired into the existing room/call screens. The UI must request Android runtime `RECORD_AUDIO` and `CAMERA` permissions before publishing tracks, call the token Worker using the user's existing Nako bearer token, and pass the returned `serverUrl` and `token` to the wrapper. Do not claim calls are working until the screens are wired and two physical devices pass end-to-end tests.
 
 ## Cost protection
 
@@ -126,12 +128,14 @@ Official references:
 
 - [x] Selected LiveKit Server as the media plane; Cloudflare Workers remain the control plane.
 - [x] Added LiveKit Android SDK 2.32.0 to `app/build.gradle`.
+- [x] Enabled Kotlin Android compilation for the recovered Android source tree.
+- [x] Added isolated `NakoLiveKitClient` connect/microphone/camera/disconnect wrapper; existing Agora implementation remains untouched.
 - [x] Added the short-lived, room-scoped LiveKit token issuer source.
 - [x] Deployed `nako-livekit-token-staging` to Cloudflare and enabled its workers.dev endpoint.
 - [x] Added a dedicated LiveKit Server configuration template; it does not reuse other projects' VPS resources.
 - [ ] Deploy a dedicated Nako LiveKit Server with public TLS and UDP media ports.
 - [ ] Securely set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` on the staging token Worker.
-- [ ] Wire the SDK into the existing Nako room/call screens and request Android runtime camera/microphone permissions.
+- [ ] Wire `NakoLiveKitClient` and the token Worker into the existing Nako room/call screens; request Android runtime camera/microphone permissions.
 - [ ] Build and run two-device end-to-end tests.
 
 The token Worker currently returns `livekit_not_configured` until its required server settings are provided. This is deliberate fail-closed behavior; it must not issue fake tokens or expose secrets. The deployed Worker endpoint is:
