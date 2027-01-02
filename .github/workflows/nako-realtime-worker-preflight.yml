@@ -27,7 +27,7 @@ jobs:
         run: node -e "JSON.parse(require('node:fs').readFileSync('realtime/provider-policy.json', 'utf8'))"
       - name: Ensure no SFU credential was committed
         run: |
-          if grep -R -nE 'REALTIME_SFU_BEARER_TOKEN[[:space:]]*[:=][[:space:]]*["'"'][^"'"']+' cloudflare realtime; then
+          if grep -R -nE 'REALTIME_SFU_BEARER_TOKEN[[:space:]]*[:=][[:space:]]*[^[:space:]]+' cloudflare realtime; then
             echo "A possible SFU credential was found in source."
             exit 1
           fi
