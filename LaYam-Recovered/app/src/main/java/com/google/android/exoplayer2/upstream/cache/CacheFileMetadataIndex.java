@@ -1,4 +1,21 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.upstream.cache;
+
+import static com.google.android.exoplayer2.util.Assertions.checkNotNull;
 
 import android.content.ContentValues;
 import android.database.Cursor;
@@ -10,152 +27,230 @@ import com.google.android.exoplayer2.database.DatabaseProvider;
 import com.google.android.exoplayer2.database.VersionTable;
 import com.google.android.exoplayer2.util.Assertions;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
+import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class CacheFileMetadataIndex {
-    private static final int COLUMN_INDEX_LAST_TOUCH_TIMESTAMP = 2;
-    private static final int COLUMN_INDEX_LENGTH = 1;
-    private static final int COLUMN_INDEX_NAME = 0;
-    private static final String COLUMN_NAME = "name";
-    private static final String TABLE_PREFIX = "ExoPlayerCacheFileMetadata";
-    private static final String TABLE_SCHEMA = "(name TEXT PRIMARY KEY NOT NULL,length INTEGER NOT NULL,last_touch_timestamp INTEGER NOT NULL)";
-    private static final int TABLE_VERSION = 1;
-    private static final String WHERE_NAME_EQUALS = "name = ?";
-    private final DatabaseProvider databaseProvider;
-    private String tableName;
-    private static final String COLUMN_LENGTH = "length";
-    private static final String COLUMN_LAST_TOUCH_TIMESTAMP = "last_touch_timestamp";
-    private static final String[] COLUMNS = {"name", COLUMN_LENGTH, COLUMN_LAST_TOUCH_TIMESTAMP};
+/** Maintains an index of cache file metadata. */
+/* package */ final class CacheFileMetadataIndex {
 
-    public CacheFileMetadataIndex(DatabaseProvider databaseProvider) {
-        this.databaseProvider = databaseProvider;
+  private static final String TABLE_PREFIX = DatabaseProvider.TABLE_PREFIX + "CacheFileMetadata";
+  private static final int TABLE_VERSION = 1;
+
+  private static final String COLUMN_NAME = "name";
+  private static final String COLUMN_LENGTH = "length";
+  private static final String COLUMN_LAST_TOUCH_TIMESTAMP = "last_touch_timestamp";
+
+  private static final int COLUMN_INDEX_NAME = 0;
+  private static final int COLUMN_INDEX_LENGTH = 1;
+  private static final int COLUMN_INDEX_LAST_TOUCH_TIMESTAMP = 2;
+
+  private static final String WHERE_NAME_EQUALS = COLUMN_NAME + " = ?";
+
+  private static final String[] COLUMNS =
+      new String[] {
+        COLUMN_NAME, COLUMN_LENGTH, COLUMN_LAST_TOUCH_TIMESTAMP,
+      };
+  private static final String TABLE_SCHEMA =
+      "("
+          + COLUMN_NAME
+          + " TEXT PRIMARY KEY NOT NULL,"
+          + COLUMN_LENGTH
+          + " INTEGER NOT NULL,"
+          + COLUMN_LAST_TOUCH_TIMESTAMP
+          + " INTEGER NOT NULL)";
+
+  private final DatabaseProvider databaseProvider;
+
+  private @MonotonicNonNull String tableName;
+
+  /**
+   * Deletes index data for the specified cache.
+   *
+   * <p>This method may be slow and shouldn't normally be called on the main thread.
+   *
+   * @param databaseProvider Provides the database in which the index is stored.
+   * @param uid The cache UID.
+   * @throws DatabaseIOException If an error occurs deleting the index data.
+   */
+  @WorkerThread
+  public static void delete(DatabaseProvider databaseProvider, long uid)
+      throws DatabaseIOException {
+    String hexUid = Long.toHexString(uid);
+    try {
+      String tableName = getTableName(hexUid);
+      SQLiteDatabase writableDatabase = databaseProvider.getWritableDatabase();
+      writableDatabase.beginTransactionNonExclusive();
+      try {
+        VersionTable.removeVersion(
+            writableDatabase, VersionTable.FEATURE_CACHE_FILE_METADATA, hexUid);
+        dropTable(writableDatabase, tableName);
+        writableDatabase.setTransactionSuccessful();
+      } finally {
+        writableDatabase.endTransaction();
+      }
+    } catch (SQLException e) {
+      throw new DatabaseIOException(e);
     }
+  }
 
-    @WorkerThread
-    public static void delete(DatabaseProvider databaseProvider, long j10) throws DatabaseIOException {
-        String hexString = Long.toHexString(j10);
+  /**
+   * @param databaseProvider Provides the database in which the index is stored.
+   */
+  public CacheFileMetadataIndex(DatabaseProvider databaseProvider) {
+    this.databaseProvider = databaseProvider;
+  }
+
+  /**
+   * Initializes the index for the given cache UID.
+   *
+   * <p>This method may be slow and shouldn't normally be called on the main thread.
+   *
+   * @param uid The cache UID.
+   * @throws DatabaseIOException If an error occurs initializing the index.
+   */
+  @WorkerThread
+  public void initialize(long uid) throws DatabaseIOException {
+    try {
+      String hexUid = Long.toHexString(uid);
+      tableName = getTableName(hexUid);
+      SQLiteDatabase readableDatabase = databaseProvider.getReadableDatabase();
+      int version =
+          VersionTable.getVersion(
+              readableDatabase, VersionTable.FEATURE_CACHE_FILE_METADATA, hexUid);
+      if (version != TABLE_VERSION) {
+        SQLiteDatabase writableDatabase = databaseProvider.getWritableDatabase();
+        writableDatabase.beginTransactionNonExclusive();
         try {
-            String tableName = getTableName(hexString);
-            SQLiteDatabase writableDatabase = databaseProvider.getWritableDatabase();
-            writableDatabase.beginTransactionNonExclusive();
-            try {
-                VersionTable.removeVersion(writableDatabase, 2, hexString);
-                dropTable(writableDatabase, tableName);
-                writableDatabase.setTransactionSuccessful();
-            } finally {
-                writableDatabase.endTransaction();
-            }
-        } catch (SQLException e10) {
-            throw new DatabaseIOException(e10);
+          VersionTable.setVersion(
+              writableDatabase, VersionTable.FEATURE_CACHE_FILE_METADATA, hexUid, TABLE_VERSION);
+          dropTable(writableDatabase, tableName);
+          writableDatabase.execSQL("CREATE TABLE " + tableName + " " + TABLE_SCHEMA);
+          writableDatabase.setTransactionSuccessful();
+        } finally {
+          writableDatabase.endTransaction();
         }
+      }
+    } catch (SQLException e) {
+      throw new DatabaseIOException(e);
     }
+  }
 
-    private static void dropTable(SQLiteDatabase sQLiteDatabase, String str) {
-        sQLiteDatabase.execSQL("DROP TABLE IF EXISTS " + str);
+  /**
+   * Returns all file metadata keyed by file name. The returned map is mutable and may be modified
+   * by the caller.
+   *
+   * <p>This method may be slow and shouldn't normally be called on the main thread.
+   *
+   * @return The file metadata keyed by file name.
+   * @throws DatabaseIOException If an error occurs loading the metadata.
+   */
+  @WorkerThread
+  public Map<String, CacheFileMetadata> getAll() throws DatabaseIOException {
+    try (Cursor cursor = getCursor()) {
+      Map<String, CacheFileMetadata> fileMetadata = new HashMap<>(cursor.getCount());
+      while (cursor.moveToNext()) {
+        String name = checkNotNull(cursor.getString(COLUMN_INDEX_NAME));
+        long length = cursor.getLong(COLUMN_INDEX_LENGTH);
+        long lastTouchTimestamp = cursor.getLong(COLUMN_INDEX_LAST_TOUCH_TIMESTAMP);
+        fileMetadata.put(name, new CacheFileMetadata(length, lastTouchTimestamp));
+      }
+      return fileMetadata;
+    } catch (SQLException e) {
+      throw new DatabaseIOException(e);
     }
+  }
 
-    private Cursor getCursor() {
-        Assertions.checkNotNull(this.tableName);
-        return this.databaseProvider.getReadableDatabase().query(this.tableName, COLUMNS, null, null, null, null, null);
+  /**
+   * Sets metadata for a given file.
+   *
+   * <p>This method may be slow and shouldn't normally be called on the main thread.
+   *
+   * @param name The name of the file.
+   * @param length The file length.
+   * @param lastTouchTimestamp The file last touch timestamp.
+   * @throws DatabaseIOException If an error occurs setting the metadata.
+   */
+  @WorkerThread
+  public void set(String name, long length, long lastTouchTimestamp) throws DatabaseIOException {
+    Assertions.checkNotNull(tableName);
+    try {
+      SQLiteDatabase writableDatabase = databaseProvider.getWritableDatabase();
+      ContentValues values = new ContentValues();
+      values.put(COLUMN_NAME, name);
+      values.put(COLUMN_LENGTH, length);
+      values.put(COLUMN_LAST_TOUCH_TIMESTAMP, lastTouchTimestamp);
+      writableDatabase.replaceOrThrow(tableName, /* nullColumnHack= */ null, values);
+    } catch (SQLException e) {
+      throw new DatabaseIOException(e);
     }
+  }
 
-    private static String getTableName(String str) {
-        return TABLE_PREFIX + str;
+  /**
+   * Removes metadata.
+   *
+   * <p>This method may be slow and shouldn't normally be called on the main thread.
+   *
+   * @param name The name of the file whose metadata is to be removed.
+   * @throws DatabaseIOException If an error occurs removing the metadata.
+   */
+  @WorkerThread
+  public void remove(String name) throws DatabaseIOException {
+    Assertions.checkNotNull(tableName);
+    try {
+      SQLiteDatabase writableDatabase = databaseProvider.getWritableDatabase();
+      writableDatabase.delete(tableName, WHERE_NAME_EQUALS, new String[] {name});
+    } catch (SQLException e) {
+      throw new DatabaseIOException(e);
     }
+  }
 
-    @WorkerThread
-    public Map<String, CacheFileMetadata> getAll() throws DatabaseIOException {
-        try {
-            Cursor cursor = getCursor();
-            try {
-                HashMap map = new HashMap(cursor.getCount());
-                while (cursor.moveToNext()) {
-                    map.put((String) Assertions.checkNotNull(cursor.getString(0)), new CacheFileMetadata(cursor.getLong(1), cursor.getLong(2)));
-                }
-                cursor.close();
-                return map;
-            } catch (Throwable th) {
-                if (cursor != null) {
-                    try {
-                        cursor.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                }
-                throw th;
-            }
-        } catch (SQLException e10) {
-            throw new DatabaseIOException(e10);
+  /**
+   * Removes metadata.
+   *
+   * <p>This method may be slow and shouldn't normally be called on the main thread.
+   *
+   * @param names The names of the files whose metadata is to be removed.
+   * @throws DatabaseIOException If an error occurs removing the metadata.
+   */
+  @WorkerThread
+  public void removeAll(Set<String> names) throws DatabaseIOException {
+    Assertions.checkNotNull(tableName);
+    try {
+      SQLiteDatabase writableDatabase = databaseProvider.getWritableDatabase();
+      writableDatabase.beginTransactionNonExclusive();
+      try {
+        for (String name : names) {
+          writableDatabase.delete(tableName, WHERE_NAME_EQUALS, new String[] {name});
         }
+        writableDatabase.setTransactionSuccessful();
+      } finally {
+        writableDatabase.endTransaction();
+      }
+    } catch (SQLException e) {
+      throw new DatabaseIOException(e);
     }
+  }
 
-    @WorkerThread
-    public void initialize(long j10) throws DatabaseIOException {
-        try {
-            String hexString = Long.toHexString(j10);
-            this.tableName = getTableName(hexString);
-            if (VersionTable.getVersion(this.databaseProvider.getReadableDatabase(), 2, hexString) != 1) {
-                SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
-                writableDatabase.beginTransactionNonExclusive();
-                try {
-                    VersionTable.setVersion(writableDatabase, 2, hexString, 1);
-                    dropTable(writableDatabase, this.tableName);
-                    writableDatabase.execSQL("CREATE TABLE " + this.tableName + " " + TABLE_SCHEMA);
-                    writableDatabase.setTransactionSuccessful();
-                } finally {
-                    writableDatabase.endTransaction();
-                }
-            }
-        } catch (SQLException e10) {
-            throw new DatabaseIOException(e10);
-        }
-    }
+  private Cursor getCursor() {
+    Assertions.checkNotNull(tableName);
+    return databaseProvider
+        .getReadableDatabase()
+        .query(
+            tableName,
+            COLUMNS,
+            /* selection */ null,
+            /* selectionArgs= */ null,
+            /* groupBy= */ null,
+            /* having= */ null,
+            /* orderBy= */ null);
+  }
 
-    @WorkerThread
-    public void remove(String str) throws DatabaseIOException {
-        Assertions.checkNotNull(this.tableName);
-        try {
-            this.databaseProvider.getWritableDatabase().delete(this.tableName, WHERE_NAME_EQUALS, new String[]{str});
-        } catch (SQLException e10) {
-            throw new DatabaseIOException(e10);
-        }
-    }
+  private static void dropTable(SQLiteDatabase writableDatabase, String tableName) {
+    writableDatabase.execSQL("DROP TABLE IF EXISTS " + tableName);
+  }
 
-    @WorkerThread
-    public void removeAll(Set<String> set) throws DatabaseIOException {
-        Assertions.checkNotNull(this.tableName);
-        try {
-            SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
-            writableDatabase.beginTransactionNonExclusive();
-            try {
-                Iterator<String> it = set.iterator();
-                while (it.hasNext()) {
-                    writableDatabase.delete(this.tableName, WHERE_NAME_EQUALS, new String[]{it.next()});
-                }
-                writableDatabase.setTransactionSuccessful();
-            } finally {
-                writableDatabase.endTransaction();
-            }
-        } catch (SQLException e10) {
-            throw new DatabaseIOException(e10);
-        }
-    }
-
-    @WorkerThread
-    public void set(String str, long j10, long j11) throws DatabaseIOException {
-        Assertions.checkNotNull(this.tableName);
-        try {
-            SQLiteDatabase writableDatabase = this.databaseProvider.getWritableDatabase();
-            ContentValues contentValues = new ContentValues();
-            contentValues.put("name", str);
-            contentValues.put(COLUMN_LENGTH, Long.valueOf(j10));
-            contentValues.put(COLUMN_LAST_TOUCH_TIMESTAMP, Long.valueOf(j11));
-            writableDatabase.replaceOrThrow(this.tableName, null, contentValues);
-        } catch (SQLException e10) {
-            throw new DatabaseIOException(e10);
-        }
-    }
+  private static String getTableName(String hexUid) {
+    return TABLE_PREFIX + hexUid;
+  }
 }

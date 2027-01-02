@@ -1,165 +1,168 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.util;
+
+import static com.google.android.exoplayer2.util.Assertions.checkNotNull;
 
 import android.os.Handler;
 import android.os.Looper;
-import android.os.Message;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes.dex */
-final class SystemHandlerWrapper implements HandlerWrapper {
-    private static final int MAX_POOL_SIZE = 50;
+/** The standard implementation of {@link HandlerWrapper}. */
+/* package */ final class SystemHandlerWrapper implements HandlerWrapper {
 
-    @GuardedBy("messagePool")
-    private static final List<SystemMessage> messagePool = new ArrayList(50);
-    private final Handler handler;
+  private static final int MAX_POOL_SIZE = 50;
 
-    public static final class SystemMessage implements HandlerWrapper.Message {
+  @GuardedBy("messagePool")
+  private static final List<SystemMessage> messagePool = new ArrayList<>(MAX_POOL_SIZE);
 
-        @Nullable
-        private SystemHandlerWrapper handler;
+  private final android.os.Handler handler;
 
-        @Nullable
-        private Message message;
+  public SystemHandlerWrapper(android.os.Handler handler) {
+    this.handler = handler;
+  }
 
-        private SystemMessage() {
-        }
+  @Override
+  public Looper getLooper() {
+    return handler.getLooper();
+  }
 
-        private void recycle() {
-            this.message = null;
-            this.handler = null;
-            SystemHandlerWrapper.recycleMessage(this);
-        }
+  @Override
+  public boolean hasMessages(int what) {
+    return handler.hasMessages(what);
+  }
 
-        @Override // com.google.android.exoplayer2.util.HandlerWrapper.Message
-        public HandlerWrapper getTarget() {
-            return (HandlerWrapper) Assertions.checkNotNull(this.handler);
-        }
+  @Override
+  public Message obtainMessage(int what) {
+    return obtainSystemMessage().setMessage(handler.obtainMessage(what), /* handler= */ this);
+  }
 
-        public boolean sendAtFrontOfQueue(Handler handler) {
-            boolean zSendMessageAtFrontOfQueue = handler.sendMessageAtFrontOfQueue((Message) Assertions.checkNotNull(this.message));
-            recycle();
-            return zSendMessageAtFrontOfQueue;
-        }
+  @Override
+  public Message obtainMessage(int what, @Nullable Object obj) {
+    return obtainSystemMessage().setMessage(handler.obtainMessage(what, obj), /* handler= */ this);
+  }
 
-        @Override // com.google.android.exoplayer2.util.HandlerWrapper.Message
-        public void sendToTarget() {
-            ((Message) Assertions.checkNotNull(this.message)).sendToTarget();
-            recycle();
-        }
+  @Override
+  public Message obtainMessage(int what, int arg1, int arg2) {
+    return obtainSystemMessage()
+        .setMessage(handler.obtainMessage(what, arg1, arg2), /* handler= */ this);
+  }
 
-        public SystemMessage setMessage(Message message, SystemHandlerWrapper systemHandlerWrapper) {
-            this.message = message;
-            this.handler = systemHandlerWrapper;
-            return this;
-        }
+  @Override
+  public Message obtainMessage(int what, int arg1, int arg2, @Nullable Object obj) {
+    return obtainSystemMessage()
+        .setMessage(handler.obtainMessage(what, arg1, arg2, obj), /* handler= */ this);
+  }
+
+  @Override
+  public boolean sendMessageAtFrontOfQueue(Message message) {
+    return ((SystemMessage) message).sendAtFrontOfQueue(handler);
+  }
+
+  @Override
+  public boolean sendEmptyMessage(int what) {
+    return handler.sendEmptyMessage(what);
+  }
+
+  @Override
+  public boolean sendEmptyMessageDelayed(int what, int delayMs) {
+    return handler.sendEmptyMessageDelayed(what, delayMs);
+  }
+
+  @Override
+  public boolean sendEmptyMessageAtTime(int what, long uptimeMs) {
+    return handler.sendEmptyMessageAtTime(what, uptimeMs);
+  }
+
+  @Override
+  public void removeMessages(int what) {
+    handler.removeMessages(what);
+  }
+
+  @Override
+  public void removeCallbacksAndMessages(@Nullable Object token) {
+    handler.removeCallbacksAndMessages(token);
+  }
+
+  @Override
+  public boolean post(Runnable runnable) {
+    return handler.post(runnable);
+  }
+
+  @Override
+  public boolean postDelayed(Runnable runnable, long delayMs) {
+    return handler.postDelayed(runnable, delayMs);
+  }
+
+  @Override
+  public boolean postAtFrontOfQueue(Runnable runnable) {
+    return handler.postAtFrontOfQueue(runnable);
+  }
+
+  private static SystemMessage obtainSystemMessage() {
+    synchronized (messagePool) {
+      return messagePool.isEmpty()
+          ? new SystemMessage()
+          : messagePool.remove(messagePool.size() - 1);
+    }
+  }
+
+  private static void recycleMessage(SystemMessage message) {
+    synchronized (messagePool) {
+      if (messagePool.size() < MAX_POOL_SIZE) {
+        messagePool.add(message);
+      }
+    }
+  }
+
+  private static final class SystemMessage implements Message {
+
+    @Nullable private android.os.Message message;
+    @Nullable private SystemHandlerWrapper handler;
+
+    public SystemMessage setMessage(android.os.Message message, SystemHandlerWrapper handler) {
+      this.message = message;
+      this.handler = handler;
+      return this;
     }
 
-    public SystemHandlerWrapper(Handler handler) {
-        this.handler = handler;
+    public boolean sendAtFrontOfQueue(Handler handler) {
+      boolean success = handler.sendMessageAtFrontOfQueue(checkNotNull(message));
+      recycle();
+      return success;
     }
 
-    private static SystemMessage obtainSystemMessage() {
-        SystemMessage systemMessage;
-        List<SystemMessage> list = messagePool;
-        synchronized (list) {
-            try {
-                systemMessage = list.isEmpty() ? new SystemMessage() : list.remove(list.size() - 1);
-            } catch (Throwable th) {
-                throw th;
-            }
-        }
-        return systemMessage;
+    @Override
+    public void sendToTarget() {
+      checkNotNull(message).sendToTarget();
+      recycle();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static void recycleMessage(SystemMessage systemMessage) {
-        List<SystemMessage> list = messagePool;
-        synchronized (list) {
-            try {
-                if (list.size() < 50) {
-                    list.add(systemMessage);
-                }
-            } catch (Throwable th) {
-                throw th;
-            }
-        }
+    @Override
+    public HandlerWrapper getTarget() {
+      return checkNotNull(handler);
     }
 
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public Looper getLooper() {
-        return this.handler.getLooper();
+    private void recycle() {
+      message = null;
+      handler = null;
+      recycleMessage(this);
     }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean hasMessages(int i10) {
-        return this.handler.hasMessages(i10);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public HandlerWrapper.Message obtainMessage(int i10) {
-        return obtainSystemMessage().setMessage(this.handler.obtainMessage(i10), this);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean post(Runnable runnable) {
-        return this.handler.post(runnable);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean postAtFrontOfQueue(Runnable runnable) {
-        return this.handler.postAtFrontOfQueue(runnable);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean postDelayed(Runnable runnable, long j10) {
-        return this.handler.postDelayed(runnable, j10);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public void removeCallbacksAndMessages(@Nullable Object obj) {
-        this.handler.removeCallbacksAndMessages(obj);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public void removeMessages(int i10) {
-        this.handler.removeMessages(i10);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean sendEmptyMessage(int i10) {
-        return this.handler.sendEmptyMessage(i10);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean sendEmptyMessageAtTime(int i10, long j10) {
-        return this.handler.sendEmptyMessageAtTime(i10, j10);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean sendEmptyMessageDelayed(int i10, int i11) {
-        return this.handler.sendEmptyMessageDelayed(i10, i11);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public boolean sendMessageAtFrontOfQueue(HandlerWrapper.Message message) {
-        return ((SystemMessage) message).sendAtFrontOfQueue(this.handler);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public HandlerWrapper.Message obtainMessage(int i10, @Nullable Object obj) {
-        return obtainSystemMessage().setMessage(this.handler.obtainMessage(i10, obj), this);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public HandlerWrapper.Message obtainMessage(int i10, int i11, int i12) {
-        return obtainSystemMessage().setMessage(this.handler.obtainMessage(i10, i11, i12), this);
-    }
-
-    @Override // com.google.android.exoplayer2.util.HandlerWrapper
-    public HandlerWrapper.Message obtainMessage(int i10, int i11, int i12, @Nullable Object obj) {
-        return obtainSystemMessage().setMessage(this.handler.obtainMessage(i10, i11, i12, obj), this);
-    }
+  }
 }

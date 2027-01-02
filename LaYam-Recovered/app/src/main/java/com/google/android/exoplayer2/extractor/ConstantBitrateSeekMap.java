@@ -1,80 +1,159 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor;
+
+import static java.lang.Math.max;
+import static java.lang.Math.min;
 
 import com.google.android.exoplayer2.C;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * A {@link SeekMap} implementation that assumes the stream has a constant bitrate and consists of
+ * multiple independent frames of the same size. Seek points are calculated to be at frame
+ * boundaries.
+ */
 public class ConstantBitrateSeekMap implements SeekMap {
-    private final boolean allowSeeksIfLengthUnknown;
-    private final int bitrate;
-    private final long dataSize;
-    private final long durationUs;
-    private final long firstFrameBytePosition;
-    private final int frameSize;
-    private final long inputLength;
 
-    public ConstantBitrateSeekMap(long j10, long j11, int i10, int i11) {
-        this(j10, j11, i10, i11, false);
-    }
+  private final long inputLength;
+  private final long firstFrameBytePosition;
+  private final int frameSize;
+  private final long dataSize;
+  private final int bitrate;
+  private final long durationUs;
+  private final boolean allowSeeksIfLengthUnknown;
 
-    private long getFramePositionForTimeUs(long j10) {
-        long j11 = (j10 * ((long) this.bitrate)) / 8000000;
-        int i10 = this.frameSize;
-        long jMin = (j11 / ((long) i10)) * ((long) i10);
-        long j12 = this.dataSize;
-        if (j12 != -1) {
-            jMin = Math.min(jMin, j12 - ((long) i10));
-        }
-        return this.firstFrameBytePosition + Math.max(jMin, 0L);
-    }
+  /**
+   * Creates an instance with {@code allowSeeksIfLengthUnknown} set to {@code false}.
+   *
+   * @param inputLength The length of the stream in bytes, or {@link C#LENGTH_UNSET} if unknown.
+   * @param firstFrameBytePosition The byte-position of the first frame in the stream.
+   * @param bitrate The bitrate (which is assumed to be constant in the stream).
+   * @param frameSize The size of each frame in the stream in bytes. May be {@link C#LENGTH_UNSET}
+   *     if unknown.
+   */
+  public ConstantBitrateSeekMap(
+      long inputLength, long firstFrameBytePosition, int bitrate, int frameSize) {
+    this(
+        inputLength,
+        firstFrameBytePosition,
+        bitrate,
+        frameSize,
+        /* allowSeeksIfLengthUnknown= */ false);
+  }
 
-    @Override // com.google.android.exoplayer2.extractor.SeekMap
-    public long getDurationUs() {
-        return this.durationUs;
-    }
+  /**
+   * Creates an instance.
+   *
+   * @param inputLength The length of the stream in bytes, or {@link C#LENGTH_UNSET} if unknown.
+   * @param firstFrameBytePosition The byte-position of the first frame in the stream.
+   * @param bitrate The bitrate (which is assumed to be constant in the stream).
+   * @param frameSize The size of each frame in the stream in bytes. May be {@link C#LENGTH_UNSET}
+   *     if unknown.
+   * @param allowSeeksIfLengthUnknown Whether to allow seeking even if the length of the content is
+   *     unknown.
+   */
+  public ConstantBitrateSeekMap(
+      long inputLength,
+      long firstFrameBytePosition,
+      int bitrate,
+      int frameSize,
+      boolean allowSeeksIfLengthUnknown) {
+    this.inputLength = inputLength;
+    this.firstFrameBytePosition = firstFrameBytePosition;
+    this.frameSize = frameSize == C.LENGTH_UNSET ? 1 : frameSize;
+    this.bitrate = bitrate;
+    this.allowSeeksIfLengthUnknown = allowSeeksIfLengthUnknown;
 
-    @Override // com.google.android.exoplayer2.extractor.SeekMap
-    public SeekMap.SeekPoints getSeekPoints(long j10) {
-        if (this.dataSize == -1 && !this.allowSeeksIfLengthUnknown) {
-            return new SeekMap.SeekPoints(new SeekPoint(0L, this.firstFrameBytePosition));
-        }
-        long framePositionForTimeUs = getFramePositionForTimeUs(j10);
-        long timeUsAtPosition = getTimeUsAtPosition(framePositionForTimeUs);
-        SeekPoint seekPoint = new SeekPoint(timeUsAtPosition, framePositionForTimeUs);
-        if (this.dataSize != -1 && timeUsAtPosition < j10) {
-            int i10 = this.frameSize;
-            if (((long) i10) + framePositionForTimeUs < this.inputLength) {
-                long j11 = framePositionForTimeUs + ((long) i10);
-                return new SeekMap.SeekPoints(seekPoint, new SeekPoint(getTimeUsAtPosition(j11), j11));
-            }
-        }
-        return new SeekMap.SeekPoints(seekPoint);
+    if (inputLength == C.LENGTH_UNSET) {
+      dataSize = C.LENGTH_UNSET;
+      durationUs = C.TIME_UNSET;
+    } else {
+      dataSize = inputLength - firstFrameBytePosition;
+      durationUs = getTimeUsAtPosition(inputLength, firstFrameBytePosition, bitrate);
     }
+  }
 
-    public long getTimeUsAtPosition(long j10) {
-        return getTimeUsAtPosition(j10, this.firstFrameBytePosition, this.bitrate);
-    }
+  @Override
+  public boolean isSeekable() {
+    return dataSize != C.LENGTH_UNSET || allowSeeksIfLengthUnknown;
+  }
 
-    @Override // com.google.android.exoplayer2.extractor.SeekMap
-    public boolean isSeekable() {
-        return this.dataSize != -1 || this.allowSeeksIfLengthUnknown;
+  @Override
+  public SeekPoints getSeekPoints(long timeUs) {
+    if (dataSize == C.LENGTH_UNSET && !allowSeeksIfLengthUnknown) {
+      return new SeekPoints(new SeekPoint(0, firstFrameBytePosition));
     }
+    long seekFramePosition = getFramePositionForTimeUs(timeUs);
+    long seekTimeUs = getTimeUsAtPosition(seekFramePosition);
+    SeekPoint seekPoint = new SeekPoint(seekTimeUs, seekFramePosition);
+    // We only return a single seek point if the length is unknown, to avoid generating a second
+    // seek point beyond the end of the data in the case that the requested seek position is valid,
+    // but very close to the end of the content.
+    if (dataSize == C.LENGTH_UNSET
+        || seekTimeUs >= timeUs
+        || seekFramePosition + frameSize >= inputLength) {
+      return new SeekPoints(seekPoint);
+    } else {
+      long secondSeekPosition = seekFramePosition + frameSize;
+      long secondSeekTimeUs = getTimeUsAtPosition(secondSeekPosition);
+      SeekPoint secondSeekPoint = new SeekPoint(secondSeekTimeUs, secondSeekPosition);
+      return new SeekPoints(seekPoint, secondSeekPoint);
+    }
+  }
 
-    public ConstantBitrateSeekMap(long j10, long j11, int i10, int i11, boolean z10) {
-        this.inputLength = j10;
-        this.firstFrameBytePosition = j11;
-        this.frameSize = i11 == -1 ? 1 : i11;
-        this.bitrate = i10;
-        this.allowSeeksIfLengthUnknown = z10;
-        if (j10 == -1) {
-            this.dataSize = -1L;
-            this.durationUs = C.TIME_UNSET;
-        } else {
-            this.dataSize = j10 - j11;
-            this.durationUs = getTimeUsAtPosition(j10, j11, i10);
-        }
-    }
+  @Override
+  public long getDurationUs() {
+    return durationUs;
+  }
 
-    private static long getTimeUsAtPosition(long j10, long j11, int i10) {
-        return (Math.max(0L, j10 - j11) * 8000000) / ((long) i10);
+  /**
+   * Returns the stream time in microseconds for a given position.
+   *
+   * @param position The stream byte-position.
+   * @return The stream time in microseconds for the given position.
+   */
+  public long getTimeUsAtPosition(long position) {
+    return getTimeUsAtPosition(position, firstFrameBytePosition, bitrate);
+  }
+
+  // Internal methods
+
+  /**
+   * Returns the stream time in microseconds for a given stream position.
+   *
+   * @param position The stream byte-position.
+   * @param firstFrameBytePosition The position of the first frame in the stream.
+   * @param bitrate The bitrate (which is assumed to be constant in the stream).
+   * @return The stream time in microseconds for the given stream position.
+   */
+  private static long getTimeUsAtPosition(long position, long firstFrameBytePosition, int bitrate) {
+    return max(0, position - firstFrameBytePosition)
+        * C.BITS_PER_BYTE
+        * C.MICROS_PER_SECOND
+        / bitrate;
+  }
+
+  private long getFramePositionForTimeUs(long timeUs) {
+    long positionOffset = (timeUs * bitrate) / (C.MICROS_PER_SECOND * C.BITS_PER_BYTE);
+    // Constrain to nearest preceding frame offset.
+    positionOffset = (positionOffset / frameSize) * frameSize;
+    if (dataSize != C.LENGTH_UNSET) {
+      positionOffset = min(positionOffset, dataSize - frameSize);
     }
+    positionOffset = max(positionOffset, 0);
+    return firstFrameBytePosition + positionOffset;
+  }
 }

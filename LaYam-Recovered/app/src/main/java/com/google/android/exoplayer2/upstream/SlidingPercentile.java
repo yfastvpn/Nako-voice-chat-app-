@@ -1,138 +1,152 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.upstream;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * Calculate any percentile over a sliding window of weighted values. A maximum weight is
+ * configured. Once the total weight of the values reaches the maximum weight, the oldest value is
+ * reduced in weight until it reaches zero and is removed. This maintains a constant total weight,
+ * equal to the maximum allowed, at the steady state.
+ *
+ * <p>This class can be used for bandwidth estimation based on a sliding window of past transfer
+ * rate observations. This is an alternative to sliding mean and exponential averaging which suffer
+ * from susceptibility to outliers and slow adaptation to step functions.
+ *
+ * @see <a href="http://en.wikipedia.org/wiki/Moving_average">Wiki: Moving average</a>
+ * @see <a href="http://en.wikipedia.org/wiki/Selection_algorithm">Wiki: Selection algorithm</a>
+ */
 public class SlidingPercentile {
-    private static final int MAX_RECYCLED_SAMPLES = 5;
-    private static final int SORT_ORDER_BY_INDEX = 1;
-    private static final int SORT_ORDER_BY_VALUE = 0;
-    private static final int SORT_ORDER_NONE = -1;
-    private final int maxWeight;
-    private int nextSampleIndex;
-    private int recycledSampleCount;
-    private int totalWeight;
-    private static final Comparator<Sample> INDEX_COMPARATOR = new Comparator() { // from class: com.google.android.exoplayer2.upstream.m
-        @Override // java.util.Comparator
-        public final int compare(Object obj, Object obj2) {
-            return SlidingPercentile.lambda$static$0((SlidingPercentile.Sample) obj, (SlidingPercentile.Sample) obj2);
+
+  // Orderings.
+  private static final Comparator<Sample> INDEX_COMPARATOR = (a, b) -> a.index - b.index;
+  private static final Comparator<Sample> VALUE_COMPARATOR =
+      (a, b) -> Float.compare(a.value, b.value);
+
+  private static final int SORT_ORDER_NONE = -1;
+  private static final int SORT_ORDER_BY_VALUE = 0;
+  private static final int SORT_ORDER_BY_INDEX = 1;
+
+  private static final int MAX_RECYCLED_SAMPLES = 5;
+
+  private final int maxWeight;
+  private final ArrayList<Sample> samples;
+
+  private final Sample[] recycledSamples;
+
+  private int currentSortOrder;
+  private int nextSampleIndex;
+  private int totalWeight;
+  private int recycledSampleCount;
+
+  /**
+   * @param maxWeight The maximum weight.
+   */
+  public SlidingPercentile(int maxWeight) {
+    this.maxWeight = maxWeight;
+    recycledSamples = new Sample[MAX_RECYCLED_SAMPLES];
+    samples = new ArrayList<>();
+    currentSortOrder = SORT_ORDER_NONE;
+  }
+
+  /** Resets the sliding percentile. */
+  public void reset() {
+    samples.clear();
+    currentSortOrder = SORT_ORDER_NONE;
+    nextSampleIndex = 0;
+    totalWeight = 0;
+  }
+
+  /**
+   * Adds a new weighted value.
+   *
+   * @param weight The weight of the new observation.
+   * @param value The value of the new observation.
+   */
+  public void addSample(int weight, float value) {
+    ensureSortedByIndex();
+
+    Sample newSample =
+        recycledSampleCount > 0 ? recycledSamples[--recycledSampleCount] : new Sample();
+    newSample.index = nextSampleIndex++;
+    newSample.weight = weight;
+    newSample.value = value;
+    samples.add(newSample);
+    totalWeight += weight;
+
+    while (totalWeight > maxWeight) {
+      int excessWeight = totalWeight - maxWeight;
+      Sample oldestSample = samples.get(0);
+      if (oldestSample.weight <= excessWeight) {
+        totalWeight -= oldestSample.weight;
+        samples.remove(0);
+        if (recycledSampleCount < MAX_RECYCLED_SAMPLES) {
+          recycledSamples[recycledSampleCount++] = oldestSample;
         }
-    };
-    private static final Comparator<Sample> VALUE_COMPARATOR = new Comparator() { // from class: com.google.android.exoplayer2.upstream.n
-        @Override // java.util.Comparator
-        public final int compare(Object obj, Object obj2) {
-            return SlidingPercentile.lambda$static$1((SlidingPercentile.Sample) obj, (SlidingPercentile.Sample) obj2);
-        }
-    };
-    private final Sample[] recycledSamples = new Sample[5];
-    private final ArrayList<Sample> samples = new ArrayList<>();
-    private int currentSortOrder = -1;
-
-    public static class Sample {
-        public int index;
-        public float value;
-        public int weight;
-
-        private Sample() {
-        }
+      } else {
+        oldestSample.weight -= excessWeight;
+        totalWeight -= excessWeight;
+      }
     }
+  }
 
-    public SlidingPercentile(int i10) {
-        this.maxWeight = i10;
+  /**
+   * Computes a percentile by integration.
+   *
+   * @param percentile The desired percentile, expressed as a fraction in the range (0,1].
+   * @return The requested percentile value or {@link Float#NaN} if no samples have been added.
+   */
+  public float getPercentile(float percentile) {
+    ensureSortedByValue();
+    float desiredWeight = percentile * totalWeight;
+    int accumulatedWeight = 0;
+    for (int i = 0; i < samples.size(); i++) {
+      Sample currentSample = samples.get(i);
+      accumulatedWeight += currentSample.weight;
+      if (accumulatedWeight >= desiredWeight) {
+        return currentSample.value;
+      }
     }
+    // Clamp to maximum value or NaN if no values.
+    return samples.isEmpty() ? Float.NaN : samples.get(samples.size() - 1).value;
+  }
 
-    private void ensureSortedByIndex() {
-        if (this.currentSortOrder != 1) {
-            Collections.sort(this.samples, INDEX_COMPARATOR);
-            this.currentSortOrder = 1;
-        }
+  /** Sorts the samples by index. */
+  private void ensureSortedByIndex() {
+    if (currentSortOrder != SORT_ORDER_BY_INDEX) {
+      Collections.sort(samples, INDEX_COMPARATOR);
+      currentSortOrder = SORT_ORDER_BY_INDEX;
     }
+  }
 
-    private void ensureSortedByValue() {
-        if (this.currentSortOrder != 0) {
-            Collections.sort(this.samples, VALUE_COMPARATOR);
-            this.currentSortOrder = 0;
-        }
+  /** Sorts the samples by value. */
+  private void ensureSortedByValue() {
+    if (currentSortOrder != SORT_ORDER_BY_VALUE) {
+      Collections.sort(samples, VALUE_COMPARATOR);
+      currentSortOrder = SORT_ORDER_BY_VALUE;
     }
+  }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ int lambda$static$0(Sample sample, Sample sample2) {
-        return sample.index - sample2.index;
-    }
+  private static class Sample {
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ int lambda$static$1(Sample sample, Sample sample2) {
-        return Float.compare(sample.value, sample2.value);
-    }
-
-    public void addSample(int i10, float f10) {
-        Sample sample;
-        ensureSortedByIndex();
-        int i11 = this.recycledSampleCount;
-        if (i11 > 0) {
-            Sample[] sampleArr = this.recycledSamples;
-            int i12 = i11 - 1;
-            this.recycledSampleCount = i12;
-            sample = sampleArr[i12];
-        } else {
-            sample = new Sample();
-        }
-        int i13 = this.nextSampleIndex;
-        this.nextSampleIndex = i13 + 1;
-        sample.index = i13;
-        sample.weight = i10;
-        sample.value = f10;
-        this.samples.add(sample);
-        this.totalWeight += i10;
-        while (true) {
-            int i14 = this.totalWeight;
-            int i15 = this.maxWeight;
-            if (i14 <= i15) {
-                return;
-            }
-            int i16 = i14 - i15;
-            Sample sample2 = this.samples.get(0);
-            int i17 = sample2.weight;
-            if (i17 <= i16) {
-                this.totalWeight -= i17;
-                this.samples.remove(0);
-                int i18 = this.recycledSampleCount;
-                if (i18 < 5) {
-                    Sample[] sampleArr2 = this.recycledSamples;
-                    this.recycledSampleCount = i18 + 1;
-                    sampleArr2[i18] = sample2;
-                }
-            } else {
-                sample2.weight = i17 - i16;
-                this.totalWeight -= i16;
-            }
-        }
-    }
-
-    public float getPercentile(float f10) {
-        ensureSortedByValue();
-        float f11 = f10 * this.totalWeight;
-        int i10 = 0;
-        for (int i11 = 0; i11 < this.samples.size(); i11++) {
-            Sample sample = this.samples.get(i11);
-            i10 += sample.weight;
-            if (i10 >= f11) {
-                return sample.value;
-            }
-        }
-        if (this.samples.isEmpty()) {
-            return Float.NaN;
-        }
-        ArrayList<Sample> arrayList = this.samples;
-        return arrayList.get(arrayList.size() - 1).value;
-    }
-
-    public void reset() {
-        this.samples.clear();
-        this.currentSortOrder = -1;
-        this.nextSampleIndex = 0;
-        this.totalWeight = 0;
-    }
+    public int index;
+    public int weight;
+    public float value;
+  }
 }

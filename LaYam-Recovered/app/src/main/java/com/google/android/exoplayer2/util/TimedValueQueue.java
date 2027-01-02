@@ -1,125 +1,176 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.util;
 
 import androidx.annotation.Nullable;
 import java.util.Arrays;
+import org.checkerframework.checker.nullness.compatqual.NullableType;
 
-/* JADX INFO: loaded from: classes.dex */
+/** A utility class to keep a queue of values with timestamps. This class is thread safe. */
 public final class TimedValueQueue<V> {
-    private static final int INITIAL_BUFFER_SIZE = 10;
-    private int first;
-    private int size;
-    private long[] timestamps;
-    private V[] values;
+  private static final int INITIAL_BUFFER_SIZE = 10;
 
-    public TimedValueQueue() {
-        this(10);
-    }
+  // Looping buffer for timestamps and values
+  private long[] timestamps;
+  private @NullableType V[] values;
+  private int first;
+  private int size;
 
-    private void addUnchecked(long j10, V v10) {
-        int i10 = this.first;
-        int i11 = this.size;
-        V[] vArr = this.values;
-        int length = (i10 + i11) % vArr.length;
-        this.timestamps[length] = j10;
-        vArr[length] = v10;
-        this.size = i11 + 1;
-    }
+  public TimedValueQueue() {
+    this(INITIAL_BUFFER_SIZE);
+  }
 
-    private void clearBufferOnTimeDiscontinuity(long j10) {
-        int i10 = this.size;
-        if (i10 > 0) {
-            if (j10 <= this.timestamps[((this.first + i10) - 1) % this.values.length]) {
-                clear();
-            }
-        }
-    }
+  /** Creates a TimedValueBuffer with the given initial buffer size. */
+  public TimedValueQueue(int initialBufferSize) {
+    timestamps = new long[initialBufferSize];
+    values = newArray(initialBufferSize);
+  }
 
-    private void doubleCapacityIfFull() {
-        int length = this.values.length;
-        if (this.size < length) {
-            return;
-        }
-        int i10 = length * 2;
-        long[] jArr = new long[i10];
-        V[] vArr = (V[]) newArray(i10);
-        int i11 = this.first;
-        int i12 = length - i11;
-        System.arraycopy(this.timestamps, i11, jArr, 0, i12);
-        System.arraycopy(this.values, this.first, vArr, 0, i12);
-        int i13 = this.first;
-        if (i13 > 0) {
-            System.arraycopy(this.timestamps, 0, jArr, i12, i13);
-            System.arraycopy(this.values, 0, vArr, i12, this.first);
-        }
-        this.timestamps = jArr;
-        this.values = vArr;
-        this.first = 0;
-    }
+  /**
+   * Associates the specified value with the specified timestamp. All new values should have a
+   * greater timestamp than the previously added values. Otherwise all values are removed before
+   * adding the new one.
+   */
+  public synchronized void add(long timestamp, V value) {
+    clearBufferOnTimeDiscontinuity(timestamp);
+    doubleCapacityIfFull();
+    addUnchecked(timestamp, value);
+  }
 
-    private static <V> V[] newArray(int i10) {
-        return (V[]) new Object[i10];
-    }
+  /** Removes all of the values. */
+  public synchronized void clear() {
+    first = 0;
+    size = 0;
+    Arrays.fill(values, null);
+  }
 
-    @Nullable
-    private V popFirst() {
-        Assertions.checkState(this.size > 0);
-        V[] vArr = this.values;
-        int i10 = this.first;
-        V v10 = vArr[i10];
-        vArr[i10] = null;
-        this.first = (i10 + 1) % vArr.length;
-        this.size--;
-        return v10;
-    }
+  /** Returns number of the values buffered. */
+  public synchronized int size() {
+    return size;
+  }
 
-    public synchronized void add(long j10, V v10) {
-        clearBufferOnTimeDiscontinuity(j10);
-        doubleCapacityIfFull();
-        addUnchecked(j10, v10);
-    }
+  /** Removes and returns the first value in the queue, or null if the queue is empty. */
+  @Nullable
+  public synchronized V pollFirst() {
+    return size == 0 ? null : popFirst();
+  }
 
-    public synchronized void clear() {
-        this.first = 0;
-        this.size = 0;
-        Arrays.fill(this.values, (Object) null);
-    }
+  /**
+   * Returns the value with the greatest timestamp which is less than or equal to the given
+   * timestamp. Removes all older values and the returned one from the buffer.
+   *
+   * @param timestamp The timestamp value.
+   * @return The value with the greatest timestamp which is less than or equal to the given
+   *     timestamp or null if there is no such value.
+   * @see #poll(long)
+   */
+  @Nullable
+  public synchronized V pollFloor(long timestamp) {
+    return poll(timestamp, /* onlyOlder= */ true);
+  }
 
-    @Nullable
-    public synchronized V poll(long j10) {
-        return poll(j10, false);
-    }
+  /**
+   * Returns the value with the closest timestamp to the given timestamp. Removes all older values
+   * including the returned one from the buffer.
+   *
+   * @param timestamp The timestamp value.
+   * @return The value with the closest timestamp or null if the buffer is empty.
+   * @see #pollFloor(long)
+   */
+  @Nullable
+  public synchronized V poll(long timestamp) {
+    return poll(timestamp, /* onlyOlder= */ false);
+  }
 
-    @Nullable
-    public synchronized V pollFirst() {
-        return this.size == 0 ? null : popFirst();
+  /**
+   * Returns the value with the closest timestamp to the given timestamp. Removes all older values
+   * including the returned one from the buffer.
+   *
+   * @param timestamp The timestamp value.
+   * @param onlyOlder Whether this method can return a new value in case its timestamp value is
+   *     closest to {@code timestamp}.
+   * @return The value with the closest timestamp or null if the buffer is empty or there is no
+   *     older value and {@code onlyOlder} is true.
+   */
+  @Nullable
+  private V poll(long timestamp, boolean onlyOlder) {
+    @Nullable V value = null;
+    long previousTimeDiff = Long.MAX_VALUE;
+    while (size > 0) {
+      long timeDiff = timestamp - timestamps[first];
+      if (timeDiff < 0 && (onlyOlder || -timeDiff >= previousTimeDiff)) {
+        break;
+      }
+      previousTimeDiff = timeDiff;
+      value = popFirst();
     }
+    return value;
+  }
 
-    @Nullable
-    public synchronized V pollFloor(long j10) {
-        return poll(j10, true);
-    }
+  @Nullable
+  private V popFirst() {
+    Assertions.checkState(size > 0);
+    @Nullable V value = values[first];
+    values[first] = null;
+    first = (first + 1) % values.length;
+    size--;
+    return value;
+  }
 
-    public synchronized int size() {
-        return this.size;
+  private void clearBufferOnTimeDiscontinuity(long timestamp) {
+    if (size > 0) {
+      int last = (first + size - 1) % values.length;
+      if (timestamp <= timestamps[last]) {
+        clear();
+      }
     }
+  }
 
-    public TimedValueQueue(int i10) {
-        this.timestamps = new long[i10];
-        this.values = (V[]) newArray(i10);
+  private void doubleCapacityIfFull() {
+    int capacity = values.length;
+    if (size < capacity) {
+      return;
     }
+    int newCapacity = capacity * 2;
+    long[] newTimestamps = new long[newCapacity];
+    @NullableType V[] newValues = newArray(newCapacity);
+    // Reset the loop starting index to 0 while coping to the new buffer.
+    // First copy the values from 'first' index to the end of original array.
+    int length = capacity - first;
+    System.arraycopy(timestamps, first, newTimestamps, 0, length);
+    System.arraycopy(values, first, newValues, 0, length);
+    // Then the values from index 0 to 'first' index.
+    if (first > 0) {
+      System.arraycopy(timestamps, 0, newTimestamps, length, first);
+      System.arraycopy(values, 0, newValues, length, first);
+    }
+    timestamps = newTimestamps;
+    values = newValues;
+    first = 0;
+  }
 
-    @Nullable
-    private V poll(long j10, boolean z10) {
-        V vPopFirst = null;
-        long j11 = Long.MAX_VALUE;
-        while (this.size > 0) {
-            long j12 = j10 - this.timestamps[this.first];
-            if (j12 < 0 && (z10 || (-j12) >= j11)) {
-                break;
-            }
-            vPopFirst = popFirst();
-            j11 = j12;
-        }
-        return vPopFirst;
-    }
+  private void addUnchecked(long timestamp, V value) {
+    int next = (first + size) % values.length;
+    timestamps[next] = timestamp;
+    values[next] = value;
+    size++;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static <V> @NullableType V[] newArray(int length) {
+    return (V[]) new Object[length];
+  }
 }

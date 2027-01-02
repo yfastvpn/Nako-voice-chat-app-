@@ -1,48 +1,93 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.decoder;
 
 import com.google.android.exoplayer2.C;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Base class for buffers with flags. */
 public abstract class Buffer {
-    private int flags;
 
-    public final void addFlag(int i10) {
-        this.flags = i10 | this.flags;
-    }
+  private @C.BufferFlags int flags;
 
-    public void clear() {
-        this.flags = 0;
-    }
+  /** Clears the buffer. */
+  public void clear() {
+    flags = 0;
+  }
 
-    public final void clearFlag(int i10) {
-        this.flags = (~i10) & this.flags;
-    }
+  /** Returns whether the {@link C#BUFFER_FLAG_DECODE_ONLY} flag is set. */
+  public final boolean isDecodeOnly() {
+    return getFlag(C.BUFFER_FLAG_DECODE_ONLY);
+  }
 
-    public final boolean getFlag(int i10) {
-        return (this.flags & i10) == i10;
-    }
+  /** Returns whether the {@link C#BUFFER_FLAG_FIRST_SAMPLE} flag is set. */
+  public final boolean isFirstSample() {
+    return getFlag(C.BUFFER_FLAG_FIRST_SAMPLE);
+  }
 
-    public final boolean hasSupplementalData() {
-        return getFlag(268435456);
-    }
+  /** Returns whether the {@link C#BUFFER_FLAG_END_OF_STREAM} flag is set. */
+  public final boolean isEndOfStream() {
+    return getFlag(C.BUFFER_FLAG_END_OF_STREAM);
+  }
 
-    public final boolean isDecodeOnly() {
-        return getFlag(Integer.MIN_VALUE);
-    }
+  /** Returns whether the {@link C#BUFFER_FLAG_KEY_FRAME} flag is set. */
+  public final boolean isKeyFrame() {
+    return getFlag(C.BUFFER_FLAG_KEY_FRAME);
+  }
 
-    public final boolean isEndOfStream() {
-        return getFlag(4);
-    }
+  /** Returns whether the {@link C#BUFFER_FLAG_HAS_SUPPLEMENTAL_DATA} flag is set. */
+  public final boolean hasSupplementalData() {
+    return getFlag(C.BUFFER_FLAG_HAS_SUPPLEMENTAL_DATA);
+  }
 
-    public final boolean isFirstSample() {
-        return getFlag(C.BUFFER_FLAG_FIRST_SAMPLE);
-    }
+  /**
+   * Replaces this buffer's flags with {@code flags}.
+   *
+   * @param flags The flags to set, which should be a combination of the {@code C.BUFFER_FLAG_*}
+   *     constants.
+   */
+  public final void setFlags(@C.BufferFlags int flags) {
+    this.flags = flags;
+  }
 
-    public final boolean isKeyFrame() {
-        return getFlag(1);
-    }
+  /**
+   * Adds the {@code flag} to this buffer's flags.
+   *
+   * @param flag The flag to add to this buffer's flags, which should be one of the {@code
+   *     C.BUFFER_FLAG_*} constants.
+   */
+  public final void addFlag(@C.BufferFlags int flag) {
+    flags |= flag;
+  }
 
-    public final void setFlags(int i10) {
-        this.flags = i10;
-    }
+  /**
+   * Removes the {@code flag} from this buffer's flags, if it is set.
+   *
+   * @param flag The flag to remove.
+   */
+  public final void clearFlag(@C.BufferFlags int flag) {
+    flags &= ~flag;
+  }
+
+  /**
+   * Returns whether the specified flag has been set on this buffer.
+   *
+   * @param flag The flag to check.
+   * @return Whether the flag is set.
+   */
+  protected final boolean getFlag(@C.BufferFlags int flag) {
+    return (flags & flag) == flag;
+  }
 }

@@ -1,3 +1,18 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.source.ads;
 
 import androidx.annotation.VisibleForTesting;
@@ -6,26 +21,39 @@ import com.google.android.exoplayer2.Timeline;
 import com.google.android.exoplayer2.source.ForwardingTimeline;
 import com.google.android.exoplayer2.util.Assertions;
 
-/* JADX INFO: loaded from: classes2.dex */
-@VisibleForTesting(otherwise = 3)
+/** A {@link Timeline} for sources that have ads. */
+@VisibleForTesting(otherwise = VisibleForTesting.PACKAGE_PRIVATE)
 public final class SinglePeriodAdTimeline extends ForwardingTimeline {
-    private final AdPlaybackState adPlaybackState;
 
-    public SinglePeriodAdTimeline(Timeline timeline, AdPlaybackState adPlaybackState) {
-        super(timeline);
-        Assertions.checkState(timeline.getPeriodCount() == 1);
-        Assertions.checkState(timeline.getWindowCount() == 1);
-        this.adPlaybackState = adPlaybackState;
-    }
+  private final AdPlaybackState adPlaybackState;
 
-    @Override // com.google.android.exoplayer2.source.ForwardingTimeline, com.google.android.exoplayer2.Timeline
-    public Timeline.Period getPeriod(int i10, Timeline.Period period, boolean z10) {
-        this.timeline.getPeriod(i10, period, z10);
-        long j10 = period.durationUs;
-        if (j10 == C.TIME_UNSET) {
-            j10 = this.adPlaybackState.contentDurationUs;
-        }
-        period.set(period.f16546id, period.uid, period.windowIndex, j10, period.getPositionInWindowUs(), this.adPlaybackState, period.isPlaceholder);
-        return period;
-    }
+  /**
+   * Creates a new timeline with a single period containing ads.
+   *
+   * @param contentTimeline The timeline of the content alongside which ads will be played. It must
+   *     have one window and one period.
+   * @param adPlaybackState The state of the period's ads.
+   */
+  public SinglePeriodAdTimeline(Timeline contentTimeline, AdPlaybackState adPlaybackState) {
+    super(contentTimeline);
+    Assertions.checkState(contentTimeline.getPeriodCount() == 1);
+    Assertions.checkState(contentTimeline.getWindowCount() == 1);
+    this.adPlaybackState = adPlaybackState;
+  }
+
+  @Override
+  public Period getPeriod(int periodIndex, Period period, boolean setIds) {
+    timeline.getPeriod(periodIndex, period, setIds);
+    long durationUs =
+        period.durationUs == C.TIME_UNSET ? adPlaybackState.contentDurationUs : period.durationUs;
+    period.set(
+        period.id,
+        period.uid,
+        period.windowIndex,
+        durationUs,
+        period.getPositionInWindowUs(),
+        adPlaybackState,
+        period.isPlaceholder);
+    return period;
+  }
 }

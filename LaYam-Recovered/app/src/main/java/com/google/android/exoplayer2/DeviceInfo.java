@@ -1,73 +1,121 @@
+/*
+ * Copyright 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2;
 
+import static java.lang.annotation.ElementType.TYPE_USE;
+
 import android.os.Bundle;
+import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Information about the playback device. */
 public final class DeviceInfo implements Bundleable {
-    private static final int FIELD_MAX_VOLUME = 2;
-    private static final int FIELD_MIN_VOLUME = 1;
-    private static final int FIELD_PLAYBACK_TYPE = 0;
-    public static final int PLAYBACK_TYPE_LOCAL = 0;
-    public static final int PLAYBACK_TYPE_REMOTE = 1;
-    public final int maxVolume;
-    public final int minVolume;
-    public final int playbackType;
-    public static final DeviceInfo UNKNOWN = new DeviceInfo(0, 0, 0);
-    public static final Bundleable.Creator<DeviceInfo> CREATOR = new Bundleable.Creator() { // from class: com.google.android.exoplayer2.m
-        @Override // com.google.android.exoplayer2.Bundleable.Creator
-        public final Bundleable fromBundle(Bundle bundle) {
-            return DeviceInfo.lambda$static$0(bundle);
-        }
-    };
 
-    @Target({ElementType.TYPE_USE})
-    @Documented
-    @Retention(RetentionPolicy.SOURCE)
-    public @interface PlaybackType {
-    }
+  /** Types of playback. One of {@link #PLAYBACK_TYPE_LOCAL} or {@link #PLAYBACK_TYPE_REMOTE}. */
+  @Documented
+  @Retention(RetentionPolicy.SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({
+    PLAYBACK_TYPE_LOCAL,
+    PLAYBACK_TYPE_REMOTE,
+  })
+  public @interface PlaybackType {}
+  /** Playback happens on the local device (e.g. phone). */
+  public static final int PLAYBACK_TYPE_LOCAL = 0;
+  /** Playback happens outside of the device (e.g. a cast device). */
+  public static final int PLAYBACK_TYPE_REMOTE = 1;
 
-    public DeviceInfo(int i10, int i11, int i12) {
-        this.playbackType = i10;
-        this.minVolume = i11;
-        this.maxVolume = i12;
-    }
+  /** Unknown DeviceInfo. */
+  public static final DeviceInfo UNKNOWN =
+      new DeviceInfo(PLAYBACK_TYPE_LOCAL, /* minVolume= */ 0, /* maxVolume= */ 0);
 
-    private static String keyForField(int i10) {
-        return Integer.toString(i10, 36);
-    }
+  /** The type of playback. */
+  public final @PlaybackType int playbackType;
+  /** The minimum volume that the device supports. */
+  public final int minVolume;
+  /** The maximum volume that the device supports. */
+  public final int maxVolume;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static /* synthetic */ DeviceInfo lambda$static$0(Bundle bundle) {
-        return new DeviceInfo(bundle.getInt(keyForField(0), 0), bundle.getInt(keyForField(1), 0), bundle.getInt(keyForField(2), 0));
-    }
+  /** Creates device information. */
+  public DeviceInfo(@PlaybackType int playbackType, int minVolume, int maxVolume) {
+    this.playbackType = playbackType;
+    this.minVolume = minVolume;
+    this.maxVolume = maxVolume;
+  }
 
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof DeviceInfo)) {
-            return false;
-        }
-        DeviceInfo deviceInfo = (DeviceInfo) obj;
-        return this.playbackType == deviceInfo.playbackType && this.minVolume == deviceInfo.minVolume && this.maxVolume == deviceInfo.maxVolume;
+  @Override
+  public boolean equals(@Nullable Object obj) {
+    if (this == obj) {
+      return true;
     }
+    if (!(obj instanceof DeviceInfo)) {
+      return false;
+    }
+    DeviceInfo other = (DeviceInfo) obj;
+    return playbackType == other.playbackType
+        && minVolume == other.minVolume
+        && maxVolume == other.maxVolume;
+  }
 
-    public int hashCode() {
-        return ((((527 + this.playbackType) * 31) + this.minVolume) * 31) + this.maxVolume;
-    }
+  @Override
+  public int hashCode() {
+    int result = 17;
+    result = 31 * result + playbackType;
+    result = 31 * result + minVolume;
+    result = 31 * result + maxVolume;
+    return result;
+  }
 
-    @Override // com.google.android.exoplayer2.Bundleable
-    public Bundle toBundle() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(keyForField(0), this.playbackType);
-        bundle.putInt(keyForField(1), this.minVolume);
-        bundle.putInt(keyForField(2), this.maxVolume);
-        return bundle;
-    }
+  // Bundleable implementation.
+
+  @Documented
+  @Retention(RetentionPolicy.SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({FIELD_PLAYBACK_TYPE, FIELD_MIN_VOLUME, FIELD_MAX_VOLUME})
+  private @interface FieldNumber {}
+
+  private static final int FIELD_PLAYBACK_TYPE = 0;
+  private static final int FIELD_MIN_VOLUME = 1;
+  private static final int FIELD_MAX_VOLUME = 2;
+
+  @Override
+  public Bundle toBundle() {
+    Bundle bundle = new Bundle();
+    bundle.putInt(keyForField(FIELD_PLAYBACK_TYPE), playbackType);
+    bundle.putInt(keyForField(FIELD_MIN_VOLUME), minVolume);
+    bundle.putInt(keyForField(FIELD_MAX_VOLUME), maxVolume);
+    return bundle;
+  }
+
+  /** Object that can restore {@link DeviceInfo} from a {@link Bundle}. */
+  public static final Creator<DeviceInfo> CREATOR =
+      bundle -> {
+        int playbackType =
+            bundle.getInt(
+                keyForField(FIELD_PLAYBACK_TYPE), /* defaultValue= */ PLAYBACK_TYPE_LOCAL);
+        int minVolume = bundle.getInt(keyForField(FIELD_MIN_VOLUME), /* defaultValue= */ 0);
+        int maxVolume = bundle.getInt(keyForField(FIELD_MAX_VOLUME), /* defaultValue= */ 0);
+        return new DeviceInfo(playbackType, minVolume, maxVolume);
+      };
+
+  private static String keyForField(@FieldNumber int field) {
+    return Integer.toString(field, Character.MAX_RADIX);
+  }
 }

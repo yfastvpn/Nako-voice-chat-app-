@@ -1,118 +1,170 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.decoder;
 
 import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.Format;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Video decoder output buffer containing video frame data. */
 public class VideoDecoderOutputBuffer extends DecoderOutputBuffer {
-    public static final int COLORSPACE_BT2020 = 3;
-    public static final int COLORSPACE_BT601 = 1;
-    public static final int COLORSPACE_BT709 = 2;
-    public static final int COLORSPACE_UNKNOWN = 0;
-    public int colorspace;
 
-    @Nullable
-    public ByteBuffer data;
-    public int decoderPrivate;
+  public static final int COLORSPACE_UNKNOWN = 0;
+  public static final int COLORSPACE_BT601 = 1;
+  public static final int COLORSPACE_BT709 = 2;
+  public static final int COLORSPACE_BT2020 = 3;
 
-    @Nullable
-    public Format format;
-    public int height;
-    public int mode;
-    private final DecoderOutputBuffer.Owner<VideoDecoderOutputBuffer> owner;
+  /** Decoder private data. Used from native code. */
+  public int decoderPrivate;
 
-    @Nullable
-    public ByteBuffer supplementalData;
-    public int width;
+  /** Output mode. */
+  public @C.VideoOutputMode int mode;
+  /** RGB buffer for RGB mode. */
+  @Nullable public ByteBuffer data;
 
-    @Nullable
-    public ByteBuffer[] yuvPlanes;
+  public int width;
+  public int height;
+  /** The format of the input from which this output buffer was decoded. */
+  @Nullable public Format format;
 
-    @Nullable
-    public int[] yuvStrides;
+  /** YUV planes for YUV mode. */
+  @Nullable public ByteBuffer[] yuvPlanes;
 
-    public VideoDecoderOutputBuffer(DecoderOutputBuffer.Owner<VideoDecoderOutputBuffer> owner) {
-        this.owner = owner;
+  @Nullable public int[] yuvStrides;
+  public int colorspace;
+
+  /**
+   * Supplemental data related to the output frame, if {@link #hasSupplementalData()} returns true.
+   * If present, the buffer is populated with supplemental data from position 0 to its limit.
+   */
+  @Nullable public ByteBuffer supplementalData;
+
+  private final Owner<VideoDecoderOutputBuffer> owner;
+
+  /**
+   * Creates VideoDecoderOutputBuffer.
+   *
+   * @param owner Buffer owner.
+   */
+  public VideoDecoderOutputBuffer(Owner<VideoDecoderOutputBuffer> owner) {
+    this.owner = owner;
+  }
+
+  @Override
+  public void release() {
+    owner.releaseOutputBuffer(this);
+  }
+
+  /**
+   * Initializes the buffer.
+   *
+   * @param timeUs The presentation timestamp for the buffer, in microseconds.
+   * @param mode The output mode. One of {@link C#VIDEO_OUTPUT_MODE_NONE}, {@link
+   *     C#VIDEO_OUTPUT_MODE_YUV} and {@link C#VIDEO_OUTPUT_MODE_SURFACE_YUV}.
+   * @param supplementalData Supplemental data associated with the frame, or {@code null} if not
+   *     present. It is safe to reuse the provided buffer after this method returns.
+   */
+  public void init(
+      long timeUs, @C.VideoOutputMode int mode, @Nullable ByteBuffer supplementalData) {
+    this.timeUs = timeUs;
+    this.mode = mode;
+    if (supplementalData != null && supplementalData.hasRemaining()) {
+      addFlag(C.BUFFER_FLAG_HAS_SUPPLEMENTAL_DATA);
+      int size = supplementalData.limit();
+      if (this.supplementalData == null || this.supplementalData.capacity() < size) {
+        this.supplementalData = ByteBuffer.allocate(size);
+      } else {
+        this.supplementalData.clear();
+      }
+      this.supplementalData.put(supplementalData);
+      this.supplementalData.flip();
+      supplementalData.position(0);
+    } else {
+      this.supplementalData = null;
+    }
+  }
+
+  /**
+   * Resizes the buffer based on the given stride. Called via JNI after decoding completes.
+   *
+   * @return Whether the buffer was resized successfully.
+   */
+  public boolean initForYuvFrame(int width, int height, int yStride, int uvStride, int colorspace) {
+    this.width = width;
+    this.height = height;
+    this.colorspace = colorspace;
+    int uvHeight = (int) (((long) height + 1) / 2);
+    if (!isSafeToMultiply(yStride, height) || !isSafeToMultiply(uvStride, uvHeight)) {
+      return false;
+    }
+    int yLength = yStride * height;
+    int uvLength = uvStride * uvHeight;
+    int minimumYuvSize = yLength + (uvLength * 2);
+    if (!isSafeToMultiply(uvLength, 2) || minimumYuvSize < yLength) {
+      return false;
     }
 
-    private static boolean isSafeToMultiply(int i10, int i11) {
-        return i10 >= 0 && i11 >= 0 && (i11 <= 0 || i10 < Integer.MAX_VALUE / i11);
+    // Initialize data.
+    if (data == null || data.capacity() < minimumYuvSize) {
+      data = ByteBuffer.allocateDirect(minimumYuvSize);
+    } else {
+      data.position(0);
+      data.limit(minimumYuvSize);
     }
 
-    public void init(long j10, int i10, @Nullable ByteBuffer byteBuffer) {
-        this.timeUs = j10;
-        this.mode = i10;
-        if (byteBuffer == null || !byteBuffer.hasRemaining()) {
-            this.supplementalData = null;
-            return;
-        }
-        addFlag(268435456);
-        int iLimit = byteBuffer.limit();
-        ByteBuffer byteBuffer2 = this.supplementalData;
-        if (byteBuffer2 == null || byteBuffer2.capacity() < iLimit) {
-            this.supplementalData = ByteBuffer.allocate(iLimit);
-        } else {
-            this.supplementalData.clear();
-        }
-        this.supplementalData.put(byteBuffer);
-        this.supplementalData.flip();
-        byteBuffer.position(0);
+    if (yuvPlanes == null) {
+      yuvPlanes = new ByteBuffer[3];
     }
 
-    public void initForPrivateFrame(int i10, int i11) {
-        this.width = i10;
-        this.height = i11;
-    }
+    ByteBuffer data = this.data;
+    ByteBuffer[] yuvPlanes = this.yuvPlanes;
 
-    public boolean initForYuvFrame(int i10, int i11, int i12, int i13, int i14) {
-        this.width = i10;
-        this.height = i11;
-        this.colorspace = i14;
-        int i15 = (int) ((((long) i11) + 1) / 2);
-        if (isSafeToMultiply(i12, i11) && isSafeToMultiply(i13, i15)) {
-            int i16 = i11 * i12;
-            int i17 = i15 * i13;
-            int i18 = (i17 * 2) + i16;
-            if (isSafeToMultiply(i17, 2) && i18 >= i16) {
-                ByteBuffer byteBuffer = this.data;
-                if (byteBuffer == null || byteBuffer.capacity() < i18) {
-                    this.data = ByteBuffer.allocateDirect(i18);
-                } else {
-                    this.data.position(0);
-                    this.data.limit(i18);
-                }
-                if (this.yuvPlanes == null) {
-                    this.yuvPlanes = new ByteBuffer[3];
-                }
-                ByteBuffer byteBuffer2 = this.data;
-                ByteBuffer[] byteBufferArr = this.yuvPlanes;
-                ByteBuffer byteBufferSlice = byteBuffer2.slice();
-                byteBufferArr[0] = byteBufferSlice;
-                byteBufferSlice.limit(i16);
-                byteBuffer2.position(i16);
-                ByteBuffer byteBufferSlice2 = byteBuffer2.slice();
-                byteBufferArr[1] = byteBufferSlice2;
-                byteBufferSlice2.limit(i17);
-                byteBuffer2.position(i16 + i17);
-                ByteBuffer byteBufferSlice3 = byteBuffer2.slice();
-                byteBufferArr[2] = byteBufferSlice3;
-                byteBufferSlice3.limit(i17);
-                if (this.yuvStrides == null) {
-                    this.yuvStrides = new int[3];
-                }
-                int[] iArr = this.yuvStrides;
-                iArr[0] = i12;
-                iArr[1] = i13;
-                iArr[2] = i13;
-                return true;
-            }
-        }
-        return false;
+    // Rewrapping has to be done on every frame since the stride might have changed.
+    yuvPlanes[0] = data.slice();
+    yuvPlanes[0].limit(yLength);
+    data.position(yLength);
+    yuvPlanes[1] = data.slice();
+    yuvPlanes[1].limit(uvLength);
+    data.position(yLength + uvLength);
+    yuvPlanes[2] = data.slice();
+    yuvPlanes[2].limit(uvLength);
+    if (yuvStrides == null) {
+      yuvStrides = new int[3];
     }
+    yuvStrides[0] = yStride;
+    yuvStrides[1] = uvStride;
+    yuvStrides[2] = uvStride;
+    return true;
+  }
 
-    @Override // com.google.android.exoplayer2.decoder.DecoderOutputBuffer
-    public void release() {
-        this.owner.releaseOutputBuffer(this);
-    }
+  /**
+   * Configures the buffer for the given frame dimensions when passing actual frame data via {@link
+   * #decoderPrivate}. Called via JNI after decoding completes.
+   */
+  public void initForPrivateFrame(int width, int height) {
+    this.width = width;
+    this.height = height;
+  }
+
+  /**
+   * Ensures that the result of multiplying individual numbers can fit into the size limit of an
+   * integer.
+   */
+  private static boolean isSafeToMultiply(int a, int b) {
+    return a >= 0 && b >= 0 && !(b > 0 && a >= Integer.MAX_VALUE / b);
+  }
 }

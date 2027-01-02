@@ -1,34 +1,70 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.text.ttml;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class TtmlRegion {
-    public final float height;
+import com.google.android.exoplayer2.text.Cue;
 
-    /* JADX INFO: renamed from: id, reason: collision with root package name */
-    public final String f16914id;
-    public final float line;
-    public final int lineAnchor;
-    public final int lineType;
-    public final float position;
-    public final float textSize;
-    public final int textSizeType;
-    public final int verticalType;
-    public final float width;
+/** Represents a TTML Region. */
+/* package */ final class TtmlRegion {
 
-    public TtmlRegion(String str) {
-        this(str, -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, Integer.MIN_VALUE, -3.4028235E38f, -3.4028235E38f, Integer.MIN_VALUE, -3.4028235E38f, Integer.MIN_VALUE);
-    }
+  public final String id;
+  public final float position;
+  public final float line;
+  public final @Cue.LineType int lineType;
+  public final @Cue.AnchorType int lineAnchor;
+  public final float width;
+  public final float height;
+  public final @Cue.TextSizeType int textSizeType;
+  public final float textSize;
+  public final @Cue.VerticalType int verticalType;
 
-    public TtmlRegion(String str, float f10, float f11, int i10, int i11, float f12, float f13, int i12, float f14, int i13) {
-        this.f16914id = str;
-        this.position = f10;
-        this.line = f11;
-        this.lineType = i10;
-        this.lineAnchor = i11;
-        this.width = f12;
-        this.height = f13;
-        this.textSizeType = i12;
-        this.textSize = f14;
-        this.verticalType = i13;
-    }
+  public TtmlRegion(String id) {
+    this(
+        id,
+        /* position= */ Cue.DIMEN_UNSET,
+        /* line= */ Cue.DIMEN_UNSET,
+        /* lineType= */ Cue.TYPE_UNSET,
+        /* lineAnchor= */ Cue.TYPE_UNSET,
+        /* width= */ Cue.DIMEN_UNSET,
+        /* height= */ Cue.DIMEN_UNSET,
+        /* textSizeType= */ Cue.TYPE_UNSET,
+        /* textSize= */ Cue.DIMEN_UNSET,
+        /* verticalType= */ Cue.TYPE_UNSET);
+  }
+
+  public TtmlRegion(
+      String id,
+      float position,
+      float line,
+      @Cue.LineType int lineType,
+      @Cue.AnchorType int lineAnchor,
+      float width,
+      float height,
+      int textSizeType,
+      float textSize,
+      @Cue.VerticalType int verticalType) {
+    this.id = id;
+    this.position = position;
+    this.line = line;
+    this.lineType = lineType;
+    this.lineAnchor = lineAnchor;
+    this.width = width;
+    this.height = height;
+    this.textSizeType = textSizeType;
+    this.textSize = textSize;
+    this.verticalType = verticalType;
+  }
 }

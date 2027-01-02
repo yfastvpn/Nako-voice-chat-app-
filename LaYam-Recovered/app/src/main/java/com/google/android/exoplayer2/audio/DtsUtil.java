@@ -1,167 +1,233 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.audio;
 
 import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.Format;
 import com.google.android.exoplayer2.drm.DrmInitData;
-import com.google.android.exoplayer2.extractor.ts.PsExtractor;
 import com.google.android.exoplayer2.util.MimeTypes;
 import com.google.android.exoplayer2.util.ParsableBitArray;
-import com.netease.htprotect.O000000o.O00000o.O00000o0;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Utility methods for parsing DTS frames. */
 public final class DtsUtil {
-    public static final int DTS_HD_MAX_RATE_BYTES_PER_SECOND = 2250000;
-    public static final int DTS_MAX_RATE_BYTES_PER_SECOND = 192000;
-    private static final byte FIRST_BYTE_14B_BE = 31;
-    private static final byte FIRST_BYTE_14B_LE = -1;
-    private static final byte FIRST_BYTE_BE = 127;
-    private static final byte FIRST_BYTE_LE = -2;
-    private static final int SYNC_VALUE_14B_BE = 536864768;
-    private static final int SYNC_VALUE_14B_LE = -14745368;
-    private static final int SYNC_VALUE_BE = 2147385345;
-    private static final int SYNC_VALUE_LE = -25230976;
-    private static final int[] CHANNELS_BY_AMODE = {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
-    private static final int[] SAMPLE_RATE_BY_SFREQ = {-1, 8000, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, OpusUtil.SAMPLE_RATE, -1, -1};
-    private static final int[] TWICE_BITRATE_KBPS_BY_RATE = {64, 112, 128, PsExtractor.AUDIO_STREAM, 224, 256, O00000o0.O0000Ooo, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920, 2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680};
 
-    private DtsUtil() {
+  /**
+   * Maximum rate for a DTS audio stream, in bytes per second.
+   *
+   * <p>DTS allows an 'open' bitrate, but we assume the maximum listed value: 1536 kbit/s.
+   */
+  public static final int DTS_MAX_RATE_BYTES_PER_SECOND = 1536 * 1000 / 8;
+  /** Maximum rate for a DTS-HD audio stream, in bytes per second. */
+  public static final int DTS_HD_MAX_RATE_BYTES_PER_SECOND = 18000 * 1000 / 8;
+
+  private static final int SYNC_VALUE_BE = 0x7FFE8001;
+  private static final int SYNC_VALUE_14B_BE = 0x1FFFE800;
+  private static final int SYNC_VALUE_LE = 0xFE7F0180;
+  private static final int SYNC_VALUE_14B_LE = 0xFF1F00E8;
+  private static final byte FIRST_BYTE_BE = (byte) (SYNC_VALUE_BE >>> 24);
+  private static final byte FIRST_BYTE_14B_BE = (byte) (SYNC_VALUE_14B_BE >>> 24);
+  private static final byte FIRST_BYTE_LE = (byte) (SYNC_VALUE_LE >>> 24);
+  private static final byte FIRST_BYTE_14B_LE = (byte) (SYNC_VALUE_14B_LE >>> 24);
+
+  /** Maps AMODE to the number of channels. See ETSI TS 102 114 table 5.4. */
+  private static final int[] CHANNELS_BY_AMODE =
+      new int[] {1, 2, 2, 2, 2, 3, 3, 4, 4, 5, 6, 6, 6, 7, 8, 8};
+
+  /** Maps SFREQ to the sampling frequency in Hz. See ETSI TS 102 144 table 5.5. */
+  private static final int[] SAMPLE_RATE_BY_SFREQ =
+      new int[] {
+        -1, 8000, 16000, 32000, -1, -1, 11025, 22050, 44100, -1, -1, 12000, 24000, 48000, -1, -1
+      };
+
+  /** Maps RATE to 2 * bitrate in kbit/s. See ETSI TS 102 144 table 5.7. */
+  private static final int[] TWICE_BITRATE_KBPS_BY_RATE =
+      new int[] {
+        64, 112, 128, 192, 224, 256, 384, 448, 512, 640, 768, 896, 1024, 1152, 1280, 1536, 1920,
+        2048, 2304, 2560, 2688, 2816, 2823, 2944, 3072, 3840, 4096, 6144, 7680
+      };
+
+  /**
+   * Returns whether a given integer matches a DTS sync word. Synchronization and storage modes are
+   * defined in ETSI TS 102 114 V1.1.1 (2002-08), Section 5.3.
+   *
+   * @param word An integer.
+   * @return Whether a given integer matches a DTS sync word.
+   */
+  public static boolean isSyncWord(int word) {
+    return word == SYNC_VALUE_BE
+        || word == SYNC_VALUE_LE
+        || word == SYNC_VALUE_14B_BE
+        || word == SYNC_VALUE_14B_LE;
+  }
+
+  /**
+   * Returns the DTS format given {@code data} containing the DTS frame according to ETSI TS 102 114
+   * subsections 5.3/5.4.
+   *
+   * @param frame The DTS frame to parse.
+   * @param trackId The track identifier to set on the format.
+   * @param language The language to set on the format.
+   * @param drmInitData {@link DrmInitData} to be included in the format.
+   * @return The DTS format parsed from data in the header.
+   */
+  public static Format parseDtsFormat(
+      byte[] frame,
+      @Nullable String trackId,
+      @Nullable String language,
+      @Nullable DrmInitData drmInitData) {
+    ParsableBitArray frameBits = getNormalizedFrameHeader(frame);
+    frameBits.skipBits(32 + 1 + 5 + 1 + 7 + 14); // SYNC, FTYPE, SHORT, CPF, NBLKS, FSIZE
+    int amode = frameBits.readBits(6);
+    int channelCount = CHANNELS_BY_AMODE[amode];
+    int sfreq = frameBits.readBits(4);
+    int sampleRate = SAMPLE_RATE_BY_SFREQ[sfreq];
+    int rate = frameBits.readBits(5);
+    int bitrate =
+        rate >= TWICE_BITRATE_KBPS_BY_RATE.length
+            ? Format.NO_VALUE
+            : TWICE_BITRATE_KBPS_BY_RATE[rate] * 1000 / 2;
+    frameBits.skipBits(10); // MIX, DYNF, TIMEF, AUXF, HDCD, EXT_AUDIO_ID, EXT_AUDIO, ASPF
+    channelCount += frameBits.readBits(2) > 0 ? 1 : 0; // LFF
+    return new Format.Builder()
+        .setId(trackId)
+        .setSampleMimeType(MimeTypes.AUDIO_DTS)
+        .setAverageBitrate(bitrate)
+        .setChannelCount(channelCount)
+        .setSampleRate(sampleRate)
+        .setDrmInitData(drmInitData)
+        .setLanguage(language)
+        .build();
+  }
+
+  /**
+   * Returns the number of audio samples represented by the given DTS frame.
+   *
+   * @param data The frame to parse.
+   * @return The number of audio samples represented by the frame.
+   */
+  public static int parseDtsAudioSampleCount(byte[] data) {
+    int nblks;
+    switch (data[0]) {
+      case FIRST_BYTE_LE:
+        nblks = ((data[5] & 0x01) << 6) | ((data[4] & 0xFC) >> 2);
+        break;
+      case FIRST_BYTE_14B_LE:
+        nblks = ((data[4] & 0x07) << 4) | ((data[7] & 0x3C) >> 2);
+        break;
+      case FIRST_BYTE_14B_BE:
+        nblks = ((data[5] & 0x07) << 4) | ((data[6] & 0x3C) >> 2);
+        break;
+      default:
+        // We blindly assume FIRST_BYTE_BE if none of the others match.
+        nblks = ((data[4] & 0x01) << 6) | ((data[5] & 0xFC) >> 2);
+    }
+    return (nblks + 1) * 32;
+  }
+
+  /**
+   * Like {@link #parseDtsAudioSampleCount(byte[])} but reads from a {@link ByteBuffer}. The
+   * buffer's position is not modified.
+   *
+   * @param buffer The {@link ByteBuffer} from which to read.
+   * @return The number of audio samples represented by the syncframe.
+   */
+  public static int parseDtsAudioSampleCount(ByteBuffer buffer) {
+    // See ETSI TS 102 114 subsection 5.4.1.
+    int position = buffer.position();
+    int nblks;
+    switch (buffer.get(position)) {
+      case FIRST_BYTE_LE:
+        nblks = ((buffer.get(position + 5) & 0x01) << 6) | ((buffer.get(position + 4) & 0xFC) >> 2);
+        break;
+      case FIRST_BYTE_14B_LE:
+        nblks = ((buffer.get(position + 4) & 0x07) << 4) | ((buffer.get(position + 7) & 0x3C) >> 2);
+        break;
+      case FIRST_BYTE_14B_BE:
+        nblks = ((buffer.get(position + 5) & 0x07) << 4) | ((buffer.get(position + 6) & 0x3C) >> 2);
+        break;
+      default:
+        // We blindly assume FIRST_BYTE_BE if none of the others match.
+        nblks = ((buffer.get(position + 4) & 0x01) << 6) | ((buffer.get(position + 5) & 0xFC) >> 2);
+    }
+    return (nblks + 1) * 32;
+  }
+
+  /**
+   * Returns the size in bytes of the given DTS frame.
+   *
+   * @param data The frame to parse.
+   * @return The frame's size in bytes.
+   */
+  public static int getDtsFrameSize(byte[] data) {
+    int fsize;
+    boolean uses14BitPerWord = false;
+    switch (data[0]) {
+      case FIRST_BYTE_14B_BE:
+        fsize = (((data[6] & 0x03) << 12) | ((data[7] & 0xFF) << 4) | ((data[8] & 0x3C) >> 2)) + 1;
+        uses14BitPerWord = true;
+        break;
+      case FIRST_BYTE_LE:
+        fsize = (((data[4] & 0x03) << 12) | ((data[7] & 0xFF) << 4) | ((data[6] & 0xF0) >> 4)) + 1;
+        break;
+      case FIRST_BYTE_14B_LE:
+        fsize = (((data[7] & 0x03) << 12) | ((data[6] & 0xFF) << 4) | ((data[9] & 0x3C) >> 2)) + 1;
+        uses14BitPerWord = true;
+        break;
+      default:
+        // We blindly assume FIRST_BYTE_BE if none of the others match.
+        fsize = (((data[5] & 0x03) << 12) | ((data[6] & 0xFF) << 4) | ((data[7] & 0xF0) >> 4)) + 1;
     }
 
-    /* JADX WARN: Code duplicated, block: B:15:0x0060  */
-    /* JADX WARN: Code duplicated, block: B:17:? A[RETURN, SYNTHETIC] */
-    public static int getDtsFrameSize(byte[] bArr) {
-        int i10;
-        byte b10;
-        int i11;
-        int i12;
-        byte b11;
-        boolean z10 = false;
-        byte b12 = bArr[0];
-        if (b12 != -2) {
-            if (b12 == -1) {
-                i12 = ((bArr[7] & 3) << 12) | ((bArr[6] & FIRST_BYTE_14B_LE) << 4);
-                b11 = bArr[9];
-            } else if (b12 != 31) {
-                i10 = ((bArr[5] & 3) << 12) | ((bArr[6] & FIRST_BYTE_14B_LE) << 4);
-                b10 = bArr[7];
-            } else {
-                i12 = ((bArr[6] & 3) << 12) | ((bArr[7] & FIRST_BYTE_14B_LE) << 4);
-                b11 = bArr[8];
-            }
-            i11 = (((b11 & 60) >> 2) | i12) + 1;
-            z10 = true;
-            if (z10) {
-                return (i11 * 16) / 14;
-            }
-            return i11;
-        }
-        i10 = ((bArr[4] & 3) << 12) | ((bArr[7] & FIRST_BYTE_14B_LE) << 4);
-        b10 = bArr[6];
-        i11 = (((b10 & 240) >> 4) | i10) + 1;
-        if (z10) {
-            return (i11 * 16) / 14;
-        }
-        return i11;
-    }
+    // If the frame is stored in 14-bit mode, adjust the frame size to reflect the actual byte size.
+    return uses14BitPerWord ? fsize * 16 / 14 : fsize;
+  }
 
-    private static ParsableBitArray getNormalizedFrameHeader(byte[] bArr) {
-        if (bArr[0] == 127) {
-            return new ParsableBitArray(bArr);
-        }
-        byte[] bArrCopyOf = Arrays.copyOf(bArr, bArr.length);
-        if (isLittleEndianFrameHeader(bArrCopyOf)) {
-            for (int i10 = 0; i10 < bArrCopyOf.length - 1; i10 += 2) {
-                byte b10 = bArrCopyOf[i10];
-                int i11 = i10 + 1;
-                bArrCopyOf[i10] = bArrCopyOf[i11];
-                bArrCopyOf[i11] = b10;
-            }
-        }
-        ParsableBitArray parsableBitArray = new ParsableBitArray(bArrCopyOf);
-        if (bArrCopyOf[0] == 31) {
-            ParsableBitArray parsableBitArray2 = new ParsableBitArray(bArrCopyOf);
-            while (parsableBitArray2.bitsLeft() >= 16) {
-                parsableBitArray2.skipBits(2);
-                parsableBitArray.putInt(parsableBitArray2.readBits(14), 14);
-            }
-        }
-        parsableBitArray.reset(bArrCopyOf);
-        return parsableBitArray;
+  private static ParsableBitArray getNormalizedFrameHeader(byte[] frameHeader) {
+    if (frameHeader[0] == FIRST_BYTE_BE) {
+      // The frame is already 16-bit mode, big endian.
+      return new ParsableBitArray(frameHeader);
     }
+    // Data is not normalized, but we don't want to modify frameHeader.
+    frameHeader = Arrays.copyOf(frameHeader, frameHeader.length);
+    if (isLittleEndianFrameHeader(frameHeader)) {
+      // Change endianness.
+      for (int i = 0; i < frameHeader.length - 1; i += 2) {
+        byte temp = frameHeader[i];
+        frameHeader[i] = frameHeader[i + 1];
+        frameHeader[i + 1] = temp;
+      }
+    }
+    ParsableBitArray frameBits = new ParsableBitArray(frameHeader);
+    if (frameHeader[0] == (byte) (SYNC_VALUE_14B_BE >> 24)) {
+      // Discard the 2 most significant bits of each 16 bit word.
+      ParsableBitArray scratchBits = new ParsableBitArray(frameHeader);
+      while (scratchBits.bitsLeft() >= 16) {
+        scratchBits.skipBits(2);
+        frameBits.putInt(scratchBits.readBits(14), 14);
+      }
+    }
+    frameBits.reset(frameHeader);
+    return frameBits;
+  }
 
-    private static boolean isLittleEndianFrameHeader(byte[] bArr) {
-        byte b10 = bArr[0];
-        return b10 == -2 || b10 == -1;
-    }
+  private static boolean isLittleEndianFrameHeader(byte[] frameHeader) {
+    return frameHeader[0] == FIRST_BYTE_LE || frameHeader[0] == FIRST_BYTE_14B_LE;
+  }
 
-    public static boolean isSyncWord(int i10) {
-        return i10 == SYNC_VALUE_BE || i10 == SYNC_VALUE_LE || i10 == SYNC_VALUE_14B_BE || i10 == SYNC_VALUE_14B_LE;
-    }
-
-    public static int parseDtsAudioSampleCount(byte[] bArr) {
-        int i10;
-        byte b10;
-        int i11;
-        byte b11;
-        byte b12 = bArr[0];
-        if (b12 != -2) {
-            if (b12 == -1) {
-                i10 = (bArr[4] & 7) << 4;
-                b11 = bArr[7];
-            } else if (b12 != 31) {
-                i10 = (bArr[4] & 1) << 6;
-                b10 = bArr[5];
-            } else {
-                i10 = (bArr[5] & 7) << 4;
-                b11 = bArr[6];
-            }
-            i11 = b11 & 60;
-            return (((i11 >> 2) | i10) + 1) * 32;
-        }
-        i10 = (bArr[5] & 1) << 6;
-        b10 = bArr[4];
-        i11 = b10 & 252;
-        return (((i11 >> 2) | i10) + 1) * 32;
-    }
-
-    public static Format parseDtsFormat(byte[] bArr, @Nullable String str, @Nullable String str2, @Nullable DrmInitData drmInitData) {
-        ParsableBitArray normalizedFrameHeader = getNormalizedFrameHeader(bArr);
-        normalizedFrameHeader.skipBits(60);
-        int i10 = CHANNELS_BY_AMODE[normalizedFrameHeader.readBits(6)];
-        int i11 = SAMPLE_RATE_BY_SFREQ[normalizedFrameHeader.readBits(4)];
-        int bits = normalizedFrameHeader.readBits(5);
-        int[] iArr = TWICE_BITRATE_KBPS_BY_RATE;
-        int i12 = bits >= iArr.length ? -1 : (iArr[bits] * 1000) / 2;
-        normalizedFrameHeader.skipBits(10);
-        return new Format.Builder().setId(str).setSampleMimeType(MimeTypes.AUDIO_DTS).setAverageBitrate(i12).setChannelCount(i10 + (normalizedFrameHeader.readBits(2) > 0 ? 1 : 0)).setSampleRate(i11).setDrmInitData(drmInitData).setLanguage(str2).build();
-    }
-
-    public static int parseDtsAudioSampleCount(ByteBuffer byteBuffer) {
-        int i10;
-        byte b10;
-        int i11;
-        byte b11;
-        int iPosition = byteBuffer.position();
-        byte b12 = byteBuffer.get(iPosition);
-        if (b12 != -2) {
-            if (b12 == -1) {
-                i10 = (byteBuffer.get(iPosition + 4) & 7) << 4;
-                b11 = byteBuffer.get(iPosition + 7);
-            } else if (b12 != 31) {
-                i10 = (byteBuffer.get(iPosition + 4) & 1) << 6;
-                b10 = byteBuffer.get(iPosition + 5);
-            } else {
-                i10 = (byteBuffer.get(iPosition + 5) & 7) << 4;
-                b11 = byteBuffer.get(iPosition + 6);
-            }
-            i11 = b11 & 60;
-            return (((i11 >> 2) | i10) + 1) * 32;
-        }
-        i10 = (byteBuffer.get(iPosition + 5) & 1) << 6;
-        b10 = byteBuffer.get(iPosition + 4);
-        i11 = b10 & 252;
-        return (((i11 >> 2) | i10) + 1) * 32;
-    }
+  private DtsUtil() {}
 }

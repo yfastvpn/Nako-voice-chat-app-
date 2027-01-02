@@ -1,62 +1,81 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.source;
 
+import com.google.android.exoplayer2.Player;
 import com.google.android.exoplayer2.Timeline;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** An overridable {@link Timeline} implementation forwarding all methods to another timeline. */
 public abstract class ForwardingTimeline extends Timeline {
-    protected final Timeline timeline;
 
-    public ForwardingTimeline(Timeline timeline) {
-        this.timeline = timeline;
-    }
+  protected final Timeline timeline;
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getFirstWindowIndex(boolean z10) {
-        return this.timeline.getFirstWindowIndex(z10);
-    }
+  public ForwardingTimeline(Timeline timeline) {
+    this.timeline = timeline;
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getIndexOfPeriod(Object obj) {
-        return this.timeline.getIndexOfPeriod(obj);
-    }
+  @Override
+  public int getWindowCount() {
+    return timeline.getWindowCount();
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getLastWindowIndex(boolean z10) {
-        return this.timeline.getLastWindowIndex(z10);
-    }
+  @Override
+  public int getNextWindowIndex(
+      int windowIndex, @Player.RepeatMode int repeatMode, boolean shuffleModeEnabled) {
+    return timeline.getNextWindowIndex(windowIndex, repeatMode, shuffleModeEnabled);
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getNextWindowIndex(int i10, int i11, boolean z10) {
-        return this.timeline.getNextWindowIndex(i10, i11, z10);
-    }
+  @Override
+  public int getPreviousWindowIndex(
+      int windowIndex, @Player.RepeatMode int repeatMode, boolean shuffleModeEnabled) {
+    return timeline.getPreviousWindowIndex(windowIndex, repeatMode, shuffleModeEnabled);
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public Timeline.Period getPeriod(int i10, Timeline.Period period, boolean z10) {
-        return this.timeline.getPeriod(i10, period, z10);
-    }
+  @Override
+  public int getLastWindowIndex(boolean shuffleModeEnabled) {
+    return timeline.getLastWindowIndex(shuffleModeEnabled);
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getPeriodCount() {
-        return this.timeline.getPeriodCount();
-    }
+  @Override
+  public int getFirstWindowIndex(boolean shuffleModeEnabled) {
+    return timeline.getFirstWindowIndex(shuffleModeEnabled);
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getPreviousWindowIndex(int i10, int i11, boolean z10) {
-        return this.timeline.getPreviousWindowIndex(i10, i11, z10);
-    }
+  @Override
+  public Window getWindow(int windowIndex, Window window, long defaultPositionProjectionUs) {
+    return timeline.getWindow(windowIndex, window, defaultPositionProjectionUs);
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public Object getUidOfPeriod(int i10) {
-        return this.timeline.getUidOfPeriod(i10);
-    }
+  @Override
+  public int getPeriodCount() {
+    return timeline.getPeriodCount();
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public Timeline.Window getWindow(int i10, Timeline.Window window, long j10) {
-        return this.timeline.getWindow(i10, window, j10);
-    }
+  @Override
+  public Period getPeriod(int periodIndex, Period period, boolean setIds) {
+    return timeline.getPeriod(periodIndex, period, setIds);
+  }
 
-    @Override // com.google.android.exoplayer2.Timeline
-    public int getWindowCount() {
-        return this.timeline.getWindowCount();
-    }
+  @Override
+  public int getIndexOfPeriod(Object uid) {
+    return timeline.getIndexOfPeriod(uid);
+  }
+
+  @Override
+  public Object getUidOfPeriod(int periodIndex) {
+    return timeline.getUidOfPeriod(periodIndex);
+  }
 }

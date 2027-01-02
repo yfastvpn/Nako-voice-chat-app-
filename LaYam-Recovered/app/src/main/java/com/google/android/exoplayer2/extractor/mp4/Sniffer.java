@@ -1,157 +1,229 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor.mp4;
 
-import android.support.v4.media.session.PlaybackStateCompat;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.extractor.ExtractorInput;
 import com.google.android.exoplayer2.util.ParsableByteArray;
 import java.io.IOException;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class Sniffer {
-    public static final int BRAND_HEIC = 1751476579;
-    public static final int BRAND_QUICKTIME = 1903435808;
-    private static final int[] COMPATIBLE_BRANDS = {1769172845, 1769172786, 1769172787, 1769172788, 1769172789, 1769172790, 1769172793, Atom.TYPE_avc1, Atom.TYPE_hvc1, Atom.TYPE_hev1, Atom.TYPE_av01, 1836069937, 1836069938, 862401121, 862401122, 862417462, 862417718, 862414134, 862414646, 1295275552, 1295270176, 1714714144, 1801741417, 1295275600, BRAND_QUICKTIME, 1297305174, 1684175153, 1769172332, 1885955686};
-    private static final int SEARCH_LENGTH = 4096;
+/**
+ * Provides methods that peek data from an {@link ExtractorInput} and return whether the input
+ * appears to be in MP4 format.
+ */
+/* package */ final class Sniffer {
 
-    private Sniffer() {
-    }
+  /** Brand stored in the ftyp atom for QuickTime media. */
+  public static final int BRAND_QUICKTIME = 0x71742020;
+  /** Brand stored in the ftyp atom for HEIC media. */
+  public static final int BRAND_HEIC = 0x68656963;
 
-    private static boolean isCompatibleBrand(int i10, boolean z10) {
-        if ((i10 >>> 8) == 3368816) {
-            return true;
+  /** The maximum number of bytes to peek when sniffing. */
+  private static final int SEARCH_LENGTH = 4 * 1024;
+
+  private static final int[] COMPATIBLE_BRANDS =
+      new int[] {
+        0x69736f6d, // isom
+        0x69736f32, // iso2
+        0x69736f33, // iso3
+        0x69736f34, // iso4
+        0x69736f35, // iso5
+        0x69736f36, // iso6
+        0x69736f39, // iso9
+        0x61766331, // avc1
+        0x68766331, // hvc1
+        0x68657631, // hev1
+        0x61763031, // av01
+        0x6d703431, // mp41
+        0x6d703432, // mp42
+        0x33673261, // 3g2a
+        0x33673262, // 3g2b
+        0x33677236, // 3gr6
+        0x33677336, // 3gs6
+        0x33676536, // 3ge6
+        0x33676736, // 3gg6
+        0x4d345620, // M4V[space]
+        0x4d344120, // M4A[space]
+        0x66347620, // f4v[space]
+        0x6b646469, // kddi
+        0x4d345650, // M4VP
+        BRAND_QUICKTIME, // qt[space][space]
+        0x4d534e56, // MSNV, Sony PSP
+        0x64627931, // dby1, Dolby Vision
+        0x69736d6c, // isml
+        0x70696666, // piff
+      };
+
+  /**
+   * Returns whether data peeked from the current position in {@code input} is consistent with the
+   * input being a fragmented MP4 file.
+   *
+   * @param input The extractor input from which to peek data. The peek position will be modified.
+   * @return Whether the input appears to be in the fragmented MP4 format.
+   * @throws IOException If an error occurs reading from the input.
+   */
+  public static boolean sniffFragmented(ExtractorInput input) throws IOException {
+    return sniffInternal(input, /* fragmented= */ true, /* acceptHeic= */ false);
+  }
+
+  /**
+   * Returns whether data peeked from the current position in {@code input} is consistent with the
+   * input being an unfragmented MP4 file.
+   *
+   * @param input The extractor input from which to peek data. The peek position will be modified.
+   * @return Whether the input appears to be in the unfragmented MP4 format.
+   * @throws IOException If an error occurs reading from the input.
+   */
+  public static boolean sniffUnfragmented(ExtractorInput input) throws IOException {
+    return sniffInternal(input, /* fragmented= */ false, /* acceptHeic= */ false);
+  }
+
+  /**
+   * Returns whether data peeked from the current position in {@code input} is consistent with the
+   * input being an unfragmented MP4 file.
+   *
+   * @param input The extractor input from which to peek data. The peek position will be modified.
+   * @param acceptHeic Whether {@code true} should be returned for HEIC photos.
+   * @return Whether the input appears to be in the unfragmented MP4 format.
+   * @throws IOException If an error occurs reading from the input.
+   */
+  public static boolean sniffUnfragmented(ExtractorInput input, boolean acceptHeic)
+      throws IOException {
+    return sniffInternal(input, /* fragmented= */ false, acceptHeic);
+  }
+
+  private static boolean sniffInternal(ExtractorInput input, boolean fragmented, boolean acceptHeic)
+      throws IOException {
+    long inputLength = input.getLength();
+    int bytesToSearch =
+        (int)
+            (inputLength == C.LENGTH_UNSET || inputLength > SEARCH_LENGTH
+                ? SEARCH_LENGTH
+                : inputLength);
+
+    ParsableByteArray buffer = new ParsableByteArray(64);
+    int bytesSearched = 0;
+    boolean foundGoodFileType = false;
+    boolean isFragmented = false;
+    while (bytesSearched < bytesToSearch) {
+      // Read an atom header.
+      int headerSize = Atom.HEADER_SIZE;
+      buffer.reset(headerSize);
+      boolean success =
+          input.peekFully(buffer.getData(), 0, headerSize, /* allowEndOfInput= */ true);
+      if (!success) {
+        // We've reached the end of the file.
+        break;
+      }
+      long atomSize = buffer.readUnsignedInt();
+      int atomType = buffer.readInt();
+      if (atomSize == Atom.DEFINES_LARGE_SIZE) {
+        // Read the large atom size.
+        headerSize = Atom.LONG_HEADER_SIZE;
+        input.peekFully(
+            buffer.getData(), Atom.HEADER_SIZE, Atom.LONG_HEADER_SIZE - Atom.HEADER_SIZE);
+        buffer.setLimit(Atom.LONG_HEADER_SIZE);
+        atomSize = buffer.readLong();
+      } else if (atomSize == Atom.EXTENDS_TO_END_SIZE) {
+        // The atom extends to the end of the file.
+        long fileEndPosition = input.getLength();
+        if (fileEndPosition != C.LENGTH_UNSET) {
+          atomSize = fileEndPosition - input.getPeekPosition() + headerSize;
         }
-        if (i10 == 1751476579 && z10) {
-            return true;
-        }
-        for (int i11 : COMPATIBLE_BRANDS) {
-            if (i11 == i10) {
-                return true;
-            }
-        }
+      }
+
+      if (atomSize < headerSize) {
+        // The file is invalid because the atom size is too small for its header.
         return false;
-    }
+      }
+      bytesSearched += headerSize;
 
-    public static boolean sniffFragmented(ExtractorInput extractorInput) throws IOException {
-        return sniffInternal(extractorInput, true, false);
-    }
-
-    private static boolean sniffInternal(ExtractorInput extractorInput, boolean z10, boolean z11) throws IOException {
-        boolean z12;
-        boolean z13;
-        boolean z14;
-        int i10;
-        boolean z15;
-        boolean z16;
-        long length = extractorInput.getLength();
-        long j10 = -1;
-        int i11 = (length > (-1L) ? 1 : (length == (-1L) ? 0 : -1));
-        long j11 = PlaybackStateCompat.ACTION_SKIP_TO_QUEUE_ITEM;
-        if (i11 != 0 && length <= PlaybackStateCompat.ACTION_SKIP_TO_QUEUE_ITEM) {
-            j11 = length;
+      if (atomType == Atom.TYPE_moov) {
+        // We have seen the moov atom. We increase the search size to make sure we don't miss an
+        // mvex atom because the moov's size exceeds the search length.
+        bytesToSearch += (int) atomSize;
+        if (inputLength != C.LENGTH_UNSET && bytesToSearch > inputLength) {
+          // Make sure we don't exceed the file size.
+          bytesToSearch = (int) inputLength;
         }
-        int i12 = (int) j11;
-        ParsableByteArray parsableByteArray = new ParsableByteArray(64);
-        boolean z17 = false;
-        int i13 = 0;
-        boolean z18 = false;
-        while (true) {
-            if (i13 < i12) {
-                parsableByteArray.reset(8);
-                if (extractorInput.peekFully(parsableByteArray.getData(), z17 ? 1 : 0, 8, true)) {
-                    long unsignedInt = parsableByteArray.readUnsignedInt();
-                    int i14 = parsableByteArray.readInt();
-                    if (unsignedInt == 1) {
-                        extractorInput.peekFully(parsableByteArray.getData(), 8, 8);
-                        parsableByteArray.setLimit(16);
-                        i10 = 16;
-                        unsignedInt = parsableByteArray.readLong();
-                    } else {
-                        if (unsignedInt == 0) {
-                            long length2 = extractorInput.getLength();
-                            if (length2 != j10) {
-                                unsignedInt = (length2 - extractorInput.getPeekPosition()) + ((long) 8);
-                            }
-                        }
-                        i10 = 8;
-                    }
-                    long j12 = i10;
-                    if (unsignedInt < j12) {
-                        return z17;
-                    }
-                    i13 += i10;
-                    if (i14 == 1836019574) {
-                        i12 += (int) unsignedInt;
-                        if (i11 != 0 && i12 > length) {
-                            i12 = (int) length;
-                        }
-                    } else if (i14 == 1836019558 || i14 == 1836475768) {
-                        z12 = z17 ? 1 : 0;
-                        z13 = true;
-                        z14 = true;
-                    } else {
-                        int i15 = i11;
-                        if ((((long) i13) + unsignedInt) - j12 >= i12) {
-                            z12 = false;
-                            z13 = true;
-                            z14 = z12 ? 1 : 0;
-                        } else {
-                            int i16 = (int) (unsignedInt - j12);
-                            i13 += i16;
-                            if (i14 != 1718909296) {
-                                z15 = false;
-                                z18 = z18;
-                                if (i16 != 0) {
-                                    extractorInput.advancePeekPosition(i16);
-                                    z18 = z18;
-                                }
-                            } else {
-                                if (i16 < 8) {
-                                    return false;
-                                }
-                                parsableByteArray.reset(i16);
-                                extractorInput.peekFully(parsableByteArray.getData(), 0, i16);
-                                int i17 = i16 / 4;
-                                int i18 = 0;
-                                while (true) {
-                                    if (i18 >= i17) {
-                                        z16 = z18;
-                                        break;
-                                    }
-                                    if (i18 == 1) {
-                                        parsableByteArray.skipBytes(4);
-                                    } else if (isCompatibleBrand(parsableByteArray.readInt(), z11)) {
-                                        z16 = true;
-                                        break;
-                                    }
-                                    i18++;
-                                }
-                                if (!z16) {
-                                    return false;
-                                }
-                                z15 = false;
-                                z18 = z16;
-                            }
-                            z17 = z15;
-                            i11 = i15;
-                        }
-                    }
-                    j10 = -1;
-                    z18 = z18;
-                }
-                return (z18 || z10 != z14) ? z12 : z13;
-            }
-            z12 = z17 ? 1 : 0;
-            z13 = true;
-            z14 = z12 ? 1 : 0;
-            if (z18) {
-            }
+        // Check for an mvex atom inside the moov atom to identify whether the file is fragmented.
+        continue;
+      }
+
+      if (atomType == Atom.TYPE_moof || atomType == Atom.TYPE_mvex) {
+        // The movie is fragmented. Stop searching as we must have read any ftyp atom already.
+        isFragmented = true;
+        break;
+      }
+
+      if (bytesSearched + atomSize - headerSize >= bytesToSearch) {
+        // Stop searching as peeking this atom would exceed the search limit.
+        break;
+      }
+
+      int atomDataSize = (int) (atomSize - headerSize);
+      bytesSearched += atomDataSize;
+      if (atomType == Atom.TYPE_ftyp) {
+        // Parse the atom and check the file type/brand is compatible with the extractors.
+        if (atomDataSize < 8) {
+          return false;
         }
+        buffer.reset(atomDataSize);
+        input.peekFully(buffer.getData(), 0, atomDataSize);
+        int brandsCount = atomDataSize / 4;
+        for (int i = 0; i < brandsCount; i++) {
+          if (i == 1) {
+            // This index refers to the minorVersion, not a brand, so skip it.
+            buffer.skipBytes(4);
+          } else if (isCompatibleBrand(buffer.readInt(), acceptHeic)) {
+            foundGoodFileType = true;
+            break;
+          }
+        }
+        if (!foundGoodFileType) {
+          // The types were not compatible and there is only one ftyp atom, so reject the file.
+          return false;
+        }
+      } else if (atomDataSize != 0) {
+        // Skip the atom.
+        input.advancePeekPosition(atomDataSize);
+      }
     }
+    return foundGoodFileType && fragmented == isFragmented;
+  }
 
-    public static boolean sniffUnfragmented(ExtractorInput extractorInput) throws IOException {
-        return sniffInternal(extractorInput, false, false);
+  /**
+   * Returns whether {@code brand} is an ftyp atom brand that is compatible with the MP4 extractors.
+   */
+  private static boolean isCompatibleBrand(int brand, boolean acceptHeic) {
+    if (brand >>> 8 == 0x00336770) {
+      // Brand starts with '3gp'.
+      return true;
+    } else if (brand == BRAND_HEIC && acceptHeic) {
+      return true;
     }
+    for (int compatibleBrand : COMPATIBLE_BRANDS) {
+      if (compatibleBrand == brand) {
+        return true;
+      }
+    }
+    return false;
+  }
 
-    public static boolean sniffUnfragmented(ExtractorInput extractorInput, boolean z10) throws IOException {
-        return sniffInternal(extractorInput, false, z10);
-    }
+  private Sniffer() {
+    // Prevent instantiation.
+  }
 }

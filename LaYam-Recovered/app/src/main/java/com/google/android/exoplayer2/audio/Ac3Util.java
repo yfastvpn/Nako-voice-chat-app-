@@ -1,371 +1,570 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.audio;
 
+import static java.lang.annotation.ElementType.TYPE_USE;
+
+import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.Format;
+import com.google.android.exoplayer2.audio.Ac3Util.SyncFrameInfo.StreamType;
 import com.google.android.exoplayer2.drm.DrmInitData;
-import com.google.android.exoplayer2.extractor.ts.PsExtractor;
 import com.google.android.exoplayer2.util.MimeTypes;
 import com.google.android.exoplayer2.util.ParsableBitArray;
 import com.google.android.exoplayer2.util.ParsableByteArray;
 import com.google.android.exoplayer2.util.Util;
-import com.luck.picture.lib.config.Crop;
-import com.netease.htprotect.O000000o.O00000o.O00000o0;
-import io.agora.rtc2.internal.RtcEngineEvent;
 import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.nio.ByteBuffer;
-import okhttp3.internal.http.HttpStatusCodesKt;
-import okio.Utf8;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * Utility methods for parsing Dolby TrueHD and (E-)AC-3 syncframes. (E-)AC-3 parsing follows the
+ * definition in ETSI TS 102 366 V1.4.1.
+ */
 public final class Ac3Util {
-    public static final int AC3_MAX_RATE_BYTES_PER_SECOND = 80000;
-    private static final int AC3_SYNCFRAME_AUDIO_SAMPLE_COUNT = 1536;
-    private static final int AUDIO_SAMPLES_PER_AUDIO_BLOCK = 256;
-    public static final int E_AC3_MAX_RATE_BYTES_PER_SECOND = 768000;
-    public static final int TRUEHD_MAX_RATE_BYTES_PER_SECOND = 3062500;
-    public static final int TRUEHD_RECHUNK_SAMPLE_COUNT = 16;
-    public static final int TRUEHD_SYNCFRAME_PREFIX_LENGTH = 10;
-    private static final int[] BLOCKS_PER_SYNCFRAME_BY_NUMBLKSCOD = {1, 2, 3, 6};
-    private static final int[] SAMPLE_RATE_BY_FSCOD = {OpusUtil.SAMPLE_RATE, 44100, 32000};
-    private static final int[] SAMPLE_RATE_BY_FSCOD2 = {24000, 22050, AacUtil.AAC_HE_V1_MAX_RATE_BYTES_PER_SECOND};
-    private static final int[] CHANNEL_COUNT_BY_ACMOD = {2, 1, 2, 3, 3, 4, 4, 5};
-    private static final int[] BITRATE_BY_HALF_FRMSIZECOD = {32, 40, 48, 56, 64, 80, 96, 112, 128, 160, PsExtractor.AUDIO_STREAM, 224, 256, 320, O00000o0.O0000Ooo, 448, 512, 576, 640};
-    private static final int[] SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1 = {69, 87, 104, 121, 139, 174, HttpStatusCodesKt.HTTP_ALREADY_REPORTED, 243, 278, 348, HttpStatusCodesKt.HTTP_EXPECTATION_FAILED, 487, 557, Crop.REQUEST_EDIT_CROP, 835, 975, RtcEngineEvent.EvtType.EVT_JOIN_PUBILSHER_RESPONSE, 1253, 1393};
 
-    public static final class SyncFrameInfo {
-        public static final int STREAM_TYPE_TYPE0 = 0;
-        public static final int STREAM_TYPE_TYPE1 = 1;
-        public static final int STREAM_TYPE_TYPE2 = 2;
-        public static final int STREAM_TYPE_UNDEFINED = -1;
-        public final int channelCount;
-        public final int frameSize;
+  /** Holds sample format information as presented by a syncframe header. */
+  public static final class SyncFrameInfo {
 
-        @Nullable
-        public final String mimeType;
-        public final int sampleCount;
-        public final int sampleRate;
-        public final int streamType;
+    /**
+     * AC3 stream types. See also E.1.3.1.1. One of {@link #STREAM_TYPE_UNDEFINED}, {@link
+     * #STREAM_TYPE_TYPE0}, {@link #STREAM_TYPE_TYPE1} or {@link #STREAM_TYPE_TYPE2}.
+     */
+    @Documented
+    @Retention(RetentionPolicy.SOURCE)
+    @Target(TYPE_USE)
+    @IntDef({STREAM_TYPE_UNDEFINED, STREAM_TYPE_TYPE0, STREAM_TYPE_TYPE1, STREAM_TYPE_TYPE2})
+    public @interface StreamType {}
+    /** Undefined AC3 stream type. */
+    public static final int STREAM_TYPE_UNDEFINED = -1;
+    /** Type 0 AC3 stream type. */
+    public static final int STREAM_TYPE_TYPE0 = 0;
+    /** Type 1 AC3 stream type. */
+    public static final int STREAM_TYPE_TYPE1 = 1;
+    /** Type 2 AC3 stream type. */
+    public static final int STREAM_TYPE_TYPE2 = 2;
 
-        @Target({ElementType.TYPE_USE})
-        @Documented
-        @Retention(RetentionPolicy.SOURCE)
-        public @interface StreamType {
-        }
+    /**
+     * The sample mime type of the bitstream. One of {@link MimeTypes#AUDIO_AC3} and {@link
+     * MimeTypes#AUDIO_E_AC3}.
+     */
+    @Nullable public final String mimeType;
+    /**
+     * The type of the stream if {@link #mimeType} is {@link MimeTypes#AUDIO_E_AC3}, or {@link
+     * #STREAM_TYPE_UNDEFINED} otherwise.
+     */
+    public final @StreamType int streamType;
+    /** The audio sampling rate in Hz. */
+    public final int sampleRate;
+    /** The number of audio channels */
+    public final int channelCount;
+    /** The size of the frame. */
+    public final int frameSize;
+    /** Number of audio samples in the frame. */
+    public final int sampleCount;
 
-        private SyncFrameInfo(@Nullable String str, int i10, int i11, int i12, int i13, int i14) {
-            this.mimeType = str;
-            this.streamType = i10;
-            this.channelCount = i11;
-            this.sampleRate = i12;
-            this.frameSize = i13;
-            this.sampleCount = i14;
-        }
+    private SyncFrameInfo(
+        @Nullable String mimeType,
+        @StreamType int streamType,
+        int channelCount,
+        int sampleRate,
+        int frameSize,
+        int sampleCount) {
+      this.mimeType = mimeType;
+      this.streamType = streamType;
+      this.channelCount = channelCount;
+      this.sampleRate = sampleRate;
+      this.frameSize = frameSize;
+      this.sampleCount = sampleCount;
+    }
+  }
+
+  /** Maximum rate for an AC-3 audio stream, in bytes per second. */
+  public static final int AC3_MAX_RATE_BYTES_PER_SECOND = 640 * 1000 / 8;
+  /** Maximum rate for an E-AC-3 audio stream, in bytes per second. */
+  public static final int E_AC3_MAX_RATE_BYTES_PER_SECOND = 6144 * 1000 / 8;
+  /** Maximum rate for a TrueHD audio stream, in bytes per second. */
+  public static final int TRUEHD_MAX_RATE_BYTES_PER_SECOND = 24500 * 1000 / 8;
+
+  /**
+   * The number of samples to store in each output chunk when rechunking TrueHD streams. The number
+   * of samples extracted from the container corresponding to one syncframe must be an integer
+   * multiple of this value.
+   */
+  public static final int TRUEHD_RECHUNK_SAMPLE_COUNT = 16;
+  /**
+   * The number of bytes that must be parsed from a TrueHD syncframe to calculate the sample count.
+   */
+  public static final int TRUEHD_SYNCFRAME_PREFIX_LENGTH = 10;
+
+  /** The number of new samples per (E-)AC-3 audio block. */
+  private static final int AUDIO_SAMPLES_PER_AUDIO_BLOCK = 256;
+  /** Each syncframe has 6 blocks that provide 256 new audio samples. See subsection 4.1. */
+  private static final int AC3_SYNCFRAME_AUDIO_SAMPLE_COUNT = 6 * AUDIO_SAMPLES_PER_AUDIO_BLOCK;
+  /** Number of audio blocks per E-AC-3 syncframe, indexed by numblkscod. */
+  private static final int[] BLOCKS_PER_SYNCFRAME_BY_NUMBLKSCOD = new int[] {1, 2, 3, 6};
+  /** Sample rates, indexed by fscod. */
+  private static final int[] SAMPLE_RATE_BY_FSCOD = new int[] {48000, 44100, 32000};
+  /** Sample rates, indexed by fscod2 (E-AC-3). */
+  private static final int[] SAMPLE_RATE_BY_FSCOD2 = new int[] {24000, 22050, 16000};
+  /** Channel counts, indexed by acmod. */
+  private static final int[] CHANNEL_COUNT_BY_ACMOD = new int[] {2, 1, 2, 3, 3, 4, 4, 5};
+  /** Nominal bitrates in kbps, indexed by frmsizecod / 2. (See table 4.13.) */
+  private static final int[] BITRATE_BY_HALF_FRMSIZECOD =
+      new int[] {
+        32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 448, 512, 576, 640
+      };
+  /** 16-bit words per syncframe, indexed by frmsizecod / 2. (See table 4.13.) */
+  private static final int[] SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1 =
+      new int[] {
+        69, 87, 104, 121, 139, 174, 208, 243, 278, 348, 417, 487, 557, 696, 835, 975, 1114, 1253,
+        1393
+      };
+
+  /**
+   * Returns the AC-3 format given {@code data} containing the AC3SpecificBox according to Annex F.
+   * The reading position of {@code data} will be modified.
+   *
+   * @param data The AC3SpecificBox to parse.
+   * @param trackId The track identifier to set on the format.
+   * @param language The language to set on the format.
+   * @param drmInitData {@link DrmInitData} to be included in the format.
+   * @return The AC-3 format parsed from data in the header.
+   */
+  public static Format parseAc3AnnexFFormat(
+      ParsableByteArray data, String trackId, String language, @Nullable DrmInitData drmInitData) {
+    int fscod = (data.readUnsignedByte() & 0xC0) >> 6;
+    int sampleRate = SAMPLE_RATE_BY_FSCOD[fscod];
+    int nextByte = data.readUnsignedByte();
+    int channelCount = CHANNEL_COUNT_BY_ACMOD[(nextByte & 0x38) >> 3];
+    if ((nextByte & 0x04) != 0) { // lfeon
+      channelCount++;
+    }
+    return new Format.Builder()
+        .setId(trackId)
+        .setSampleMimeType(MimeTypes.AUDIO_AC3)
+        .setChannelCount(channelCount)
+        .setSampleRate(sampleRate)
+        .setDrmInitData(drmInitData)
+        .setLanguage(language)
+        .build();
+  }
+
+  /**
+   * Returns the E-AC-3 format given {@code data} containing the EC3SpecificBox according to Annex
+   * F. The reading position of {@code data} will be modified.
+   *
+   * @param data The EC3SpecificBox to parse.
+   * @param trackId The track identifier to set on the format.
+   * @param language The language to set on the format.
+   * @param drmInitData {@link DrmInitData} to be included in the format.
+   * @return The E-AC-3 format parsed from data in the header.
+   */
+  public static Format parseEAc3AnnexFFormat(
+      ParsableByteArray data, String trackId, String language, @Nullable DrmInitData drmInitData) {
+    data.skipBytes(2); // data_rate, num_ind_sub
+
+    // Read the first independent substream.
+    int fscod = (data.readUnsignedByte() & 0xC0) >> 6;
+    int sampleRate = SAMPLE_RATE_BY_FSCOD[fscod];
+    int nextByte = data.readUnsignedByte();
+    int channelCount = CHANNEL_COUNT_BY_ACMOD[(nextByte & 0x0E) >> 1];
+    if ((nextByte & 0x01) != 0) { // lfeon
+      channelCount++;
     }
 
-    private Ac3Util() {
+    // Read the first dependent substream.
+    nextByte = data.readUnsignedByte();
+    int numDepSub = ((nextByte & 0x1E) >> 1);
+    if (numDepSub > 0) {
+      int lowByteChanLoc = data.readUnsignedByte();
+      // Read Lrs/Rrs pair
+      // TODO: Read other channel configuration
+      if ((lowByteChanLoc & 0x02) != 0) {
+        channelCount += 2;
+      }
     }
+    String mimeType = MimeTypes.AUDIO_E_AC3;
+    if (data.bytesLeft() > 0) {
+      nextByte = data.readUnsignedByte();
+      if ((nextByte & 0x01) != 0) { // flag_ec3_extension_type_a
+        mimeType = MimeTypes.AUDIO_E_AC3_JOC;
+      }
+    }
+    return new Format.Builder()
+        .setId(trackId)
+        .setSampleMimeType(mimeType)
+        .setChannelCount(channelCount)
+        .setSampleRate(sampleRate)
+        .setDrmInitData(drmInitData)
+        .setLanguage(language)
+        .build();
+  }
 
-    public static int findTrueHdSyncframeOffset(ByteBuffer byteBuffer) {
-        int iPosition = byteBuffer.position();
-        int iLimit = byteBuffer.limit() - 10;
-        for (int i10 = iPosition; i10 <= iLimit; i10++) {
-            if ((Util.getBigEndianInt(byteBuffer, i10 + 4) & (-2)) == -126718022) {
-                return i10 - iPosition;
+  /**
+   * Returns (E-)AC-3 format information given {@code data} containing a syncframe. The reading
+   * position of {@code data} will be modified.
+   *
+   * @param data The data to parse, positioned at the start of the syncframe.
+   * @return The (E-)AC-3 format data parsed from the header.
+   */
+  public static SyncFrameInfo parseAc3SyncframeInfo(ParsableBitArray data) {
+    int initialPosition = data.getPosition();
+    data.skipBits(40);
+    // Parse the bitstream ID for AC-3 and E-AC-3 (see subsections 4.3, E.1.2 and E.1.3.1.6).
+    boolean isEac3 = data.readBits(5) > 10;
+    data.setPosition(initialPosition);
+    @Nullable String mimeType;
+    @StreamType int streamType = SyncFrameInfo.STREAM_TYPE_UNDEFINED;
+    int sampleRate;
+    int acmod;
+    int frameSize;
+    int sampleCount;
+    boolean lfeon;
+    int channelCount;
+    if (isEac3) {
+      // Subsection E.1.2.
+      data.skipBits(16); // syncword
+      switch (data.readBits(2)) { // strmtyp
+        case 0:
+          streamType = SyncFrameInfo.STREAM_TYPE_TYPE0;
+          break;
+        case 1:
+          streamType = SyncFrameInfo.STREAM_TYPE_TYPE1;
+          break;
+        case 2:
+          streamType = SyncFrameInfo.STREAM_TYPE_TYPE2;
+          break;
+        default:
+          streamType = SyncFrameInfo.STREAM_TYPE_UNDEFINED;
+          break;
+      }
+      data.skipBits(3); // substreamid
+      frameSize = (data.readBits(11) + 1) * 2; // See frmsiz in subsection E.1.3.1.3.
+      int fscod = data.readBits(2);
+      int audioBlocks;
+      int numblkscod;
+      if (fscod == 3) {
+        numblkscod = 3;
+        sampleRate = SAMPLE_RATE_BY_FSCOD2[data.readBits(2)];
+        audioBlocks = 6;
+      } else {
+        numblkscod = data.readBits(2);
+        audioBlocks = BLOCKS_PER_SYNCFRAME_BY_NUMBLKSCOD[numblkscod];
+        sampleRate = SAMPLE_RATE_BY_FSCOD[fscod];
+      }
+      sampleCount = AUDIO_SAMPLES_PER_AUDIO_BLOCK * audioBlocks;
+      acmod = data.readBits(3);
+      lfeon = data.readBit();
+      channelCount = CHANNEL_COUNT_BY_ACMOD[acmod] + (lfeon ? 1 : 0);
+      data.skipBits(5 + 5); // bsid, dialnorm
+      if (data.readBit()) { // compre
+        data.skipBits(8); // compr
+      }
+      if (acmod == 0) {
+        data.skipBits(5); // dialnorm2
+        if (data.readBit()) { // compr2e
+          data.skipBits(8); // compr2
+        }
+      }
+      if (streamType == SyncFrameInfo.STREAM_TYPE_TYPE1 && data.readBit()) { // chanmape
+        data.skipBits(16); // chanmap
+      }
+      if (data.readBit()) { // mixmdate
+        if (acmod > 2) {
+          data.skipBits(2); // dmixmod
+        }
+        if ((acmod & 0x01) != 0 && acmod > 2) {
+          data.skipBits(3 + 3); // ltrtcmixlev, lorocmixlev
+        }
+        if ((acmod & 0x04) != 0) {
+          data.skipBits(6); // ltrtsurmixlev, lorosurmixlev
+        }
+        if (lfeon && data.readBit()) { // lfemixlevcode
+          data.skipBits(5); // lfemixlevcod
+        }
+        if (streamType == SyncFrameInfo.STREAM_TYPE_TYPE0) {
+          if (data.readBit()) { // pgmscle
+            data.skipBits(6); // pgmscl
+          }
+          if (acmod == 0 && data.readBit()) { // pgmscl2e
+            data.skipBits(6); // pgmscl2
+          }
+          if (data.readBit()) { // extpgmscle
+            data.skipBits(6); // extpgmscl
+          }
+          int mixdef = data.readBits(2);
+          if (mixdef == 1) {
+            data.skipBits(1 + 1 + 3); // premixcmpsel, drcsrc, premixcmpscl
+          } else if (mixdef == 2) {
+            data.skipBits(12); // mixdata
+          } else if (mixdef == 3) {
+            int mixdeflen = data.readBits(5);
+            if (data.readBit()) { // mixdata2e
+              data.skipBits(1 + 1 + 3); // premixcmpsel, drcsrc, premixcmpscl
+              if (data.readBit()) { // extpgmlscle
+                data.skipBits(4); // extpgmlscl
+              }
+              if (data.readBit()) { // extpgmcscle
+                data.skipBits(4); // extpgmcscl
+              }
+              if (data.readBit()) { // extpgmrscle
+                data.skipBits(4); // extpgmrscl
+              }
+              if (data.readBit()) { // extpgmlsscle
+                data.skipBits(4); // extpgmlsscl
+              }
+              if (data.readBit()) { // extpgmrsscle
+                data.skipBits(4); // extpgmrsscl
+              }
+              if (data.readBit()) { // extpgmlfescle
+                data.skipBits(4); // extpgmlfescl
+              }
+              if (data.readBit()) { // dmixscle
+                data.skipBits(4); // dmixscl
+              }
+              if (data.readBit()) { // addche
+                if (data.readBit()) { // extpgmaux1scle
+                  data.skipBits(4); // extpgmaux1scl
+                }
+                if (data.readBit()) { // extpgmaux2scle
+                  data.skipBits(4); // extpgmaux2scl
+                }
+              }
             }
-        }
-        return -1;
-    }
-
-    private static int getAc3SyncframeSize(int i10, int i11) {
-        int i12 = i11 / 2;
-        if (i10 < 0) {
-            return -1;
-        }
-        int[] iArr = SAMPLE_RATE_BY_FSCOD;
-        if (i10 >= iArr.length || i11 < 0) {
-            return -1;
-        }
-        int[] iArr2 = SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1;
-        if (i12 >= iArr2.length) {
-            return -1;
-        }
-        int i13 = iArr[i10];
-        if (i13 == 44100) {
-            return (iArr2[i12] + (i11 % 2)) * 2;
-        }
-        int i14 = BITRATE_BY_HALF_FRMSIZECOD[i12];
-        return i13 == 32000 ? i14 * 6 : i14 * 4;
-    }
-
-    public static Format parseAc3AnnexFFormat(ParsableByteArray parsableByteArray, String str, String str2, @Nullable DrmInitData drmInitData) {
-        int i10 = SAMPLE_RATE_BY_FSCOD[(parsableByteArray.readUnsignedByte() & PsExtractor.AUDIO_STREAM) >> 6];
-        int unsignedByte = parsableByteArray.readUnsignedByte();
-        int i11 = CHANNEL_COUNT_BY_ACMOD[(unsignedByte & 56) >> 3];
-        if ((unsignedByte & 4) != 0) {
-            i11++;
-        }
-        return new Format.Builder().setId(str).setSampleMimeType(MimeTypes.AUDIO_AC3).setChannelCount(i11).setSampleRate(i10).setDrmInitData(drmInitData).setLanguage(str2).build();
-    }
-
-    public static int parseAc3SyncframeAudioSampleCount(ByteBuffer byteBuffer) {
-        if (((byteBuffer.get(byteBuffer.position() + 5) & 248) >> 3) > 10) {
-            return BLOCKS_PER_SYNCFRAME_BY_NUMBLKSCOD[((byteBuffer.get(byteBuffer.position() + 4) & 192) >> 6) != 3 ? (byteBuffer.get(byteBuffer.position() + 4) & 48) >> 4 : 3] * 256;
-        }
-        return AC3_SYNCFRAME_AUDIO_SAMPLE_COUNT;
-    }
-
-    public static SyncFrameInfo parseAc3SyncframeInfo(ParsableBitArray parsableBitArray) {
-        int ac3SyncframeSize;
-        int i10;
-        int i11;
-        int i12;
-        int i13;
-        String str;
-        int bits;
-        int i14;
-        int i15;
-        int i16;
-        int i17;
-        int position = parsableBitArray.getPosition();
-        parsableBitArray.skipBits(40);
-        boolean z10 = parsableBitArray.readBits(5) > 10;
-        parsableBitArray.setPosition(position);
-        int i18 = -1;
-        if (z10) {
-            parsableBitArray.skipBits(16);
-            int bits2 = parsableBitArray.readBits(2);
-            if (bits2 == 0) {
-                i18 = 0;
-            } else if (bits2 == 1) {
-                i18 = 1;
-            } else if (bits2 == 2) {
-                i18 = 2;
+            if (data.readBit()) { // mixdata3e
+              data.skipBits(5); // spchdat
+              if (data.readBit()) { // addspchdate
+                data.skipBits(5 + 2); // spchdat1, spchan1att
+                if (data.readBit()) { // addspdat1e
+                  data.skipBits(5 + 3); // spchdat2, spchan2att
+                }
+              }
             }
-            parsableBitArray.skipBits(3);
-            ac3SyncframeSize = (parsableBitArray.readBits(11) + 1) * 2;
-            int bits3 = parsableBitArray.readBits(2);
-            if (bits3 == 3) {
-                i10 = SAMPLE_RATE_BY_FSCOD2[parsableBitArray.readBits(2)];
-                i14 = 6;
-                bits = 3;
+            data.skipBits(8 * (mixdeflen + 2)); // mixdata
+            data.byteAlign(); // mixdatafill
+          }
+          if (acmod < 2) {
+            if (data.readBit()) { // paninfoe
+              data.skipBits(8 + 6); // panmean, paninfo
+            }
+            if (acmod == 0) {
+              if (data.readBit()) { // paninfo2e
+                data.skipBits(8 + 6); // panmean2, paninfo2
+              }
+            }
+          }
+          if (data.readBit()) { // frmmixcfginfoe
+            if (numblkscod == 0) {
+              data.skipBits(5); // blkmixcfginfo[0]
             } else {
-                bits = parsableBitArray.readBits(2);
-                i14 = BLOCKS_PER_SYNCFRAME_BY_NUMBLKSCOD[bits];
-                i10 = SAMPLE_RATE_BY_FSCOD[bits3];
-            }
-            i12 = i14 * 256;
-            int bits4 = parsableBitArray.readBits(3);
-            boolean bit = parsableBitArray.readBit();
-            i11 = CHANNEL_COUNT_BY_ACMOD[bits4] + (bit ? 1 : 0);
-            parsableBitArray.skipBits(10);
-            if (parsableBitArray.readBit()) {
-                parsableBitArray.skipBits(8);
-            }
-            if (bits4 == 0) {
-                parsableBitArray.skipBits(5);
-                if (parsableBitArray.readBit()) {
-                    parsableBitArray.skipBits(8);
+              for (int blk = 0; blk < audioBlocks; blk++) {
+                if (data.readBit()) { // blkmixcfginfoe
+                  data.skipBits(5); // blkmixcfginfo[blk]
                 }
+              }
             }
-            if (i18 == 1 && parsableBitArray.readBit()) {
-                parsableBitArray.skipBits(16);
-            }
-            if (parsableBitArray.readBit()) {
-                if (bits4 > 2) {
-                    parsableBitArray.skipBits(2);
-                }
-                if ((bits4 & 1) == 0 || bits4 <= 2) {
-                    i16 = 6;
-                } else {
-                    i16 = 6;
-                    parsableBitArray.skipBits(6);
-                }
-                if ((bits4 & 4) != 0) {
-                    parsableBitArray.skipBits(i16);
-                }
-                if (bit && parsableBitArray.readBit()) {
-                    parsableBitArray.skipBits(5);
-                }
-                if (i18 == 0) {
-                    if (parsableBitArray.readBit()) {
-                        i17 = 6;
-                        parsableBitArray.skipBits(6);
-                    } else {
-                        i17 = 6;
-                    }
-                    if (bits4 == 0 && parsableBitArray.readBit()) {
-                        parsableBitArray.skipBits(i17);
-                    }
-                    if (parsableBitArray.readBit()) {
-                        parsableBitArray.skipBits(i17);
-                    }
-                    int bits5 = parsableBitArray.readBits(2);
-                    if (bits5 == 1) {
-                        parsableBitArray.skipBits(5);
-                    } else if (bits5 == 2) {
-                        parsableBitArray.skipBits(12);
-                    } else if (bits5 == 3) {
-                        int bits6 = parsableBitArray.readBits(5);
-                        if (parsableBitArray.readBit()) {
-                            parsableBitArray.skipBits(5);
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(4);
-                            }
-                            if (parsableBitArray.readBit()) {
-                                if (parsableBitArray.readBit()) {
-                                    parsableBitArray.skipBits(4);
-                                }
-                                if (parsableBitArray.readBit()) {
-                                    parsableBitArray.skipBits(4);
-                                }
-                            }
-                        }
-                        if (parsableBitArray.readBit()) {
-                            parsableBitArray.skipBits(5);
-                            if (parsableBitArray.readBit()) {
-                                parsableBitArray.skipBits(7);
-                                if (parsableBitArray.readBit()) {
-                                    parsableBitArray.skipBits(8);
-                                }
-                            }
-                        }
-                        parsableBitArray.skipBits((bits6 + 2) * 8);
-                        parsableBitArray.byteAlign();
-                    }
-                    if (bits4 < 2) {
-                        if (parsableBitArray.readBit()) {
-                            parsableBitArray.skipBits(14);
-                        }
-                        if (bits4 == 0 && parsableBitArray.readBit()) {
-                            parsableBitArray.skipBits(14);
-                        }
-                    }
-                    if (parsableBitArray.readBit()) {
-                        if (bits == 0) {
-                            parsableBitArray.skipBits(5);
-                        } else {
-                            for (int i19 = 0; i19 < i14; i19++) {
-                                if (parsableBitArray.readBit()) {
-                                    parsableBitArray.skipBits(5);
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            if (parsableBitArray.readBit()) {
-                parsableBitArray.skipBits(5);
-                if (bits4 == 2) {
-                    parsableBitArray.skipBits(4);
-                }
-                if (bits4 >= 6) {
-                    parsableBitArray.skipBits(2);
-                }
-                if (parsableBitArray.readBit()) {
-                    parsableBitArray.skipBits(8);
-                }
-                if (bits4 == 0 && parsableBitArray.readBit()) {
-                    parsableBitArray.skipBits(8);
-                }
-                if (bits3 < 3) {
-                    parsableBitArray.skipBit();
-                }
-            }
-            if (i18 == 0 && bits != 3) {
-                parsableBitArray.skipBit();
-            }
-            if (i18 == 2 && (bits == 3 || parsableBitArray.readBit())) {
-                i15 = 6;
-                parsableBitArray.skipBits(6);
-            } else {
-                i15 = 6;
-            }
-            str = (parsableBitArray.readBit() && parsableBitArray.readBits(i15) == 1 && parsableBitArray.readBits(8) == 1) ? MimeTypes.AUDIO_E_AC3_JOC : MimeTypes.AUDIO_E_AC3;
-            i13 = i18;
-        } else {
-            parsableBitArray.skipBits(32);
-            int bits7 = parsableBitArray.readBits(2);
-            String str2 = bits7 == 3 ? null : MimeTypes.AUDIO_AC3;
-            ac3SyncframeSize = getAc3SyncframeSize(bits7, parsableBitArray.readBits(6));
-            parsableBitArray.skipBits(8);
-            int bits8 = parsableBitArray.readBits(3);
-            if ((bits8 & 1) != 0 && bits8 != 1) {
-                parsableBitArray.skipBits(2);
-            }
-            if ((bits8 & 4) != 0) {
-                parsableBitArray.skipBits(2);
-            }
-            if (bits8 == 2) {
-                parsableBitArray.skipBits(2);
-            }
-            int[] iArr = SAMPLE_RATE_BY_FSCOD;
-            i10 = bits7 < iArr.length ? iArr[bits7] : -1;
-            i11 = CHANNEL_COUNT_BY_ACMOD[bits8] + (parsableBitArray.readBit() ? 1 : 0);
-            i12 = AC3_SYNCFRAME_AUDIO_SAMPLE_COUNT;
-            i13 = -1;
-            str = str2;
+          }
         }
-        return new SyncFrameInfo(str, i13, i11, i10, ac3SyncframeSize, i12);
+      }
+      if (data.readBit()) { // infomdate
+        data.skipBits(3 + 1 + 1); // bsmod, copyrightb, origbs
+        if (acmod == 2) {
+          data.skipBits(2 + 2); // dsurmod, dheadphonmod
+        }
+        if (acmod >= 6) {
+          data.skipBits(2); // dsurexmod
+        }
+        if (data.readBit()) { // audioprodie
+          data.skipBits(5 + 2 + 1); // mixlevel, roomtyp, adconvtyp
+        }
+        if (acmod == 0 && data.readBit()) { // audioprodi2e
+          data.skipBits(5 + 2 + 1); // mixlevel2, roomtyp2, adconvtyp2
+        }
+        if (fscod < 3) {
+          data.skipBit(); // sourcefscod
+        }
+      }
+      if (streamType == SyncFrameInfo.STREAM_TYPE_TYPE0 && numblkscod != 3) {
+        data.skipBit(); // convsync
+      }
+      if (streamType == SyncFrameInfo.STREAM_TYPE_TYPE2
+          && (numblkscod == 3 || data.readBit())) { // blkid
+        data.skipBits(6); // frmsizecod
+      }
+      mimeType = MimeTypes.AUDIO_E_AC3;
+      if (data.readBit()) { // addbsie
+        int addbsil = data.readBits(6);
+        if (addbsil == 1 && data.readBits(8) == 1) { // addbsi
+          mimeType = MimeTypes.AUDIO_E_AC3_JOC;
+        }
+      }
+    } else /* is AC-3 */ {
+      mimeType = MimeTypes.AUDIO_AC3;
+      data.skipBits(16 + 16); // syncword, crc1
+      int fscod = data.readBits(2);
+      if (fscod == 3) {
+        // fscod '11' indicates that the decoder should not attempt to decode audio. We invalidate
+        // the mime type to prevent association with a renderer.
+        mimeType = null;
+      }
+      int frmsizecod = data.readBits(6);
+      frameSize = getAc3SyncframeSize(fscod, frmsizecod);
+      data.skipBits(5 + 3); // bsid, bsmod
+      acmod = data.readBits(3);
+      if ((acmod & 0x01) != 0 && acmod != 1) {
+        data.skipBits(2); // cmixlev
+      }
+      if ((acmod & 0x04) != 0) {
+        data.skipBits(2); // surmixlev
+      }
+      if (acmod == 2) {
+        data.skipBits(2); // dsurmod
+      }
+      sampleRate =
+          fscod < SAMPLE_RATE_BY_FSCOD.length ? SAMPLE_RATE_BY_FSCOD[fscod] : Format.NO_VALUE;
+      sampleCount = AC3_SYNCFRAME_AUDIO_SAMPLE_COUNT;
+      lfeon = data.readBit();
+      channelCount = CHANNEL_COUNT_BY_ACMOD[acmod] + (lfeon ? 1 : 0);
     }
+    return new SyncFrameInfo(
+        mimeType, streamType, channelCount, sampleRate, frameSize, sampleCount);
+  }
 
-    public static int parseAc3SyncframeSize(byte[] bArr) {
-        if (bArr.length < 6) {
-            return -1;
-        }
-        if (((bArr[5] & 248) >> 3) > 10) {
-            return (((bArr[3] & 255) | ((bArr[2] & 7) << 8)) + 1) * 2;
-        }
-        byte b10 = bArr[4];
-        return getAc3SyncframeSize((b10 & 192) >> 6, b10 & Utf8.REPLACEMENT_BYTE);
+  /**
+   * Returns the size in bytes of the given (E-)AC-3 syncframe.
+   *
+   * @param data The syncframe to parse.
+   * @return The syncframe size in bytes. {@link C#LENGTH_UNSET} if the input is invalid.
+   */
+  public static int parseAc3SyncframeSize(byte[] data) {
+    if (data.length < 6) {
+      return C.LENGTH_UNSET;
     }
+    // Parse the bitstream ID for AC-3 and E-AC-3 (see subsections 4.3, E.1.2 and E.1.3.1.6).
+    boolean isEac3 = ((data[5] & 0xF8) >> 3) > 10;
+    if (isEac3) {
+      int frmsiz = (data[2] & 0x07) << 8; // Most significant 3 bits.
+      frmsiz |= data[3] & 0xFF; // Least significant 8 bits.
+      return (frmsiz + 1) * 2; // See frmsiz in subsection E.1.3.1.3.
+    } else {
+      int fscod = (data[4] & 0xC0) >> 6;
+      int frmsizecod = data[4] & 0x3F;
+      return getAc3SyncframeSize(fscod, frmsizecod);
+    }
+  }
 
-    public static Format parseEAc3AnnexFFormat(ParsableByteArray parsableByteArray, String str, String str2, @Nullable DrmInitData drmInitData) {
-        parsableByteArray.skipBytes(2);
-        int i10 = SAMPLE_RATE_BY_FSCOD[(parsableByteArray.readUnsignedByte() & PsExtractor.AUDIO_STREAM) >> 6];
-        int unsignedByte = parsableByteArray.readUnsignedByte();
-        int i11 = CHANNEL_COUNT_BY_ACMOD[(unsignedByte & 14) >> 1];
-        if ((unsignedByte & 1) != 0) {
-            i11++;
-        }
-        if (((parsableByteArray.readUnsignedByte() & 30) >> 1) > 0 && (2 & parsableByteArray.readUnsignedByte()) != 0) {
-            i11 += 2;
-        }
-        return new Format.Builder().setId(str).setSampleMimeType((parsableByteArray.bytesLeft() <= 0 || (parsableByteArray.readUnsignedByte() & 1) == 0) ? MimeTypes.AUDIO_E_AC3 : MimeTypes.AUDIO_E_AC3_JOC).setChannelCount(i11).setSampleRate(i10).setDrmInitData(drmInitData).setLanguage(str2).build();
+  /**
+   * Reads the number of audio samples represented by the given (E-)AC-3 syncframe. The buffer's
+   * position is not modified.
+   *
+   * @param buffer The {@link ByteBuffer} from which to read the syncframe.
+   * @return The number of audio samples represented by the syncframe.
+   */
+  public static int parseAc3SyncframeAudioSampleCount(ByteBuffer buffer) {
+    // Parse the bitstream ID for AC-3 and E-AC-3 (see subsections 4.3, E.1.2 and E.1.3.1.6).
+    boolean isEac3 = ((buffer.get(buffer.position() + 5) & 0xF8) >> 3) > 10;
+    if (isEac3) {
+      int fscod = (buffer.get(buffer.position() + 4) & 0xC0) >> 6;
+      int numblkscod = fscod == 0x03 ? 3 : (buffer.get(buffer.position() + 4) & 0x30) >> 4;
+      return BLOCKS_PER_SYNCFRAME_BY_NUMBLKSCOD[numblkscod] * AUDIO_SAMPLES_PER_AUDIO_BLOCK;
+    } else {
+      return AC3_SYNCFRAME_AUDIO_SAMPLE_COUNT;
     }
+  }
 
-    public static int parseTrueHdSyncframeAudioSampleCount(byte[] bArr) {
-        if (bArr[4] == -8 && bArr[5] == 114 && bArr[6] == 111) {
-            byte b10 = bArr[7];
-            if ((b10 & 254) == 186) {
-                return 40 << ((bArr[(b10 & 255) == 187 ? '\t' : '\b'] >> 4) & 7);
-            }
-        }
-        return 0;
+  /**
+   * Returns the offset relative to the buffer's position of the start of a TrueHD syncframe, or
+   * {@link C#INDEX_UNSET} if no syncframe was found. The buffer's position is not modified.
+   *
+   * @param buffer The {@link ByteBuffer} within which to find a syncframe.
+   * @return The offset relative to the buffer's position of the start of a TrueHD syncframe, or
+   *     {@link C#INDEX_UNSET} if no syncframe was found.
+   */
+  public static int findTrueHdSyncframeOffset(ByteBuffer buffer) {
+    int startIndex = buffer.position();
+    int endIndex = buffer.limit() - TRUEHD_SYNCFRAME_PREFIX_LENGTH;
+    for (int i = startIndex; i <= endIndex; i++) {
+      // The syncword ends 0xBA for TrueHD or 0xBB for MLP.
+      if ((Util.getBigEndianInt(buffer, i + 4) & 0xFFFFFFFE) == 0xF8726FBA) {
+        return i - startIndex;
+      }
     }
+    return C.INDEX_UNSET;
+  }
 
-    public static int parseTrueHdSyncframeAudioSampleCount(ByteBuffer byteBuffer, int i10) {
-        return 40 << ((byteBuffer.get((byteBuffer.position() + i10) + ((byteBuffer.get((byteBuffer.position() + i10) + 7) & 255) == 187 ? 9 : 8)) >> 4) & 7);
+  /**
+   * Returns the number of audio samples represented by the given TrueHD syncframe, or 0 if the
+   * buffer is not the start of a syncframe.
+   *
+   * @param syncframe The bytes from which to read the syncframe. Must be at least {@link
+   *     #TRUEHD_SYNCFRAME_PREFIX_LENGTH} bytes long.
+   * @return The number of audio samples represented by the syncframe, or 0 if the buffer doesn't
+   *     contain the start of a syncframe.
+   */
+  public static int parseTrueHdSyncframeAudioSampleCount(byte[] syncframe) {
+    // See "Dolby TrueHD (MLP) high-level bitstream description" on the Dolby developer site,
+    // subsections 2.2 and 4.2.1. The syncword ends 0xBA for TrueHD or 0xBB for MLP.
+    if (syncframe[4] != (byte) 0xF8
+        || syncframe[5] != (byte) 0x72
+        || syncframe[6] != (byte) 0x6F
+        || (syncframe[7] & 0xFE) != 0xBA) {
+      return 0;
     }
+    boolean isMlp = (syncframe[7] & 0xFF) == 0xBB;
+    return 40 << ((syncframe[isMlp ? 9 : 8] >> 4) & 0x07);
+  }
+
+  /**
+   * Reads the number of audio samples represented by a TrueHD syncframe. The buffer's position is
+   * not modified.
+   *
+   * @param buffer The {@link ByteBuffer} from which to read the syncframe.
+   * @param offset The offset of the start of the syncframe relative to the buffer's position.
+   * @return The number of audio samples represented by the syncframe.
+   */
+  public static int parseTrueHdSyncframeAudioSampleCount(ByteBuffer buffer, int offset) {
+    // TODO: Link to specification if available.
+    boolean isMlp = (buffer.get(buffer.position() + offset + 7) & 0xFF) == 0xBB;
+    return 40 << ((buffer.get(buffer.position() + offset + (isMlp ? 9 : 8)) >> 4) & 0x07);
+  }
+
+  private static int getAc3SyncframeSize(int fscod, int frmsizecod) {
+    int halfFrmsizecod = frmsizecod / 2;
+    if (fscod < 0
+        || fscod >= SAMPLE_RATE_BY_FSCOD.length
+        || frmsizecod < 0
+        || halfFrmsizecod >= SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1.length) {
+      // Invalid values provided.
+      return C.LENGTH_UNSET;
+    }
+    int sampleRate = SAMPLE_RATE_BY_FSCOD[fscod];
+    if (sampleRate == 44100) {
+      return 2 * (SYNCFRAME_SIZE_WORDS_BY_HALF_FRMSIZECOD_44_1[halfFrmsizecod] + (frmsizecod % 2));
+    }
+    int bitrate = BITRATE_BY_HALF_FRMSIZECOD[halfFrmsizecod];
+    if (sampleRate == 32000) {
+      return 6 * bitrate;
+    } else { // sampleRate == 48000
+      return 4 * bitrate;
+    }
+  }
+
+  private Ac3Util() {}
 }

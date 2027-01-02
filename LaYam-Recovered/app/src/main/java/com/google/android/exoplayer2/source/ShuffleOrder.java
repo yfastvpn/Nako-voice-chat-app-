@@ -1,239 +1,279 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.source;
 
+import com.google.android.exoplayer2.C;
 import java.util.Arrays;
 import java.util.Random;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * Shuffled order of indices.
+ *
+ * <p>The shuffle order must be immutable to ensure thread safety.
+ *
+ * <p>The order must be consistent when traversed both {@linkplain #getNextIndex(int) forwards} and
+ * {@linkplain #getPreviousIndex(int) backwards}.
+ */
 public interface ShuffleOrder {
 
-    public static class DefaultShuffleOrder implements ShuffleOrder {
-        private final int[] indexInShuffled;
-        private final Random random;
-        private final int[] shuffled;
+  /** The default {@link ShuffleOrder} implementation for random shuffle order. */
+  class DefaultShuffleOrder implements ShuffleOrder {
 
-        public DefaultShuffleOrder(int i10) {
-            this(i10, new Random());
-        }
+    private final Random random;
+    private final int[] shuffled;
+    private final int[] indexInShuffled;
 
-        private static int[] createShuffledList(int i10, Random random) {
-            int[] iArr = new int[i10];
-            int i11 = 0;
-            while (i11 < i10) {
-                int i12 = i11 + 1;
-                int iNextInt = random.nextInt(i12);
-                iArr[i11] = iArr[iNextInt];
-                iArr[iNextInt] = i11;
-                i11 = i12;
-            }
-            return iArr;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public ShuffleOrder cloneAndClear() {
-            return new DefaultShuffleOrder(0, new Random(this.random.nextLong()));
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public ShuffleOrder cloneAndInsert(int i10, int i11) {
-            int[] iArr = new int[i11];
-            int[] iArr2 = new int[i11];
-            int i12 = 0;
-            int i13 = 0;
-            while (i13 < i11) {
-                iArr[i13] = this.random.nextInt(this.shuffled.length + 1);
-                int i14 = i13 + 1;
-                int iNextInt = this.random.nextInt(i14);
-                iArr2[i13] = iArr2[iNextInt];
-                iArr2[iNextInt] = i13 + i10;
-                i13 = i14;
-            }
-            Arrays.sort(iArr);
-            int[] iArr3 = new int[this.shuffled.length + i11];
-            int i15 = 0;
-            int i16 = 0;
-            while (true) {
-                int[] iArr4 = this.shuffled;
-                if (i12 >= iArr4.length + i11) {
-                    return new DefaultShuffleOrder(iArr3, new Random(this.random.nextLong()));
-                }
-                if (i15 >= i11 || i16 != iArr[i15]) {
-                    int i17 = i16 + 1;
-                    int i18 = iArr4[i16];
-                    iArr3[i12] = i18;
-                    if (i18 >= i10) {
-                        iArr3[i12] = i18 + i11;
-                    }
-                    i16 = i17;
-                } else {
-                    iArr3[i12] = iArr2[i15];
-                    i15++;
-                }
-                i12++;
-            }
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public ShuffleOrder cloneAndRemove(int i10, int i11) {
-            int i12 = i11 - i10;
-            int[] iArr = new int[this.shuffled.length - i12];
-            int i13 = 0;
-            int i14 = 0;
-            while (true) {
-                int[] iArr2 = this.shuffled;
-                if (i13 >= iArr2.length) {
-                    return new DefaultShuffleOrder(iArr, new Random(this.random.nextLong()));
-                }
-                int i15 = iArr2[i13];
-                if (i15 < i10 || i15 >= i11) {
-                    int i16 = i13 - i14;
-                    if (i15 >= i10) {
-                        i15 -= i12;
-                    }
-                    iArr[i16] = i15;
-                } else {
-                    i14++;
-                }
-                i13++;
-            }
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getFirstIndex() {
-            int[] iArr = this.shuffled;
-            if (iArr.length > 0) {
-                return iArr[0];
-            }
-            return -1;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getLastIndex() {
-            int[] iArr = this.shuffled;
-            if (iArr.length > 0) {
-                return iArr[iArr.length - 1];
-            }
-            return -1;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getLength() {
-            return this.shuffled.length;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getNextIndex(int i10) {
-            int i11 = this.indexInShuffled[i10] + 1;
-            int[] iArr = this.shuffled;
-            if (i11 < iArr.length) {
-                return iArr[i11];
-            }
-            return -1;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getPreviousIndex(int i10) {
-            int i11 = this.indexInShuffled[i10] - 1;
-            if (i11 >= 0) {
-                return this.shuffled[i11];
-            }
-            return -1;
-        }
-
-        public DefaultShuffleOrder(int i10, long j10) {
-            this(i10, new Random(j10));
-        }
-
-        public DefaultShuffleOrder(int[] iArr, long j10) {
-            this(Arrays.copyOf(iArr, iArr.length), new Random(j10));
-        }
-
-        private DefaultShuffleOrder(int i10, Random random) {
-            this(createShuffledList(i10, random), random);
-        }
-
-        private DefaultShuffleOrder(int[] iArr, Random random) {
-            this.shuffled = iArr;
-            this.random = random;
-            this.indexInShuffled = new int[iArr.length];
-            for (int i10 = 0; i10 < iArr.length; i10++) {
-                this.indexInShuffled[iArr[i10]] = i10;
-            }
-        }
+    /**
+     * Creates an instance with a specified length.
+     *
+     * @param length The length of the shuffle order.
+     */
+    public DefaultShuffleOrder(int length) {
+      this(length, new Random());
     }
 
-    public static final class UnshuffledShuffleOrder implements ShuffleOrder {
-        private final int length;
-
-        public UnshuffledShuffleOrder(int i10) {
-            this.length = i10;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public ShuffleOrder cloneAndClear() {
-            return new UnshuffledShuffleOrder(0);
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public ShuffleOrder cloneAndInsert(int i10, int i11) {
-            return new UnshuffledShuffleOrder(this.length + i11);
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public ShuffleOrder cloneAndRemove(int i10, int i11) {
-            return new UnshuffledShuffleOrder((this.length - i11) + i10);
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getFirstIndex() {
-            return this.length > 0 ? 0 : -1;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getLastIndex() {
-            int i10 = this.length;
-            if (i10 > 0) {
-                return i10 - 1;
-            }
-            return -1;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getLength() {
-            return this.length;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getNextIndex(int i10) {
-            int i11 = i10 + 1;
-            if (i11 < this.length) {
-                return i11;
-            }
-            return -1;
-        }
-
-        @Override // com.google.android.exoplayer2.source.ShuffleOrder
-        public int getPreviousIndex(int i10) {
-            int i11 = i10 - 1;
-            if (i11 >= 0) {
-                return i11;
-            }
-            return -1;
-        }
+    /**
+     * Creates an instance with a specified length and the specified random seed. Shuffle orders of
+     * the same length initialized with the same random seed are guaranteed to be equal.
+     *
+     * @param length The length of the shuffle order.
+     * @param randomSeed A random seed.
+     */
+    public DefaultShuffleOrder(int length, long randomSeed) {
+      this(length, new Random(randomSeed));
     }
 
-    ShuffleOrder cloneAndClear();
+    /**
+     * Creates an instance with a specified shuffle order and the specified random seed. The random
+     * seed is used for {@link #cloneAndInsert(int, int)} invocations.
+     *
+     * @param shuffledIndices The shuffled indices to use as order.
+     * @param randomSeed A random seed.
+     */
+    public DefaultShuffleOrder(int[] shuffledIndices, long randomSeed) {
+      this(Arrays.copyOf(shuffledIndices, shuffledIndices.length), new Random(randomSeed));
+    }
 
-    ShuffleOrder cloneAndInsert(int i10, int i11);
+    private DefaultShuffleOrder(int length, Random random) {
+      this(createShuffledList(length, random), random);
+    }
 
-    ShuffleOrder cloneAndRemove(int i10, int i11);
+    private DefaultShuffleOrder(int[] shuffled, Random random) {
+      this.shuffled = shuffled;
+      this.random = random;
+      this.indexInShuffled = new int[shuffled.length];
+      for (int i = 0; i < shuffled.length; i++) {
+        indexInShuffled[shuffled[i]] = i;
+      }
+    }
 
-    int getFirstIndex();
+    @Override
+    public int getLength() {
+      return shuffled.length;
+    }
 
-    int getLastIndex();
+    @Override
+    public int getNextIndex(int index) {
+      int shuffledIndex = indexInShuffled[index];
+      return ++shuffledIndex < shuffled.length ? shuffled[shuffledIndex] : C.INDEX_UNSET;
+    }
 
-    int getLength();
+    @Override
+    public int getPreviousIndex(int index) {
+      int shuffledIndex = indexInShuffled[index];
+      return --shuffledIndex >= 0 ? shuffled[shuffledIndex] : C.INDEX_UNSET;
+    }
 
-    int getNextIndex(int i10);
+    @Override
+    public int getLastIndex() {
+      return shuffled.length > 0 ? shuffled[shuffled.length - 1] : C.INDEX_UNSET;
+    }
 
-    int getPreviousIndex(int i10);
+    @Override
+    public int getFirstIndex() {
+      return shuffled.length > 0 ? shuffled[0] : C.INDEX_UNSET;
+    }
+
+    @Override
+    public ShuffleOrder cloneAndInsert(int insertionIndex, int insertionCount) {
+      int[] insertionPoints = new int[insertionCount];
+      int[] insertionValues = new int[insertionCount];
+      for (int i = 0; i < insertionCount; i++) {
+        insertionPoints[i] = random.nextInt(shuffled.length + 1);
+        int swapIndex = random.nextInt(i + 1);
+        insertionValues[i] = insertionValues[swapIndex];
+        insertionValues[swapIndex] = i + insertionIndex;
+      }
+      Arrays.sort(insertionPoints);
+      int[] newShuffled = new int[shuffled.length + insertionCount];
+      int indexInOldShuffled = 0;
+      int indexInInsertionList = 0;
+      for (int i = 0; i < shuffled.length + insertionCount; i++) {
+        if (indexInInsertionList < insertionCount
+            && indexInOldShuffled == insertionPoints[indexInInsertionList]) {
+          newShuffled[i] = insertionValues[indexInInsertionList++];
+        } else {
+          newShuffled[i] = shuffled[indexInOldShuffled++];
+          if (newShuffled[i] >= insertionIndex) {
+            newShuffled[i] += insertionCount;
+          }
+        }
+      }
+      return new DefaultShuffleOrder(newShuffled, new Random(random.nextLong()));
+    }
+
+    @Override
+    public ShuffleOrder cloneAndRemove(int indexFrom, int indexToExclusive) {
+      int numberOfElementsToRemove = indexToExclusive - indexFrom;
+      int[] newShuffled = new int[shuffled.length - numberOfElementsToRemove];
+      int foundElementsCount = 0;
+      for (int i = 0; i < shuffled.length; i++) {
+        if (shuffled[i] >= indexFrom && shuffled[i] < indexToExclusive) {
+          foundElementsCount++;
+        } else {
+          newShuffled[i - foundElementsCount] =
+              shuffled[i] >= indexFrom ? shuffled[i] - numberOfElementsToRemove : shuffled[i];
+        }
+      }
+      return new DefaultShuffleOrder(newShuffled, new Random(random.nextLong()));
+    }
+
+    @Override
+    public ShuffleOrder cloneAndClear() {
+      return new DefaultShuffleOrder(/* length= */ 0, new Random(random.nextLong()));
+    }
+
+    private static int[] createShuffledList(int length, Random random) {
+      int[] shuffled = new int[length];
+      for (int i = 0; i < length; i++) {
+        int swapIndex = random.nextInt(i + 1);
+        shuffled[i] = shuffled[swapIndex];
+        shuffled[swapIndex] = i;
+      }
+      return shuffled;
+    }
+  }
+
+  /** A {@link ShuffleOrder} implementation which does not shuffle. */
+  final class UnshuffledShuffleOrder implements ShuffleOrder {
+
+    private final int length;
+
+    /**
+     * Creates an instance with a specified length.
+     *
+     * @param length The length of the shuffle order.
+     */
+    public UnshuffledShuffleOrder(int length) {
+      this.length = length;
+    }
+
+    @Override
+    public int getLength() {
+      return length;
+    }
+
+    @Override
+    public int getNextIndex(int index) {
+      return ++index < length ? index : C.INDEX_UNSET;
+    }
+
+    @Override
+    public int getPreviousIndex(int index) {
+      return --index >= 0 ? index : C.INDEX_UNSET;
+    }
+
+    @Override
+    public int getLastIndex() {
+      return length > 0 ? length - 1 : C.INDEX_UNSET;
+    }
+
+    @Override
+    public int getFirstIndex() {
+      return length > 0 ? 0 : C.INDEX_UNSET;
+    }
+
+    @Override
+    public ShuffleOrder cloneAndInsert(int insertionIndex, int insertionCount) {
+      return new UnshuffledShuffleOrder(length + insertionCount);
+    }
+
+    @Override
+    public ShuffleOrder cloneAndRemove(int indexFrom, int indexToExclusive) {
+      return new UnshuffledShuffleOrder(length - indexToExclusive + indexFrom);
+    }
+
+    @Override
+    public ShuffleOrder cloneAndClear() {
+      return new UnshuffledShuffleOrder(/* length= */ 0);
+    }
+  }
+
+  /** Returns length of shuffle order. */
+  int getLength();
+
+  /**
+   * Returns the next index in the shuffle order.
+   *
+   * @param index An index.
+   * @return The index after {@code index}, or {@link C#INDEX_UNSET} if {@code index} is the last
+   *     element.
+   */
+  int getNextIndex(int index);
+
+  /**
+   * Returns the previous index in the shuffle order.
+   *
+   * @param index An index.
+   * @return The index before {@code index}, or {@link C#INDEX_UNSET} if {@code index} is the first
+   *     element.
+   */
+  int getPreviousIndex(int index);
+
+  /**
+   * Returns the last index in the shuffle order, or {@link C#INDEX_UNSET} if the shuffle order is
+   * empty.
+   */
+  int getLastIndex();
+
+  /**
+   * Returns the first index in the shuffle order, or {@link C#INDEX_UNSET} if the shuffle order is
+   * empty.
+   */
+  int getFirstIndex();
+
+  /**
+   * Returns a copy of the shuffle order with newly inserted elements.
+   *
+   * @param insertionIndex The index in the unshuffled order at which elements are inserted.
+   * @param insertionCount The number of elements inserted at {@code insertionIndex}.
+   * @return A copy of this {@link ShuffleOrder} with newly inserted elements.
+   */
+  ShuffleOrder cloneAndInsert(int insertionIndex, int insertionCount);
+
+  /**
+   * Returns a copy of the shuffle order with a range of elements removed.
+   *
+   * @param indexFrom The starting index in the unshuffled order of the range to remove.
+   * @param indexToExclusive The smallest index (must be greater or equal to {@code indexFrom}) that
+   *     will not be removed.
+   * @return A copy of this {@link ShuffleOrder} without the elements in the removed range.
+   */
+  ShuffleOrder cloneAndRemove(int indexFrom, int indexToExclusive);
+
+  /** Returns a copy of the shuffle order with all elements removed. */
+  ShuffleOrder cloneAndClear();
 }

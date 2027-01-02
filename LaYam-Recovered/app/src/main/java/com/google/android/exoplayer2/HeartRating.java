@@ -1,70 +1,117 @@
+/*
+ * Copyright 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2;
 
+import static com.google.android.exoplayer2.util.Assertions.checkArgument;
+import static java.lang.annotation.ElementType.TYPE_USE;
+
 import android.os.Bundle;
+import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.util.Assertions;
+import com.google.common.base.Objects;
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * A rating expressed as "heart" or "no heart". It can be used to indicate whether the content is a
+ * favorite.
+ */
 public final class HeartRating extends Rating {
-    public static final Bundleable.Creator<HeartRating> CREATOR = new Bundleable.Creator() { // from class: com.google.android.exoplayer2.g2
-        @Override // com.google.android.exoplayer2.Bundleable.Creator
-        public final Bundleable fromBundle(Bundle bundle) {
-            return HeartRating.fromBundle(bundle);
-        }
-    };
-    private static final int FIELD_IS_HEART = 2;
-    private static final int FIELD_RATED = 1;
-    private static final int TYPE = 0;
-    private final boolean isHeart;
-    private final boolean rated;
 
-    public HeartRating() {
-        this.rated = false;
-        this.isHeart = false;
-    }
+  private final boolean rated;
+  private final boolean isHeart;
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static HeartRating fromBundle(Bundle bundle) {
-        Assertions.checkArgument(bundle.getInt(keyForField(0), -1) == 0);
-        return bundle.getBoolean(keyForField(1), false) ? new HeartRating(bundle.getBoolean(keyForField(2), false)) : new HeartRating();
-    }
+  /** Creates a unrated instance. */
+  public HeartRating() {
+    rated = false;
+    isHeart = false;
+  }
 
-    private static String keyForField(int i10) {
-        return Integer.toString(i10, 36);
-    }
+  /**
+   * Creates a rated instance.
+   *
+   * @param isHeart {@code true} for "heart", {@code false} for "no heart".
+   */
+  public HeartRating(boolean isHeart) {
+    rated = true;
+    this.isHeart = isHeart;
+  }
 
-    public boolean equals(@Nullable Object obj) {
-        if (!(obj instanceof HeartRating)) {
-            return false;
-        }
-        HeartRating heartRating = (HeartRating) obj;
-        return this.isHeart == heartRating.isHeart && this.rated == heartRating.rated;
-    }
+  @Override
+  public boolean isRated() {
+    return rated;
+  }
 
-    public int hashCode() {
-        return com.google.common.base.j.b(Boolean.valueOf(this.rated), Boolean.valueOf(this.isHeart));
-    }
+  /** Returns whether the rating is "heart". */
+  public boolean isHeart() {
+    return isHeart;
+  }
 
-    public boolean isHeart() {
-        return this.isHeart;
-    }
+  @Override
+  public int hashCode() {
+    return Objects.hashCode(rated, isHeart);
+  }
 
-    @Override // com.google.android.exoplayer2.Rating
-    public boolean isRated() {
-        return this.rated;
+  @Override
+  public boolean equals(@Nullable Object obj) {
+    if (!(obj instanceof HeartRating)) {
+      return false;
     }
+    HeartRating other = (HeartRating) obj;
+    return isHeart == other.isHeart && rated == other.rated;
+  }
 
-    @Override // com.google.android.exoplayer2.Bundleable
-    public Bundle toBundle() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(keyForField(0), 0);
-        bundle.putBoolean(keyForField(1), this.rated);
-        bundle.putBoolean(keyForField(2), this.isHeart);
-        return bundle;
-    }
+  // Bundleable implementation.
 
-    public HeartRating(boolean z10) {
-        this.rated = true;
-        this.isHeart = z10;
-    }
+  private static final @RatingType int TYPE = RATING_TYPE_HEART;
+
+  @Documented
+  @Retention(RetentionPolicy.SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({FIELD_RATING_TYPE, FIELD_RATED, FIELD_IS_HEART})
+  private @interface FieldNumber {}
+
+  private static final int FIELD_RATED = 1;
+  private static final int FIELD_IS_HEART = 2;
+
+  @Override
+  public Bundle toBundle() {
+    Bundle bundle = new Bundle();
+    bundle.putInt(keyForField(FIELD_RATING_TYPE), TYPE);
+    bundle.putBoolean(keyForField(FIELD_RATED), rated);
+    bundle.putBoolean(keyForField(FIELD_IS_HEART), isHeart);
+    return bundle;
+  }
+
+  /** Object that can restore a {@link HeartRating} from a {@link Bundle}. */
+  public static final Creator<HeartRating> CREATOR = HeartRating::fromBundle;
+
+  private static HeartRating fromBundle(Bundle bundle) {
+    checkArgument(
+        bundle.getInt(keyForField(FIELD_RATING_TYPE), /* defaultValue= */ RATING_TYPE_UNSET)
+            == TYPE);
+    boolean isRated = bundle.getBoolean(keyForField(FIELD_RATED), /* defaultValue= */ false);
+    return isRated
+        ? new HeartRating(bundle.getBoolean(keyForField(FIELD_IS_HEART), /* defaultValue= */ false))
+        : new HeartRating();
+  }
+
+  private static String keyForField(@FieldNumber int field) {
+    return Integer.toString(field, Character.MAX_RADIX);
+  }
 }

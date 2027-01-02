@@ -1,45 +1,63 @@
+/*
+ * Copyright (C) 2014 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.source.dash.manifest;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.util.Util;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** A descriptor, as defined by ISO 23009-1, 2nd edition, 5.8.2. */
 public final class Descriptor {
 
-    /* JADX INFO: renamed from: id, reason: collision with root package name */
-    @Nullable
-    public final String f16870id;
+  /** The scheme URI. */
+  public final String schemeIdUri;
+  /** The value, or null. */
+  @Nullable public final String value;
+  /** The identifier, or null. */
+  @Nullable public final String id;
 
-    @NonNull
-    public final String schemeIdUri;
+  /**
+   * @param schemeIdUri The scheme URI.
+   * @param value The value, or null.
+   * @param id The identifier, or null.
+   */
+  public Descriptor(String schemeIdUri, @Nullable String value, @Nullable String id) {
+    this.schemeIdUri = schemeIdUri;
+    this.value = value;
+    this.id = id;
+  }
 
-    @Nullable
-    public final String value;
-
-    public Descriptor(@NonNull String str, @Nullable String str2, @Nullable String str3) {
-        this.schemeIdUri = str;
-        this.value = str2;
-        this.f16870id = str3;
+  @Override
+  public boolean equals(@Nullable Object obj) {
+    if (this == obj) {
+      return true;
     }
-
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || Descriptor.class != obj.getClass()) {
-            return false;
-        }
-        Descriptor descriptor = (Descriptor) obj;
-        return Util.areEqual(this.schemeIdUri, descriptor.schemeIdUri) && Util.areEqual(this.value, descriptor.value) && Util.areEqual(this.f16870id, descriptor.f16870id);
+    if (obj == null || getClass() != obj.getClass()) {
+      return false;
     }
+    Descriptor other = (Descriptor) obj;
+    return Util.areEqual(schemeIdUri, other.schemeIdUri)
+        && Util.areEqual(value, other.value)
+        && Util.areEqual(id, other.id);
+  }
 
-    public int hashCode() {
-        String str = this.schemeIdUri;
-        int iHashCode = (str != null ? str.hashCode() : 0) * 31;
-        String str2 = this.value;
-        int iHashCode2 = (iHashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.f16870id;
-        return iHashCode2 + (str3 != null ? str3.hashCode() : 0);
-    }
+  @Override
+  public int hashCode() {
+    int result = schemeIdUri.hashCode();
+    result = 31 * result + (value != null ? value.hashCode() : 0);
+    result = 31 * result + (id != null ? id.hashCode() : 0);
+    return result;
+  }
 }

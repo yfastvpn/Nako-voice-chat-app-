@@ -1,76 +1,124 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor;
+
+import static java.lang.Math.min;
 
 import com.google.android.exoplayer2.util.Assertions;
 
-/* JADX INFO: loaded from: classes2.dex */
+/**
+ * Wraps a byte array, providing methods that allow it to be read as a Vorbis bitstream.
+ *
+ * @see <a href="https://www.xiph.org/vorbis/doc/Vorbis_I_spec.html#x1-360002">Vorbis bitpacking
+ *     specification</a>
+ */
 public final class VorbisBitArray {
-    private int bitOffset;
-    private final int byteLimit;
-    private int byteOffset;
-    private final byte[] data;
 
-    public VorbisBitArray(byte[] bArr) {
-        this.data = bArr;
-        this.byteLimit = bArr.length;
-    }
+  private final byte[] data;
+  private final int byteLimit;
 
-    private void assertValidOffset() {
-        int i10;
-        int i11 = this.byteOffset;
-        Assertions.checkState(i11 >= 0 && (i11 < (i10 = this.byteLimit) || (i11 == i10 && this.bitOffset == 0)));
-    }
+  private int byteOffset;
+  private int bitOffset;
 
-    public int bitsLeft() {
-        return ((this.byteLimit - this.byteOffset) * 8) - this.bitOffset;
-    }
+  /**
+   * Creates a new instance that wraps an existing array.
+   *
+   * @param data the array to wrap.
+   */
+  public VorbisBitArray(byte[] data) {
+    this.data = data;
+    byteLimit = data.length;
+  }
 
-    public int getPosition() {
-        return (this.byteOffset * 8) + this.bitOffset;
-    }
+  /** Resets the reading position to zero. */
+  public void reset() {
+    byteOffset = 0;
+    bitOffset = 0;
+  }
 
-    public boolean readBit() {
-        boolean z10 = (((this.data[this.byteOffset] & 255) >> this.bitOffset) & 1) == 1;
-        skipBits(1);
-        return z10;
-    }
+  /**
+   * Reads a single bit.
+   *
+   * @return {@code true} if the bit is set, {@code false} otherwise.
+   */
+  public boolean readBit() {
+    boolean returnValue = (((data[byteOffset] & 0xFF) >> bitOffset) & 0x01) == 1;
+    skipBits(1);
+    return returnValue;
+  }
 
-    public int readBits(int i10) {
-        int i11 = this.byteOffset;
-        int iMin = Math.min(i10, 8 - this.bitOffset);
-        int i12 = i11 + 1;
-        int i13 = ((this.data[i11] & 255) >> this.bitOffset) & (255 >> (8 - iMin));
-        while (iMin < i10) {
-            i13 |= (this.data[i12] & 255) << iMin;
-            iMin += 8;
-            i12++;
-        }
-        int i14 = i13 & ((-1) >>> (32 - i10));
-        skipBits(i10);
-        return i14;
+  /**
+   * Reads up to 32 bits.
+   *
+   * @param numBits The number of bits to read.
+   * @return An integer whose bottom {@code numBits} bits hold the read data.
+   */
+  public int readBits(int numBits) {
+    int tempByteOffset = byteOffset;
+    int bitsRead = min(numBits, 8 - bitOffset);
+    int returnValue = ((data[tempByteOffset++] & 0xFF) >> bitOffset) & (0xFF >> (8 - bitsRead));
+    while (bitsRead < numBits) {
+      returnValue |= (data[tempByteOffset++] & 0xFF) << bitsRead;
+      bitsRead += 8;
     }
+    returnValue &= 0xFFFFFFFF >>> (32 - numBits);
+    skipBits(numBits);
+    return returnValue;
+  }
 
-    public void reset() {
-        this.byteOffset = 0;
-        this.bitOffset = 0;
+  /**
+   * Skips {@code numberOfBits} bits.
+   *
+   * @param numBits The number of bits to skip.
+   */
+  public void skipBits(int numBits) {
+    int numBytes = numBits / 8;
+    byteOffset += numBytes;
+    bitOffset += numBits - (numBytes * 8);
+    if (bitOffset > 7) {
+      byteOffset++;
+      bitOffset -= 8;
     }
+    assertValidOffset();
+  }
 
-    public void setPosition(int i10) {
-        int i11 = i10 / 8;
-        this.byteOffset = i11;
-        this.bitOffset = i10 - (i11 * 8);
-        assertValidOffset();
-    }
+  /** Returns the reading position in bits. */
+  public int getPosition() {
+    return byteOffset * 8 + bitOffset;
+  }
 
-    public void skipBits(int i10) {
-        int i11 = i10 / 8;
-        int i12 = this.byteOffset + i11;
-        this.byteOffset = i12;
-        int i13 = this.bitOffset + (i10 - (i11 * 8));
-        this.bitOffset = i13;
-        if (i13 > 7) {
-            this.byteOffset = i12 + 1;
-            this.bitOffset = i13 - 8;
-        }
-        assertValidOffset();
-    }
+  /**
+   * Sets the reading position in bits.
+   *
+   * @param position The new reading position in bits.
+   */
+  public void setPosition(int position) {
+    byteOffset = position / 8;
+    bitOffset = position - (byteOffset * 8);
+    assertValidOffset();
+  }
+
+  /** Returns the number of remaining bits. */
+  public int bitsLeft() {
+    return (byteLimit - byteOffset) * 8 - bitOffset;
+  }
+
+  private void assertValidOffset() {
+    // It is fine for position to be at the end of the array, but no further.
+    Assertions.checkState(
+        byteOffset >= 0 && (byteOffset < byteLimit || (byteOffset == byteLimit && bitOffset == 0)));
+  }
 }

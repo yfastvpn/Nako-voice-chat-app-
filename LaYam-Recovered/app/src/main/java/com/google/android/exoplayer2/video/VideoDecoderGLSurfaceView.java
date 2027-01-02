@@ -1,4 +1,21 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.video;
+
+import static com.google.android.exoplayer2.util.Assertions.checkNotNull;
 
 import android.content.Context;
 import android.opengl.GLES20;
@@ -9,162 +26,285 @@ import com.google.android.exoplayer2.decoder.VideoDecoderOutputBuffer;
 import com.google.android.exoplayer2.util.Assertions;
 import com.google.android.exoplayer2.util.GlProgram;
 import com.google.android.exoplayer2.util.GlUtil;
-import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.FloatBuffer;
 import java.util.concurrent.atomic.AtomicReference;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
+import org.checkerframework.checker.nullness.compatqual.NullableType;
+import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
 
-/* JADX INFO: loaded from: classes.dex */
-public final class VideoDecoderGLSurfaceView extends GLSurfaceView implements VideoDecoderOutputBufferRenderer {
+/**
+ * GLSurfaceView implementing {@link VideoDecoderOutputBufferRenderer} for rendering {@link
+ * VideoDecoderOutputBuffer VideoDecoderOutputBuffers}.
+ *
+ * <p>This view is intended for use only with decoders that produce {@link VideoDecoderOutputBuffer
+ * VideoDecoderOutputBuffers}. For other use cases a {@link android.view.SurfaceView} or {@link
+ * android.view.TextureView} should be used instead.
+ */
+public final class VideoDecoderGLSurfaceView extends GLSurfaceView
+    implements VideoDecoderOutputBufferRenderer {
 
-    /* JADX INFO: renamed from: a, reason: collision with root package name */
-    public static final /* synthetic */ int f16980a = 0;
-    private final Renderer renderer;
+  private final Renderer renderer;
 
-    public static final class Renderer implements GLSurfaceView.Renderer {
-        private static final String FRAGMENT_SHADER = "precision mediump float;\nvarying vec2 interp_tc_y;\nvarying vec2 interp_tc_u;\nvarying vec2 interp_tc_v;\nuniform sampler2D y_tex;\nuniform sampler2D u_tex;\nuniform sampler2D v_tex;\nuniform mat3 mColorConversion;\nvoid main() {\n  vec3 yuv;\n  yuv.x = texture2D(y_tex, interp_tc_y).r - 0.0625;\n  yuv.y = texture2D(u_tex, interp_tc_u).r - 0.5;\n  yuv.z = texture2D(v_tex, interp_tc_v).r - 0.5;\n  gl_FragColor = vec4(mColorConversion * yuv, 1.0);\n}\n";
-        private static final String VERTEX_SHADER = "varying vec2 interp_tc_y;\nvarying vec2 interp_tc_u;\nvarying vec2 interp_tc_v;\nattribute vec4 in_pos;\nattribute vec2 in_tc_y;\nattribute vec2 in_tc_u;\nattribute vec2 in_tc_v;\nvoid main() {\n  gl_Position = in_pos;\n  interp_tc_y = in_tc_y;\n  interp_tc_u = in_tc_u;\n  interp_tc_v = in_tc_v;\n}\n";
-        private int colorMatrixLocation;
-        private GlProgram program;
-        private VideoDecoderOutputBuffer renderedOutputBuffer;
-        private final GLSurfaceView surfaceView;
-        private static final float[] kColorConversion601 = {1.164f, 1.164f, 1.164f, 0.0f, -0.392f, 2.017f, 1.596f, -0.813f, 0.0f};
-        private static final float[] kColorConversion709 = {1.164f, 1.164f, 1.164f, 0.0f, -0.213f, 2.112f, 1.793f, -0.533f, 0.0f};
-        private static final float[] kColorConversion2020 = {1.168f, 1.168f, 1.168f, 0.0f, -0.188f, 2.148f, 1.683f, -0.652f, 0.0f};
-        private static final String[] TEXTURE_UNIFORMS = {"y_tex", "u_tex", "v_tex"};
-        private static final FloatBuffer TEXTURE_VERTICES = GlUtil.createBuffer(new float[]{-1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f});
-        private final int[] yuvTextures = new int[3];
-        private final int[] texLocations = new int[3];
-        private final int[] previousWidths = new int[3];
-        private final int[] previousStrides = new int[3];
-        private final AtomicReference<VideoDecoderOutputBuffer> pendingOutputBufferReference = new AtomicReference<>();
-        private final FloatBuffer[] textureCoords = new FloatBuffer[3];
+  /**
+   * @param context A {@link Context}.
+   */
+  public VideoDecoderGLSurfaceView(Context context) {
+    this(context, /* attrs= */ null);
+  }
 
-        public Renderer(GLSurfaceView gLSurfaceView) {
-            this.surfaceView = gLSurfaceView;
-            for (int i10 = 0; i10 < 3; i10++) {
-                int[] iArr = this.previousWidths;
-                this.previousStrides[i10] = -1;
-                iArr[i10] = -1;
-            }
-        }
+  /**
+   * @param context A {@link Context}.
+   * @param attrs Custom attributes.
+   */
+  @SuppressWarnings({"nullness:assignment", "nullness:argument", "nullness:method.invocation"})
+  public VideoDecoderGLSurfaceView(Context context, @Nullable AttributeSet attrs) {
+    super(context, attrs);
+    renderer = new Renderer(/* surfaceView= */ this);
+    setPreserveEGLContextOnPause(true);
+    setEGLContextClientVersion(2);
+    setRenderer(renderer);
+    setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
+  }
 
-        @RequiresNonNull({"program"})
-        private void setupTextures() {
-            GLES20.glGenTextures(3, this.yuvTextures, 0);
-            for (int i10 = 0; i10 < 3; i10++) {
-                GLES20.glUniform1i(this.program.getUniformLocation(TEXTURE_UNIFORMS[i10]), i10);
-                GLES20.glActiveTexture(33984 + i10);
-                GlUtil.bindTexture(3553, this.yuvTextures[i10]);
-            }
-            GlUtil.checkGlError();
-        }
+  @Override
+  public void setOutputBuffer(VideoDecoderOutputBuffer outputBuffer) {
+    renderer.setOutputBuffer(outputBuffer);
+  }
 
-        @Override // android.opengl.GLSurfaceView.Renderer
-        public void onDrawFrame(GL10 gl10) {
-            VideoDecoderOutputBuffer andSet = this.pendingOutputBufferReference.getAndSet(null);
-            if (andSet == null && this.renderedOutputBuffer == null) {
-                return;
-            }
-            if (andSet != null) {
-                VideoDecoderOutputBuffer videoDecoderOutputBuffer = this.renderedOutputBuffer;
-                if (videoDecoderOutputBuffer != null) {
-                    videoDecoderOutputBuffer.release();
-                }
-                this.renderedOutputBuffer = andSet;
-            }
-            VideoDecoderOutputBuffer videoDecoderOutputBuffer2 = (VideoDecoderOutputBuffer) Assertions.checkNotNull(this.renderedOutputBuffer);
-            float[] fArr = kColorConversion709;
-            int i10 = videoDecoderOutputBuffer2.colorspace;
-            if (i10 == 1) {
-                fArr = kColorConversion601;
-            } else if (i10 == 3) {
-                fArr = kColorConversion2020;
-            }
-            GLES20.glUniformMatrix3fv(this.colorMatrixLocation, 1, false, fArr, 0);
-            int[] iArr = (int[]) Assertions.checkNotNull(videoDecoderOutputBuffer2.yuvStrides);
-            ByteBuffer[] byteBufferArr = (ByteBuffer[]) Assertions.checkNotNull(videoDecoderOutputBuffer2.yuvPlanes);
-            for (int i11 = 0; i11 < 3; i11++) {
-                int i12 = videoDecoderOutputBuffer2.height;
-                if (i11 != 0) {
-                    i12 = (i12 + 1) / 2;
-                }
-                int i13 = i12;
-                GLES20.glActiveTexture(33984 + i11);
-                GLES20.glBindTexture(3553, this.yuvTextures[i11]);
-                GLES20.glPixelStorei(3317, 1);
-                GLES20.glTexImage2D(3553, 0, 6409, iArr[i11], i13, 0, 6409, 5121, byteBufferArr[i11]);
-            }
-            int i14 = videoDecoderOutputBuffer2.width;
-            int i15 = (i14 + 1) / 2;
-            int[] iArr2 = {i14, i15, i15};
-            for (int i16 = 0; i16 < 3; i16++) {
-                if (this.previousWidths[i16] != iArr2[i16] || this.previousStrides[i16] != iArr[i16]) {
-                    Assertions.checkState(iArr[i16] != 0);
-                    float f10 = iArr2[i16] / iArr[i16];
-                    this.textureCoords[i16] = GlUtil.createBuffer(new float[]{0.0f, 0.0f, 0.0f, 1.0f, f10, 0.0f, f10, 1.0f});
-                    GLES20.glVertexAttribPointer(this.texLocations[i16], 2, 5126, false, 0, (Buffer) this.textureCoords[i16]);
-                    this.previousWidths[i16] = iArr2[i16];
-                    this.previousStrides[i16] = iArr[i16];
-                }
-            }
-            GLES20.glClear(16384);
-            GLES20.glDrawArrays(5, 0, 4);
-            GlUtil.checkGlError();
-        }
+  /**
+   * @deprecated This class implements {@link VideoDecoderOutputBufferRenderer} directly.
+   */
+  @Deprecated
+  public VideoDecoderOutputBufferRenderer getVideoDecoderOutputBufferRenderer() {
+    return this;
+  }
 
-        @Override // android.opengl.GLSurfaceView.Renderer
-        public void onSurfaceChanged(GL10 gl10, int i10, int i11) {
-            GLES20.glViewport(0, 0, i10, i11);
-        }
+  private static final class Renderer implements GLSurfaceView.Renderer {
 
-        @Override // android.opengl.GLSurfaceView.Renderer
-        public void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
-            GlProgram glProgram = new GlProgram(VERTEX_SHADER, FRAGMENT_SHADER);
-            this.program = glProgram;
-            GLES20.glVertexAttribPointer(glProgram.getAttributeArrayLocationAndEnable("in_pos"), 2, 5126, false, 0, (Buffer) TEXTURE_VERTICES);
-            this.texLocations[0] = this.program.getAttributeArrayLocationAndEnable("in_tc_y");
-            this.texLocations[1] = this.program.getAttributeArrayLocationAndEnable("in_tc_u");
-            this.texLocations[2] = this.program.getAttributeArrayLocationAndEnable("in_tc_v");
-            this.colorMatrixLocation = this.program.getUniformLocation("mColorConversion");
-            GlUtil.checkGlError();
-            setupTextures();
-            GlUtil.checkGlError();
-        }
+    private static final float[] kColorConversion601 = {
+      1.164f, 1.164f, 1.164f,
+      0.0f, -0.392f, 2.017f,
+      1.596f, -0.813f, 0.0f,
+    };
 
-        public void setOutputBuffer(VideoDecoderOutputBuffer videoDecoderOutputBuffer) {
-            VideoDecoderOutputBuffer andSet = this.pendingOutputBufferReference.getAndSet(videoDecoderOutputBuffer);
-            if (andSet != null) {
-                andSet.release();
-            }
-            this.surfaceView.requestRender();
-        }
+    private static final float[] kColorConversion709 = {
+      1.164f, 1.164f, 1.164f,
+      0.0f, -0.213f, 2.112f,
+      1.793f, -0.533f, 0.0f,
+    };
+
+    private static final float[] kColorConversion2020 = {
+      1.168f, 1.168f, 1.168f,
+      0.0f, -0.188f, 2.148f,
+      1.683f, -0.652f, 0.0f,
+    };
+
+    private static final String VERTEX_SHADER =
+        "varying vec2 interp_tc_y;\n"
+            + "varying vec2 interp_tc_u;\n"
+            + "varying vec2 interp_tc_v;\n"
+            + "attribute vec4 in_pos;\n"
+            + "attribute vec2 in_tc_y;\n"
+            + "attribute vec2 in_tc_u;\n"
+            + "attribute vec2 in_tc_v;\n"
+            + "void main() {\n"
+            + "  gl_Position = in_pos;\n"
+            + "  interp_tc_y = in_tc_y;\n"
+            + "  interp_tc_u = in_tc_u;\n"
+            + "  interp_tc_v = in_tc_v;\n"
+            + "}\n";
+    private static final String[] TEXTURE_UNIFORMS = {"y_tex", "u_tex", "v_tex"};
+    private static final String FRAGMENT_SHADER =
+        "precision mediump float;\n"
+            + "varying vec2 interp_tc_y;\n"
+            + "varying vec2 interp_tc_u;\n"
+            + "varying vec2 interp_tc_v;\n"
+            + "uniform sampler2D y_tex;\n"
+            + "uniform sampler2D u_tex;\n"
+            + "uniform sampler2D v_tex;\n"
+            + "uniform mat3 mColorConversion;\n"
+            + "void main() {\n"
+            + "  vec3 yuv;\n"
+            + "  yuv.x = texture2D(y_tex, interp_tc_y).r - 0.0625;\n"
+            + "  yuv.y = texture2D(u_tex, interp_tc_u).r - 0.5;\n"
+            + "  yuv.z = texture2D(v_tex, interp_tc_v).r - 0.5;\n"
+            + "  gl_FragColor = vec4(mColorConversion * yuv, 1.0);\n"
+            + "}\n";
+
+    private static final FloatBuffer TEXTURE_VERTICES =
+        GlUtil.createBuffer(new float[] {-1.0f, 1.0f, -1.0f, -1.0f, 1.0f, 1.0f, 1.0f, -1.0f});
+
+    private final GLSurfaceView surfaceView;
+    private final int[] yuvTextures;
+    private final int[] texLocations;
+    private final int[] previousWidths;
+    private final int[] previousStrides;
+    private final AtomicReference<@NullableType VideoDecoderOutputBuffer>
+        pendingOutputBufferReference;
+
+    // Kept in field rather than a local variable in order not to get garbage collected before
+    // glDrawArrays uses it.
+    private final FloatBuffer[] textureCoords;
+
+    private @MonotonicNonNull GlProgram program;
+    private int colorMatrixLocation;
+
+    // Accessed only from the GL thread.
+    private @MonotonicNonNull VideoDecoderOutputBuffer renderedOutputBuffer;
+
+    public Renderer(GLSurfaceView surfaceView) {
+      this.surfaceView = surfaceView;
+      yuvTextures = new int[3];
+      texLocations = new int[3];
+      previousWidths = new int[3];
+      previousStrides = new int[3];
+      pendingOutputBufferReference = new AtomicReference<>();
+      textureCoords = new FloatBuffer[3];
+      for (int i = 0; i < 3; i++) {
+        previousWidths[i] = previousStrides[i] = -1;
+      }
     }
 
-    public VideoDecoderGLSurfaceView(Context context) {
-        this(context, null);
+    @Override
+    public void onSurfaceCreated(GL10 unused, EGLConfig config) {
+      program = new GlProgram(VERTEX_SHADER, FRAGMENT_SHADER);
+      int posLocation = program.getAttributeArrayLocationAndEnable("in_pos");
+      GLES20.glVertexAttribPointer(
+          posLocation,
+          2,
+          GLES20.GL_FLOAT,
+          /* normalized= */ false,
+          /* stride= */ 0,
+          TEXTURE_VERTICES);
+      texLocations[0] = program.getAttributeArrayLocationAndEnable("in_tc_y");
+      texLocations[1] = program.getAttributeArrayLocationAndEnable("in_tc_u");
+      texLocations[2] = program.getAttributeArrayLocationAndEnable("in_tc_v");
+      colorMatrixLocation = program.getUniformLocation("mColorConversion");
+      GlUtil.checkGlError();
+      setupTextures();
+      GlUtil.checkGlError();
     }
 
-    @Deprecated
-    public VideoDecoderOutputBufferRenderer getVideoDecoderOutputBufferRenderer() {
-        return this;
+    @Override
+    public void onSurfaceChanged(GL10 unused, int width, int height) {
+      GLES20.glViewport(0, 0, width, height);
     }
 
-    @Override // com.google.android.exoplayer2.video.VideoDecoderOutputBufferRenderer
-    public void setOutputBuffer(VideoDecoderOutputBuffer videoDecoderOutputBuffer) {
-        this.renderer.setOutputBuffer(videoDecoderOutputBuffer);
+    @Override
+    public void onDrawFrame(GL10 unused) {
+      @Nullable
+      VideoDecoderOutputBuffer pendingOutputBuffer =
+          pendingOutputBufferReference.getAndSet(/* newValue= */ null);
+      if (pendingOutputBuffer == null && renderedOutputBuffer == null) {
+        // There is no output buffer to render at the moment.
+        return;
+      }
+      if (pendingOutputBuffer != null) {
+        if (renderedOutputBuffer != null) {
+          renderedOutputBuffer.release();
+        }
+        renderedOutputBuffer = pendingOutputBuffer;
+      }
+
+      VideoDecoderOutputBuffer outputBuffer = checkNotNull(renderedOutputBuffer);
+
+      // Set color matrix. Assume BT709 if the color space is unknown.
+      float[] colorConversion = kColorConversion709;
+      switch (outputBuffer.colorspace) {
+        case VideoDecoderOutputBuffer.COLORSPACE_BT601:
+          colorConversion = kColorConversion601;
+          break;
+        case VideoDecoderOutputBuffer.COLORSPACE_BT2020:
+          colorConversion = kColorConversion2020;
+          break;
+        case VideoDecoderOutputBuffer.COLORSPACE_BT709:
+        default:
+          // Do nothing.
+          break;
+      }
+      GLES20.glUniformMatrix3fv(
+          colorMatrixLocation,
+          /* color= */ 1,
+          /* transpose= */ false,
+          colorConversion,
+          /* offset= */ 0);
+
+      int[] yuvStrides = checkNotNull(outputBuffer.yuvStrides);
+      ByteBuffer[] yuvPlanes = checkNotNull(outputBuffer.yuvPlanes);
+
+      for (int i = 0; i < 3; i++) {
+        int h = (i == 0) ? outputBuffer.height : (outputBuffer.height + 1) / 2;
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0 + i);
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, yuvTextures[i]);
+        GLES20.glPixelStorei(GLES20.GL_UNPACK_ALIGNMENT, 1);
+        GLES20.glTexImage2D(
+            GLES20.GL_TEXTURE_2D,
+            /* level= */ 0,
+            GLES20.GL_LUMINANCE,
+            yuvStrides[i],
+            h,
+            /* border= */ 0,
+            GLES20.GL_LUMINANCE,
+            GLES20.GL_UNSIGNED_BYTE,
+            yuvPlanes[i]);
+      }
+
+      int[] widths = new int[3];
+      widths[0] = outputBuffer.width;
+      // TODO(b/142097774): Handle streams where chroma channels are not stored at half width and
+      // height compared to the luma channel. U and V planes are being stored at half width compared
+      // to Y.
+      widths[1] = widths[2] = (widths[0] + 1) / 2;
+      for (int i = 0; i < 3; i++) {
+        // Set cropping of stride if either width or stride has changed.
+        if (previousWidths[i] != widths[i] || previousStrides[i] != yuvStrides[i]) {
+          Assertions.checkState(yuvStrides[i] != 0);
+          float widthRatio = (float) widths[i] / yuvStrides[i];
+          // These buffers are consumed during each call to glDrawArrays. They need to be member
+          // variables rather than local variables in order not to get garbage collected.
+          textureCoords[i] =
+              GlUtil.createBuffer(
+                  new float[] {0.0f, 0.0f, 0.0f, 1.0f, widthRatio, 0.0f, widthRatio, 1.0f});
+          GLES20.glVertexAttribPointer(
+              texLocations[i],
+              /* size= */ 2,
+              GLES20.GL_FLOAT,
+              /* normalized= */ false,
+              /* stride= */ 0,
+              textureCoords[i]);
+          previousWidths[i] = widths[i];
+          previousStrides[i] = yuvStrides[i];
+        }
+      }
+
+      GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT);
+      GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, /* first= */ 0, /* count= */ 4);
+      GlUtil.checkGlError();
     }
 
-    public VideoDecoderGLSurfaceView(Context context, @Nullable AttributeSet attributeSet) {
-        super(context, attributeSet);
-        Renderer renderer = new Renderer(this);
-        this.renderer = renderer;
-        setPreserveEGLContextOnPause(true);
-        setEGLContextClientVersion(2);
-        setRenderer(renderer);
-        setRenderMode(0);
+    public void setOutputBuffer(VideoDecoderOutputBuffer outputBuffer) {
+      @Nullable
+      VideoDecoderOutputBuffer oldPendingOutputBuffer =
+          pendingOutputBufferReference.getAndSet(outputBuffer);
+      if (oldPendingOutputBuffer != null) {
+        // The old pending output buffer will never be used for rendering, so release it now.
+        oldPendingOutputBuffer.release();
+      }
+      surfaceView.requestRender();
     }
+
+    @RequiresNonNull("program")
+    private void setupTextures() {
+      GLES20.glGenTextures(/* n= */ 3, yuvTextures, /* offset= */ 0);
+      for (int i = 0; i < 3; i++) {
+        GLES20.glUniform1i(program.getUniformLocation(TEXTURE_UNIFORMS[i]), i);
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0 + i);
+        GlUtil.bindTexture(GLES20.GL_TEXTURE_2D, yuvTextures[i]);
+      }
+      GlUtil.checkGlError();
+    }
+  }
 }

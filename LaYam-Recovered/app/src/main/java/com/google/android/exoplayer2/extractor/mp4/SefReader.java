@@ -1,165 +1,280 @@
+/*
+ * Copyright 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor.mp4;
 
+import static com.google.android.exoplayer2.extractor.Extractor.RESULT_SEEK;
+import static java.lang.annotation.ElementType.TYPE_USE;
+
+import androidx.annotation.IntDef;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.ParserException;
+import com.google.android.exoplayer2.extractor.Extractor;
 import com.google.android.exoplayer2.extractor.ExtractorInput;
 import com.google.android.exoplayer2.extractor.PositionHolder;
 import com.google.android.exoplayer2.metadata.Metadata;
 import com.google.android.exoplayer2.metadata.mp4.SlowMotionData;
 import com.google.android.exoplayer2.util.ParsableByteArray;
-import com.google.common.base.p;
+import com.google.common.base.Splitter;
 import java.io.IOException;
+import java.lang.annotation.Documented;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class SefReader {
-    private static final int LENGTH_OF_ONE_SDR = 12;
-    private static final int SAMSUNG_TAIL_SIGNATURE = 1397048916;
-    private static final int STATE_CHECKING_FOR_SEF = 1;
-    private static final int STATE_READING_SDRS = 2;
-    private static final int STATE_READING_SEF_DATA = 3;
-    private static final int STATE_SHOULD_CHECK_FOR_SEF = 0;
-    private static final String TAG = "SefReader";
-    private static final int TAIL_FOOTER_LENGTH = 8;
-    private static final int TAIL_HEADER_LENGTH = 12;
-    private static final int TYPE_SLOW_MOTION_DATA = 2192;
-    private static final int TYPE_SUPER_SLOW_DEFLICKERING_ON = 2820;
-    private static final int TYPE_SUPER_SLOW_MOTION_BGM = 2817;
-    private static final int TYPE_SUPER_SLOW_MOTION_DATA = 2816;
-    private static final int TYPE_SUPER_SLOW_MOTION_EDIT_DATA = 2819;
-    private final List<DataReference> dataReferences = new ArrayList();
-    private int readerState = 0;
-    private int tailLength;
-    private static final p COLON_SPLITTER = p.d(':');
-    private static final p ASTERISK_SPLITTER = p.d('*');
+/**
+ * Reads Samsung Extension Format (SEF) metadata.
+ *
+ * <p>To be used in conjunction with {@link Mp4Extractor}.
+ */
+/* package */ final class SefReader {
 
-    public static final class DataReference {
-        public final int dataType;
-        public final int size;
-        public final long startOffset;
+  /** Reader states. */
+  @Documented
+  @Retention(RetentionPolicy.SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({
+    STATE_SHOULD_CHECK_FOR_SEF,
+    STATE_CHECKING_FOR_SEF,
+    STATE_READING_SDRS,
+    STATE_READING_SEF_DATA
+  })
+  private @interface State {}
 
-        public DataReference(int i10, long j10, int i11) {
-            this.dataType = i10;
-            this.startOffset = j10;
-            this.size = i11;
-        }
+  private static final int STATE_SHOULD_CHECK_FOR_SEF = 0;
+  private static final int STATE_CHECKING_FOR_SEF = 1;
+  private static final int STATE_READING_SDRS = 2;
+  private static final int STATE_READING_SEF_DATA = 3;
+
+  /** Supported data types. */
+  @Documented
+  @Retention(RetentionPolicy.SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({
+    TYPE_SLOW_MOTION_DATA,
+    TYPE_SUPER_SLOW_MOTION_DATA,
+    TYPE_SUPER_SLOW_MOTION_BGM,
+    TYPE_SUPER_SLOW_MOTION_EDIT_DATA,
+    TYPE_SUPER_SLOW_DEFLICKERING_ON
+  })
+  private @interface DataType {}
+
+  private static final int TYPE_SLOW_MOTION_DATA = 0x0890; // 2192
+  private static final int TYPE_SUPER_SLOW_MOTION_DATA = 0x0b00; // 2816
+  private static final int TYPE_SUPER_SLOW_MOTION_BGM = 0x0b01; // 2817
+  private static final int TYPE_SUPER_SLOW_MOTION_EDIT_DATA = 0x0b03; // 2819
+  private static final int TYPE_SUPER_SLOW_DEFLICKERING_ON = 0x0b04; // 2820
+
+  private static final String TAG = "SefReader";
+
+  /**
+   * Hex representation of `SEFT` (in ASCII).
+   *
+   * <p>This is the last 4 bytes of a file that has Samsung Extension Format (SEF) data.
+   */
+  private static final int SAMSUNG_TAIL_SIGNATURE = 0x53454654;
+  /** Start signature (4 bytes), SEF version (4 bytes), SDR count (4 bytes). */
+  private static final int TAIL_HEADER_LENGTH = 12;
+  /** Tail offset (4 bytes), tail signature (4 bytes). */
+  private static final int TAIL_FOOTER_LENGTH = 8;
+
+  private static final int LENGTH_OF_ONE_SDR = 12;
+  private static final Splitter COLON_SPLITTER = Splitter.on(':');
+  private static final Splitter ASTERISK_SPLITTER = Splitter.on('*');
+
+  private final List<DataReference> dataReferences;
+  private @State int readerState;
+  private int tailLength;
+
+  public SefReader() {
+    dataReferences = new ArrayList<>();
+    readerState = STATE_SHOULD_CHECK_FOR_SEF;
+  }
+
+  public void reset() {
+    dataReferences.clear();
+    readerState = STATE_SHOULD_CHECK_FOR_SEF;
+  }
+
+  public @Extractor.ReadResult int read(
+      ExtractorInput input,
+      PositionHolder seekPosition,
+      List<Metadata.Entry> slowMotionMetadataEntries)
+      throws IOException {
+    switch (readerState) {
+      case STATE_SHOULD_CHECK_FOR_SEF:
+        long inputLength = input.getLength();
+        seekPosition.position =
+            inputLength == C.LENGTH_UNSET || inputLength < TAIL_FOOTER_LENGTH
+                ? 0
+                : inputLength - TAIL_FOOTER_LENGTH;
+        readerState = STATE_CHECKING_FOR_SEF;
+        break;
+      case STATE_CHECKING_FOR_SEF:
+        checkForSefData(input, seekPosition);
+        break;
+      case STATE_READING_SDRS:
+        readSdrs(input, seekPosition);
+        break;
+      case STATE_READING_SEF_DATA:
+        readSefData(input, slowMotionMetadataEntries);
+        seekPosition.position = 0;
+        break;
+      default:
+        throw new IllegalStateException();
+    }
+    return RESULT_SEEK;
+  }
+
+  private void checkForSefData(ExtractorInput input, PositionHolder seekPosition)
+      throws IOException {
+    ParsableByteArray scratch = new ParsableByteArray(/* limit= */ TAIL_FOOTER_LENGTH);
+    input.readFully(scratch.getData(), /* offset= */ 0, /* length= */ TAIL_FOOTER_LENGTH);
+    tailLength = scratch.readLittleEndianInt() + TAIL_FOOTER_LENGTH;
+    if (scratch.readInt() != SAMSUNG_TAIL_SIGNATURE) {
+      seekPosition.position = 0;
+      return;
     }
 
-    private void checkForSefData(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
-        ParsableByteArray parsableByteArray = new ParsableByteArray(8);
-        extractorInput.readFully(parsableByteArray.getData(), 0, 8);
-        this.tailLength = parsableByteArray.readLittleEndianInt() + 8;
-        if (parsableByteArray.readInt() != SAMSUNG_TAIL_SIGNATURE) {
-            positionHolder.position = 0L;
-        } else {
-            positionHolder.position = extractorInput.getPosition() - ((long) (this.tailLength - 12));
-            this.readerState = 2;
-        }
+    // input.getPosition is at the very end of the tail, so jump forward by tailLength, but
+    // account for the tail header, which needs to be ignored.
+    seekPosition.position = input.getPosition() - (tailLength - TAIL_HEADER_LENGTH);
+    readerState = STATE_READING_SDRS;
+  }
+
+  private void readSdrs(ExtractorInput input, PositionHolder seekPosition) throws IOException {
+    long streamLength = input.getLength();
+    int sdrsLength = tailLength - TAIL_HEADER_LENGTH - TAIL_FOOTER_LENGTH;
+    ParsableByteArray scratch = new ParsableByteArray(/* limit= */ sdrsLength);
+    input.readFully(scratch.getData(), /* offset= */ 0, /* length= */ sdrsLength);
+
+    for (int i = 0; i < sdrsLength / LENGTH_OF_ONE_SDR; i++) {
+      scratch.skipBytes(2); // SDR data sub info flag and reserved bits (2).
+      @DataType int dataType = scratch.readLittleEndianShort();
+      switch (dataType) {
+        case TYPE_SLOW_MOTION_DATA:
+        case TYPE_SUPER_SLOW_MOTION_DATA:
+        case TYPE_SUPER_SLOW_MOTION_BGM:
+        case TYPE_SUPER_SLOW_MOTION_EDIT_DATA:
+        case TYPE_SUPER_SLOW_DEFLICKERING_ON:
+          // The read int is the distance from the tail info to the start of the metadata.
+          // Calculated as an offset from the start by working backwards.
+          long startOffset = streamLength - tailLength - scratch.readLittleEndianInt();
+          int size = scratch.readLittleEndianInt();
+          dataReferences.add(new DataReference(dataType, startOffset, size));
+          break;
+        default:
+          scratch.skipBytes(8); // startPosition (4), size (4).
+      }
     }
 
-    private static int nameToDataType(String str) throws ParserException {
-        str.hashCode();
-        switch (str) {
-            case "SlowMotion_Data":
-                return TYPE_SLOW_MOTION_DATA;
-            case "Super_SlowMotion_Edit_Data":
-                return TYPE_SUPER_SLOW_MOTION_EDIT_DATA;
-            case "Super_SlowMotion_Data":
-                return TYPE_SUPER_SLOW_MOTION_DATA;
-            case "Super_SlowMotion_Deflickering_On":
-                return TYPE_SUPER_SLOW_DEFLICKERING_ON;
-            case "Super_SlowMotion_BGM":
-                return TYPE_SUPER_SLOW_MOTION_BGM;
-            default:
-                throw ParserException.createForMalformedContainer("Invalid SEF name", null);
-        }
+    if (dataReferences.isEmpty()) {
+      seekPosition.position = 0;
+      return;
     }
 
-    private void readSdrs(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
-        long length = extractorInput.getLength();
-        int i10 = this.tailLength - 20;
-        ParsableByteArray parsableByteArray = new ParsableByteArray(i10);
-        extractorInput.readFully(parsableByteArray.getData(), 0, i10);
-        for (int i11 = 0; i11 < i10 / 12; i11++) {
-            parsableByteArray.skipBytes(2);
-            short littleEndianShort = parsableByteArray.readLittleEndianShort();
-            if (littleEndianShort == TYPE_SLOW_MOTION_DATA || littleEndianShort == TYPE_SUPER_SLOW_MOTION_DATA || littleEndianShort == TYPE_SUPER_SLOW_MOTION_BGM || littleEndianShort == TYPE_SUPER_SLOW_MOTION_EDIT_DATA || littleEndianShort == TYPE_SUPER_SLOW_DEFLICKERING_ON) {
-                this.dataReferences.add(new DataReference(littleEndianShort, (length - ((long) this.tailLength)) - ((long) parsableByteArray.readLittleEndianInt()), parsableByteArray.readLittleEndianInt()));
-            } else {
-                parsableByteArray.skipBytes(8);
-            }
-        }
-        if (this.dataReferences.isEmpty()) {
-            positionHolder.position = 0L;
-        } else {
-            this.readerState = 3;
-            positionHolder.position = this.dataReferences.get(0).startOffset;
-        }
-    }
+    readerState = STATE_READING_SEF_DATA;
+    seekPosition.position = dataReferences.get(0).startOffset;
+  }
 
-    private void readSefData(ExtractorInput extractorInput, List<Metadata.Entry> list) throws IOException {
-        long position = extractorInput.getPosition();
-        int length = (int) ((extractorInput.getLength() - extractorInput.getPosition()) - ((long) this.tailLength));
-        ParsableByteArray parsableByteArray = new ParsableByteArray(length);
-        extractorInput.readFully(parsableByteArray.getData(), 0, length);
-        for (int i10 = 0; i10 < this.dataReferences.size(); i10++) {
-            DataReference dataReference = this.dataReferences.get(i10);
-            parsableByteArray.setPosition((int) (dataReference.startOffset - position));
-            parsableByteArray.skipBytes(4);
-            int littleEndianInt = parsableByteArray.readLittleEndianInt();
-            int iNameToDataType = nameToDataType(parsableByteArray.readString(littleEndianInt));
-            int i11 = dataReference.size - (littleEndianInt + 8);
-            if (iNameToDataType == TYPE_SLOW_MOTION_DATA) {
-                list.add(readSlowMotionData(parsableByteArray, i11));
-            } else if (iNameToDataType != TYPE_SUPER_SLOW_MOTION_DATA && iNameToDataType != TYPE_SUPER_SLOW_MOTION_BGM && iNameToDataType != TYPE_SUPER_SLOW_MOTION_EDIT_DATA && iNameToDataType != TYPE_SUPER_SLOW_DEFLICKERING_ON) {
-                throw new IllegalStateException();
-            }
-        }
-    }
+  private void readSefData(ExtractorInput input, List<Metadata.Entry> slowMotionMetadataEntries)
+      throws IOException {
+    long dataStartOffset = input.getPosition();
+    int totalDataLength = (int) (input.getLength() - input.getPosition() - tailLength);
+    ParsableByteArray data = new ParsableByteArray(/* limit= */ totalDataLength);
+    input.readFully(data.getData(), 0, totalDataLength);
 
-    private static SlowMotionData readSlowMotionData(ParsableByteArray parsableByteArray, int i10) throws ParserException {
-        ArrayList arrayList = new ArrayList();
-        List listF = ASTERISK_SPLITTER.f(parsableByteArray.readString(i10));
-        for (int i11 = 0; i11 < listF.size(); i11++) {
-            List listF2 = COLON_SPLITTER.f((CharSequence) listF.get(i11));
-            if (listF2.size() != 3) {
-                throw ParserException.createForMalformedContainer(null, null);
-            }
-            try {
-                arrayList.add(new SlowMotionData.Segment(Long.parseLong((String) listF2.get(0)), Long.parseLong((String) listF2.get(1)), 1 << (Integer.parseInt((String) listF2.get(2)) - 1)));
-            } catch (NumberFormatException e10) {
-                throw ParserException.createForMalformedContainer(null, e10);
-            }
-        }
-        return new SlowMotionData(arrayList);
-    }
+    for (int i = 0; i < dataReferences.size(); i++) {
+      DataReference dataReference = dataReferences.get(i);
+      int intendedPosition = (int) (dataReference.startOffset - dataStartOffset);
+      data.setPosition(intendedPosition);
 
-    public int read(ExtractorInput extractorInput, PositionHolder positionHolder, List<Metadata.Entry> list) throws IOException {
-        int i10 = this.readerState;
-        long j10 = 0;
-        if (i10 == 0) {
-            long length = extractorInput.getLength();
-            if (length != -1 && length >= 8) {
-                j10 = length - 8;
-            }
-            positionHolder.position = j10;
-            this.readerState = 1;
-        } else if (i10 == 1) {
-            checkForSefData(extractorInput, positionHolder);
-        } else if (i10 == 2) {
-            readSdrs(extractorInput, positionHolder);
-        } else {
-            if (i10 != 3) {
-                throw new IllegalStateException();
-            }
-            readSefData(extractorInput, list);
-            positionHolder.position = 0L;
-        }
-        return 1;
-    }
+      // The data type is derived from the name because the SEF format has inconsistent data type
+      // values.
+      data.skipBytes(4); // data type (2), data sub info (2).
+      int nameLength = data.readLittleEndianInt();
+      String name = data.readString(nameLength);
+      @DataType int dataType = nameToDataType(name);
 
-    public void reset() {
-        this.dataReferences.clear();
-        this.readerState = 0;
+      int remainingDataLength = dataReference.size - (8 + nameLength);
+      switch (dataType) {
+        case TYPE_SLOW_MOTION_DATA:
+          slowMotionMetadataEntries.add(readSlowMotionData(data, remainingDataLength));
+          break;
+        case TYPE_SUPER_SLOW_MOTION_DATA:
+        case TYPE_SUPER_SLOW_MOTION_BGM:
+        case TYPE_SUPER_SLOW_MOTION_EDIT_DATA:
+        case TYPE_SUPER_SLOW_DEFLICKERING_ON:
+          break;
+        default:
+          throw new IllegalStateException();
+      }
     }
+  }
+
+  private static SlowMotionData readSlowMotionData(ParsableByteArray data, int dataLength)
+      throws ParserException {
+    List<SlowMotionData.Segment> segments = new ArrayList<>();
+    String dataString = data.readString(dataLength);
+    List<String> segmentStrings = ASTERISK_SPLITTER.splitToList(dataString);
+    for (int i = 0; i < segmentStrings.size(); i++) {
+      List<String> values = COLON_SPLITTER.splitToList(segmentStrings.get(i));
+      if (values.size() != 3) {
+        throw ParserException.createForMalformedContainer(/* message= */ null, /* cause= */ null);
+      }
+      try {
+        long startTimeMs = Long.parseLong(values.get(0));
+        long endTimeMs = Long.parseLong(values.get(1));
+        int speedMode = Integer.parseInt(values.get(2));
+        int speedDivisor = 1 << (speedMode - 1);
+        segments.add(new SlowMotionData.Segment(startTimeMs, endTimeMs, speedDivisor));
+      } catch (NumberFormatException e) {
+        throw ParserException.createForMalformedContainer(/* message= */ null, /* cause= */ e);
+      }
+    }
+    return new SlowMotionData(segments);
+  }
+
+  private static @DataType int nameToDataType(String name) throws ParserException {
+    switch (name) {
+      case "SlowMotion_Data":
+        return TYPE_SLOW_MOTION_DATA;
+      case "Super_SlowMotion_Data":
+        return TYPE_SUPER_SLOW_MOTION_DATA;
+      case "Super_SlowMotion_BGM":
+        return TYPE_SUPER_SLOW_MOTION_BGM;
+      case "Super_SlowMotion_Edit_Data":
+        return TYPE_SUPER_SLOW_MOTION_EDIT_DATA;
+      case "Super_SlowMotion_Deflickering_On":
+        return TYPE_SUPER_SLOW_DEFLICKERING_ON;
+      default:
+        throw ParserException.createForMalformedContainer("Invalid SEF name", /* cause= */ null);
+    }
+  }
+
+  private static final class DataReference {
+    public final @DataType int dataType;
+    public final long startOffset;
+    public final int size;
+
+    public DataReference(@DataType int dataType, long startOffset, int size) {
+      this.dataType = dataType;
+      this.startOffset = startOffset;
+      this.size = size;
+    }
+  }
 }

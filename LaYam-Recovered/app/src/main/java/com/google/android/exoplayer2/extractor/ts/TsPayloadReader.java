@@ -1,118 +1,231 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor.ts;
 
+import static java.lang.annotation.ElementType.TYPE_USE;
+
 import android.util.SparseArray;
+import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.ParserException;
 import com.google.android.exoplayer2.extractor.ExtractorOutput;
+import com.google.android.exoplayer2.extractor.TrackOutput;
 import com.google.android.exoplayer2.util.ParsableByteArray;
 import com.google.android.exoplayer2.util.TimestampAdjuster;
 import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Parses TS packet payload data. */
 public interface TsPayloadReader {
-    public static final int FLAG_DATA_ALIGNMENT_INDICATOR = 4;
-    public static final int FLAG_PAYLOAD_UNIT_START_INDICATOR = 1;
-    public static final int FLAG_RANDOM_ACCESS_INDICATOR = 2;
 
-    public static final class DvbSubtitleInfo {
-        public final byte[] initializationData;
-        public final String language;
-        public final int type;
+  /** Factory of {@link TsPayloadReader} instances. */
+  interface Factory {
 
-        public DvbSubtitleInfo(String str, int i10, byte[] bArr) {
-            this.language = str;
-            this.type = i10;
-            this.initializationData = bArr;
-        }
+    /**
+     * Returns the initial mapping from PIDs to payload readers.
+     *
+     * <p>This method allows the injection of payload readers for reserved PIDs, excluding PID 0.
+     *
+     * @return A {@link SparseArray} that maps PIDs to payload readers.
+     */
+    SparseArray<TsPayloadReader> createInitialPayloadReaders();
+
+    /**
+     * Returns a {@link TsPayloadReader} for a given stream type and elementary stream information.
+     * May return null if the stream type is not supported.
+     *
+     * @param streamType Stream type value as defined in the PMT entry or associated descriptors.
+     * @param esInfo Information associated to the elementary stream provided in the PMT.
+     * @return A {@link TsPayloadReader} for the packet stream carried by the provided pid, or
+     *     {@code null} if the stream is not supported.
+     */
+    @Nullable
+    TsPayloadReader createPayloadReader(int streamType, EsInfo esInfo);
+  }
+
+  /** Holds information associated with a PMT entry. */
+  final class EsInfo {
+
+    public final int streamType;
+    @Nullable public final String language;
+    public final List<DvbSubtitleInfo> dvbSubtitleInfos;
+    public final byte[] descriptorBytes;
+
+    /**
+     * @param streamType The type of the stream as defined by the {@link TsExtractor}{@code
+     *     .TS_STREAM_TYPE_*}.
+     * @param language The language of the stream, as defined by ISO/IEC 13818-1, section 2.6.18.
+     * @param dvbSubtitleInfos Information about DVB subtitles associated to the stream.
+     * @param descriptorBytes The descriptor bytes associated to the stream.
+     */
+    public EsInfo(
+        int streamType,
+        @Nullable String language,
+        @Nullable List<DvbSubtitleInfo> dvbSubtitleInfos,
+        byte[] descriptorBytes) {
+      this.streamType = streamType;
+      this.language = language;
+      this.dvbSubtitleInfos =
+          dvbSubtitleInfos == null
+              ? Collections.emptyList()
+              : Collections.unmodifiableList(dvbSubtitleInfos);
+      this.descriptorBytes = descriptorBytes;
+    }
+  }
+
+  /**
+   * Holds information about a DVB subtitle, as defined in ETSI EN 300 468 V1.11.1 section 6.2.41.
+   */
+  final class DvbSubtitleInfo {
+
+    public final String language;
+    public final int type;
+    public final byte[] initializationData;
+
+    /**
+     * @param language The ISO 639-2 three-letter language code.
+     * @param type The subtitling type.
+     * @param initializationData The composition and ancillary page ids.
+     */
+    public DvbSubtitleInfo(String language, int type, byte[] initializationData) {
+      this.language = language;
+      this.type = type;
+      this.initializationData = initializationData;
+    }
+  }
+
+  /** Generates track ids for initializing {@link TsPayloadReader}s' {@link TrackOutput}s. */
+  final class TrackIdGenerator {
+
+    private static final int ID_UNSET = Integer.MIN_VALUE;
+
+    private final String formatIdPrefix;
+    private final int firstTrackId;
+    private final int trackIdIncrement;
+    private int trackId;
+    private String formatId;
+
+    public TrackIdGenerator(int firstTrackId, int trackIdIncrement) {
+      this(ID_UNSET, firstTrackId, trackIdIncrement);
     }
 
-    public static final class EsInfo {
-        public final byte[] descriptorBytes;
-        public final List<DvbSubtitleInfo> dvbSubtitleInfos;
-
-        @Nullable
-        public final String language;
-        public final int streamType;
-
-        public EsInfo(int i10, @Nullable String str, @Nullable List<DvbSubtitleInfo> list, byte[] bArr) {
-            this.streamType = i10;
-            this.language = str;
-            this.dvbSubtitleInfos = list == null ? Collections.emptyList() : Collections.unmodifiableList(list);
-            this.descriptorBytes = bArr;
-        }
+    public TrackIdGenerator(int programNumber, int firstTrackId, int trackIdIncrement) {
+      this.formatIdPrefix = programNumber != ID_UNSET ? programNumber + "/" : "";
+      this.firstTrackId = firstTrackId;
+      this.trackIdIncrement = trackIdIncrement;
+      trackId = ID_UNSET;
+      formatId = "";
     }
 
-    public interface Factory {
-        SparseArray<TsPayloadReader> createInitialPayloadReaders();
-
-        @Nullable
-        TsPayloadReader createPayloadReader(int i10, EsInfo esInfo);
+    /**
+     * Generates a new set of track and track format ids. Must be called before {@code get*}
+     * methods.
+     */
+    public void generateNewId() {
+      trackId = trackId == ID_UNSET ? firstTrackId : trackId + trackIdIncrement;
+      formatId = formatIdPrefix + trackId;
     }
 
-    @Target({ElementType.TYPE_USE})
-    @Documented
-    @Retention(RetentionPolicy.SOURCE)
-    public @interface Flags {
+    /**
+     * Returns the last generated track id. Must be called after the first {@link #generateNewId()}
+     * call.
+     *
+     * @return The last generated track id.
+     */
+    public int getTrackId() {
+      maybeThrowUninitializedError();
+      return trackId;
     }
 
-    public static final class TrackIdGenerator {
-        private static final int ID_UNSET = Integer.MIN_VALUE;
-        private final int firstTrackId;
-        private String formatId;
-        private final String formatIdPrefix;
-        private int trackId;
-        private final int trackIdIncrement;
-
-        public TrackIdGenerator(int i10, int i11) {
-            this(Integer.MIN_VALUE, i10, i11);
-        }
-
-        private void maybeThrowUninitializedError() {
-            if (this.trackId == Integer.MIN_VALUE) {
-                throw new IllegalStateException("generateNewId() must be called before retrieving ids.");
-            }
-        }
-
-        public void generateNewId() {
-            int i10 = this.trackId;
-            this.trackId = i10 == Integer.MIN_VALUE ? this.firstTrackId : i10 + this.trackIdIncrement;
-            this.formatId = this.formatIdPrefix + this.trackId;
-        }
-
-        public String getFormatId() {
-            maybeThrowUninitializedError();
-            return this.formatId;
-        }
-
-        public int getTrackId() {
-            maybeThrowUninitializedError();
-            return this.trackId;
-        }
-
-        public TrackIdGenerator(int i10, int i11, int i12) {
-            String str;
-            if (i10 != Integer.MIN_VALUE) {
-                str = i10 + "/";
-            } else {
-                str = "";
-            }
-            this.formatIdPrefix = str;
-            this.firstTrackId = i11;
-            this.trackIdIncrement = i12;
-            this.trackId = Integer.MIN_VALUE;
-            this.formatId = "";
-        }
+    /**
+     * Returns the last generated format id, with the format {@code "programNumber/trackId"}. If no
+     * {@code programNumber} was provided, the {@code trackId} alone is used as format id. Must be
+     * called after the first {@link #generateNewId()} call.
+     *
+     * @return The last generated format id, with the format {@code "programNumber/trackId"}. If no
+     *     {@code programNumber} was provided, the {@code trackId} alone is used as format id.
+     */
+    public String getFormatId() {
+      maybeThrowUninitializedError();
+      return formatId;
     }
 
-    void consume(ParsableByteArray parsableByteArray, int i10) throws ParserException;
+    private void maybeThrowUninitializedError() {
+      if (trackId == ID_UNSET) {
+        throw new IllegalStateException("generateNewId() must be called before retrieving ids.");
+      }
+    }
+  }
 
-    void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TrackIdGenerator trackIdGenerator);
+  /**
+   * Contextual flags indicating the presence of indicators in the TS packet or PES packet headers.
+   */
+  @Documented
+  @Retention(RetentionPolicy.SOURCE)
+  @Target(TYPE_USE)
+  @IntDef(
+      flag = true,
+      value = {
+        FLAG_PAYLOAD_UNIT_START_INDICATOR,
+        FLAG_RANDOM_ACCESS_INDICATOR,
+        FLAG_DATA_ALIGNMENT_INDICATOR
+      })
+  @interface Flags {}
 
-    void seek();
+  /** Indicates the presence of the payload_unit_start_indicator in the TS packet header. */
+  int FLAG_PAYLOAD_UNIT_START_INDICATOR = 1;
+  /**
+   * Indicates the presence of the random_access_indicator in the TS packet header adaptation field.
+   */
+  int FLAG_RANDOM_ACCESS_INDICATOR = 1 << 1;
+  /** Indicates the presence of the data_alignment_indicator in the PES header. */
+  int FLAG_DATA_ALIGNMENT_INDICATOR = 1 << 2;
+
+  /**
+   * Initializes the payload reader.
+   *
+   * @param timestampAdjuster A timestamp adjuster for offsetting and scaling sample timestamps.
+   * @param extractorOutput The {@link ExtractorOutput} that receives the extracted data.
+   * @param idGenerator A {@link PesReader.TrackIdGenerator} that generates unique track ids for the
+   *     {@link TrackOutput}s.
+   */
+  void init(
+      TimestampAdjuster timestampAdjuster,
+      ExtractorOutput extractorOutput,
+      TrackIdGenerator idGenerator);
+
+  /**
+   * Notifies the reader that a seek has occurred.
+   *
+   * <p>Following a call to this method, the data passed to the next invocation of {@link #consume}
+   * will not be a continuation of the data that was previously passed. Hence the reader should
+   * reset any internal state.
+   */
+  void seek();
+
+  /**
+   * Consumes the payload of a TS packet.
+   *
+   * @param data The TS packet. The position will be set to the start of the payload.
+   * @param flags See {@link Flags}.
+   * @throws ParserException If the payload could not be parsed.
+   */
+  void consume(ParsableByteArray data, @Flags int flags) throws ParserException;
 }

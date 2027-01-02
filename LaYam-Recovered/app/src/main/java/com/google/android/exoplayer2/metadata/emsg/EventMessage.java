@@ -1,136 +1,190 @@
+/*
+ * Copyright (C) 2017 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.metadata.emsg;
+
+import static com.google.android.exoplayer2.util.Util.castNonNull;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import com.google.android.exoplayer2.Format;
-import com.google.android.exoplayer2.MediaMetadata;
 import com.google.android.exoplayer2.metadata.Metadata;
-import com.google.android.exoplayer2.metadata.a;
 import com.google.android.exoplayer2.util.MimeTypes;
 import com.google.android.exoplayer2.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** An Event Message (emsg) as defined in ISO 23009-1. */
 public final class EventMessage implements Metadata.Entry {
 
-    @VisibleForTesting
-    public static final String ID3_SCHEME_ID_AOM = "https://aomedia.org/emsg/ID3";
-    private static final String ID3_SCHEME_ID_APPLE = "https://developer.apple.com/streaming/emsg-id3";
+  /**
+   * emsg scheme_id_uri from the <a href="https://aomediacodec.github.io/av1-id3/#semantics">CMAF
+   * spec</a>.
+   */
+  @VisibleForTesting public static final String ID3_SCHEME_ID_AOM = "https://aomedia.org/emsg/ID3";
 
-    @VisibleForTesting
-    public static final String SCTE35_SCHEME_ID = "urn:scte:scte35:2014:bin";
-    public final long durationMs;
-    private int hashCode;
+  /**
+   * The Apple-hosted scheme_id equivalent to {@code ID3_SCHEME_ID_AOM} - used before AOM adoption.
+   */
+  private static final String ID3_SCHEME_ID_APPLE =
+      "https://developer.apple.com/streaming/emsg-id3";
 
-    /* JADX INFO: renamed from: id, reason: collision with root package name */
-    public final long f16803id;
-    public final byte[] messageData;
-    public final String schemeIdUri;
-    public final String value;
-    private static final Format ID3_FORMAT = new Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_ID3).build();
-    private static final Format SCTE35_FORMAT = new Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_SCTE35).build();
-    public static final Parcelable.Creator<EventMessage> CREATOR = new Parcelable.Creator<EventMessage>() { // from class: com.google.android.exoplayer2.metadata.emsg.EventMessage.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
-        public EventMessage createFromParcel(Parcel parcel) {
-            return new EventMessage(parcel);
-        }
+  /**
+   * scheme_id_uri from section 7.3.2 of <a
+   * href="https://www.scte.org/SCTEDocs/Standards/ANSI_SCTE%20214-3%202015.pdf">SCTE 214-3
+   * 2015</a>.
+   */
+  @VisibleForTesting public static final String SCTE35_SCHEME_ID = "urn:scte:scte35:2014:bin";
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
-        public EventMessage[] newArray(int i10) {
-            return new EventMessage[i10];
-        }
-    };
+  private static final Format ID3_FORMAT =
+      new Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_ID3).build();
+  private static final Format SCTE35_FORMAT =
+      new Format.Builder().setSampleMimeType(MimeTypes.APPLICATION_SCTE35).build();
 
-    public EventMessage(String str, String str2, long j10, long j11, byte[] bArr) {
-        this.schemeIdUri = str;
-        this.value = str2;
-        this.durationMs = j10;
-        this.f16803id = j11;
-        this.messageData = bArr;
-    }
+  /** The message scheme. */
+  public final String schemeIdUri;
 
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
-    }
+  /** The value for the event. */
+  public final String value;
 
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || EventMessage.class != obj.getClass()) {
-            return false;
-        }
-        EventMessage eventMessage = (EventMessage) obj;
-        return this.durationMs == eventMessage.durationMs && this.f16803id == eventMessage.f16803id && Util.areEqual(this.schemeIdUri, eventMessage.schemeIdUri) && Util.areEqual(this.value, eventMessage.value) && Arrays.equals(this.messageData, eventMessage.messageData);
-    }
+  /** The duration of the event in milliseconds. */
+  public final long durationMs;
 
-    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
-    @Nullable
-    public byte[] getWrappedMetadataBytes() {
-        if (getWrappedMetadataFormat() != null) {
-            return this.messageData;
-        }
+  /** The instance identifier. */
+  public final long id;
+
+  /** The body of the message. */
+  public final byte[] messageData;
+
+  // Lazily initialized hashcode.
+  private int hashCode;
+
+  /**
+   * @param schemeIdUri The message scheme.
+   * @param value The value for the event.
+   * @param durationMs The duration of the event in milliseconds.
+   * @param id The instance identifier.
+   * @param messageData The body of the message.
+   */
+  public EventMessage(
+      String schemeIdUri, String value, long durationMs, long id, byte[] messageData) {
+    this.schemeIdUri = schemeIdUri;
+    this.value = value;
+    this.durationMs = durationMs;
+    this.id = id;
+    this.messageData = messageData;
+  }
+
+  /* package */ EventMessage(Parcel in) {
+    schemeIdUri = castNonNull(in.readString());
+    value = castNonNull(in.readString());
+    durationMs = in.readLong();
+    id = in.readLong();
+    messageData = castNonNull(in.createByteArray());
+  }
+
+  @Override
+  @Nullable
+  public Format getWrappedMetadataFormat() {
+    switch (schemeIdUri) {
+      case ID3_SCHEME_ID_AOM:
+      case ID3_SCHEME_ID_APPLE:
+        return ID3_FORMAT;
+      case SCTE35_SCHEME_ID:
+        return SCTE35_FORMAT;
+      default:
         return null;
     }
+  }
 
-    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
-    @Nullable
-    public Format getWrappedMetadataFormat() {
-        String str = this.schemeIdUri;
-        str.hashCode();
-        switch (str) {
-            case "urn:scte:scte35:2014:bin":
-                return SCTE35_FORMAT;
-            case "https://aomedia.org/emsg/ID3":
-            case "https://developer.apple.com/streaming/emsg-id3":
-                return ID3_FORMAT;
-            default:
-                return null;
+  @Override
+  @Nullable
+  public byte[] getWrappedMetadataBytes() {
+    return getWrappedMetadataFormat() != null ? messageData : null;
+  }
+
+  @Override
+  public int hashCode() {
+    if (hashCode == 0) {
+      int result = 17;
+      result = 31 * result + (schemeIdUri != null ? schemeIdUri.hashCode() : 0);
+      result = 31 * result + (value != null ? value.hashCode() : 0);
+      result = 31 * result + (int) (durationMs ^ (durationMs >>> 32));
+      result = 31 * result + (int) (id ^ (id >>> 32));
+      result = 31 * result + Arrays.hashCode(messageData);
+      hashCode = result;
+    }
+    return hashCode;
+  }
+
+  @Override
+  public boolean equals(@Nullable Object obj) {
+    if (this == obj) {
+      return true;
+    }
+    if (obj == null || getClass() != obj.getClass()) {
+      return false;
+    }
+    EventMessage other = (EventMessage) obj;
+    return durationMs == other.durationMs
+        && id == other.id
+        && Util.areEqual(schemeIdUri, other.schemeIdUri)
+        && Util.areEqual(value, other.value)
+        && Arrays.equals(messageData, other.messageData);
+  }
+
+  @Override
+  public String toString() {
+    return "EMSG: scheme="
+        + schemeIdUri
+        + ", id="
+        + id
+        + ", durationMs="
+        + durationMs
+        + ", value="
+        + value;
+  }
+
+  // Parcelable implementation.
+
+  @Override
+  public int describeContents() {
+    return 0;
+  }
+
+  @Override
+  public void writeToParcel(Parcel dest, int flags) {
+    dest.writeString(schemeIdUri);
+    dest.writeString(value);
+    dest.writeLong(durationMs);
+    dest.writeLong(id);
+    dest.writeByteArray(messageData);
+  }
+
+  public static final Parcelable.Creator<EventMessage> CREATOR =
+      new Parcelable.Creator<EventMessage>() {
+
+        @Override
+        public EventMessage createFromParcel(Parcel in) {
+          return new EventMessage(in);
         }
-    }
 
-    public int hashCode() {
-        if (this.hashCode == 0) {
-            String str = this.schemeIdUri;
-            int iHashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
-            String str2 = this.value;
-            int iHashCode2 = str2 != null ? str2.hashCode() : 0;
-            long j10 = this.durationMs;
-            int i10 = (((iHashCode + iHashCode2) * 31) + ((int) (j10 ^ (j10 >>> 32)))) * 31;
-            long j11 = this.f16803id;
-            this.hashCode = ((i10 + ((int) (j11 ^ (j11 >>> 32)))) * 31) + Arrays.hashCode(this.messageData);
+        @Override
+        public EventMessage[] newArray(int size) {
+          return new EventMessage[size];
         }
-        return this.hashCode;
-    }
-
-    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
-    public /* synthetic */ void populateMediaMetadata(MediaMetadata.Builder builder) {
-        a.c(this, builder);
-    }
-
-    public String toString() {
-        return "EMSG: scheme=" + this.schemeIdUri + ", id=" + this.f16803id + ", durationMs=" + this.durationMs + ", value=" + this.value;
-    }
-
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i10) {
-        parcel.writeString(this.schemeIdUri);
-        parcel.writeString(this.value);
-        parcel.writeLong(this.durationMs);
-        parcel.writeLong(this.f16803id);
-        parcel.writeByteArray(this.messageData);
-    }
-
-    public EventMessage(Parcel parcel) {
-        this.schemeIdUri = (String) Util.castNonNull(parcel.readString());
-        this.value = (String) Util.castNonNull(parcel.readString());
-        this.durationMs = parcel.readLong();
-        this.f16803id = parcel.readLong();
-        this.messageData = (byte[]) Util.castNonNull(parcel.createByteArray());
-    }
+      };
 }

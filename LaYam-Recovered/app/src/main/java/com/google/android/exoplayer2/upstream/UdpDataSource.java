@@ -1,9 +1,27 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.upstream;
+
+import static com.google.android.exoplayer2.util.Assertions.checkNotNull;
+import static java.lang.Math.min;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.PlaybackException;
-import com.google.android.exoplayer2.util.Assertions;
 import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
@@ -12,140 +30,165 @@ import java.net.InetSocketAddress;
 import java.net.MulticastSocket;
 import java.net.SocketTimeoutException;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** A UDP {@link DataSource}. */
 public final class UdpDataSource extends BaseDataSource {
-    public static final int DEFAULT_MAX_PACKET_SIZE = 2000;
-    public static final int DEFAULT_SOCKET_TIMEOUT_MILLIS = 8000;
-    public static final int UDP_PORT_UNSET = -1;
 
-    @Nullable
-    private InetAddress address;
+  /** Thrown when an error is encountered when trying to read from a {@link UdpDataSource}. */
+  public static final class UdpDataSourceException extends DataSourceException {
 
-    @Nullable
-    private MulticastSocket multicastSocket;
-    private boolean opened;
-    private final DatagramPacket packet;
-    private final byte[] packetBuffer;
-    private int packetRemaining;
+    /**
+     * Creates a {@code UdpDataSourceException}.
+     *
+     * @param cause The error cause.
+     * @param errorCode Reason of the error, should be one of the {@code ERROR_CODE_IO_*} in {@link
+     *     PlaybackException.ErrorCode}.
+     */
+    public UdpDataSourceException(Throwable cause, @PlaybackException.ErrorCode int errorCode) {
+      super(cause, errorCode);
+    }
+  }
 
-    @Nullable
-    private DatagramSocket socket;
-    private final int socketTimeoutMillis;
+  /** The default maximum datagram packet size, in bytes. */
+  public static final int DEFAULT_MAX_PACKET_SIZE = 2000;
 
-    @Nullable
-    private Uri uri;
+  /** The default socket timeout, in milliseconds. */
+  public static final int DEFAULT_SOCKET_TIMEOUT_MILLIS = 8 * 1000;
 
-    public static final class UdpDataSourceException extends DataSourceException {
-        public UdpDataSourceException(Throwable th, int i10) {
-            super(th, i10);
-        }
+  public static final int UDP_PORT_UNSET = -1;
+
+  private final int socketTimeoutMillis;
+  private final byte[] packetBuffer;
+  private final DatagramPacket packet;
+
+  @Nullable private Uri uri;
+  @Nullable private DatagramSocket socket;
+  @Nullable private MulticastSocket multicastSocket;
+  @Nullable private InetAddress address;
+  private boolean opened;
+
+  private int packetRemaining;
+
+  public UdpDataSource() {
+    this(DEFAULT_MAX_PACKET_SIZE);
+  }
+
+  /**
+   * Constructs a new instance.
+   *
+   * @param maxPacketSize The maximum datagram packet size, in bytes.
+   */
+  public UdpDataSource(int maxPacketSize) {
+    this(maxPacketSize, DEFAULT_SOCKET_TIMEOUT_MILLIS);
+  }
+
+  /**
+   * Constructs a new instance.
+   *
+   * @param maxPacketSize The maximum datagram packet size, in bytes.
+   * @param socketTimeoutMillis The socket timeout in milliseconds. A timeout of zero is interpreted
+   *     as an infinite timeout.
+   */
+  public UdpDataSource(int maxPacketSize, int socketTimeoutMillis) {
+    super(/* isNetwork= */ true);
+    this.socketTimeoutMillis = socketTimeoutMillis;
+    packetBuffer = new byte[maxPacketSize];
+    packet = new DatagramPacket(packetBuffer, 0, maxPacketSize);
+  }
+
+  @Override
+  public long open(DataSpec dataSpec) throws UdpDataSourceException {
+    uri = dataSpec.uri;
+    String host = checkNotNull(uri.getHost());
+    int port = uri.getPort();
+    transferInitializing(dataSpec);
+    try {
+      address = InetAddress.getByName(host);
+      InetSocketAddress socketAddress = new InetSocketAddress(address, port);
+      if (address.isMulticastAddress()) {
+        multicastSocket = new MulticastSocket(socketAddress);
+        multicastSocket.joinGroup(address);
+        socket = multicastSocket;
+      } else {
+        socket = new DatagramSocket(socketAddress);
+      }
+      socket.setSoTimeout(socketTimeoutMillis);
+    } catch (SecurityException e) {
+      throw new UdpDataSourceException(e, PlaybackException.ERROR_CODE_IO_NO_PERMISSION);
+    } catch (IOException e) {
+      throw new UdpDataSourceException(
+          e, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED);
     }
 
-    public UdpDataSource() {
-        this(2000);
+    opened = true;
+    transferStarted(dataSpec);
+    return C.LENGTH_UNSET;
+  }
+
+  @Override
+  public int read(byte[] buffer, int offset, int length) throws UdpDataSourceException {
+    if (length == 0) {
+      return 0;
     }
 
-    @Override // com.google.android.exoplayer2.upstream.DataSource
-    public void close() {
-        this.uri = null;
-        MulticastSocket multicastSocket = this.multicastSocket;
-        if (multicastSocket != null) {
-            try {
-                multicastSocket.leaveGroup((InetAddress) Assertions.checkNotNull(this.address));
-            } catch (IOException unused) {
-            }
-            this.multicastSocket = null;
-        }
-        DatagramSocket datagramSocket = this.socket;
-        if (datagramSocket != null) {
-            datagramSocket.close();
-            this.socket = null;
-        }
-        this.address = null;
-        this.packetRemaining = 0;
-        if (this.opened) {
-            this.opened = false;
-            transferEnded();
-        }
+    if (packetRemaining == 0) {
+      // We've read all of the data from the current packet. Get another.
+      try {
+        checkNotNull(socket).receive(packet);
+      } catch (SocketTimeoutException e) {
+        throw new UdpDataSourceException(
+            e, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT);
+      } catch (IOException e) {
+        throw new UdpDataSourceException(
+            e, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED);
+      }
+      packetRemaining = packet.getLength();
+      bytesTransferred(packetRemaining);
     }
 
-    public int getLocalPort() {
-        DatagramSocket datagramSocket = this.socket;
-        if (datagramSocket == null) {
-            return -1;
-        }
-        return datagramSocket.getLocalPort();
-    }
+    int packetOffset = packet.getLength() - packetRemaining;
+    int bytesToRead = min(packetRemaining, length);
+    System.arraycopy(packetBuffer, packetOffset, buffer, offset, bytesToRead);
+    packetRemaining -= bytesToRead;
+    return bytesToRead;
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.DataSource
-    @Nullable
-    public Uri getUri() {
-        return this.uri;
-    }
+  @Override
+  @Nullable
+  public Uri getUri() {
+    return uri;
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.DataSource
-    public long open(DataSpec dataSpec) throws UdpDataSourceException {
-        Uri uri = dataSpec.uri;
-        this.uri = uri;
-        String str = (String) Assertions.checkNotNull(uri.getHost());
-        int port = this.uri.getPort();
-        transferInitializing(dataSpec);
-        try {
-            this.address = InetAddress.getByName(str);
-            InetSocketAddress inetSocketAddress = new InetSocketAddress(this.address, port);
-            if (this.address.isMulticastAddress()) {
-                MulticastSocket multicastSocket = new MulticastSocket(inetSocketAddress);
-                this.multicastSocket = multicastSocket;
-                multicastSocket.joinGroup(this.address);
-                this.socket = this.multicastSocket;
-            } else {
-                this.socket = new DatagramSocket(inetSocketAddress);
-            }
-            this.socket.setSoTimeout(this.socketTimeoutMillis);
-            this.opened = true;
-            transferStarted(dataSpec);
-            return -1L;
-        } catch (IOException e10) {
-            throw new UdpDataSourceException(e10, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED);
-        } catch (SecurityException e11) {
-            throw new UdpDataSourceException(e11, PlaybackException.ERROR_CODE_IO_NO_PERMISSION);
-        }
+  @Override
+  public void close() {
+    uri = null;
+    if (multicastSocket != null) {
+      try {
+        multicastSocket.leaveGroup(checkNotNull(address));
+      } catch (IOException e) {
+        // Do nothing.
+      }
+      multicastSocket = null;
     }
+    if (socket != null) {
+      socket.close();
+      socket = null;
+    }
+    address = null;
+    packetRemaining = 0;
+    if (opened) {
+      opened = false;
+      transferEnded();
+    }
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.DataReader
-    public int read(byte[] bArr, int i10, int i11) throws UdpDataSourceException {
-        if (i11 == 0) {
-            return 0;
-        }
-        if (this.packetRemaining == 0) {
-            try {
-                ((DatagramSocket) Assertions.checkNotNull(this.socket)).receive(this.packet);
-                int length = this.packet.getLength();
-                this.packetRemaining = length;
-                bytesTransferred(length);
-            } catch (SocketTimeoutException e10) {
-                throw new UdpDataSourceException(e10, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT);
-            } catch (IOException e11) {
-                throw new UdpDataSourceException(e11, PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED);
-            }
-        }
-        int length2 = this.packet.getLength();
-        int i12 = this.packetRemaining;
-        int iMin = Math.min(i12, i11);
-        System.arraycopy(this.packetBuffer, length2 - i12, bArr, i10, iMin);
-        this.packetRemaining -= iMin;
-        return iMin;
+  /**
+   * Returns the local port number opened for the UDP connection, or {@link #UDP_PORT_UNSET} if no
+   * connection is open
+   */
+  public int getLocalPort() {
+    if (socket == null) {
+      return UDP_PORT_UNSET;
     }
-
-    public UdpDataSource(int i10) {
-        this(i10, 8000);
-    }
-
-    public UdpDataSource(int i10, int i11) {
-        super(true);
-        this.socketTimeoutMillis = i11;
-        byte[] bArr = new byte[i10];
-        this.packetBuffer = bArr;
-        this.packet = new DatagramPacket(bArr, 0, i10);
-    }
+    return socket.getLocalPort();
+  }
 }

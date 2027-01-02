@@ -1,104 +1,153 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor.ogg;
 
+import static com.google.android.exoplayer2.extractor.ExtractorUtil.readFullyQuietly;
+import static com.google.android.exoplayer2.extractor.ExtractorUtil.skipFullyQuietly;
+import static java.lang.Math.max;
+
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.extractor.ExtractorInput;
-import com.google.android.exoplayer2.extractor.ExtractorUtil;
 import com.google.android.exoplayer2.util.Assertions;
 import com.google.android.exoplayer2.util.ParsableByteArray;
 import java.io.IOException;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class OggPacket {
-    private boolean populated;
-    private int segmentCount;
-    private final OggPageHeader pageHeader = new OggPageHeader();
-    private final ParsableByteArray packetArray = new ParsableByteArray(new byte[OggPageHeader.MAX_PAGE_PAYLOAD], 0);
-    private int currentSegmentIndex = -1;
+/** OGG packet class. */
+/* package */ final class OggPacket {
 
-    private int calculatePacketSize(int i10) {
-        int i11;
-        int i12 = 0;
-        this.segmentCount = 0;
-        do {
-            int i13 = this.segmentCount;
-            int i14 = i10 + i13;
-            OggPageHeader oggPageHeader = this.pageHeader;
-            if (i14 >= oggPageHeader.pageSegmentCount) {
-                break;
-            }
-            int[] iArr = oggPageHeader.laces;
-            this.segmentCount = i13 + 1;
-            i11 = iArr[i13 + i10];
-            i12 += i11;
-        } while (i11 == 255);
-        return i12;
+  private final OggPageHeader pageHeader = new OggPageHeader();
+  private final ParsableByteArray packetArray =
+      new ParsableByteArray(new byte[OggPageHeader.MAX_PAGE_PAYLOAD], 0);
+
+  private int currentSegmentIndex = C.INDEX_UNSET;
+  private int segmentCount;
+  private boolean populated;
+
+  /** Resets this reader. */
+  public void reset() {
+    pageHeader.reset();
+    packetArray.reset(/* limit= */ 0);
+    currentSegmentIndex = C.INDEX_UNSET;
+    populated = false;
+  }
+
+  /**
+   * Reads the next packet of the ogg stream. In case of an {@code IOException} the caller must make
+   * sure to pass the same instance of {@code ParsableByteArray} to this method again so this reader
+   * can resume properly from an error while reading a continued packet spanned across multiple
+   * pages.
+   *
+   * @param input The {@link ExtractorInput} to read data from.
+   * @return {@code true} if the read was successful. The read fails if the end of the input is
+   *     encountered without reading the whole packet.
+   * @throws IOException If reading from the input fails.
+   */
+  public boolean populate(ExtractorInput input) throws IOException {
+    Assertions.checkState(input != null);
+
+    if (populated) {
+      populated = false;
+      packetArray.reset(/* limit= */ 0);
     }
 
-    public OggPageHeader getPageHeader() {
-        return this.pageHeader;
-    }
-
-    public ParsableByteArray getPayload() {
-        return this.packetArray;
-    }
-
-    public boolean populate(ExtractorInput extractorInput) throws IOException {
-        int i10;
-        Assertions.checkState(extractorInput != null);
-        if (this.populated) {
-            this.populated = false;
-            this.packetArray.reset(0);
+    while (!populated) {
+      if (currentSegmentIndex < 0) {
+        // We're at the start of a page.
+        if (!pageHeader.skipToNextPage(input) || !pageHeader.populate(input, /* quiet= */ true)) {
+          return false;
         }
-        while (!this.populated) {
-            if (this.currentSegmentIndex < 0) {
-                if (!this.pageHeader.skipToNextPage(extractorInput) || !this.pageHeader.populate(extractorInput, true)) {
-                    return false;
-                }
-                OggPageHeader oggPageHeader = this.pageHeader;
-                int iCalculatePacketSize = oggPageHeader.headerSize;
-                if ((oggPageHeader.type & 1) == 1 && this.packetArray.limit() == 0) {
-                    iCalculatePacketSize += calculatePacketSize(0);
-                    i10 = this.segmentCount;
-                } else {
-                    i10 = 0;
-                }
-                if (!ExtractorUtil.skipFullyQuietly(extractorInput, iCalculatePacketSize)) {
-                    return false;
-                }
-                this.currentSegmentIndex = i10;
-            }
-            int iCalculatePacketSize2 = calculatePacketSize(this.currentSegmentIndex);
-            int i11 = this.currentSegmentIndex + this.segmentCount;
-            if (iCalculatePacketSize2 > 0) {
-                ParsableByteArray parsableByteArray = this.packetArray;
-                parsableByteArray.ensureCapacity(parsableByteArray.limit() + iCalculatePacketSize2);
-                if (!ExtractorUtil.readFullyQuietly(extractorInput, this.packetArray.getData(), this.packetArray.limit(), iCalculatePacketSize2)) {
-                    return false;
-                }
-                ParsableByteArray parsableByteArray2 = this.packetArray;
-                parsableByteArray2.setLimit(parsableByteArray2.limit() + iCalculatePacketSize2);
-                this.populated = this.pageHeader.laces[i11 + (-1)] != 255;
-            }
-            if (i11 == this.pageHeader.pageSegmentCount) {
-                i11 = -1;
-            }
-            this.currentSegmentIndex = i11;
+        int segmentIndex = 0;
+        int bytesToSkip = pageHeader.headerSize;
+        if ((pageHeader.type & 0x01) == 0x01 && packetArray.limit() == 0) {
+          // After seeking, the first packet may be the remainder
+          // part of a continued packet which has to be discarded.
+          bytesToSkip += calculatePacketSize(segmentIndex);
+          segmentIndex += segmentCount;
         }
-        return true;
-    }
-
-    public void reset() {
-        this.pageHeader.reset();
-        this.packetArray.reset(0);
-        this.currentSegmentIndex = -1;
-        this.populated = false;
-    }
-
-    public void trimPayload() {
-        if (this.packetArray.getData().length == 65025) {
-            return;
+        if (!skipFullyQuietly(input, bytesToSkip)) {
+          return false;
         }
-        ParsableByteArray parsableByteArray = this.packetArray;
-        parsableByteArray.reset(Arrays.copyOf(parsableByteArray.getData(), Math.max(OggPageHeader.MAX_PAGE_PAYLOAD, this.packetArray.limit())), this.packetArray.limit());
+        currentSegmentIndex = segmentIndex;
+      }
+
+      int size = calculatePacketSize(currentSegmentIndex);
+      int segmentIndex = currentSegmentIndex + segmentCount;
+      if (size > 0) {
+        packetArray.ensureCapacity(packetArray.limit() + size);
+        if (!readFullyQuietly(input, packetArray.getData(), packetArray.limit(), size)) {
+          return false;
+        }
+        packetArray.setLimit(packetArray.limit() + size);
+        populated = pageHeader.laces[segmentIndex - 1] != 255;
+      }
+      // Advance now since we are sure reading didn't throw an exception.
+      currentSegmentIndex =
+          segmentIndex == pageHeader.pageSegmentCount ? C.INDEX_UNSET : segmentIndex;
     }
+    return true;
+  }
+
+  /**
+   * An OGG Packet may span multiple pages. Returns the {@link OggPageHeader} of the last page read,
+   * or an empty header if the packet has yet to be populated.
+   *
+   * <p>Note that the returned {@link OggPageHeader} is mutable and may be updated during subsequent
+   * calls to {@link #populate(ExtractorInput)}.
+   *
+   * @return the {@code PageHeader} of the last page read or an empty header if the packet has yet
+   *     to be populated.
+   */
+  public OggPageHeader getPageHeader() {
+    return pageHeader;
+  }
+
+  /** Returns a {@link ParsableByteArray} containing the packet's payload. */
+  public ParsableByteArray getPayload() {
+    return packetArray;
+  }
+
+  /** Trims the packet data array. */
+  public void trimPayload() {
+    if (packetArray.getData().length == OggPageHeader.MAX_PAGE_PAYLOAD) {
+      return;
+    }
+    packetArray.reset(
+        Arrays.copyOf(
+            packetArray.getData(), max(OggPageHeader.MAX_PAGE_PAYLOAD, packetArray.limit())),
+        /* limit= */ packetArray.limit());
+  }
+
+  /**
+   * Calculates the size of the packet starting from {@code startSegmentIndex}.
+   *
+   * @param startSegmentIndex the index of the first segment of the packet.
+   * @return Size of the packet.
+   */
+  private int calculatePacketSize(int startSegmentIndex) {
+    segmentCount = 0;
+    int size = 0;
+    while (startSegmentIndex + segmentCount < pageHeader.pageSegmentCount) {
+      int segmentLength = pageHeader.laces[startSegmentIndex + segmentCount++];
+      size += segmentLength;
+      if (segmentLength != 255) {
+        // packets end at first lace < 255
+        break;
+      }
+    }
+    return size;
+  }
 }

@@ -1,37 +1,54 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.text.webvtt;
 
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.text.Cue;
 import com.google.android.exoplayer2.text.Subtitle;
 import com.google.android.exoplayer2.util.Assertions;
 import java.util.Collections;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class Mp4WebvttSubtitle implements Subtitle {
-    private final List<Cue> cues;
+/** Representation of a Webvtt subtitle embedded in a MP4 container file. */
+/* package */ final class Mp4WebvttSubtitle implements Subtitle {
 
-    public Mp4WebvttSubtitle(List<Cue> list) {
-        this.cues = Collections.unmodifiableList(list);
-    }
+  private final List<Cue> cues;
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public List<Cue> getCues(long j10) {
-        return j10 >= 0 ? this.cues : Collections.emptyList();
-    }
+  public Mp4WebvttSubtitle(List<Cue> cueList) {
+    cues = Collections.unmodifiableList(cueList);
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public long getEventTime(int i10) {
-        Assertions.checkArgument(i10 == 0);
-        return 0L;
-    }
+  @Override
+  public int getNextEventTimeIndex(long timeUs) {
+    return timeUs < 0 ? 0 : C.INDEX_UNSET;
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public int getEventTimeCount() {
-        return 1;
-    }
+  @Override
+  public int getEventTimeCount() {
+    return 1;
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public int getNextEventTimeIndex(long j10) {
-        return j10 < 0 ? 0 : -1;
-    }
+  @Override
+  public long getEventTime(int index) {
+    Assertions.checkArgument(index == 0);
+    return 0;
+  }
+
+  @Override
+  public List<Cue> getCues(long timeUs) {
+    return timeUs >= 0 ? cues : Collections.emptyList();
+  }
 }

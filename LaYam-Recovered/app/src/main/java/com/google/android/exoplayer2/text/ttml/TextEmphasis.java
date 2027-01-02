@@ -1,175 +1,222 @@
+/*
+ * Copyright 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.text.ttml;
 
+import static java.lang.annotation.ElementType.TYPE_USE;
+import static java.lang.annotation.RetentionPolicy.SOURCE;
+
 import android.text.TextUtils;
+import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
-import com.google.common.base.b;
-import com.google.common.collect.c0;
-import com.google.common.collect.i0;
-import com.google.common.collect.i1;
+import com.google.android.exoplayer2.text.Cue;
+import com.google.android.exoplayer2.text.span.TextAnnotation;
+import com.google.android.exoplayer2.text.span.TextEmphasisSpan;
+import com.google.common.base.Ascii;
+import com.google.common.collect.ImmutableSet;
+import com.google.common.collect.Iterables;
+import com.google.common.collect.Sets;
 import java.lang.annotation.Documented;
-import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
+import java.util.Set;
 import java.util.regex.Pattern;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class TextEmphasis {
-    public static final int MARK_SHAPE_AUTO = -1;
-    public static final int POSITION_OUTSIDE = -2;
-    public final int markFill;
-    public final int markShape;
-    public final int position;
-    private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
-    private static final c0 SINGLE_STYLE_VALUES = c0.i(TtmlNode.TEXT_EMPHASIS_AUTO, "none");
-    private static final c0 MARK_SHAPE_VALUES = c0.j(TtmlNode.TEXT_EMPHASIS_MARK_DOT, TtmlNode.TEXT_EMPHASIS_MARK_SESAME, TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
-    private static final c0 MARK_FILL_VALUES = c0.i(TtmlNode.TEXT_EMPHASIS_MARK_FILLED, TtmlNode.TEXT_EMPHASIS_MARK_OPEN);
-    private static final c0 POSITION_VALUES = c0.j(TtmlNode.ANNOTATION_POSITION_AFTER, TtmlNode.ANNOTATION_POSITION_BEFORE, TtmlNode.ANNOTATION_POSITION_OUTSIDE);
+/**
+ * Represents a <a
+ * href="https://www.w3.org/TR/2018/REC-ttml2-20181108/#style-attribute-textEmphasis">
+ * tts:textEmphasis</a> attribute.
+ */
+/* package */ final class TextEmphasis {
 
-    @Target({ElementType.TYPE_USE})
-    @Documented
-    @Retention(RetentionPolicy.SOURCE)
-    public @interface Position {
+  @Documented
+  @Retention(SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({
+    TextEmphasisSpan.MARK_SHAPE_NONE,
+    TextEmphasisSpan.MARK_SHAPE_CIRCLE,
+    TextEmphasisSpan.MARK_SHAPE_DOT,
+    TextEmphasisSpan.MARK_SHAPE_SESAME,
+    MARK_SHAPE_AUTO
+  })
+  @interface MarkShape {}
+
+  /**
+   * The "auto" mark shape is only defined in TTML and is resolved to a concrete shape when building
+   * the {@link Cue}. Hence, it is not defined in {@link TextEmphasisSpan.MarkShape}.
+   */
+  public static final int MARK_SHAPE_AUTO = -1;
+
+  @Documented
+  @Retention(SOURCE)
+  @Target(TYPE_USE)
+  @IntDef({
+    TextAnnotation.POSITION_UNKNOWN,
+    TextAnnotation.POSITION_BEFORE,
+    TextAnnotation.POSITION_AFTER,
+    POSITION_OUTSIDE
+  })
+  public @interface Position {}
+
+  /**
+   * The "outside" position is only defined in TTML and is resolved before outputting a {@link Cue}
+   * object. Hence, it is not defined in {@link TextAnnotation.Position}.
+   */
+  public static final int POSITION_OUTSIDE = -2;
+
+  private static final Pattern WHITESPACE_PATTERN = Pattern.compile("\\s+");
+
+  private static final ImmutableSet<String> SINGLE_STYLE_VALUES =
+      ImmutableSet.of(TtmlNode.TEXT_EMPHASIS_AUTO, TtmlNode.TEXT_EMPHASIS_NONE);
+
+  private static final ImmutableSet<String> MARK_SHAPE_VALUES =
+      ImmutableSet.of(
+          TtmlNode.TEXT_EMPHASIS_MARK_DOT,
+          TtmlNode.TEXT_EMPHASIS_MARK_SESAME,
+          TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
+
+  private static final ImmutableSet<String> MARK_FILL_VALUES =
+      ImmutableSet.of(TtmlNode.TEXT_EMPHASIS_MARK_FILLED, TtmlNode.TEXT_EMPHASIS_MARK_OPEN);
+
+  private static final ImmutableSet<String> POSITION_VALUES =
+      ImmutableSet.of(
+          TtmlNode.ANNOTATION_POSITION_AFTER,
+          TtmlNode.ANNOTATION_POSITION_BEFORE,
+          TtmlNode.ANNOTATION_POSITION_OUTSIDE);
+
+  /** The text emphasis mark shape. */
+  public final @MarkShape int markShape;
+
+  /** The fill style of the text emphasis mark. */
+  public final @TextEmphasisSpan.MarkFill int markFill;
+
+  /** The position of the text emphasis relative to the base text. */
+  public final @Position int position;
+
+  private TextEmphasis(
+      @MarkShape int markShape,
+      @TextEmphasisSpan.MarkFill int markFill,
+      @TextAnnotation.Position int position) {
+    this.markShape = markShape;
+    this.markFill = markFill;
+    this.position = position;
+  }
+
+  /**
+   * Parses a TTML <a
+   * href="https://www.w3.org/TR/2018/REC-ttml2-20181108/#style-attribute-textEmphasis">
+   * tts:textEmphasis</a> attribute. Returns null if parsing fails.
+   *
+   * <p>The parser searches for {@code emphasis-style} and {@code emphasis-position} independently.
+   * If a valid style is not found, the default style is used. If a valid position is not found, the
+   * default position is used.
+   *
+   * <p>Not implemented:
+   *
+   * <ul>
+   *   <li>{@code emphasis-color}
+   *   <li>Quoted string {@code emphasis-style}
+   * </ul>
+   */
+  @Nullable
+  public static TextEmphasis parse(@Nullable String value) {
+    if (value == null) {
+      return null;
     }
 
-    private TextEmphasis(int i10, int i11, int i12) {
-        this.markShape = i10;
-        this.markFill = i11;
-        this.position = i12;
+    String parsingValue = Ascii.toLowerCase(value.trim());
+    if (parsingValue.isEmpty()) {
+      return null;
     }
 
-    @Nullable
-    public static TextEmphasis parse(@Nullable String str) {
-        if (str == null) {
-            return null;
-        }
-        String strE = b.e(str.trim());
-        if (strE.isEmpty()) {
-            return null;
-        }
-        return parseWords(c0.d(TextUtils.split(strE, WHITESPACE_PATTERN)));
+    return parseWords(ImmutableSet.copyOf(TextUtils.split(parsingValue, WHITESPACE_PATTERN)));
+  }
+
+  private static TextEmphasis parseWords(ImmutableSet<String> nodes) {
+    Set<String> matchingPositions = Sets.intersection(POSITION_VALUES, nodes);
+    // If no emphasis position is specified, then the emphasis position must be interpreted as if
+    // a position of outside were specified:
+    // https://www.w3.org/TR/2018/REC-ttml2-20181108/#style-attribute-textEmphasis
+    @Position int position;
+    switch (Iterables.getFirst(matchingPositions, TtmlNode.ANNOTATION_POSITION_OUTSIDE)) {
+      case TtmlNode.ANNOTATION_POSITION_AFTER:
+        position = TextAnnotation.POSITION_AFTER;
+        break;
+      case TtmlNode.ANNOTATION_POSITION_OUTSIDE:
+        position = POSITION_OUTSIDE;
+        break;
+      case TtmlNode.ANNOTATION_POSITION_BEFORE:
+      default:
+        // If an implementation does not recognize or otherwise distinguish an annotation position
+        // value, then it must be interpreted as if a position of 'before' were specified:
+        // https://www.w3.org/TR/2018/REC-ttml2-20181108/#style-attribute-textEmphasis
+        position = TextAnnotation.POSITION_BEFORE;
     }
 
-    /* JADX WARN: Code duplicated, block: B:18:0x0042  */
-    /* JADX WARN: Code duplicated, block: B:55:0x00dc  */
-    /* JADX WARN: Code duplicated, block: B:57:0x00e1  */
-    /* JADX WARN: Code duplicated, block: B:63:0x00f0  */
-    /* JADX WARN: Code duplicated, block: B:65:0x00f8  */
-    /* JADX WARN: Code duplicated, block: B:66:0x00fa  */
-    /* JADX WARN: Code duplicated, block: B:68:0x0100  */
-    /* JADX WARN: Code duplicated, block: B:69:0x0102  */
-    /* JADX WARN: Code duplicated, block: B:71:0x0105 A[DONT_INVERT] */
-    /* JADX WARN: Code duplicated, block: B:72:0x0107  */
-    /* JADX WARN: Code duplicated, block: B:73:0x0109  */
-    private static TextEmphasis parseWords(c0 c0Var) {
-        byte b10;
-        int i10;
-        int i11;
-        String str;
-        int iHashCode;
-        String str2 = (String) i0.c(i1.e(POSITION_VALUES, c0Var), TtmlNode.ANNOTATION_POSITION_OUTSIDE);
-        int iHashCode2 = str2.hashCode();
-        int i12 = 2;
-        byte b11 = 0;
-        int i13 = -1;
-        if (iHashCode2 != -1392885889) {
-            if (iHashCode2 != -1106037339) {
-                if (iHashCode2 == 92734940 && str2.equals(TtmlNode.ANNOTATION_POSITION_AFTER)) {
-                    b10 = 0;
-                } else {
-                    b10 = -1;
-                }
-            } else if (str2.equals(TtmlNode.ANNOTATION_POSITION_OUTSIDE)) {
-                b10 = 1;
-            } else {
-                b10 = -1;
-            }
-        } else if (str2.equals(TtmlNode.ANNOTATION_POSITION_BEFORE)) {
-            b10 = 2;
-        } else {
-            b10 = -1;
-        }
-        if (b10 != 0) {
-            i10 = b10 != 1 ? 1 : -2;
-        } else {
-            i10 = 2;
-        }
-        i1.e eVarE = i1.e(SINGLE_STYLE_VALUES, c0Var);
-        if (!eVarE.isEmpty()) {
-            String str3 = (String) eVarE.iterator().next();
-            int iHashCode3 = str3.hashCode();
-            if (iHashCode3 == 3005871) {
-                str3.equals(TtmlNode.TEXT_EMPHASIS_AUTO);
-            } else if (iHashCode3 == 3387192 && str3.equals("none")) {
-                i13 = 0;
-            }
-            return new TextEmphasis(i13, 0, i10);
-        }
-        i1.e eVarE2 = i1.e(MARK_FILL_VALUES, c0Var);
-        i1.e eVarE3 = i1.e(MARK_SHAPE_VALUES, c0Var);
-        if (eVarE2.isEmpty() && eVarE3.isEmpty()) {
-            return new TextEmphasis(-1, 0, i10);
-        }
-        String str4 = (String) i0.c(eVarE2, TtmlNode.TEXT_EMPHASIS_MARK_FILLED);
-        int iHashCode4 = str4.hashCode();
-        if (iHashCode4 != -1274499742) {
-            if (iHashCode4 == 3417674 && str4.equals(TtmlNode.TEXT_EMPHASIS_MARK_OPEN)) {
-                i11 = 2;
-            }
-            str = (String) i0.c(eVarE3, TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
-            iHashCode = str.hashCode();
-            if (iHashCode != -1360216880) {
-                if (iHashCode != -905816648) {
-                    if (iHashCode == 99657 || !str.equals(TtmlNode.TEXT_EMPHASIS_MARK_DOT)) {
-                        b11 = -1;
-                    }
-                } else if (str.equals(TtmlNode.TEXT_EMPHASIS_MARK_SESAME)) {
-                    b11 = 1;
-                } else {
-                    b11 = -1;
-                }
-            } else if (str.equals(TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE)) {
-                b11 = 2;
-            } else {
-                b11 = -1;
-            }
-            if (b11 != 0) {
-                if (b11 != 1) {
-                    i12 = 1;
-                } else {
-                    i12 = 3;
-                }
-            }
-            return new TextEmphasis(i12, i11, i10);
-        }
-        str4.equals(TtmlNode.TEXT_EMPHASIS_MARK_FILLED);
-        i11 = 1;
-        str = (String) i0.c(eVarE3, TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE);
-        iHashCode = str.hashCode();
-        if (iHashCode != -1360216880) {
-            if (iHashCode != -905816648) {
-                if (iHashCode == 99657) {
-                    b11 = -1;
-                } else {
-                    b11 = -1;
-                }
-            } else if (str.equals(TtmlNode.TEXT_EMPHASIS_MARK_SESAME)) {
-                b11 = 1;
-            } else {
-                b11 = -1;
-            }
-        } else if (str.equals(TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE)) {
-            b11 = 2;
-        } else {
-            b11 = -1;
-        }
-        if (b11 != 0) {
-            if (b11 != 1) {
-                i12 = 1;
-            } else {
-                i12 = 3;
-            }
-        }
-        return new TextEmphasis(i12, i11, i10);
+    Set<String> matchingSingleStyles = Sets.intersection(SINGLE_STYLE_VALUES, nodes);
+    if (!matchingSingleStyles.isEmpty()) {
+      // If "none" or "auto" are found in the description, ignore the other style (fill, shape)
+      // attributes.
+      @MarkShape int markShape;
+      switch (matchingSingleStyles.iterator().next()) {
+        case TtmlNode.TEXT_EMPHASIS_NONE:
+          markShape = TextEmphasisSpan.MARK_SHAPE_NONE;
+          break;
+        case TtmlNode.TEXT_EMPHASIS_AUTO:
+        default:
+          markShape = MARK_SHAPE_AUTO;
+      }
+      // markFill is ignored when markShape is NONE or AUTO
+      return new TextEmphasis(markShape, TextEmphasisSpan.MARK_FILL_UNKNOWN, position);
     }
+
+    Set<String> matchingFills = Sets.intersection(MARK_FILL_VALUES, nodes);
+    Set<String> matchingShapes = Sets.intersection(MARK_SHAPE_VALUES, nodes);
+    if (matchingFills.isEmpty() && matchingShapes.isEmpty()) {
+      // If an implementation does not recognize or otherwise distinguish an emphasis style value,
+      // then it must be interpreted as if a style of auto were specified; as such, an
+      // implementation that supports text emphasis marks must minimally support the auto value.
+      // https://www.w3.org/TR/ttml2/#style-value-emphasis-style.
+      //
+      // markFill is ignored when markShape is NONE or AUTO.
+      return new TextEmphasis(MARK_SHAPE_AUTO, TextEmphasisSpan.MARK_FILL_UNKNOWN, position);
+    }
+
+    @TextEmphasisSpan.MarkFill int markFill;
+    switch (Iterables.getFirst(matchingFills, TtmlNode.TEXT_EMPHASIS_MARK_FILLED)) {
+      case TtmlNode.TEXT_EMPHASIS_MARK_OPEN:
+        markFill = TextEmphasisSpan.MARK_FILL_OPEN;
+        break;
+      case TtmlNode.TEXT_EMPHASIS_MARK_FILLED:
+      default:
+        markFill = TextEmphasisSpan.MARK_FILL_FILLED;
+    }
+
+    @MarkShape int markShape;
+    switch (Iterables.getFirst(matchingShapes, TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE)) {
+      case TtmlNode.TEXT_EMPHASIS_MARK_DOT:
+        markShape = TextEmphasisSpan.MARK_SHAPE_DOT;
+        break;
+      case TtmlNode.TEXT_EMPHASIS_MARK_SESAME:
+        markShape = TextEmphasisSpan.MARK_SHAPE_SESAME;
+        break;
+      case TtmlNode.TEXT_EMPHASIS_MARK_CIRCLE:
+      default:
+        markShape = TextEmphasisSpan.MARK_SHAPE_CIRCLE;
+    }
+
+    return new TextEmphasis(markShape, markFill, position);
+  }
 }

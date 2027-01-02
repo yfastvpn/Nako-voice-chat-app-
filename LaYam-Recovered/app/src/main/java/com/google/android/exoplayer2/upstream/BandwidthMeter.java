@@ -1,79 +1,135 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.upstream;
 
 import android.os.Handler;
 import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.util.Assertions;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Provides estimates of the currently available bandwidth. */
 public interface BandwidthMeter {
 
-    public interface EventListener {
+  /** A listener of {@link BandwidthMeter} events. */
+  interface EventListener {
 
-        public static final class EventDispatcher {
-            private final CopyOnWriteArrayList<HandlerAndListener> listeners = new CopyOnWriteArrayList<>();
+    /**
+     * Called periodically to indicate that bytes have been transferred or the estimated bitrate has
+     * changed.
+     *
+     * <p>Note: The estimated bitrate is typically derived from more information than just {@code
+     * bytesTransferred} and {@code elapsedMs}.
+     *
+     * @param elapsedMs The time taken to transfer {@code bytesTransferred}, in milliseconds. This
+     *     is at most the elapsed time since the last callback, but may be less if there were
+     *     periods during which data was not being transferred.
+     * @param bytesTransferred The number of bytes transferred since the last callback.
+     * @param bitrateEstimate The estimated bitrate in bits/sec.
+     */
+    void onBandwidthSample(int elapsedMs, long bytesTransferred, long bitrateEstimate);
 
-            public static final class HandlerAndListener {
-                private final Handler handler;
-                private final EventListener listener;
-                private boolean released;
+    /** Event dispatcher which allows listener registration. */
+    final class EventDispatcher {
 
-                public HandlerAndListener(Handler handler, EventListener eventListener) {
-                    this.handler = handler;
-                    this.listener = eventListener;
-                }
+      private final CopyOnWriteArrayList<HandlerAndListener> listeners;
 
-                public void release() {
-                    this.released = true;
-                }
-            }
+      /** Creates an event dispatcher. */
+      public EventDispatcher() {
+        listeners = new CopyOnWriteArrayList<>();
+      }
 
-            /* JADX INFO: Access modifiers changed from: private */
-            public static /* synthetic */ void lambda$bandwidthSample$0(HandlerAndListener handlerAndListener, int i10, long j10, long j11) {
-                handlerAndListener.listener.onBandwidthSample(i10, j10, j11);
-            }
+      /** Adds a listener to the event dispatcher. */
+      public void addListener(Handler eventHandler, BandwidthMeter.EventListener eventListener) {
+        Assertions.checkNotNull(eventHandler);
+        Assertions.checkNotNull(eventListener);
+        removeListener(eventListener);
+        listeners.add(new HandlerAndListener(eventHandler, eventListener));
+      }
 
-            public void addListener(Handler handler, EventListener eventListener) {
-                Assertions.checkNotNull(handler);
-                Assertions.checkNotNull(eventListener);
-                removeListener(eventListener);
-                this.listeners.add(new HandlerAndListener(handler, eventListener));
-            }
+      /** Removes a listener from the event dispatcher. */
+      public void removeListener(BandwidthMeter.EventListener eventListener) {
+        for (HandlerAndListener handlerAndListener : listeners) {
+          if (handlerAndListener.listener == eventListener) {
+            handlerAndListener.release();
+            listeners.remove(handlerAndListener);
+          }
+        }
+      }
 
-            public void bandwidthSample(final int i10, final long j10, final long j11) {
-                for (final HandlerAndListener handlerAndListener : this.listeners) {
-                    if (!handlerAndListener.released) {
-                        handlerAndListener.handler.post(new Runnable() { // from class: com.google.android.exoplayer2.upstream.b
-                            @Override // java.lang.Runnable
-                            public final void run() {
-                                BandwidthMeter.EventListener.EventDispatcher.lambda$bandwidthSample$0(handlerAndListener, i10, j10, j11);
-                            }
-                        });
-                    }
-                }
-            }
+      public void bandwidthSample(int elapsedMs, long bytesTransferred, long bitrateEstimate) {
+        for (HandlerAndListener handlerAndListener : listeners) {
+          if (!handlerAndListener.released) {
+            handlerAndListener.handler.post(
+                () ->
+                    handlerAndListener.listener.onBandwidthSample(
+                        elapsedMs, bytesTransferred, bitrateEstimate));
+          }
+        }
+      }
 
-            public void removeListener(EventListener eventListener) {
-                for (HandlerAndListener handlerAndListener : this.listeners) {
-                    if (handlerAndListener.listener == eventListener) {
-                        handlerAndListener.release();
-                        this.listeners.remove(handlerAndListener);
-                    }
-                }
-            }
+      private static final class HandlerAndListener {
+
+        private final Handler handler;
+        private final BandwidthMeter.EventListener listener;
+
+        private boolean released;
+
+        public HandlerAndListener(Handler handler, BandwidthMeter.EventListener eventListener) {
+          this.handler = handler;
+          this.listener = eventListener;
         }
 
-        void onBandwidthSample(int i10, long j10, long j11);
+        public void release() {
+          released = true;
+        }
+      }
     }
+  }
 
-    void addEventListener(Handler handler, EventListener eventListener);
+  /** Returns the estimated bitrate. */
+  long getBitrateEstimate();
 
-    long getBitrateEstimate();
+  /**
+   * Returns the estimated time to first byte, in microseconds, or {@link C#TIME_UNSET} if no
+   * estimate is available.
+   */
+  default long getTimeToFirstByteEstimateUs() {
+    return C.TIME_UNSET;
+  }
 
-    long getTimeToFirstByteEstimateUs();
+  /**
+   * Returns the {@link TransferListener} that this instance uses to gather bandwidth information
+   * from data transfers. May be null if the implementation does not listen to data transfers.
+   */
+  @Nullable
+  TransferListener getTransferListener();
 
-    @Nullable
-    TransferListener getTransferListener();
+  /**
+   * Adds an {@link EventListener}.
+   *
+   * @param eventHandler A handler for events.
+   * @param eventListener A listener of events.
+   */
+  void addEventListener(Handler eventHandler, EventListener eventListener);
 
-    void removeEventListener(EventListener eventListener);
+  /**
+   * Removes an {@link EventListener}.
+   *
+   * @param eventListener The listener to be removed.
+   */
+  void removeEventListener(EventListener eventListener);
 }

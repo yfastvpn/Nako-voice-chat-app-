@@ -1,49 +1,71 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.text;
 
 import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.Format;
 import com.google.android.exoplayer2.decoder.DecoderOutputBuffer;
 import com.google.android.exoplayer2.util.Assertions;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Base class for {@link SubtitleDecoder} output buffers. */
 public abstract class SubtitleOutputBuffer extends DecoderOutputBuffer implements Subtitle {
-    private long subsampleOffsetUs;
 
-    @Nullable
-    private Subtitle subtitle;
+  @Nullable private Subtitle subtitle;
+  private long subsampleOffsetUs;
 
-    @Override // com.google.android.exoplayer2.decoder.Buffer
-    public void clear() {
-        super.clear();
-        this.subtitle = null;
-    }
+  /**
+   * Sets the content of the output buffer, consisting of a {@link Subtitle} and associated
+   * metadata.
+   *
+   * @param timeUs The time of the start of the subtitle in microseconds.
+   * @param subtitle The subtitle.
+   * @param subsampleOffsetUs An offset that must be added to the subtitle's event times, or {@link
+   *     Format#OFFSET_SAMPLE_RELATIVE} if {@code timeUs} should be added.
+   */
+  public void setContent(long timeUs, Subtitle subtitle, long subsampleOffsetUs) {
+    this.timeUs = timeUs;
+    this.subtitle = subtitle;
+    this.subsampleOffsetUs =
+        subsampleOffsetUs == Format.OFFSET_SAMPLE_RELATIVE ? this.timeUs : subsampleOffsetUs;
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public List<Cue> getCues(long j10) {
-        return ((Subtitle) Assertions.checkNotNull(this.subtitle)).getCues(j10 - this.subsampleOffsetUs);
-    }
+  @Override
+  public int getEventTimeCount() {
+    return Assertions.checkNotNull(subtitle).getEventTimeCount();
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public long getEventTime(int i10) {
-        return ((Subtitle) Assertions.checkNotNull(this.subtitle)).getEventTime(i10) + this.subsampleOffsetUs;
-    }
+  @Override
+  public long getEventTime(int index) {
+    return Assertions.checkNotNull(subtitle).getEventTime(index) + subsampleOffsetUs;
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public int getEventTimeCount() {
-        return ((Subtitle) Assertions.checkNotNull(this.subtitle)).getEventTimeCount();
-    }
+  @Override
+  public int getNextEventTimeIndex(long timeUs) {
+    return Assertions.checkNotNull(subtitle).getNextEventTimeIndex(timeUs - subsampleOffsetUs);
+  }
 
-    @Override // com.google.android.exoplayer2.text.Subtitle
-    public int getNextEventTimeIndex(long j10) {
-        return ((Subtitle) Assertions.checkNotNull(this.subtitle)).getNextEventTimeIndex(j10 - this.subsampleOffsetUs);
-    }
+  @Override
+  public List<Cue> getCues(long timeUs) {
+    return Assertions.checkNotNull(subtitle).getCues(timeUs - subsampleOffsetUs);
+  }
 
-    public void setContent(long j10, Subtitle subtitle, long j11) {
-        this.timeUs = j10;
-        this.subtitle = subtitle;
-        if (j11 != Long.MAX_VALUE) {
-            j10 = j11;
-        }
-        this.subsampleOffsetUs = j10;
-    }
+  @Override
+  public void clear() {
+    super.clear();
+    subtitle = null;
+  }
 }

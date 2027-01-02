@@ -1,5 +1,23 @@
+/*
+ * Copyright (C) 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.mediacodec;
 
+import static java.lang.Math.max;
+
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.Format;
 import com.google.android.exoplayer2.audio.MpegAudioUtil;
 import com.google.android.exoplayer2.decoder.DecoderInputBuffer;
@@ -7,50 +25,82 @@ import com.google.android.exoplayer2.util.Assertions;
 import com.google.android.exoplayer2.util.Log;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class C2Mp3TimestampTracker {
-    private static final long DECODER_DELAY_FRAMES = 529;
-    private static final String TAG = "C2Mp3TimestampTracker";
-    private long anchorTimestampUs;
-    private long processedFrames;
-    private boolean seenInvalidMpegAudioHeader;
+/**
+ * Tracks the number of processed samples to calculate an accurate current timestamp, matching the
+ * calculations made in the Codec2 Mp3 decoder.
+ */
+/* package */ final class C2Mp3TimestampTracker {
 
-    private long getBufferTimestampUs(long j10) {
-        return this.anchorTimestampUs + Math.max(0L, ((this.processedFrames - DECODER_DELAY_FRAMES) * 1000000) / j10);
+  private static final long DECODER_DELAY_FRAMES = 529;
+  private static final String TAG = "C2Mp3TimestampTracker";
+
+  private long anchorTimestampUs;
+  private long processedFrames;
+  private boolean seenInvalidMpegAudioHeader;
+
+  /**
+   * Resets the timestamp tracker.
+   *
+   * <p>This should be done when the codec is flushed.
+   */
+  public void reset() {
+    anchorTimestampUs = 0;
+    processedFrames = 0;
+    seenInvalidMpegAudioHeader = false;
+  }
+
+  /**
+   * Updates the tracker with the given input buffer and returns the expected output timestamp.
+   *
+   * @param format The format associated with the buffer.
+   * @param buffer The current input buffer.
+   * @return The expected output presentation time, in microseconds.
+   */
+  public long updateAndGetPresentationTimeUs(Format format, DecoderInputBuffer buffer) {
+    if (processedFrames == 0) {
+      anchorTimestampUs = buffer.timeUs;
     }
 
-    public long getLastOutputBufferPresentationTimeUs(Format format) {
-        return getBufferTimestampUs(format.sampleRate);
+    if (seenInvalidMpegAudioHeader) {
+      return buffer.timeUs;
     }
 
-    public void reset() {
-        this.anchorTimestampUs = 0L;
-        this.processedFrames = 0L;
-        this.seenInvalidMpegAudioHeader = false;
+    ByteBuffer data = Assertions.checkNotNull(buffer.data);
+    int sampleHeaderData = 0;
+    for (int i = 0; i < 4; i++) {
+      sampleHeaderData <<= 8;
+      sampleHeaderData |= data.get(i) & 0xFF;
     }
 
-    public long updateAndGetPresentationTimeUs(Format format, DecoderInputBuffer decoderInputBuffer) {
-        if (this.processedFrames == 0) {
-            this.anchorTimestampUs = decoderInputBuffer.timeUs;
-        }
-        if (this.seenInvalidMpegAudioHeader) {
-            return decoderInputBuffer.timeUs;
-        }
-        ByteBuffer byteBuffer = (ByteBuffer) Assertions.checkNotNull(decoderInputBuffer.data);
-        int i10 = 0;
-        for (int i11 = 0; i11 < 4; i11++) {
-            i10 = (i10 << 8) | (byteBuffer.get(i11) & 255);
-        }
-        int mpegAudioFrameSampleCount = MpegAudioUtil.parseMpegAudioFrameSampleCount(i10);
-        if (mpegAudioFrameSampleCount != -1) {
-            long bufferTimestampUs = getBufferTimestampUs(format.sampleRate);
-            this.processedFrames += (long) mpegAudioFrameSampleCount;
-            return bufferTimestampUs;
-        }
-        this.seenInvalidMpegAudioHeader = true;
-        this.processedFrames = 0L;
-        this.anchorTimestampUs = decoderInputBuffer.timeUs;
-        Log.w(TAG, "MPEG audio header is invalid.");
-        return decoderInputBuffer.timeUs;
+    int frameCount = MpegAudioUtil.parseMpegAudioFrameSampleCount(sampleHeaderData);
+    if (frameCount == C.LENGTH_UNSET) {
+      seenInvalidMpegAudioHeader = true;
+      processedFrames = 0;
+      anchorTimestampUs = buffer.timeUs;
+      Log.w(TAG, "MPEG audio header is invalid.");
+      return buffer.timeUs;
     }
+    long currentBufferTimestampUs = getBufferTimestampUs(format.sampleRate);
+    processedFrames += frameCount;
+    return currentBufferTimestampUs;
+  }
+
+  /**
+   * Returns the timestamp of the last buffer that will be produced if the stream ends at the
+   * current position, in microseconds.
+   *
+   * @param format The format associated with input buffers.
+   * @return The timestamp of the last buffer that will be produced if the stream ends at the
+   *     current position, in microseconds.
+   */
+  public long getLastOutputBufferPresentationTimeUs(Format format) {
+    return getBufferTimestampUs(format.sampleRate);
+  }
+
+  private long getBufferTimestampUs(long sampleRate) {
+    // This calculation matches the timestamp calculation in the Codec2 Mp3 Decoder.
+    // https://cs.android.com/android/platform/superproject/+/main:frameworks/av/media/codec2/components/mp3/C2SoftMp3Dec.cpp;l=464;drc=ed134640332fea70ca4b05694289d91a5265bb46
+    return anchorTimestampUs
+        + max(0, (processedFrames - DECODER_DELAY_FRAMES) * C.MICROS_PER_SECOND / sampleRate);
+  }
 }

@@ -1,139 +1,174 @@
+/*
+ * Copyright 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.util;
 
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
+
 import androidx.annotation.Nullable;
-import java.lang.Exception;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.RunnableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
-/* JADX INFO: loaded from: classes.dex */
+/**
+ * A {@link RunnableFuture} that supports additional uninterruptible operations to query whether
+ * execution has started and finished.
+ *
+ * @param <R> The type of the result.
+ * @param <E> The type of any {@link ExecutionException} cause.
+ */
 public abstract class RunnableFutureTask<R, E extends Exception> implements RunnableFuture<R> {
-    private boolean canceled;
 
-    @Nullable
-    private Exception exception;
+  private final ConditionVariable started;
+  private final ConditionVariable finished;
+  private final Object cancelLock;
 
-    @Nullable
-    private R result;
+  @Nullable private Exception exception;
+  @Nullable private R result;
 
-    @Nullable
-    private Thread workThread;
-    private final ConditionVariable started = new ConditionVariable();
-    private final ConditionVariable finished = new ConditionVariable();
-    private final Object cancelLock = new Object();
+  @Nullable private Thread workThread;
+  private boolean canceled;
 
-    @UnknownNull
-    private R getResult() throws ExecutionException {
-        if (this.canceled) {
-            throw new CancellationException();
+  protected RunnableFutureTask() {
+    started = new ConditionVariable();
+    finished = new ConditionVariable();
+    cancelLock = new Object();
+  }
+
+  /** Blocks until the task has started, or has been canceled without having been started. */
+  public final void blockUntilStarted() {
+    started.blockUninterruptible();
+  }
+
+  /** Blocks until the task has finished, or has been canceled without having been started. */
+  public final void blockUntilFinished() {
+    finished.blockUninterruptible();
+  }
+
+  // Future implementation.
+
+  @Override
+  @UnknownNull
+  public final R get() throws ExecutionException, InterruptedException {
+    finished.block();
+    return getResult();
+  }
+
+  @Override
+  @UnknownNull
+  public final R get(long timeout, TimeUnit unit)
+      throws ExecutionException, InterruptedException, TimeoutException {
+    long timeoutMs = MILLISECONDS.convert(timeout, unit);
+    if (!finished.block(timeoutMs)) {
+      throw new TimeoutException();
+    }
+    return getResult();
+  }
+
+  @Override
+  public final boolean cancel(boolean interruptIfRunning) {
+    synchronized (cancelLock) {
+      if (canceled || finished.isOpen()) {
+        return false;
+      }
+      canceled = true;
+      cancelWork();
+      @Nullable Thread workThread = this.workThread;
+      if (workThread != null) {
+        if (interruptIfRunning) {
+          workThread.interrupt();
         }
-        if (this.exception == null) {
-            return this.result;
-        }
-        throw new ExecutionException(this.exception);
+      } else {
+        started.open();
+        finished.open();
+      }
+      return true;
     }
+  }
 
-    public final void blockUntilFinished() {
-        this.finished.blockUninterruptible();
+  @Override
+  public final boolean isDone() {
+    return finished.isOpen();
+  }
+
+  @Override
+  public final boolean isCancelled() {
+    return canceled;
+  }
+
+  // Runnable implementation.
+
+  @Override
+  public final void run() {
+    synchronized (cancelLock) {
+      if (canceled) {
+        return;
+      }
+      workThread = Thread.currentThread();
     }
-
-    public final void blockUntilStarted() {
-        this.started.blockUninterruptible();
+    started.open();
+    try {
+      result = doWork();
+    } catch (Exception e) {
+      // Must be an instance of E or RuntimeException.
+      exception = e;
+    } finally {
+      synchronized (cancelLock) {
+        finished.open();
+        workThread = null;
+        // Clear the interrupted flag if set, to avoid it leaking into any subsequent tasks executed
+        // using the calling thread.
+        Thread.interrupted();
+      }
     }
+  }
 
-    @Override // java.util.concurrent.Future
-    public final boolean cancel(boolean z10) {
-        synchronized (this.cancelLock) {
-            try {
-                if (!this.canceled && !this.finished.isOpen()) {
-                    this.canceled = true;
-                    cancelWork();
-                    Thread thread = this.workThread;
-                    if (thread == null) {
-                        this.started.open();
-                        this.finished.open();
-                    } else if (z10) {
-                        thread.interrupt();
-                    }
-                    return true;
-                }
-                return false;
-            } catch (Throwable th) {
-                throw th;
-            }
-        }
+  // Internal methods.
+
+  /**
+   * Performs the work or computation.
+   *
+   * @return The computed result.
+   * @throws E If an error occurred.
+   */
+  @UnknownNull
+  protected abstract R doWork() throws E;
+
+  /**
+   * Cancels any work being done by {@link #doWork()}. If {@link #doWork()} is currently executing
+   * then the thread on which it's executing may be interrupted immediately after this method
+   * returns.
+   *
+   * <p>The default implementation does nothing.
+   */
+  protected void cancelWork() {
+    // Do nothing.
+  }
+
+  // The return value is guaranteed to be non-null if and only if R is a non-null type, but there's
+  // no way to assert this. Suppress the warning instead.
+  @SuppressWarnings("nullness:return")
+  @UnknownNull
+  private R getResult() throws ExecutionException {
+    if (canceled) {
+      throw new CancellationException();
+    } else if (exception != null) {
+      throw new ExecutionException(exception);
     }
-
-    public void cancelWork() {
-    }
-
-    @UnknownNull
-    public abstract R doWork() throws Exception;
-
-    @Override // java.util.concurrent.Future
-    @UnknownNull
-    public final R get() throws ExecutionException, InterruptedException {
-        this.finished.block();
-        return getResult();
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isCancelled() {
-        return this.canceled;
-    }
-
-    @Override // java.util.concurrent.Future
-    public final boolean isDone() {
-        return this.finished.isOpen();
-    }
-
-    @Override // java.util.concurrent.RunnableFuture, java.lang.Runnable
-    public final void run() {
-        synchronized (this.cancelLock) {
-            try {
-                if (this.canceled) {
-                    return;
-                }
-                this.workThread = Thread.currentThread();
-                this.started.open();
-                try {
-                    try {
-                        this.result = doWork();
-                        synchronized (this.cancelLock) {
-                            this.finished.open();
-                            this.workThread = null;
-                            Thread.interrupted();
-                        }
-                    } catch (Throwable th) {
-                        synchronized (this.cancelLock) {
-                            this.finished.open();
-                            this.workThread = null;
-                            Thread.interrupted();
-                            throw th;
-                        }
-                    }
-                } catch (Exception e10) {
-                    this.exception = e10;
-                    synchronized (this.cancelLock) {
-                        this.finished.open();
-                        this.workThread = null;
-                        Thread.interrupted();
-                    }
-                }
-            } catch (Throwable th2) {
-                throw th2;
-            }
-        }
-    }
-
-    @Override // java.util.concurrent.Future
-    @UnknownNull
-    public final R get(long j10, TimeUnit timeUnit) throws ExecutionException, InterruptedException, TimeoutException {
-        if (this.finished.block(TimeUnit.MILLISECONDS.convert(j10, timeUnit))) {
-            return getResult();
-        }
-        throw new TimeoutException();
-    }
+    return result;
+  }
 }

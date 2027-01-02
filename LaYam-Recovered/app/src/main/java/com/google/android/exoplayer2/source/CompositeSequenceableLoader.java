@@ -1,79 +1,95 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.source;
 
-/* JADX INFO: loaded from: classes2.dex */
+import static java.lang.Math.min;
+
+import com.google.android.exoplayer2.C;
+
+/** A {@link SequenceableLoader} that encapsulates multiple other {@link SequenceableLoader}s. */
 public class CompositeSequenceableLoader implements SequenceableLoader {
-    protected final SequenceableLoader[] loaders;
 
-    public CompositeSequenceableLoader(SequenceableLoader[] sequenceableLoaderArr) {
-        this.loaders = sequenceableLoaderArr;
-    }
+  protected final SequenceableLoader[] loaders;
 
-    @Override // com.google.android.exoplayer2.source.SequenceableLoader
-    public boolean continueLoading(long j10) {
-        boolean zContinueLoading;
-        boolean z10 = false;
-        do {
-            long nextLoadPositionUs = getNextLoadPositionUs();
-            if (nextLoadPositionUs == Long.MIN_VALUE) {
-                break;
-            }
-            zContinueLoading = false;
-            for (SequenceableLoader sequenceableLoader : this.loaders) {
-                long nextLoadPositionUs2 = sequenceableLoader.getNextLoadPositionUs();
-                boolean z11 = nextLoadPositionUs2 != Long.MIN_VALUE && nextLoadPositionUs2 <= j10;
-                if (nextLoadPositionUs2 == nextLoadPositionUs || z11) {
-                    zContinueLoading |= sequenceableLoader.continueLoading(j10);
-                }
-            }
-            z10 |= zContinueLoading;
-        } while (zContinueLoading);
-        return z10;
-    }
+  public CompositeSequenceableLoader(SequenceableLoader[] loaders) {
+    this.loaders = loaders;
+  }
 
-    @Override // com.google.android.exoplayer2.source.SequenceableLoader
-    public final long getBufferedPositionUs() {
-        long jMin = Long.MAX_VALUE;
-        for (SequenceableLoader sequenceableLoader : this.loaders) {
-            long bufferedPositionUs = sequenceableLoader.getBufferedPositionUs();
-            if (bufferedPositionUs != Long.MIN_VALUE) {
-                jMin = Math.min(jMin, bufferedPositionUs);
-            }
-        }
-        if (jMin == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return jMin;
+  @Override
+  public final long getBufferedPositionUs() {
+    long bufferedPositionUs = Long.MAX_VALUE;
+    for (SequenceableLoader loader : loaders) {
+      long loaderBufferedPositionUs = loader.getBufferedPositionUs();
+      if (loaderBufferedPositionUs != C.TIME_END_OF_SOURCE) {
+        bufferedPositionUs = min(bufferedPositionUs, loaderBufferedPositionUs);
+      }
     }
+    return bufferedPositionUs == Long.MAX_VALUE ? C.TIME_END_OF_SOURCE : bufferedPositionUs;
+  }
 
-    @Override // com.google.android.exoplayer2.source.SequenceableLoader
-    public final long getNextLoadPositionUs() {
-        long jMin = Long.MAX_VALUE;
-        for (SequenceableLoader sequenceableLoader : this.loaders) {
-            long nextLoadPositionUs = sequenceableLoader.getNextLoadPositionUs();
-            if (nextLoadPositionUs != Long.MIN_VALUE) {
-                jMin = Math.min(jMin, nextLoadPositionUs);
-            }
-        }
-        if (jMin == Long.MAX_VALUE) {
-            return Long.MIN_VALUE;
-        }
-        return jMin;
+  @Override
+  public final long getNextLoadPositionUs() {
+    long nextLoadPositionUs = Long.MAX_VALUE;
+    for (SequenceableLoader loader : loaders) {
+      long loaderNextLoadPositionUs = loader.getNextLoadPositionUs();
+      if (loaderNextLoadPositionUs != C.TIME_END_OF_SOURCE) {
+        nextLoadPositionUs = min(nextLoadPositionUs, loaderNextLoadPositionUs);
+      }
     }
+    return nextLoadPositionUs == Long.MAX_VALUE ? C.TIME_END_OF_SOURCE : nextLoadPositionUs;
+  }
 
-    @Override // com.google.android.exoplayer2.source.SequenceableLoader
-    public boolean isLoading() {
-        for (SequenceableLoader sequenceableLoader : this.loaders) {
-            if (sequenceableLoader.isLoading()) {
-                return true;
-            }
-        }
-        return false;
+  @Override
+  public final void reevaluateBuffer(long positionUs) {
+    for (SequenceableLoader loader : loaders) {
+      loader.reevaluateBuffer(positionUs);
     }
+  }
 
-    @Override // com.google.android.exoplayer2.source.SequenceableLoader
-    public final void reevaluateBuffer(long j10) {
-        for (SequenceableLoader sequenceableLoader : this.loaders) {
-            sequenceableLoader.reevaluateBuffer(j10);
+  @Override
+  public boolean continueLoading(long positionUs) {
+    boolean madeProgress = false;
+    boolean madeProgressThisIteration;
+    do {
+      madeProgressThisIteration = false;
+      long nextLoadPositionUs = getNextLoadPositionUs();
+      if (nextLoadPositionUs == C.TIME_END_OF_SOURCE) {
+        break;
+      }
+      for (SequenceableLoader loader : loaders) {
+        long loaderNextLoadPositionUs = loader.getNextLoadPositionUs();
+        boolean isLoaderBehind =
+            loaderNextLoadPositionUs != C.TIME_END_OF_SOURCE
+                && loaderNextLoadPositionUs <= positionUs;
+        if (loaderNextLoadPositionUs == nextLoadPositionUs || isLoaderBehind) {
+          madeProgressThisIteration |= loader.continueLoading(positionUs);
         }
+      }
+      madeProgress |= madeProgressThisIteration;
+    } while (madeProgressThisIteration);
+    return madeProgress;
+  }
+
+  @Override
+  public boolean isLoading() {
+    for (SequenceableLoader loader : loaders) {
+      if (loader.isLoading()) {
+        return true;
+      }
     }
+    return false;
+  }
 }

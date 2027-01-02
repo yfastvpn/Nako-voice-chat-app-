@@ -1,57 +1,109 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.extractor;
 
 import com.google.android.exoplayer2.util.Util;
 import java.util.Arrays;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Defines chunks of samples within a media stream. */
 public final class ChunkIndex implements SeekMap {
-    private final long durationUs;
-    public final long[] durationsUs;
-    public final int length;
-    public final long[] offsets;
-    public final int[] sizes;
-    public final long[] timesUs;
 
-    public ChunkIndex(int[] iArr, long[] jArr, long[] jArr2, long[] jArr3) {
-        this.sizes = iArr;
-        this.offsets = jArr;
-        this.durationsUs = jArr2;
-        this.timesUs = jArr3;
-        int length = iArr.length;
-        this.length = length;
-        if (length > 0) {
-            this.durationUs = jArr2[length - 1] + jArr3[length - 1];
-        } else {
-            this.durationUs = 0L;
-        }
-    }
+  /** The number of chunks. */
+  public final int length;
 
-    public int getChunkIndex(long j10) {
-        return Util.binarySearchFloor(this.timesUs, j10, true, true);
-    }
+  /** The chunk sizes, in bytes. */
+  public final int[] sizes;
 
-    @Override // com.google.android.exoplayer2.extractor.SeekMap
-    public long getDurationUs() {
-        return this.durationUs;
-    }
+  /** The chunk byte offsets. */
+  public final long[] offsets;
 
-    @Override // com.google.android.exoplayer2.extractor.SeekMap
-    public SeekMap.SeekPoints getSeekPoints(long j10) {
-        int chunkIndex = getChunkIndex(j10);
-        SeekPoint seekPoint = new SeekPoint(this.timesUs[chunkIndex], this.offsets[chunkIndex]);
-        if (seekPoint.timeUs >= j10 || chunkIndex == this.length - 1) {
-            return new SeekMap.SeekPoints(seekPoint);
-        }
-        int i10 = chunkIndex + 1;
-        return new SeekMap.SeekPoints(seekPoint, new SeekPoint(this.timesUs[i10], this.offsets[i10]));
-    }
+  /** The chunk durations, in microseconds. */
+  public final long[] durationsUs;
 
-    @Override // com.google.android.exoplayer2.extractor.SeekMap
-    public boolean isSeekable() {
-        return true;
-    }
+  /** The start time of each chunk, in microseconds. */
+  public final long[] timesUs;
 
-    public String toString() {
-        return "ChunkIndex(length=" + this.length + ", sizes=" + Arrays.toString(this.sizes) + ", offsets=" + Arrays.toString(this.offsets) + ", timeUs=" + Arrays.toString(this.timesUs) + ", durationsUs=" + Arrays.toString(this.durationsUs) + ")";
+  private final long durationUs;
+
+  /**
+   * @param sizes The chunk sizes, in bytes.
+   * @param offsets The chunk byte offsets.
+   * @param durationsUs The chunk durations, in microseconds.
+   * @param timesUs The start time of each chunk, in microseconds.
+   */
+  public ChunkIndex(int[] sizes, long[] offsets, long[] durationsUs, long[] timesUs) {
+    this.sizes = sizes;
+    this.offsets = offsets;
+    this.durationsUs = durationsUs;
+    this.timesUs = timesUs;
+    length = sizes.length;
+    if (length > 0) {
+      durationUs = durationsUs[length - 1] + timesUs[length - 1];
+    } else {
+      durationUs = 0;
     }
+  }
+
+  /**
+   * Obtains the index of the chunk corresponding to a given time.
+   *
+   * @param timeUs The time, in microseconds.
+   * @return The index of the corresponding chunk.
+   */
+  public int getChunkIndex(long timeUs) {
+    return Util.binarySearchFloor(timesUs, timeUs, /* inclusive= */ true, /* stayInBounds= */ true);
+  }
+
+  // SeekMap implementation.
+
+  @Override
+  public boolean isSeekable() {
+    return true;
+  }
+
+  @Override
+  public long getDurationUs() {
+    return durationUs;
+  }
+
+  @Override
+  public SeekPoints getSeekPoints(long timeUs) {
+    int chunkIndex = getChunkIndex(timeUs);
+    SeekPoint seekPoint = new SeekPoint(timesUs[chunkIndex], offsets[chunkIndex]);
+    if (seekPoint.timeUs >= timeUs || chunkIndex == length - 1) {
+      return new SeekPoints(seekPoint);
+    } else {
+      SeekPoint nextSeekPoint = new SeekPoint(timesUs[chunkIndex + 1], offsets[chunkIndex + 1]);
+      return new SeekPoints(seekPoint, nextSeekPoint);
+    }
+  }
+
+  @Override
+  public String toString() {
+    return "ChunkIndex("
+        + "length="
+        + length
+        + ", sizes="
+        + Arrays.toString(sizes)
+        + ", offsets="
+        + Arrays.toString(offsets)
+        + ", timeUs="
+        + Arrays.toString(timesUs)
+        + ", durationsUs="
+        + Arrays.toString(durationsUs)
+        + ")";
+  }
 }

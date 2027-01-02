@@ -1,58 +1,130 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.util;
 
 import androidx.annotation.Nullable;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* JADX INFO: loaded from: classes.dex */
+/** {@link XmlPullParser} utility methods. */
 public final class XmlPullParserUtil {
-    private XmlPullParserUtil() {
-    }
 
-    @Nullable
-    public static String getAttributeValue(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i10 = 0; i10 < attributeCount; i10++) {
-            if (xmlPullParser.getAttributeName(i10).equals(str)) {
-                return xmlPullParser.getAttributeValue(i10);
-            }
-        }
-        return null;
-    }
+  private XmlPullParserUtil() {}
 
-    @Nullable
-    public static String getAttributeValueIgnorePrefix(XmlPullParser xmlPullParser, String str) {
-        int attributeCount = xmlPullParser.getAttributeCount();
-        for (int i10 = 0; i10 < attributeCount; i10++) {
-            if (stripPrefix(xmlPullParser.getAttributeName(i10)).equals(str)) {
-                return xmlPullParser.getAttributeValue(i10);
-            }
-        }
-        return null;
-    }
+  /**
+   * Returns whether the current event is an end tag with the specified name.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @param name The specified name.
+   * @return Whether the current event is an end tag with the specified name.
+   * @throws XmlPullParserException If an error occurs querying the parser.
+   */
+  public static boolean isEndTag(XmlPullParser xpp, String name) throws XmlPullParserException {
+    return isEndTag(xpp) && xpp.getName().equals(name);
+  }
 
-    public static boolean isEndTag(XmlPullParser xmlPullParser, String str) throws XmlPullParserException {
-        return isEndTag(xmlPullParser) && xmlPullParser.getName().equals(str);
-    }
+  /**
+   * Returns whether the current event is an end tag.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @return Whether the current event is an end tag.
+   * @throws XmlPullParserException If an error occurs querying the parser.
+   */
+  public static boolean isEndTag(XmlPullParser xpp) throws XmlPullParserException {
+    return xpp.getEventType() == XmlPullParser.END_TAG;
+  }
 
-    public static boolean isStartTag(XmlPullParser xmlPullParser, String str) throws XmlPullParserException {
-        return isStartTag(xmlPullParser) && xmlPullParser.getName().equals(str);
-    }
+  /**
+   * Returns whether the current event is a start tag with the specified name.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @param name The specified name.
+   * @return Whether the current event is a start tag with the specified name.
+   * @throws XmlPullParserException If an error occurs querying the parser.
+   */
+  public static boolean isStartTag(XmlPullParser xpp, String name) throws XmlPullParserException {
+    return isStartTag(xpp) && xpp.getName().equals(name);
+  }
 
-    public static boolean isStartTagIgnorePrefix(XmlPullParser xmlPullParser, String str) throws XmlPullParserException {
-        return isStartTag(xmlPullParser) && stripPrefix(xmlPullParser.getName()).equals(str);
-    }
+  /**
+   * Returns whether the current event is a start tag.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @return Whether the current event is a start tag.
+   * @throws XmlPullParserException If an error occurs querying the parser.
+   */
+  public static boolean isStartTag(XmlPullParser xpp) throws XmlPullParserException {
+    return xpp.getEventType() == XmlPullParser.START_TAG;
+  }
 
-    private static String stripPrefix(String str) {
-        int iIndexOf = str.indexOf(58);
-        return iIndexOf == -1 ? str : str.substring(iIndexOf + 1);
-    }
+  /**
+   * Returns whether the current event is a start tag with the specified name. If the current event
+   * has a raw name then its prefix is stripped before matching.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @param name The specified name.
+   * @return Whether the current event is a start tag with the specified name.
+   * @throws XmlPullParserException If an error occurs querying the parser.
+   */
+  public static boolean isStartTagIgnorePrefix(XmlPullParser xpp, String name)
+      throws XmlPullParserException {
+    return isStartTag(xpp) && stripPrefix(xpp.getName()).equals(name);
+  }
 
-    public static boolean isEndTag(XmlPullParser xmlPullParser) throws XmlPullParserException {
-        return xmlPullParser.getEventType() == 3;
+  /**
+   * Returns the value of an attribute of the current start tag.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @param attributeName The name of the attribute.
+   * @return The value of the attribute, or null if the current event is not a start tag or if no
+   *     such attribute was found.
+   */
+  @Nullable
+  public static String getAttributeValue(XmlPullParser xpp, String attributeName) {
+    int attributeCount = xpp.getAttributeCount();
+    for (int i = 0; i < attributeCount; i++) {
+      if (xpp.getAttributeName(i).equals(attributeName)) {
+        return xpp.getAttributeValue(i);
+      }
     }
+    return null;
+  }
 
-    public static boolean isStartTag(XmlPullParser xmlPullParser) throws XmlPullParserException {
-        return xmlPullParser.getEventType() == 2;
+  /**
+   * Returns the value of an attribute of the current start tag. Any raw attribute names in the
+   * current start tag have their prefixes stripped before matching.
+   *
+   * @param xpp The {@link XmlPullParser} to query.
+   * @param attributeName The name of the attribute.
+   * @return The value of the attribute, or null if the current event is not a start tag or if no
+   *     such attribute was found.
+   */
+  @Nullable
+  public static String getAttributeValueIgnorePrefix(XmlPullParser xpp, String attributeName) {
+    int attributeCount = xpp.getAttributeCount();
+    for (int i = 0; i < attributeCount; i++) {
+      if (stripPrefix(xpp.getAttributeName(i)).equals(attributeName)) {
+        return xpp.getAttributeValue(i);
+      }
     }
+    return null;
+  }
+
+  private static String stripPrefix(String name) {
+    int prefixSeparatorIndex = name.indexOf(':');
+    return prefixSeparatorIndex == -1 ? name : name.substring(prefixSeparatorIndex + 1);
+  }
 }

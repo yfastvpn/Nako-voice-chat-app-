@@ -1,124 +1,173 @@
+/*
+ * Copyright (C) 2018 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.upstream.cache;
 
 import androidx.annotation.Nullable;
+import com.google.common.base.Charsets;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
-/* JADX INFO: loaded from: classes2.dex */
+/** Default implementation of {@link ContentMetadata}. Values are stored as byte arrays. */
 public final class DefaultContentMetadata implements ContentMetadata {
-    public static final DefaultContentMetadata EMPTY = new DefaultContentMetadata(Collections.emptyMap());
-    private int hashCode;
-    private final Map<String, byte[]> metadata;
 
-    public DefaultContentMetadata() {
-        this(Collections.emptyMap());
-    }
+  /** An empty DefaultContentMetadata. */
+  public static final DefaultContentMetadata EMPTY =
+      new DefaultContentMetadata(Collections.emptyMap());
 
-    private static void addValues(HashMap<String, byte[]> map, Map<String, Object> map2) {
-        for (Map.Entry<String, Object> entry : map2.entrySet()) {
-            map.put(entry.getKey(), getBytes(entry.getValue()));
-        }
-    }
+  private int hashCode;
 
-    private static Map<String, byte[]> applyMutations(Map<String, byte[]> map, ContentMetadataMutations contentMetadataMutations) {
-        HashMap map2 = new HashMap(map);
-        removeValues(map2, contentMetadataMutations.getRemovedValues());
-        addValues(map2, contentMetadataMutations.getEditedValues());
-        return map2;
-    }
+  private final Map<String, byte[]> metadata;
 
-    private static byte[] getBytes(Object obj) {
-        if (obj instanceof Long) {
-            return ByteBuffer.allocate(8).putLong(((Long) obj).longValue()).array();
-        }
-        if (obj instanceof String) {
-            return ((String) obj).getBytes(com.google.common.base.d.f19461c);
-        }
-        if (obj instanceof byte[]) {
-            return (byte[]) obj;
-        }
-        throw new IllegalArgumentException();
-    }
+  public DefaultContentMetadata() {
+    this(Collections.emptyMap());
+  }
 
-    private static boolean isMetadataEqual(Map<String, byte[]> map, Map<String, byte[]> map2) {
-        if (map.size() != map2.size()) {
-            return false;
-        }
-        for (Map.Entry<String, byte[]> entry : map.entrySet()) {
-            if (!Arrays.equals(entry.getValue(), map2.get(entry.getKey()))) {
-                return false;
-            }
-        }
-        return true;
-    }
+  /**
+   * @param metadata The metadata entries in their raw byte array form.
+   */
+  public DefaultContentMetadata(Map<String, byte[]> metadata) {
+    this.metadata = Collections.unmodifiableMap(metadata);
+  }
 
-    private static void removeValues(HashMap<String, byte[]> map, List<String> list) {
-        for (int i10 = 0; i10 < list.size(); i10++) {
-            map.remove(list.get(i10));
-        }
+  /**
+   * Returns a copy {@link DefaultContentMetadata} with {@code mutations} applied. If {@code
+   * mutations} don't change anything, returns this instance.
+   */
+  public DefaultContentMetadata copyWithMutationsApplied(ContentMetadataMutations mutations) {
+    Map<String, byte[]> mutatedMetadata = applyMutations(metadata, mutations);
+    if (isMetadataEqual(metadata, mutatedMetadata)) {
+      return this;
     }
+    return new DefaultContentMetadata(mutatedMetadata);
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.cache.ContentMetadata
-    public final boolean contains(String str) {
-        return this.metadata.containsKey(str);
-    }
+  /** Returns the set of metadata entries in their raw byte array form. */
+  public Set<Entry<String, byte[]>> entrySet() {
+    return metadata.entrySet();
+  }
 
-    public DefaultContentMetadata copyWithMutationsApplied(ContentMetadataMutations contentMetadataMutations) {
-        Map<String, byte[]> mapApplyMutations = applyMutations(this.metadata, contentMetadataMutations);
-        return isMetadataEqual(this.metadata, mapApplyMutations) ? this : new DefaultContentMetadata(mapApplyMutations);
+  @Override
+  @Nullable
+  public final byte[] get(String key, @Nullable byte[] defaultValue) {
+    @Nullable byte[] bytes = metadata.get(key);
+    if (bytes != null) {
+      return Arrays.copyOf(bytes, bytes.length);
+    } else {
+      return defaultValue;
     }
+  }
 
-    public Set<Map.Entry<String, byte[]>> entrySet() {
-        return this.metadata.entrySet();
+  @Override
+  @Nullable
+  public final String get(String key, @Nullable String defaultValue) {
+    @Nullable byte[] bytes = metadata.get(key);
+    if (bytes != null) {
+      return new String(bytes, Charsets.UTF_8);
+    } else {
+      return defaultValue;
     }
+  }
 
-    public boolean equals(@Nullable Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || DefaultContentMetadata.class != obj.getClass()) {
-            return false;
-        }
-        return isMetadataEqual(this.metadata, ((DefaultContentMetadata) obj).metadata);
+  @Override
+  public final long get(String key, long defaultValue) {
+    @Nullable byte[] bytes = metadata.get(key);
+    if (bytes != null) {
+      return ByteBuffer.wrap(bytes).getLong();
+    } else {
+      return defaultValue;
     }
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.cache.ContentMetadata
-    @Nullable
-    public final byte[] get(String str, @Nullable byte[] bArr) {
-        byte[] bArr2 = this.metadata.get(str);
-        return bArr2 != null ? Arrays.copyOf(bArr2, bArr2.length) : bArr;
-    }
+  @Override
+  public final boolean contains(String key) {
+    return metadata.containsKey(key);
+  }
 
-    public int hashCode() {
-        if (this.hashCode == 0) {
-            int iHashCode = 0;
-            for (Map.Entry<String, byte[]> entry : this.metadata.entrySet()) {
-                iHashCode += Arrays.hashCode(entry.getValue()) ^ entry.getKey().hashCode();
-            }
-            this.hashCode = iHashCode;
-        }
-        return this.hashCode;
+  @Override
+  public boolean equals(@Nullable Object o) {
+    if (this == o) {
+      return true;
     }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    return isMetadataEqual(metadata, ((DefaultContentMetadata) o).metadata);
+  }
 
-    public DefaultContentMetadata(Map<String, byte[]> map) {
-        this.metadata = Collections.unmodifiableMap(map);
+  @Override
+  public int hashCode() {
+    if (hashCode == 0) {
+      int result = 0;
+      for (Entry<String, byte[]> entry : metadata.entrySet()) {
+        result += entry.getKey().hashCode() ^ Arrays.hashCode(entry.getValue());
+      }
+      hashCode = result;
     }
+    return hashCode;
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.cache.ContentMetadata
-    @Nullable
-    public final String get(String str, @Nullable String str2) {
-        byte[] bArr = this.metadata.get(str);
-        return bArr != null ? new String(bArr, com.google.common.base.d.f19461c) : str2;
+  private static boolean isMetadataEqual(Map<String, byte[]> first, Map<String, byte[]> second) {
+    if (first.size() != second.size()) {
+      return false;
     }
+    for (Entry<String, byte[]> entry : first.entrySet()) {
+      byte[] value = entry.getValue();
+      @Nullable byte[] otherValue = second.get(entry.getKey());
+      if (!Arrays.equals(value, otherValue)) {
+        return false;
+      }
+    }
+    return true;
+  }
 
-    @Override // com.google.android.exoplayer2.upstream.cache.ContentMetadata
-    public final long get(String str, long j10) {
-        byte[] bArr = this.metadata.get(str);
-        return bArr != null ? ByteBuffer.wrap(bArr).getLong() : j10;
+  private static Map<String, byte[]> applyMutations(
+      Map<String, byte[]> otherMetadata, ContentMetadataMutations mutations) {
+    HashMap<String, byte[]> metadata = new HashMap<>(otherMetadata);
+    removeValues(metadata, mutations.getRemovedValues());
+    addValues(metadata, mutations.getEditedValues());
+    return metadata;
+  }
+
+  private static void removeValues(HashMap<String, byte[]> metadata, List<String> names) {
+    for (int i = 0; i < names.size(); i++) {
+      metadata.remove(names.get(i));
     }
+  }
+
+  private static void addValues(HashMap<String, byte[]> metadata, Map<String, Object> values) {
+    for (Entry<String, Object> entry : values.entrySet()) {
+      metadata.put(entry.getKey(), getBytes(entry.getValue()));
+    }
+  }
+
+  private static byte[] getBytes(Object value) {
+    if (value instanceof Long) {
+      return ByteBuffer.allocate(8).putLong((Long) value).array();
+    } else if (value instanceof String) {
+      return ((String) value).getBytes(Charsets.UTF_8);
+    } else if (value instanceof byte[]) {
+      return (byte[]) value;
+    } else {
+      throw new IllegalArgumentException();
+    }
+  }
 }

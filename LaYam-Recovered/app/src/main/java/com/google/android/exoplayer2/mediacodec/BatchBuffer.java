@@ -1,89 +1,138 @@
+/*
+ * Copyright (C) 2020 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.mediacodec;
 
+import static com.google.android.exoplayer2.util.Assertions.checkArgument;
+
 import androidx.annotation.IntRange;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.decoder.DecoderInputBuffer;
-import com.google.android.exoplayer2.util.Assertions;
 import java.nio.ByteBuffer;
 
-/* JADX INFO: loaded from: classes2.dex */
-final class BatchBuffer extends DecoderInputBuffer {
-    public static final int DEFAULT_MAX_SAMPLE_COUNT = 32;
+/** Buffer to which multiple sample buffers can be appended for batch processing */
+/* package */ final class BatchBuffer extends DecoderInputBuffer {
 
-    @VisibleForTesting
-    static final int MAX_SIZE_BYTES = 3072000;
-    private long lastSampleTimeUs;
-    private int maxSampleCount;
-    private int sampleCount;
+  /** The default maximum number of samples that can be appended before the buffer is full. */
+  public static final int DEFAULT_MAX_SAMPLE_COUNT = 32;
+  /**
+   * The maximum size of the buffer in bytes. This prevents excessive memory usage for high bitrate
+   * streams. The limit is equivalent of 75s of mp3 at highest bitrate (320kb/s) and 30s of AAC LC
+   * at highest bitrate (800kb/s). That limit is ignored for the first sample.
+   */
+  @VisibleForTesting /* package */ static final int MAX_SIZE_BYTES = 3 * 1000 * 1024;
 
-    public BatchBuffer() {
-        super(2);
-        this.maxSampleCount = 32;
+  private long lastSampleTimeUs;
+  private int sampleCount;
+  private int maxSampleCount;
+
+  public BatchBuffer() {
+    super(DecoderInputBuffer.BUFFER_REPLACEMENT_MODE_DIRECT);
+    maxSampleCount = DEFAULT_MAX_SAMPLE_COUNT;
+  }
+
+  @Override
+  public void clear() {
+    super.clear();
+    sampleCount = 0;
+  }
+
+  /** Sets the maximum number of samples that can be appended before the buffer is full. */
+  public void setMaxSampleCount(@IntRange(from = 1) int maxSampleCount) {
+    checkArgument(maxSampleCount > 0);
+    this.maxSampleCount = maxSampleCount;
+  }
+
+  /**
+   * Returns the timestamp of the first sample in the buffer. The return value is undefined if
+   * {@link #hasSamples()} is {@code false}.
+   */
+  public long getFirstSampleTimeUs() {
+    return timeUs;
+  }
+
+  /**
+   * Returns the timestamp of the last sample in the buffer. The return value is undefined if {@link
+   * #hasSamples()} is {@code false}.
+   */
+  public long getLastSampleTimeUs() {
+    return lastSampleTimeUs;
+  }
+
+  /** Returns the number of samples in the buffer. */
+  public int getSampleCount() {
+    return sampleCount;
+  }
+
+  /** Returns whether the buffer contains one or more samples. */
+  public boolean hasSamples() {
+    return sampleCount > 0;
+  }
+
+  /**
+   * Attempts to append the provided buffer.
+   *
+   * @param buffer The buffer to try and append.
+   * @return Whether the buffer was successfully appended.
+   * @throws IllegalArgumentException If the {@code buffer} is encrypted, has supplemental data, or
+   *     is an end of stream buffer, none of which are supported.
+   */
+  public boolean append(DecoderInputBuffer buffer) {
+    checkArgument(!buffer.isEncrypted());
+    checkArgument(!buffer.hasSupplementalData());
+    checkArgument(!buffer.isEndOfStream());
+    if (!canAppendSampleBuffer(buffer)) {
+      return false;
     }
-
-    private boolean canAppendSampleBuffer(DecoderInputBuffer decoderInputBuffer) {
-        ByteBuffer byteBuffer;
-        if (!hasSamples()) {
-            return true;
-        }
-        if (this.sampleCount >= this.maxSampleCount || decoderInputBuffer.isDecodeOnly() != isDecodeOnly()) {
-            return false;
-        }
-        ByteBuffer byteBuffer2 = decoderInputBuffer.data;
-        return byteBuffer2 == null || (byteBuffer = this.data) == null || byteBuffer.position() + byteBuffer2.remaining() <= MAX_SIZE_BYTES;
+    if (sampleCount++ == 0) {
+      timeUs = buffer.timeUs;
+      if (buffer.isKeyFrame()) {
+        setFlags(C.BUFFER_FLAG_KEY_FRAME);
+      }
     }
-
-    public boolean append(DecoderInputBuffer decoderInputBuffer) {
-        Assertions.checkArgument(!decoderInputBuffer.isEncrypted());
-        Assertions.checkArgument(!decoderInputBuffer.hasSupplementalData());
-        Assertions.checkArgument(!decoderInputBuffer.isEndOfStream());
-        if (!canAppendSampleBuffer(decoderInputBuffer)) {
-            return false;
-        }
-        int i10 = this.sampleCount;
-        this.sampleCount = i10 + 1;
-        if (i10 == 0) {
-            this.timeUs = decoderInputBuffer.timeUs;
-            if (decoderInputBuffer.isKeyFrame()) {
-                setFlags(1);
-            }
-        }
-        if (decoderInputBuffer.isDecodeOnly()) {
-            setFlags(Integer.MIN_VALUE);
-        }
-        ByteBuffer byteBuffer = decoderInputBuffer.data;
-        if (byteBuffer != null) {
-            ensureSpaceForWrite(byteBuffer.remaining());
-            this.data.put(byteBuffer);
-        }
-        this.lastSampleTimeUs = decoderInputBuffer.timeUs;
-        return true;
+    if (buffer.isDecodeOnly()) {
+      setFlags(C.BUFFER_FLAG_DECODE_ONLY);
     }
-
-    @Override // com.google.android.exoplayer2.decoder.DecoderInputBuffer, com.google.android.exoplayer2.decoder.Buffer
-    public void clear() {
-        super.clear();
-        this.sampleCount = 0;
+    @Nullable ByteBuffer bufferData = buffer.data;
+    if (bufferData != null) {
+      ensureSpaceForWrite(bufferData.remaining());
+      data.put(bufferData);
     }
+    lastSampleTimeUs = buffer.timeUs;
+    return true;
+  }
 
-    public long getFirstSampleTimeUs() {
-        return this.timeUs;
+  private boolean canAppendSampleBuffer(DecoderInputBuffer buffer) {
+    if (!hasSamples()) {
+      // Always allow appending when the buffer is empty, else no progress can be made.
+      return true;
     }
-
-    public long getLastSampleTimeUs() {
-        return this.lastSampleTimeUs;
+    if (sampleCount >= maxSampleCount) {
+      return false;
     }
-
-    public int getSampleCount() {
-        return this.sampleCount;
+    if (buffer.isDecodeOnly() != isDecodeOnly()) {
+      return false;
     }
-
-    public boolean hasSamples() {
-        return this.sampleCount > 0;
+    @Nullable ByteBuffer bufferData = buffer.data;
+    if (bufferData != null
+        && data != null
+        && data.position() + bufferData.remaining() > MAX_SIZE_BYTES) {
+      return false;
     }
-
-    public void setMaxSampleCount(@IntRange(from = 1) int i10) {
-        Assertions.checkArgument(i10 > 0);
-        this.maxSampleCount = i10;
-    }
+    return true;
+  }
 }

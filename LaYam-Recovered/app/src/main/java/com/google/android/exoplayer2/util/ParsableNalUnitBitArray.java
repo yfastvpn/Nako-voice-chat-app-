@@ -1,164 +1,212 @@
+/*
+ * Copyright (C) 2016 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.google.android.exoplayer2.util;
 
-/* JADX INFO: loaded from: classes.dex */
+
+/**
+ * Wraps a byte array, providing methods that allow it to be read as a NAL unit bitstream.
+ *
+ * <p>Whenever the byte sequence [0, 0, 3] appears in the wrapped byte array, it is treated as [0,
+ * 0] for all reading/skipping operations, which makes the bitstream appear to be unescaped.
+ */
 public final class ParsableNalUnitBitArray {
-    private int bitOffset;
-    private int byteLimit;
-    private int byteOffset;
-    private byte[] data;
 
-    public ParsableNalUnitBitArray(byte[] bArr, int i10, int i11) {
-        reset(bArr, i10, i11);
-    }
+  private byte[] data;
+  private int byteLimit;
 
-    private void assertValidOffset() {
-        int i10;
-        int i11 = this.byteOffset;
-        Assertions.checkState(i11 >= 0 && (i11 < (i10 = this.byteLimit) || (i11 == i10 && this.bitOffset == 0)));
-    }
+  // The byte offset is never equal to the offset of the 3rd byte in a subsequence [0, 0, 3].
+  private int byteOffset;
+  private int bitOffset;
 
-    private int readExpGolombCodeNum() {
-        int i10 = 0;
-        while (!readBit()) {
-            i10++;
-        }
-        return ((1 << i10) - 1) + (i10 > 0 ? readBits(i10) : 0);
-    }
+  /**
+   * @param data The data to wrap.
+   * @param offset The byte offset in {@code data} to start reading from.
+   * @param limit The byte offset of the end of the bitstream in {@code data}.
+   */
+  @SuppressWarnings({"initialization.fields.uninitialized", "nullness:method.invocation"})
+  public ParsableNalUnitBitArray(byte[] data, int offset, int limit) {
+    reset(data, offset, limit);
+  }
 
-    private boolean shouldSkipByte(int i10) {
-        if (2 <= i10 && i10 < this.byteLimit) {
-            byte[] bArr = this.data;
-            if (bArr[i10] == 3 && bArr[i10 - 2] == 0 && bArr[i10 - 1] == 0) {
-                return true;
-            }
-        }
-        return false;
-    }
+  /**
+   * Resets the wrapped data, limit and offset.
+   *
+   * @param data The data to wrap.
+   * @param offset The byte offset in {@code data} to start reading from.
+   * @param limit The byte offset of the end of the bitstream in {@code data}.
+   */
+  public void reset(byte[] data, int offset, int limit) {
+    this.data = data;
+    byteOffset = offset;
+    byteLimit = limit;
+    bitOffset = 0;
+    assertValidOffset();
+  }
 
-    public boolean canReadBits(int i10) {
-        int i11 = this.byteOffset;
-        int i12 = i10 / 8;
-        int i13 = i11 + i12;
-        int i14 = (this.bitOffset + i10) - (i12 * 8);
-        if (i14 > 7) {
-            i13++;
-            i14 -= 8;
-        }
-        while (true) {
-            i11++;
-            if (i11 > i13 || i13 >= this.byteLimit) {
-                break;
-            }
-            if (shouldSkipByte(i11)) {
-                i13++;
-                i11 += 2;
-            }
-        }
-        int i15 = this.byteLimit;
-        if (i13 >= i15) {
-            return i13 == i15 && i14 == 0;
-        }
-        return true;
+  /** Skips a single bit. */
+  public void skipBit() {
+    if (++bitOffset == 8) {
+      bitOffset = 0;
+      byteOffset += shouldSkipByte(byteOffset + 1) ? 2 : 1;
     }
+    assertValidOffset();
+  }
 
-    public boolean canReadExpGolombCodedNum() {
-        int i10 = this.byteOffset;
-        int i11 = this.bitOffset;
-        int i12 = 0;
-        while (this.byteOffset < this.byteLimit && !readBit()) {
-            i12++;
-        }
-        boolean z10 = this.byteOffset == this.byteLimit;
-        this.byteOffset = i10;
-        this.bitOffset = i11;
-        return !z10 && canReadBits((i12 * 2) + 1);
+  /**
+   * Skips bits and moves current reading position forward.
+   *
+   * @param numBits The number of bits to skip.
+   */
+  public void skipBits(int numBits) {
+    int oldByteOffset = byteOffset;
+    int numBytes = numBits / 8;
+    byteOffset += numBytes;
+    bitOffset += numBits - (numBytes * 8);
+    if (bitOffset > 7) {
+      byteOffset++;
+      bitOffset -= 8;
     }
+    for (int i = oldByteOffset + 1; i <= byteOffset; i++) {
+      if (shouldSkipByte(i)) {
+        // Skip the byte and move forward to check three bytes ahead.
+        byteOffset++;
+        i += 2;
+      }
+    }
+    assertValidOffset();
+  }
 
-    public boolean readBit() {
-        boolean z10 = (this.data[this.byteOffset] & (128 >> this.bitOffset)) != 0;
-        skipBit();
-        return z10;
+  /**
+   * Returns whether it's possible to read {@code n} bits starting from the current offset. The
+   * offset is not modified.
+   *
+   * @param numBits The number of bits.
+   * @return Whether it is possible to read {@code n} bits.
+   */
+  public boolean canReadBits(int numBits) {
+    int oldByteOffset = byteOffset;
+    int numBytes = numBits / 8;
+    int newByteOffset = byteOffset + numBytes;
+    int newBitOffset = bitOffset + numBits - (numBytes * 8);
+    if (newBitOffset > 7) {
+      newByteOffset++;
+      newBitOffset -= 8;
     }
+    for (int i = oldByteOffset + 1; i <= newByteOffset && newByteOffset < byteLimit; i++) {
+      if (shouldSkipByte(i)) {
+        // Skip the byte and move forward to check three bytes ahead.
+        newByteOffset++;
+        i += 2;
+      }
+    }
+    return newByteOffset < byteLimit || (newByteOffset == byteLimit && newBitOffset == 0);
+  }
 
-    public int readBits(int i10) {
-        int i11;
-        this.bitOffset += i10;
-        int i12 = 0;
-        while (true) {
-            i11 = this.bitOffset;
-            int i13 = 2;
-            if (i11 <= 8) {
-                break;
-            }
-            int i14 = i11 - 8;
-            this.bitOffset = i14;
-            byte[] bArr = this.data;
-            int i15 = this.byteOffset;
-            i12 |= (bArr[i15] & 255) << i14;
-            if (!shouldSkipByte(i15 + 1)) {
-                i13 = 1;
-            }
-            this.byteOffset = i15 + i13;
-        }
-        byte[] bArr2 = this.data;
-        int i16 = this.byteOffset;
-        int i17 = ((-1) >>> (32 - i10)) & (i12 | ((bArr2[i16] & 255) >> (8 - i11)));
-        if (i11 == 8) {
-            this.bitOffset = 0;
-            this.byteOffset = i16 + (shouldSkipByte(i16 + 1) ? 2 : 1);
-        }
-        assertValidOffset();
-        return i17;
-    }
+  /**
+   * Reads a single bit.
+   *
+   * @return Whether the bit is set.
+   */
+  public boolean readBit() {
+    boolean returnValue = (data[byteOffset] & (0x80 >> bitOffset)) != 0;
+    skipBit();
+    return returnValue;
+  }
 
-    public int readSignedExpGolombCodedInt() {
-        int expGolombCodeNum = readExpGolombCodeNum();
-        return (expGolombCodeNum % 2 == 0 ? -1 : 1) * ((expGolombCodeNum + 1) / 2);
+  /**
+   * Reads up to 32 bits.
+   *
+   * @param numBits The number of bits to read.
+   * @return An integer whose bottom n bits hold the read data.
+   */
+  public int readBits(int numBits) {
+    int returnValue = 0;
+    bitOffset += numBits;
+    while (bitOffset > 8) {
+      bitOffset -= 8;
+      returnValue |= (data[byteOffset] & 0xFF) << bitOffset;
+      byteOffset += shouldSkipByte(byteOffset + 1) ? 2 : 1;
     }
+    returnValue |= (data[byteOffset] & 0xFF) >> (8 - bitOffset);
+    returnValue &= 0xFFFFFFFF >>> (32 - numBits);
+    if (bitOffset == 8) {
+      bitOffset = 0;
+      byteOffset += shouldSkipByte(byteOffset + 1) ? 2 : 1;
+    }
+    assertValidOffset();
+    return returnValue;
+  }
 
-    public int readUnsignedExpGolombCodedInt() {
-        return readExpGolombCodeNum();
+  /**
+   * Returns whether it is possible to read an Exp-Golomb-coded integer starting from the current
+   * offset. The offset is not modified.
+   *
+   * @return Whether it is possible to read an Exp-Golomb-coded integer.
+   */
+  public boolean canReadExpGolombCodedNum() {
+    int initialByteOffset = byteOffset;
+    int initialBitOffset = bitOffset;
+    int leadingZeros = 0;
+    while (byteOffset < byteLimit && !readBit()) {
+      leadingZeros++;
     }
+    boolean hitLimit = byteOffset == byteLimit;
+    byteOffset = initialByteOffset;
+    bitOffset = initialBitOffset;
+    return !hitLimit && canReadBits(leadingZeros * 2 + 1);
+  }
 
-    public void reset(byte[] bArr, int i10, int i11) {
-        this.data = bArr;
-        this.byteOffset = i10;
-        this.byteLimit = i11;
-        this.bitOffset = 0;
-        assertValidOffset();
-    }
+  /**
+   * Reads an unsigned Exp-Golomb-coded format integer.
+   *
+   * @return The value of the parsed Exp-Golomb-coded integer.
+   */
+  public int readUnsignedExpGolombCodedInt() {
+    return readExpGolombCodeNum();
+  }
 
-    public void skipBit() {
-        int i10 = this.bitOffset + 1;
-        this.bitOffset = i10;
-        if (i10 == 8) {
-            this.bitOffset = 0;
-            int i11 = this.byteOffset;
-            this.byteOffset = i11 + (shouldSkipByte(i11 + 1) ? 2 : 1);
-        }
-        assertValidOffset();
-    }
+  /**
+   * Reads an signed Exp-Golomb-coded format integer.
+   *
+   * @return The value of the parsed Exp-Golomb-coded integer.
+   */
+  public int readSignedExpGolombCodedInt() {
+    int codeNum = readExpGolombCodeNum();
+    return ((codeNum % 2) == 0 ? -1 : 1) * ((codeNum + 1) / 2);
+  }
 
-    public void skipBits(int i10) {
-        int i11 = this.byteOffset;
-        int i12 = i10 / 8;
-        int i13 = i11 + i12;
-        this.byteOffset = i13;
-        int i14 = this.bitOffset + (i10 - (i12 * 8));
-        this.bitOffset = i14;
-        if (i14 > 7) {
-            this.byteOffset = i13 + 1;
-            this.bitOffset = i14 - 8;
-        }
-        while (true) {
-            i11++;
-            if (i11 > this.byteOffset) {
-                assertValidOffset();
-                return;
-            } else if (shouldSkipByte(i11)) {
-                this.byteOffset++;
-                i11 += 2;
-            }
-        }
+  private int readExpGolombCodeNum() {
+    int leadingZeros = 0;
+    while (!readBit()) {
+      leadingZeros++;
     }
+    return (1 << leadingZeros) - 1 + (leadingZeros > 0 ? readBits(leadingZeros) : 0);
+  }
+
+  private boolean shouldSkipByte(int offset) {
+    return 2 <= offset
+        && offset < byteLimit
+        && data[offset] == (byte) 0x03
+        && data[offset - 2] == (byte) 0x00
+        && data[offset - 1] == (byte) 0x00;
+  }
+
+  private void assertValidOffset() {
+    // It is fine for position to be at the end of the array, but no further.
+    Assertions.checkState(
+        byteOffset >= 0 && (byteOffset < byteLimit || (byteOffset == byteLimit && bitOffset == 0)));
+  }
 }
