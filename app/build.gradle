@@ -58,20 +58,19 @@ android {
 }
 
 /*
- * The recovered Facebook SDK tree contains paired JADX Java and Kotlin
- * implementations for some classes. Compile the original Java recovery when
- * a same-directory Java counterpart exists, while retaining Kotlin-only SDK
- * sources. This avoids duplicate JVM declarations without dropping features.
+ * The recovered APK includes decompiled Kotlin source copies of bundled SDKs.
+ * Facebook is supplied by the declared Maven SDK; Firebase's Java recovery is
+ * retained in the Java source set. Exclude only the extracted Kotlin SDK
+ * namespaces to avoid compiling decompiler output as a second SDK.
  */
-tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-    exclude { element ->
-        def source = element.file
-        def sourceRoot = new File(projectDir, '../LaYam-Recovered/app/src/main/java').canonicalFile
-        def relative = sourceRoot.toPath().relativize(source.canonicalFile.toPath()).toString().replace(File.separator, '/')
-        if (relative.startsWith('com/facebook/')) return true
-        if (!source.name.endsWith('.kt')) return false
-        def javaName = source.name.substring(0, source.name.length() - 3) + '.java'
-        new File(source.parentFile, javaName).isFile()
+kotlin {
+    sourceSets {
+        main {
+            kotlin {
+                srcDirs = ['../LaYam-Recovered/app/src/main/java']
+                exclude 'com/facebook/**', 'com/google/firebase/**'
+            }
+        }
     }
 }
 
