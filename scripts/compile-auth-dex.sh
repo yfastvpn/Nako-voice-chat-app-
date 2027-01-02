@@ -5,7 +5,7 @@ DEPS_DIR="$ROOT/build/auth-dex-deps"
 HELPER_CLASSES="$ROOT/build/auth-helper-classes"
 mkdir -p "$DEPS_DIR" "$HELPER_CLASSES"
 
-./gradlew -b scripts/resolve-auth-deps.gradle copyAuthDexDeps --no-daemon
+gradle -b scripts/resolve-auth-deps.gradle copyAuthDexDeps --no-daemon
 shopt -s nullglob
 for aar in "$DEPS_DIR"/*.aar; do
   base="$(basename "$aar" .aar)"
