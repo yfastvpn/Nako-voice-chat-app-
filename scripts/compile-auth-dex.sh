@@ -6,7 +6,9 @@ HELPER_CLASSES="$ROOT/build/auth-helper-classes"
 mkdir -p "$DEPS_DIR" "$HELPER_CLASSES" "$RUNNER_TEMP/nako-auth-deps"
 printf "rootProject.name = 'nako-auth-deps'\\n" > "$RUNNER_TEMP/nako-auth-deps/settings.gradle"
 
-gradle -p "$RUNNER_TEMP/nako-auth-deps" -b "$ROOT/scripts/resolve-auth-deps.gradle" copyAuthDexDeps --no-daemon
+cp "$ROOT/scripts/resolve-auth-deps.gradle" "$RUNNER_TEMP/nako-auth-deps/build.gradle"
+
+gradle -p "$RUNNER_TEMP/nako-auth-deps" copyAuthDexDeps --no-daemon
 shopt -s nullglob
 for aar in "$DEPS_DIR"/*.aar; do
   base="$(basename "$aar" .aar)"
