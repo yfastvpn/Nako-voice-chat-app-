@@ -10,6 +10,132 @@
         <enum name="center_horizontal" value="1" />
         <enum name="right" value="2" />
     </attr>
+        <enum name="top" value="48" />
+        <enum name="bottom" value="80" />
+        <enum name="center_vertical" value="16" />
+    </attr>
+    <attr name="displayOptions" format="flags">
+        <flag name="none" value="0" />
+        <flag name="useLogo" value="1" />
+        <flag name="showHome" value="2" />
+        <flag name="homeAsUp" value="4" />
+        <flag name="showTitle" value="8" />
+        <flag name="showCustom" value="16" />
+    </attr>
+    <attr name="showDividers" format="flags">
+        <flag name="none" value="0" />
+        <flag name="beginning" value="1" />
+        <flag name="middle" value="2" />
+        <flag name="end" value="4" />
+    </attr>
+    <attr name="tabIndicatorAnimationMode" format="enum">
+        <enum name="linear" value="0" />
+        <enum name="elastic" value="1" />
+        <enum name="fade" value="2" />
+    </attr>
+    <attr name="tabIndicatorGravity" format="enum">
+        <enum name="bottom" value="0" />
+        <enum name="center" value="1" />
+        <enum name="top" value="2" />
+        <enum name="stretch" value="3" />
+    </attr>
+    <attr name="titleCollapseMode" format="enum">
+        <enum name="scale" value="0" />
+        <enum name="fade" value="1" />
+    </attr>
+    <attr name="trackTintMode" format="enum">
+        <enum name="src_over" value="3" />
+        <enum name="src_in" value="5" />
+        <enum name="src_atop" value="9" />
+        <enum name="multiply" value="14" />
+        <enum name="screen" value="15" />
+        <enum name="add" value="16" />
+    </attr>
+    <attr name="boxBackgroundMode" format="enum">
+        <enum name="none" value="0" />
+        <enum name="filled" value="1" />
+        <enum name="outline" value="2" />
+    </attr>
+    <attr name="cornerFamily" format="enum">
+        <enum name="rounded" value="0" />
+        <enum name="cut" value="1" />
+    </attr>
+    <attr name="labelVisibilityMode" format="enum">
+        <enum name="auto" value="0" />
+        <enum name="selected" value="1" />
+        <enum name="labeled" value="2" />
+        <enum name="unlabeled" value="3" />
+    </attr>
+    <attr name="behavior_peekHeight" format="dimension|enum">
+        <enum name="auto" value="-1" />
+    </attr>
+    <attr name="fabSize" format="enum">
+        <enum name="auto" value="-1" />
+        <enum name="normal" value="0" />
+        <enum name="mini" value="1" />
+    </attr>
+    <attr name="animationMode" format="enum">
+        <enum name="none" value="0" />
+        <enum name="slide" value="1" />
+        <enum name="fade" value="2" />
+    </attr>
+    <attr name="tabGravity" format="enum">
+        <enum name="fill" value="0" />
+        <enum name="center" value="1" />
+    </attr>
+    <attr name="tabMode" format="enum">
+        <enum name="scrollable" value="0" />
+        <enum name="fixed" value="1" />
+        <enum name="auto" value="2" />
+    </attr>
+    <attr name="fabAnimationMode" format="enum">
+        <enum name="scale" value="0" />
+        <enum name="slide" value="1" />
+    </attr>
+    <attr name="iconGravity" format="enum">
+        <enum name="start" value="1" />
+        <enum name="textStart" value="2" />
+        <enum name="end" value="3" />
+        <enum name="textEnd" value="4" />
+        <enum name="top" value="5" />
+        <enum name="textTop" value="6" />
+    </attr>
+    <attr name="endIconMode" format="enum">
+        <enum name="none" value="0" />
+        <enum name="password_toggle" value="1" />
+        <enum name="clear_text" value="2" />
+        <enum name="dropdown_menu" value="3" />
+        <enum name="custom" value="4" />
+    </attr>
+    <attr name="badgeGravity" format="enum">
+        <enum name="TOP_START" value="0" />
+        <enum name="TOP_END" value="1" />
+        <enum name="BOTTOM_START" value="2" />
+        <enum name="BOTTOM_END" value="3" />
+    </attr>
+    <attr name="indicatorDirectionCircular" format="enum">
+        <enum name="clockwise" value="0" />
+        <enum name="counterclockwise" value="1" />
+    </attr>
+    <attr name="indeterminateAnimationType" format="enum">
+        <enum name="contiguous" value="0" />
+        <enum name="disjoint" value="1" />
+    </attr>
+    <attr name="indicatorDirectionLinear" format="enum">
+        <enum name="leftToRight" value="0" />
+        <enum name="rightToLeft" value="1" />
+        <enum name="startToEnd" value="2" />
+        <enum name="endToStart" value="3" />
+    </attr>
+    <attr name="autoSizeTextType" format="enum">
+        <enum name="none" value="0" />
+        <enum name="uniform" value="1" />
+    </attr>
+    <attr name="menuGravity" format="enum">
+        <enum name="top" value="48" />
+        <enum name="center" value="17" />
+        <enum name="bottom" value="80" />
+    </attr>
     <attr name="actionBarDivider" format="reference">
     </attr>
     <attr name="actionBarItemBackground" format="reference">
