@@ -1415,11 +1415,11 @@ public class ConstraintWidget {
         int i13;
         int i14;
         int i15;
-        ?? r15;
+        ConstraintWidget r15;
         int i16;
-        ?? r16;
+        ConstraintWidget r16;
         int i17;
-        ?? r27;
+        boolean r27;
         VerticalWidgetRun verticalWidgetRun;
         DependencyNode dependencyNode;
         ConstraintWidget constraintWidget3;
@@ -1711,7 +1711,7 @@ public class ConstraintWidget {
                         }
                     }
                     if (z10) {
-                        ?? r17 = this;
+                        ConstraintWidget r17 = this;
                         verticalWidgetRun = r17.verticalRun;
                         if (verticalWidgetRun != null) {
                             dependencyNode = verticalWidgetRun.start;
@@ -1748,7 +1748,7 @@ public class ConstraintWidget {
                                 i17 = i16;
                             }
                             if (i17 == 0 && !r16.resolvedVertical) {
-                                ?? r10 = (r16.mListDimensionBehaviors[i15] == dimensionBehaviour2 && (r16 instanceof ConstraintWidgetContainer)) ? i15 : i14;
+                                boolean r10 = r16.mListDimensionBehaviors[i15] == dimensionBehaviour2 && (r16 instanceof ConstraintWidgetContainer);
                                 if (r10 != 0) {
                                     i10 = i14;
                                 }
@@ -1764,7 +1764,7 @@ public class ConstraintWidget {
                                         if (z12 != 0) {
                                             linearSystem.addGreaterThan(solverVariableCreateObjectVariable8, linearSystem.createObjectVariable(r16.mBottom), i14, 5);
                                         }
-                                        r27 = i14;
+                                        r27 = false;
                                     } else {
                                         if (r16.mVisibility == i13) {
                                             linearSystem.addEquality(solverVariable3, solverVariable5, constraintAnchor5.getMargin(), i13);
@@ -1855,7 +1855,7 @@ public class ConstraintWidget {
                     solverVariable2 = solverVariableCreateObjectVariable3;
                 }
                 if (z10) {
-                    ?? r18 = this;
+                    ConstraintWidget r18 = this;
                     verticalWidgetRun = r18.verticalRun;
                     if (verticalWidgetRun != null) {
                         dependencyNode = verticalWidgetRun.start;
@@ -1970,7 +1970,7 @@ public class ConstraintWidget {
                     solverVariable2 = solverVariableCreateObjectVariable3;
                 }
                 if (z10) {
-                    ?? r19 = this;
+                    ConstraintWidget r19 = this;
                     verticalWidgetRun = r19.verticalRun;
                     if (verticalWidgetRun != null) {
                         dependencyNode = verticalWidgetRun.start;
@@ -2039,7 +2039,7 @@ public class ConstraintWidget {
                 solverVariable2 = solverVariableCreateObjectVariable3;
             }
             if (z10) {
-                ?? r110 = this;
+                ConstraintWidget r110 = this;
                 verticalWidgetRun = r110.verticalRun;
                 if (verticalWidgetRun != null) {
                     dependencyNode = verticalWidgetRun.start;
@@ -2120,7 +2120,7 @@ public class ConstraintWidget {
                 solverVariable2 = solverVariableCreateObjectVariable3;
             }
             if (z10) {
-                ?? r111 = this;
+                ConstraintWidget r111 = this;
                 verticalWidgetRun = r111.verticalRun;
                 if (verticalWidgetRun != null) {
                     dependencyNode = verticalWidgetRun.start;
@@ -2189,7 +2189,7 @@ public class ConstraintWidget {
             solverVariable2 = solverVariableCreateObjectVariable3;
         }
         if (z10) {
-            ?? r112 = this;
+            ConstraintWidget r112 = this;
             verticalWidgetRun = r112.verticalRun;
             if (verticalWidgetRun != null) {
                 dependencyNode = verticalWidgetRun.start;
