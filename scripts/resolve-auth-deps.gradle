@@ -13,5 +13,5 @@ dependencies {
 }
 tasks.register('copyAuthDexDeps', Copy) {
     from configurations.authDexDeps
-    into "\${buildDir}/auth-dex-deps"
+    into project.buildDir.toPath().resolve('auth-dex-deps').toFile()
 }
