@@ -144,26 +144,42 @@ jobs:
           set -euo pipefail
           bash scripts/compile-auth-dex.sh
 
+      - name: Restore stable Nako debug signing key
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.config/.android/debug.keystore
+          key: nako-chat-debug-keystore-v1
+
       - name: Align and sign recovered APK
         shell: bash
         run: |
           set -euo pipefail
           BUILD_TOOLS="$ANDROID_BUILD_TOOLS"
-          keytool -genkeypair -v \
-            -keystore build/layam-debug.keystore \
-            -storepass android -alias androiddebugkey -keypass android \
-            -keyalg RSA -keysize 2048 -validity 10000 \
-            -dname "CN=Android Debug,O=Android,C=US" -noprompt
+          mkdir -p "$HOME/.config/.android"
+          if [ ! -f "$HOME/.config/.android/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$HOME/.config/.android/debug.keystore" \
+              -storepass android -alias AndroidDebugKey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US" -noprompt
+          fi
           "$BUILD_TOOLS/zipalign" -f 4 \
             build/layam-recovered-unsigned.apk build/layam-recovered-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
-            --ks build/layam-debug.keystore \
-            --ks-key-alias androiddebugkey \
+            --ks "$HOME/.config/.android/debug.keystore" \
+            --ks-key-alias AndroidDebugKey \
             --ks-pass pass:android --key-pass pass:android \
             --out build/LaYam-Nako-recovered-debug.apk \
             build/layam-recovered-aligned.apk
           "$BUILD_TOOLS/apksigner" verify --verbose build/LaYam-Nako-recovered-debug.apk
           "$BUILD_TOOLS/aapt" dump badging build/LaYam-Nako-recovered-debug.apk | head -n 8
+
+      - name: Save stable Nako debug signing key
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.config/.android/debug.keystore
+          key: nako-chat-debug-keystore-v1
 
       - name: Verify Firebase project, OAuth and Facebook resources in APK
         shell: bash
