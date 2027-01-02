@@ -6,7 +6,6 @@ configurations {
     authDexDeps
 }
 dependencies {
-    authDexDeps('org.json:json:20240303') { transitive = false }
 }
 tasks.register('copyAuthDexDeps', Copy) {
     from configurations.authDexDeps
