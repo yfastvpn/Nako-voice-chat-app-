@@ -1,22 +1,16 @@
 {
   "environment": "staging",
-  "voiceRooms": {
-    "primaryProvider": "cloudflare-realtime-sfu",
-    "backupProvider": "agora",
-    "agoraMode": "testing-only",
-    "automaticAgoraFallback": false
+  "mediaArchitecture": {
+    "cloudflareRealtimeSfu": "deployed-staging-experiment",
+    "livekit": "integration-pending-architecture-selection",
+    "directConnectionBetweenCloudflareSfuAndLivekitSfu": false
   },
-  "directVoiceCalls": {
-    "primaryProvider": "cloudflare-realtime-sfu",
-    "backupProvider": "agora",
-    "agoraMode": "testing-only",
-    "automaticAgoraFallback": false
-  },
-  "videoCalls": {
-    "primaryProvider": "cloudflare-realtime-sfu",
-    "backupProvider": "agora",
-    "agoraMode": "testing-only",
-    "automaticAgoraFallback": false
+  "agora": {
+    "status": "leave-existing-system-untouched",
+    "modifySdk": false,
+    "modifyNativeCode": false,
+    "configureFallback": false,
+    "addNewIntegration": false
   },
   "cloudflare": {
     "sfuAppName": "nako-chat-staging-primary",
