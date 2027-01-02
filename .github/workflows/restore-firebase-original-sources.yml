@@ -33,6 +33,7 @@ jobs:
               raise SystemExit("No exact Firebase/DataTransport source JARs were recovered.")
           source_root = Path("LaYam-Recovered/app/src/main/java")
           staged = {}
+          conflicts = []
           for jar_path in jars:
               with zipfile.ZipFile(jar_path) as archive:
                   bad = archive.testzip()
@@ -49,8 +50,13 @@ jobs:
                       digest = hashlib.sha256(data).hexdigest()
                       previous = staged.get(member)
                       if previous and previous[0] != digest:
+                          if member.endswith("/package-info.java"):
+                              staged.pop(member, None)
+                              conflicts.append((member, previous[1], jar_path.name))
+                              continue
                           raise SystemExit(f"Conflicting exact source for {member}: {previous[1]} vs {jar_path.name}")
-                      staged[member] = (digest, jar_path.name, data)
+                      if member not in {x[0] for x in conflicts}:
+                          staged[member] = (digest, jar_path.name, data)
 
           restored, unchanged = [], []
           for member, (digest, origin, data) in sorted(staged.items()):
@@ -75,12 +81,20 @@ jobs:
               f"- Unique exact source files: {len(staged)}",
               f"- Recovered/replaced files: {len(restored)}",
               f"- Already byte-identical files: {len(unchanged)}",
+              f"- Ambiguous package-info files skipped: {len(conflicts)}",
               "",
               "| File | Previous SHA-256 | Recovered SHA-256 | Source JAR |",
               "|---|---|---|---|",
           ]
           for member, old, new, origin in restored:
               report.append(f"| {member} | {old or 'not-present'} | {new} | {origin} |")
+          report += [
+              "",
+              "## Ambiguous package-info files skipped",
+              "",
+          ]
+          for member, first, second in conflicts:
+              report.append(f"- {member}: {first} vs {second}")
           report += [
               "",
               "- Generated R.java, BuildConfig.java, and Manifest.java files were not copied.",
