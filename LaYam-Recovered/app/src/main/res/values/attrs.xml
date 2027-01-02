@@ -6,12 +6,7 @@
     </attr>
     <attr name="actionBarSize" format="dimension" />
     <attr name="buttonGravity" format="enum">
-        <enum name="left" value="0" />
-        <enum name="center_horizontal" value="1" />
-        <enum name="right" value="2" />
-    </attr>
         <enum name="top" value="48" />
-        <enum name="bottom" value="80" />
         <enum name="center_vertical" value="16" />
     </attr>
     <attr name="displayOptions" format="flags">
