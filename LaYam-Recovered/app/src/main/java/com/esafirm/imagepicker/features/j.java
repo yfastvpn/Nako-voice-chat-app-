@@ -121,11 +121,7 @@ public final class j {
         c5.d dVar = this.f16119c;
         int iHashCode2 = (iHashCode + (dVar == null ? 0 : dVar.hashCode())) * 31;
         boolean z10 = this.f16120d;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
-        int i10 = (iHashCode2 + r10) * 31;
+        int i10 = (iHashCode2 + (z10 ? 1 : 0)) * 31;
         c5.d dVar2 = this.f16121e;
         int iHashCode3 = (i10 + (dVar2 == null ? 0 : dVar2.hashCode())) * 31;
         c5.d dVar3 = this.f16122f;
