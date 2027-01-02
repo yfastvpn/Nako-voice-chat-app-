@@ -1,0 +1,151 @@
+name: Recover complete APK-marked Firebase artifact set
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-firebase-full-apk-metadata.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download exact APK-marked Firebase artifacts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repo = "https://dl.google.com/dl/android/maven2"
+          items = [
+              ("com.google.firebase", "firebase-analytics-ktx", "21.1.0"),
+              ("com.google.firebase", "firebase-analytics", "21.1.0"),
+              ("com.google.firebase", "firebase-annotations", "16.0.0"),
+              ("com.google.firebase", "firebase-common-ktx", "20.1.1"),
+              ("com.google.firebase", "firebase-common", "20.1.1"),
+              ("com.google.firebase", "firebase-components", "17.0.0"),
+              ("com.google.firebase", "firebase-core", "21.1.0"),
+              ("com.google.firebase", "firebase-crashlytics-ktx", "18.2.11"),
+              ("com.google.firebase", "firebase-crashlytics", "18.2.11"),
+              ("com.google.firebase", "firebase-encoders-json", "18.0.0"),
+              ("com.google.firebase", "firebase-encoders-proto", "16.0.0"),
+              ("com.google.firebase", "firebase-encoders", "17.0.0"),
+              ("com.google.firebase", "firebase-iid-interop", "17.1.0"),
+              ("com.google.firebase", "firebase-installations-interop", "17.0.1"),
+              ("com.google.firebase", "firebase-installations", "17.0.1"),
+              ("com.google.firebase", "firebase-measurement-connector", "19.0.0"),
+              ("com.google.firebase", "firebase-messaging-ktx", "23.0.7"),
+          ]
+          out = Path("LaYam-Recovered/dependency-artifacts/firebase-apk-metadata")
+          out.mkdir(parents=True, exist_ok=True)
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Dependency-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return response.read()
+
+          def val(root, name):
+              for e in root.iter():
+                  if e.tag.split("}")[-1] == name:
+                      return (e.text or "").strip()
+              return None
+
+          lines = [
+              "# Complete Firebase APK metadata artifact recovery",
+              "",
+              "- Versions come from the preserved original APK META-INF component metadata.",
+              "- Files are recovery evidence only and are not added to Gradle.",
+              "- POM coordinates, archive integrity, class inventories and SHA-256 are verified by this workflow.",
+              "",
+              "| Coordinate | Packaging | Bytes | SHA-256 |",
+              "|---|---|---:|---|",
+          ]
+          for group, artifact, version in items:
+              stem = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}"
+              pom_url = f"{repo}/{stem}.pom"
+              pom = fetch(pom_url)
+              root = ET.fromstring(pom)
+              coords = {k: val(root, k) for k in ("groupId", "artifactId", "version")}
+              expected = {"groupId": group, "artifactId": artifact, "version": version}
+              if coords != expected:
+                  raise SystemExit(f"POM mismatch {expected}: {coords}")
+              packaging = val(root, "packaging") or "jar"
+              if packaging not in ("aar", "jar"):
+                  raise SystemExit(f"Unexpected packaging {packaging}: {group}:{artifact}:{version}")
+              binary_url = f"{repo}/{stem}.{packaging}"
+              binary = fetch(binary_url)
+              if binary[:4] != bytes.fromhex("504b0304"):
+                  raise SystemExit(f"Not a ZIP archive: {binary_url}")
+              with zipfile.ZipFile(io.BytesIO(binary)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt archive member {bad}: {binary_url}")
+                  jar = archive.read("classes.jar") if packaging == "aar" else binary
+                  if packaging == "aar" and "classes.jar" not in archive.namelist():
+                      raise SystemExit(f"Missing classes.jar: {binary_url}")
+                  with zipfile.ZipFile(io.BytesIO(jar)) as class_archive:
+                      bad = class_archive.testzip()
+                      if bad:
+                          raise SystemExit(f"Corrupt classes.jar member {bad}: {binary_url}")
+                      classes = sorted(n for n in class_archive.namelist() if n.endswith(".class"))
+                      if not classes:
+                          raise SystemExit(f"No class files: {binary_url}")
+              prefix = f"{artifact}-{version}"
+              (out / f"{prefix}.{packaging}").write_bytes(binary)
+              (out / f"{prefix}.pom").write_bytes(pom)
+              (out / f"{prefix}-classes.txt").write_text(chr(10).join(classes) + chr(10), encoding="utf-8")
+              sha = hashlib.sha256(binary).hexdigest()
+              lines += [
+                  f"| {group}:{artifact}:{version} | {packaging} | {len(binary)} | {sha} |",
+                  "",
+                  f"### {group}:{artifact}:{version}",
+                  "",
+                  f"- Official POM: {pom_url}",
+                  f"- Official artifact: {binary_url}",
+                  f"- Verified class count: {len(classes)}",
+                  f"- SHA-256: {sha}",
+                  "",
+              ]
+              print(f"VERIFIED {group}:{artifact}:{version} {packaging} {len(binary)} bytes {len(classes)} classes SHA256={sha}")
+
+          license_data = fetch("https://www.apache.org/licenses/LICENSE-2.0.txt")
+          if b"Apache License" not in license_data or b"Version 2.0" not in license_data:
+              raise SystemExit("Apache License 2.0 verification failed")
+          (out / "LICENSE-Apache-2.0.txt").write_bytes(license_data)
+          lines += [
+              "## Boundaries",
+              "",
+              "- Original APK metadata establishes packaged component versions; this workflow does not infer direct/transitive Gradle edges.",
+              "- No source files, Gradle files, wrapper, dependency declarations, signing files, Agora code, or production services were changed.",
+              "- No APK was built.",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+          PY
+
+      - name: Commit exact recovery artifacts
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/dependency-artifacts/firebase-apk-metadata
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover complete APK-marked Firebase artifacts"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
