@@ -380,10 +380,10 @@ jobs:
           set -euo pipefail
           keytool -genkeypair -v -keystore /tmp/nako-ci-debug.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Nako Chat CI Test,O=Local Test,C=US"
           apksigner sign --ks /tmp/nako-ci-debug.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out output/Nako-Chat-1.0.0-debug-test.apk output/Nako-Chat-1.0.0-unsigned-aligned.apk
-          apksigner verify --verbose --print-certs output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/SIGNATURE-VERIFICATION.txt
-          aapt dump badging output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/APK-BADGING-FINAL.txt
-          unzip -t output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk > output/ZIP-INTEGRITY.txt
-          sha256sum output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/APK-SHA256.txt
+          apksigner verify --verbose --print-certs output/Nako-Chat-1.0.0-debug-test.apk | tee output/SIGNATURE-VERIFICATION.txt
+          aapt dump badging output/Nako-Chat-1.0.0-debug-test.apk | tee output/APK-BADGING-FINAL.txt
+          unzip -t output/Nako-Chat-1.0.0-debug-test.apk > output/ZIP-INTEGRITY.txt
+          sha256sum output/Nako-Chat-1.0.0-debug-test.apk | tee output/APK-SHA256.txt
           echo "Nako independent package and branding test build. CI debug signature only; original developer key unavailable. Backend/API isolation and physical-device installation, permission, call, and event tests remain unverified." > output/TEST-LIMITATIONS.txt
 
       - name: Upload DEX overlay test build and validation reports
