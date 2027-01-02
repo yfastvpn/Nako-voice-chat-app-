@@ -139,7 +139,7 @@ public final class NakoFirebaseAuth {
                 JSONObject result = post("accounts:sendOobCode", body);
                 NakoFirebaseAuth.dispatchCallback(context, () -> callback.onSuccess("", result.optString("email", email)));
             } catch (Exception error) {
-                NakoFirebaseAuth.notify(context, () -> callback.onError(error));
+                NakoFirebaseAuth.dispatchCallback(context, () -> callback.onError(error));
             }
         });
     }
