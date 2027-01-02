@@ -339,11 +339,6 @@
     </attr>
     <attr name="boxBackgroundColor" format="color">
     </attr>
-    <attr name="boxBackgroundMode" format="enum">
-        <enum name="none" value="0" />
-        <enum name="filled" value="1" />
-        <enum name="outline" value="2" />
-    </attr>
     <attr name="boxCollapsedPaddingTop" format="dimension">
     </attr>
     <attr name="boxCornerRadiusBottomEnd" format="dimension">
@@ -841,10 +836,6 @@
     <attr name="controller_layout_id" format="reference">
     </attr>
     <attr name="coordinatorLayoutStyle" format="reference">
-    </attr>
-    <attr name="cornerFamilyBottomLeft" format="enum">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
     </attr>
     <attr name="cornerRadius" format="dimension">
     </attr>
@@ -3302,14 +3293,6 @@
     <attr name="tabContentStart" format="dimension">
     </attr>
     <attr name="tabIconTint" format="color">
-    </attr>
-    <attr name="tabIconTintMode" format="enum">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-        <enum name="add" value="16" />
     </attr>
     <attr name="tabIndicator" format="reference">
     </attr>
