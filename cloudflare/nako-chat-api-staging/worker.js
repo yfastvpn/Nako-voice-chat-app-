@@ -10,14 +10,17 @@ export default {
     if (url.pathname === "/health") {
       let database = "ok";
       try { await env.DB.prepare("SELECT 1 AS ok").first(); } catch (_) { database = "error"; }
+      const turnConfigured = !!env.TURN_KEY_ID && !!env.TURN_KEY_API_TOKEN;
+      const ready = database === "ok" && !!env.REALTIME_SFU_BEARER_TOKEN && turnConfigured;
       return json({
         service: "Nako Chat Realtime API",
         environment: "staging",
-        status: database === "ok" && !!env.REALTIME_SFU_BEARER_TOKEN ? "ok" : "degraded",
+        status: ready ? "ok" : "degraded",
         database,
         sfuSecret: env.REALTIME_SFU_BEARER_TOKEN ? "configured" : "missing",
+        turn: turnConfigured ? "configured" : "missing",
         primaryProvider: "cloudflare-realtime-sfu"
-      }, database === "ok" && env.REALTIME_SFU_BEARER_TOKEN ? 200 : 503);
+      }, ready ? 200 : 503);
     }
     if (!url.pathname.startsWith("/v1/realtime/")) return json({ error: "not_found" }, 404);
     if (!env.DB || !env.REALTIME_SFU_BEARER_TOKEN) return json({ error: "realtime_not_configured" }, 503);
@@ -108,6 +111,7 @@ export default {
         const room = await activeRoom(env, roomId);
         const member = await roomMember(env, roomId, user.userId);
         if (!room || !member) return json({ error: "room_membership_required" }, 403);
+        const iceServers = await createTurnIceServers(env);
         const created = await sfuRequest(env, "POST", "/sessions/new");
         if (!created || typeof created.sessionId !== "string") throw new Error("SFU did not return sessionId");
         const now = nowSeconds();
@@ -116,7 +120,7 @@ export default {
         return json({
           ok: true, provider: "cloudflare-realtime-sfu", roomId,
           sessionId: created.sessionId, role: member.role,
-          iceServers: [{ urls: ["stun:stun.cloudflare.com:3478"] }]
+          iceServers
         }, 201);
       }
 
@@ -235,6 +239,30 @@ async function closeSfuSession(env, sessionId) {
   await env.DB.prepare("UPDATE nako_realtime_sessions SET closed_at=?,last_seen_at=? WHERE sfu_session_id=?").bind(now, now, sessionId).run();
   await env.DB.prepare("DELETE FROM nako_realtime_publications WHERE sfu_session_id=?").bind(sessionId).run();
 }
+
+async function createTurnIceServers(env) {
+  if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) {
+    throw new Error("Cloudflare TURN credentials are not configured");
+  }
+  const response = await fetch(
+    `https://rtc.live.cloudflare.com/v1/turn/keys/${env.TURN_KEY_ID}/credentials/generate-ice-servers`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ ttl: 86400 })
+    }
+  );
+  if (!response.ok) throw new Error(`Cloudflare TURN credential generation failed: ${response.status}`);
+  const payload = await response.json();
+  if (!Array.isArray(payload.iceServers) || payload.iceServers.length === 0) {
+    throw new Error("Cloudflare TURN did not return ICE servers");
+  }
+  return payload.iceServers;
+}
+
 async function sfuRequest(env, method, path, body) {
   const response = await fetch(SFU_BASE + path, {
     method,
