@@ -392,35 +392,41 @@ public abstract class a extends q8.a implements p8.b {
     /* JADX WARN: Type inference failed for: r4v4, types: [java.lang.Throwable] */
     /* JADX WARN: Type inference failed for: r4v5 */
     static {
-        boolean z10;
-        b gVar;
+        boolean generateCancellationCause;
         try {
-            z10 = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z10 = false;
+            generateCancellationCause = Boolean.parseBoolean(
+                    System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
+        } catch (SecurityException ignored) {
+            generateCancellationCause = false;
         }
-        f30282d = z10;
+        f30282d = generateCancellationCause;
         f30283e = Logger.getLogger(a.class.getName());
-        ?? r10 = 0;
-        r10 = 0;
+
+        b helper;
+        Throwable unsafeFailure = null;
+        Throwable safeFailure = null;
         try {
-            gVar = new i();
-            th = null;
-        } catch (Throwable th) {
-            th = th;
+            helper = new i();
+        } catch (Throwable firstFailure) {
+            unsafeFailure = firstFailure;
             try {
-                gVar = new f(AtomicReferenceFieldUpdater.newUpdater(j.class, Thread.class, "a"), AtomicReferenceFieldUpdater.newUpdater(j.class, j.class, "b"), AtomicReferenceFieldUpdater.newUpdater(a.class, j.class, "c"), AtomicReferenceFieldUpdater.newUpdater(a.class, e.class, "b"), AtomicReferenceFieldUpdater.newUpdater(a.class, Object.class, "a"));
-            } catch (Throwable th2) {
-                gVar = new g();
-                r10 = th2;
+                helper = new f(
+                        AtomicReferenceFieldUpdater.newUpdater(j.class, Thread.class, "a"),
+                        AtomicReferenceFieldUpdater.newUpdater(j.class, j.class, "b"),
+                        AtomicReferenceFieldUpdater.newUpdater(a.class, j.class, "c"),
+                        AtomicReferenceFieldUpdater.newUpdater(a.class, e.class, "b"),
+                        AtomicReferenceFieldUpdater.newUpdater(a.class, Object.class, "a"));
+            } catch (Throwable secondFailure) {
+                helper = new g();
+                safeFailure = secondFailure;
             }
         }
-        f30284f = gVar;
-        if (r10 != 0) {
-            ?? r11 = f30283e;
+        f30284f = helper;
+        if (safeFailure != null) {
+            Logger logger = f30283e;
             Level level = Level.SEVERE;
-            r11.log(level, "UnsafeAtomicHelper is broken!", th);
-            r11.log(level, "SafeAtomicHelper is broken!", r10);
+            logger.log(level, "UnsafeAtomicHelper is broken!", unsafeFailure);
+            logger.log(level, "SafeAtomicHelper is broken!", safeFailure);
         }
         f30285g = new Object();
     }
