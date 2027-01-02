@@ -4,35 +4,50 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 好友关系改变通知
+ */
 public class FriendChangedNotify implements Serializable {
-    private List<Friend> updatedFriends = new ArrayList();
-    private List<String> deletedFriends = new ArrayList();
 
-    public FriendChangedNotify(List<Friend> list, List<String> list2) {
-        if (list != null && !list.isEmpty()) {
-            this.updatedFriends.addAll(list);
+    private List<Friend> updatedFriends = new ArrayList<>();
+
+    private List<String> deletedFriends = new ArrayList<>();
+
+    public FriendChangedNotify(List<Friend> updatedFriends, List<String> deletedFriends) {
+        if (updatedFriends != null && !updatedFriends.isEmpty()) {
+            this.updatedFriends.addAll(updatedFriends);
         }
-        if (list2 == null || list2.isEmpty()) {
-            return;
+
+        if (deletedFriends != null && !deletedFriends.isEmpty()) {
+            this.deletedFriends.addAll(deletedFriends);
         }
-        this.deletedFriends.addAll(list2);
     }
 
+    public FriendChangedNotify(Friend updatedFriend, String deletedFriend) {
+        if (updatedFriend != null) {
+            this.updatedFriends.add(updatedFriend);
+        }
+
+        if (deletedFriend != null) {
+            this.deletedFriends.add(deletedFriend);
+        }
+    }
+
+    /**
+     * 返回增加或者发生变更的好友关系
+     *
+     * @return 好友关系集合
+     */
     public List<Friend> getAddedOrUpdatedFriends() {
-        return this.updatedFriends;
+        return updatedFriends;
     }
 
+    /**
+     * 返回被删除的的好友关系
+     *
+     * @return 好友关系账号集合
+     */
     public List<String> getDeletedFriends() {
-        return this.deletedFriends;
-    }
-
-    public FriendChangedNotify(Friend friend, String str) {
-        if (friend != null) {
-            this.updatedFriends.add(friend);
-        }
-        if (str != null) {
-            this.deletedFriends.add(str);
-        }
+        return deletedFriends;
     }
 }

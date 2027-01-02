@@ -1,61 +1,99 @@
 package com.netease.nimlib.sdk.msg.attachment;
 
-import com.netease.nimlib.p.b.b;
-import com.netease.nimlib.session.k;
+import com.netease.nimlib.session.MsgHelper;
+import com.netease.nimlib.util.JSONHelper;
+import com.netease.nimlib.util.storage.NimStorageType;
+
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 图片类型附件
+ */
 public class ImageAttachment extends FileAttachment {
-    private static final String KEY_HEIGHT = "h";
-    private static final String KEY_WIDTH = "w";
-    private int height;
+    /**
+     * 图片的宽度
+     */
     private int width;
 
+    /**
+     * 图片的高度
+     */
+    private int height;
+
     public ImageAttachment() {
+
     }
 
-    public int getHeight() {
-        return this.height;
+    public ImageAttachment(String attach) {
+        super(attach);
     }
 
-    public String getThumbUrl() {
-        return k.a(this, getUrl());
-    }
-
+    /**
+     * 获取图片的宽度
+     *
+     * @return 图片宽
+     */
     public int getWidth() {
-        return this.width;
+        return width;
+    }
+
+    /**
+     * 设置图片宽度
+     *
+     * @param width 图片宽
+     */
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
+    /**
+     * 获取图片高度
+     *
+     * @return 图片高
+     */
+    public int getHeight() {
+        return height;
+    }
+
+    /**
+     * 设置图片高度
+     *
+     * @param height 图片高
+     */
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
+    /**
+     * 获取缩略图 thumbUrl
+     *
+     * @return thumbUrl 缩略图 ，如果url 为空，返回null
+     */
+    public String getThumbUrl() {
+        return MsgHelper.getThumbUrl(this, getUrl());
     }
 
     public boolean isHdImage() {
         return false;
     }
 
-    @Override // com.netease.nimlib.sdk.msg.attachment.FileAttachment
-    public void load(JSONObject jSONObject) {
-        this.width = com.netease.nimlib.p.k.a(jSONObject, KEY_WIDTH);
-        this.height = com.netease.nimlib.p.k.a(jSONObject, KEY_HEIGHT);
+    @Override
+    protected NimStorageType storageType() {
+        return NimStorageType.TYPE_IMAGE;
     }
 
-    @Override // com.netease.nimlib.sdk.msg.attachment.FileAttachment
-    public void save(JSONObject jSONObject) {
-        com.netease.nimlib.p.k.a(jSONObject, KEY_WIDTH, this.width);
-        com.netease.nimlib.p.k.a(jSONObject, KEY_HEIGHT, this.height);
+    private static final String KEY_WIDTH = "w";
+    private static final String KEY_HEIGHT = "h";
+
+    @Override
+    protected void save(JSONObject json) {
+        JSONHelper.put(json, KEY_WIDTH, width);
+        JSONHelper.put(json, KEY_HEIGHT, height);
     }
 
-    public void setHeight(int i10) {
-        this.height = i10;
-    }
-
-    public void setWidth(int i10) {
-        this.width = i10;
-    }
-
-    @Override // com.netease.nimlib.sdk.msg.attachment.FileAttachment
-    public b storageType() {
-        return b.TYPE_IMAGE;
-    }
-
-    public ImageAttachment(String str) {
-        super(str);
+    @Override
+    protected void load(JSONObject json) {
+        width = JSONHelper.getInt(json, KEY_WIDTH);
+        height = JSONHelper.getInt(json, KEY_HEIGHT);
     }
 }

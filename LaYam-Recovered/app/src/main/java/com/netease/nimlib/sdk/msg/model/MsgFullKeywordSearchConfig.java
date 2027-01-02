@@ -1,112 +1,149 @@
 package com.netease.nimlib.sdk.msg.model;
 
 import androidx.annotation.Nullable;
+
 import com.netease.nimlib.sdk.msg.constant.MsgTypeEnum;
+
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
 public class MsgFullKeywordSearchConfig {
-    private boolean asc = false;
-    private final long fromTime;
+    /** 关键词 */
     private final String keyword;
-    private int msgLimit;
-    private List<Integer> msgSubtypeList;
-    private List<MsgTypeEnum> msgTypeList;
-    private List<String> p2pList;
-    private List<String> senderList;
-    private int sessionLimit;
-    private List<String> teamList;
+
+    /** 起始时间 */
+    private final long fromTime;
+
+    /** 终止时间 */
     private final long toTime;
 
-    public MsgFullKeywordSearchConfig(String str, long j10, long j11) {
-        this.keyword = str;
-        this.fromTime = j10;
-        this.toTime = j11;
-    }
+    /** 会话数量上限 */
+    private int sessionLimit;
 
-    public long getFromTime() {
-        return this.fromTime;
+    /** 会话数量下限 */
+    private int msgLimit;
+
+    /** 消息排序规则，默认false*/
+    private boolean asc = false;
+
+    /** P2P范围，要查询的会话范围是此参数与{@link MsgFullKeywordSearchConfig#teamList} 的并集 */
+    private List<String> p2pList;
+
+    /** 群范围，如果只查询指定群中的消息，则输入这些群的ID */
+    private List<String> teamList;
+
+    /** 发送方列表 */
+    private List<String> senderList;
+
+    /** 消息类型列表 */
+    private List<MsgTypeEnum> msgTypeList;
+
+    /** 消息子类型列表 */
+    private List<Integer> msgSubtypeList;
+
+
+
+    public MsgFullKeywordSearchConfig(String keyword, long fromTime, long toTime) {
+        this.keyword = keyword;
+        this.fromTime = fromTime;
+        this.toTime = toTime;
     }
 
     @Nullable
     public String getKeyword() {
-        return this.keyword;
+        return keyword;
+    }
+
+    public long getFromTime() {
+        return fromTime;
+    }
+
+    public long getToTime() {
+        return toTime;
+    }
+
+    public int getSessionLimit() {
+        return sessionLimit;
+    }
+
+    public void setSessionLimit(int sessionLimit) {
+        this.sessionLimit = sessionLimit;
     }
 
     public int getMsgLimit() {
-        return this.msgLimit;
+        return msgLimit;
     }
 
-    @Nullable
-    public List<Integer> getMsgSubtypeList() {
-        return this.msgSubtypeList;
+    public void setMsgLimit(int msgLimit) {
+        this.msgLimit = msgLimit;
     }
 
-    @Nullable
-    public List<MsgTypeEnum> getMsgTypeList() {
-        return this.msgTypeList;
+    public boolean isAsc() {
+        return asc;
+    }
+
+    public void setAsc(boolean asc) {
+        this.asc = asc;
     }
 
     @Nullable
     public List<String> getP2pList() {
-        return this.p2pList;
+        return p2pList;
     }
 
-    @Nullable
-    public List<String> getSenderList() {
-        return this.senderList;
-    }
-
-    public int getSessionLimit() {
-        return this.sessionLimit;
+    public void setP2pList(@Nullable List<String> p2pList) {
+        this.p2pList = p2pList;
     }
 
     @Nullable
     public List<String> getTeamList() {
-        return this.teamList;
+        return teamList;
     }
 
-    public long getToTime() {
-        return this.toTime;
+    public void setTeamList(@Nullable List<String> teamList) {
+        this.teamList = teamList;
     }
 
-    public boolean isAsc() {
-        return this.asc;
+    @Nullable
+    public List<String> getSenderList() {
+        return senderList;
     }
 
-    public void setAsc(boolean z10) {
-        this.asc = z10;
+    public void setSenderList(@Nullable List<String> senderList) {
+        this.senderList = senderList;
     }
 
-    public void setMsgLimit(int i10) {
-        this.msgLimit = i10;
+    @Nullable
+    public List<MsgTypeEnum> getMsgTypeList() {
+        return msgTypeList;
     }
 
-    public void setMsgSubtypeList(@Nullable List<Integer> list) {
-        this.msgSubtypeList = list;
+    public void setMsgTypeList(@Nullable List<MsgTypeEnum> msgTypeList) {
+        this.msgTypeList = msgTypeList;
     }
 
-    public void setMsgTypeList(@Nullable List<MsgTypeEnum> list) {
-        this.msgTypeList = list;
+    @Nullable
+    public List<Integer> getMsgSubtypeList() {
+        return msgSubtypeList;
     }
 
-    public void setP2pList(@Nullable List<String> list) {
-        this.p2pList = list;
+    public void setMsgSubtypeList(@Nullable List<Integer> msgSubtypeList) {
+        this.msgSubtypeList = msgSubtypeList;
     }
 
-    public void setSenderList(@Nullable List<String> list) {
-        this.senderList = list;
-    }
-
-    public void setSessionLimit(int i10) {
-        this.sessionLimit = i10;
-    }
-
-    public void setTeamList(@Nullable List<String> list) {
-        this.teamList = list;
-    }
-
+    @Override
     public String toString() {
-        return "MsgFullKeywordSearchConfig{keyword='" + this.keyword + "', fromTime=" + this.fromTime + ", toTime=" + this.toTime + ", sessionLimit=" + this.sessionLimit + ", msgLimit=" + this.msgLimit + ", asc=" + this.asc + ", p2pList=" + this.p2pList + ", teamList=" + this.teamList + ", senderList=" + this.senderList + ", msgTypeList=" + this.msgTypeList + ", msgSubtypeList=" + this.msgSubtypeList + '}';
+        return "MsgFullKeywordSearchConfig{" +
+                "keyword='" + keyword + '\'' +
+                ", fromTime=" + fromTime +
+                ", toTime=" + toTime +
+                ", sessionLimit=" + sessionLimit +
+                ", msgLimit=" + msgLimit +
+                ", asc=" + asc +
+                ", p2pList=" + p2pList +
+                ", teamList=" + teamList +
+                ", senderList=" + senderList +
+                ", msgTypeList=" + msgTypeList +
+                ", msgSubtypeList=" + msgSubtypeList +
+                '}';
     }
 }

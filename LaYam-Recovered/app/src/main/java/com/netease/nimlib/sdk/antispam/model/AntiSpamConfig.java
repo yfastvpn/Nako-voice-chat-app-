@@ -2,26 +2,46 @@ package com.netease.nimlib.sdk.antispam.model;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 反垃圾配置
+ */
 public class AntiSpamConfig implements Serializable {
-    private String antiSpamBusinessId;
+	/**
+	 * 用户配置的对某些资料内容另外的反垃圾的业务ID, Json, {"textbid":"","picbid":""}
+	 */
+	private String antiSpamBusinessId;
 
-    public AntiSpamConfig() {
-    }
+	public AntiSpamConfig() {
+	}
 
-    public String getAntiSpamBusinessId() {
-        return this.antiSpamBusinessId;
-    }
+	/**
+	 *
+	 * @param antiSpamBusinessId 用户配置的对某些资料内容另外的反垃圾的业务ID, Json, {"textbid":"","picbid":""}
+	 */
+	public AntiSpamConfig(String antiSpamBusinessId) {
+		this.antiSpamBusinessId = antiSpamBusinessId;
+	}
 
-    public void setAntiSpamBusinessId(String str) {
-        this.antiSpamBusinessId = str;
-    }
+	/**
+	 * 获取用户配置的对某些资料内容另外的反垃圾的业务ID, Json, {"textbid":"","picbid":""}
+	 * @return
+	 */
+	public String getAntiSpamBusinessId() {
+		return antiSpamBusinessId;
+	}
 
-    public String toString() {
-        return "AntiSpamConfig{antiSpamBusinessId='" + this.antiSpamBusinessId + "'}";
-    }
+	/**
+	 * 设置用户配置的对某些资料内容另外的反垃圾的业务ID, Json, {"textbid":"","picbid":""}
+	 * @param antiSpamBusinessId 用户配置的对某些资料内容另外的反垃圾的业务ID, Json, {"textbid":"","picbid":""}
+	 */
+	public void setAntiSpamBusinessId(String antiSpamBusinessId) {
+		this.antiSpamBusinessId = antiSpamBusinessId;
+	}
 
-    public AntiSpamConfig(String str) {
-        this.antiSpamBusinessId = str;
-    }
+	@Override
+	public String toString() {
+		return "AntiSpamConfig{" +
+				"antiSpamBusinessId='" + antiSpamBusinessId + '\'' +
+				'}';
+	}
 }

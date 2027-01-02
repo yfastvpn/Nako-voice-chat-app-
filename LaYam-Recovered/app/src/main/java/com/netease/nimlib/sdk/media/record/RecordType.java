@@ -1,23 +1,36 @@
 package com.netease.nimlib.sdk.media.record;
 
-/* JADX INFO: loaded from: classes4.dex */
+
+import com.netease.share.media.AudioCodec;
+
+/**
+ * 录音类型，支持AAC、AMR格式输出
+ *
+ * @author huangjun
+ */
 public enum RecordType {
-    AMR(2, ".amr"),
-    AAC(1, ".aac");
+    AMR(AudioCodec.AMR, ".amr"),
+    AAC(AudioCodec.AAC, ".aac");
 
     private int outputFormat;
     private String suffix;
 
-    RecordType(int i10, String str) {
-        this.outputFormat = i10;
-        this.suffix = str;
-    }
-
-    public String getFileSuffix() {
-        return this.suffix;
+    /**
+     * 定义录音类型
+     *
+     * @param outputFormat 输出格式,例如AudioRecord.AudioCodec.AAC
+     * @param suffix       录音文件扩展名
+     */
+    RecordType(int outputFormat, String suffix) {
+        this.outputFormat = outputFormat;
+        this.suffix = suffix;
     }
 
     public int getOutputFormat() {
-        return this.outputFormat;
+        return outputFormat;
+    }
+
+    public String getFileSuffix() {
+        return suffix;
     }
 }

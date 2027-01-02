@@ -1,10 +1,24 @@
 package com.netease.nimlib.sdk;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 请求回调接口
+ */
 public interface RequestCallback<T> {
-    void onException(Throwable th);
+    /**
+     * 操作成功
+     * @param result 操作结果
+     */
+    public void onSuccess(T result);
 
-    void onFailed(int i10);
+    /**
+     * 操作失败
+     * @param code 错误码。
+     */
+    public void onFailed(int code);
 
-    void onSuccess(T t10);
+    /**
+     * 操作过程中发生异常
+     * @param exception 异常详情
+     */
+    public void onException(Throwable exception);
 }

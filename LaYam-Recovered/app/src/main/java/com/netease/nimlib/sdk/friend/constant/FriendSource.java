@@ -1,26 +1,30 @@
 package com.netease.nimlib.sdk.friend.constant;
 
-/* JADX INFO: loaded from: classes4.dex */
+import com.netease.nimlib.biz.constant.IFriendService;
+
+/**
+ * 好友来源
+ */
 public enum FriendSource {
-    DEFAULT((byte) 0);
+    DEFAULT(IFriendService.Source.DEFAULT);
 
     private byte value;
 
-    FriendSource(byte b10) {
-        this.value = b10;
+    FriendSource(byte value) {
+        this.value = value;
     }
 
-    public static FriendSource friendSourceOfValue(int i10) {
-        byte b10 = (byte) i10;
-        for (FriendSource friendSource : values()) {
-            if (friendSource.getValue() == b10) {
-                return friendSource;
+    public static FriendSource friendSourceOfValue(int status) {
+        byte s = (byte) status;
+        for (FriendSource e : values()) {
+            if (e.getValue() == s) {
+                return e;
             }
         }
         return null;
     }
 
     public byte getValue() {
-        return this.value;
+        return value;
     }
 }

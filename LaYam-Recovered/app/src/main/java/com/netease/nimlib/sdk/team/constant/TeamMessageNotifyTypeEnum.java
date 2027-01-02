@@ -1,27 +1,42 @@
 package com.netease.nimlib.sdk.team.constant;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 高级群消息通知类型
+ */
+
 public enum TeamMessageNotifyTypeEnum {
+
+    /**
+     * 群全部消息提醒
+     */
     All(0),
+
+    /**
+     * 管理员消息提醒
+     */
     Manager(1),
+
+    /**
+     * 群所有消息不提醒
+     */
     Mute(2);
 
     private int value;
 
-    TeamMessageNotifyTypeEnum(int i10) {
-        this.value = i10;
+    TeamMessageNotifyTypeEnum(int value) {
+        this.value = value;
     }
 
-    public static TeamMessageNotifyTypeEnum typeOfValue(int i10) {
-        for (TeamMessageNotifyTypeEnum teamMessageNotifyTypeEnum : values()) {
-            if (teamMessageNotifyTypeEnum.value == i10) {
-                return teamMessageNotifyTypeEnum;
+    public static TeamMessageNotifyTypeEnum typeOfValue(int value) {
+        for (TeamMessageNotifyTypeEnum type : values()) {
+            if (type.value == value) {
+                return type;
             }
         }
         return All;
     }
 
     public int getValue() {
-        return this.value;
+        return value;
     }
 }

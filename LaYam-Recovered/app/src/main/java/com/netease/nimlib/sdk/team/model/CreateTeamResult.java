@@ -3,26 +3,36 @@ package com.netease.nimlib.sdk.team.model;
 import java.io.Serializable;
 import java.util.ArrayList;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 创建群结果
+ */
 public class CreateTeamResult implements Serializable {
-    private ArrayList<String> failedInviteAccounts;
+
+    /**
+     * 调用者创建的Team
+     */
     private Team team;
 
-    public CreateTeamResult(Team team, ArrayList<String> arrayList) {
-        this.team = team;
-        this.failedInviteAccounts = arrayList;
-    }
+    /**
+     * 邀请成员群数量超限的账号列表
+     */
+    private ArrayList<String> failedInviteAccounts;
 
-    public ArrayList<String> getFailedInviteAccounts() {
-        return this.failedInviteAccounts;
+    public CreateTeamResult(Team team, ArrayList<String> failedInviteAccounts) {
+        this.team = team;
+        this.failedInviteAccounts = failedInviteAccounts;
     }
 
     public Team getTeam() {
-        return this.team;
+        return team;
     }
 
-    public void setFailedInviteAccounts(ArrayList<String> arrayList) {
-        this.failedInviteAccounts = arrayList;
+    public ArrayList<String> getFailedInviteAccounts() {
+        return failedInviteAccounts;
+    }
+
+    public void setFailedInviteAccounts(ArrayList<String> failedInviteAccounts) {
+        this.failedInviteAccounts = failedInviteAccounts;
     }
 
     public void setTeam(Team team) {

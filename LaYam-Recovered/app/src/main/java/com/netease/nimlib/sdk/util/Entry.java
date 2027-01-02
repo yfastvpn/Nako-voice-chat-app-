@@ -3,35 +3,54 @@ package com.netease.nimlib.sdk.util;
 import java.io.Serializable;
 import java.util.Objects;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 可序列化的键值对
+ */
 public class Entry<K extends Serializable, V extends Serializable> implements Serializable {
     public final K key;
     public final V value;
 
-    public Entry(K k10, V v10) {
-        this.key = k10;
-        this.value = v10;
+    /**
+     * Constructor for a Entry.
+     *
+     * @param key   the key object in the entry
+     * @param value the value object in the entry
+     */
+    public Entry(K key, V value) {
+        this.key = key;
+        this.value = value;
     }
 
-    public static <A extends Serializable, B extends Serializable> Entry<A, B> create(A a10, B b10) {
-        return new Entry<>(a10, b10);
+    /**
+     * Compute a hash code using the hash codes of the underlying objects
+     *
+     * @return a hashcode of the Entry
+     */
+    @Override
+    public int hashCode() {
+        return (key == null ? 0 : key.hashCode()) ^ (value == null ? 0 : value.hashCode());
     }
 
-    public boolean equals(Object obj) {
-        if (this == obj) {
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
             return true;
         }
-        if (!(obj instanceof Entry)) {
+        if (!(o instanceof Entry)) {
             return false;
         }
-        Entry entry = (Entry) obj;
-        return Objects.equals(this.key, entry.key) && Objects.equals(this.value, entry.value);
+        Entry<?, ?> entry = (Entry<?, ?>) o;
+        return Objects.equals(key, entry.key) && Objects.equals(value, entry.value);
     }
 
-    public int hashCode() {
-        K k10 = this.key;
-        int iHashCode = k10 == null ? 0 : k10.hashCode();
-        V v10 = this.value;
-        return iHashCode ^ (v10 != null ? v10.hashCode() : 0);
+    /**
+     * Convenience method for creating an appropriately typed entry.
+     *
+     * @param a the key object in the entry
+     * @param b the value object in the entry
+     * @return a Entry that is templatized with the types of a and b
+     */
+    public static <A extends Serializable, B extends Serializable> Entry<A, B> create(A a, B b) {
+        return new Entry<>(a, b);
     }
 }

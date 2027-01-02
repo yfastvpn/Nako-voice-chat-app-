@@ -1,20 +1,31 @@
 package com.netease.nimlib.sdk.msg.model;
 
-/* JADX INFO: loaded from: classes4.dex */
 public class LocalAntiSpamResult {
-    private String content;
+
+    /**
+     * 命中的垃圾词库类型
+     * 0：未命中
+     * 1：客户端替换
+     * 2：客户端拦截，客户端拒绝发送消息
+     * 3：服务器拦截，消息能发送，服务器做处理
+     */
     private int operator;
 
-    public LocalAntiSpamResult(int i10, String str) {
-        this.operator = i10;
-        this.content = str;
-    }
+    /**
+     * 将垃圾词替换后的文本
+     */
+    private String content;
 
-    public String getContent() {
-        return this.content;
+    public LocalAntiSpamResult(int operator, String content) {
+        this.operator = operator;
+        this.content = content;
     }
 
     public int getOperator() {
-        return this.operator;
+        return operator;
+    }
+
+    public String getContent() {
+        return content;
     }
 }

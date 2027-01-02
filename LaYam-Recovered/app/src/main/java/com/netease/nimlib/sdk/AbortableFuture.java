@@ -1,6 +1,14 @@
 package com.netease.nimlib.sdk;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 可中断操作的调用跟踪接口。
+ */
 public interface AbortableFuture<T> extends InvocationFuture<T> {
-    boolean abort();
+
+    /**
+     * 中断操作。<br>
+     *     耗时长的操作可供用户中途取消。比如登录，上传下载文件等。
+     * @return 中断是否成功。如果中断时操作已经完成，会返回false
+     */
+    public boolean abort();
 }

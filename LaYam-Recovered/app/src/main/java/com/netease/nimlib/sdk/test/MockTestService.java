@@ -2,9 +2,12 @@ package com.netease.nimlib.sdk.test;
 
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
-public interface MockTestService {
-    String l(Object obj);
+/**
+ * Created by huangjun on 2017/8/28.
+ */
 
+public interface MockTestService {
     List<String> w();
+
+    String l(Object object);
 }

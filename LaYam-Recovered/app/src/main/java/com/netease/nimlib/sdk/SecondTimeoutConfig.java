@@ -1,32 +1,40 @@
 package com.netease.nimlib.sdk;
 
 import androidx.annotation.Nullable;
-import java.io.Serializable;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+import java.io.Serializable;
+
+/**
+ * 第二超时时间配置，即408后继续等待回包的时长
+ */
 public class SecondTimeoutConfig implements Serializable {
     public static final String KEY_SEND_MESSAGE_SECOND_TIMEOUT = "KEY_SEND_MESSAGE_SECOND_TIMEOUT";
+
+    /** 发消息第二超时 */
     public long sendMessageSecondTimeout = 0;
 
-    public static SecondTimeoutConfig fromJson(@Nullable JSONObject jSONObject) {
-        if (jSONObject == null) {
-            return null;
+    public JSONObject toJson() {
+        JSONObject object = new JSONObject();
+        try {
+            object.putOpt(KEY_SEND_MESSAGE_SECOND_TIMEOUT, sendMessageSecondTimeout);
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
-        long jOptLong = jSONObject.optLong(KEY_SEND_MESSAGE_SECOND_TIMEOUT, 0L);
-        SecondTimeoutConfig secondTimeoutConfig = new SecondTimeoutConfig();
-        secondTimeoutConfig.sendMessageSecondTimeout = jOptLong;
-        return secondTimeoutConfig;
+        return object;
     }
 
-    public JSONObject toJson() {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.putOpt(KEY_SEND_MESSAGE_SECOND_TIMEOUT, Long.valueOf(this.sendMessageSecondTimeout));
-        } catch (JSONException e10) {
-            e10.printStackTrace();
+    public static SecondTimeoutConfig fromJson(@Nullable JSONObject object) {
+        if (object == null) {
+            return null;
         }
-        return jSONObject;
+
+        final long sendMessageSecondTimeout = object.optLong(KEY_SEND_MESSAGE_SECOND_TIMEOUT, 0L);
+        SecondTimeoutConfig config = new SecondTimeoutConfig();
+        config.sendMessageSecondTimeout = sendMessageSecondTimeout;
+
+        return config;
     }
 }

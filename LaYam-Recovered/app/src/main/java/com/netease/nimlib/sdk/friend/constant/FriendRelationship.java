@@ -1,26 +1,30 @@
 package com.netease.nimlib.sdk.friend.constant;
 
-/* JADX INFO: loaded from: classes4.dex */
+import com.netease.nimlib.biz.constant.IFriendService;
+
+/**
+ * 好友关系
+ */
 public enum FriendRelationship {
-    NOT_FRIEND(0),
-    NORMAL_FRIEND(1);
+    NOT_FRIEND(IFriendService.Flag.NOT_FRIEND),
+    NORMAL_FRIEND(IFriendService.Flag.NORMAL_FRIEND);
 
     private int value;
 
-    FriendRelationship(int i10) {
-        this.value = i10;
+    FriendRelationship(int value) {
+        this.value = value;
     }
 
-    public static FriendRelationship RelationshipOfValue(int i10) {
-        for (FriendRelationship friendRelationship : values()) {
-            if (friendRelationship.getValue() == i10) {
-                return friendRelationship;
+    public static FriendRelationship RelationshipOfValue(int status) {
+        for (FriendRelationship e : values()) {
+            if (e.getValue() == status) {
+                return e;
             }
         }
         return NOT_FRIEND;
     }
 
     public int getValue() {
-        return this.value;
+        return value;
     }
 }

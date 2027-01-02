@@ -2,17 +2,30 @@ package com.netease.nimlib.sdk.auth;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 多端同时登录时，其他在线的客户端的信息。
+ */
 public interface OnlineClient extends Serializable {
-    String getClientIp();
 
-    int getClientType();
+    /**
+     * 客户端的操作系统信息，格式为
+     * @return 操作系统信息
+     */
+    public String getOs();
 
-    int getCustomClientType();
+    /**
+     * 客户端类型。
+     * @see ClientType
+     *
+     * @return 客户端类型
+     */
+    public int getClientType();
 
-    String getCustomTag();
+    public long getLoginTime();
 
-    long getLoginTime();
+    public String getClientIp();
 
-    String getOs();
+    public String getCustomTag();
+
+    public int getCustomClientType();
 }

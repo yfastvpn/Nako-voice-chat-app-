@@ -1,30 +1,55 @@
 package com.netease.nimlib.sdk.msg.constant;
 
-/* JADX INFO: loaded from: classes4.dex */
+import com.netease.nimlib.biz.constant.ITalkService;
+
+/**
+ * Created by hzsunyj on 2019-12-05.
+ */
 public enum RevokeType {
+
     undefined(-1),
-    P2P_DELETE_MSG(7),
-    TEAM_DELETE_MSG(8),
-    SUPER_TEAM_DELETE_MSG(12),
-    P2P_ONE_WAY_DELETE_MSG(13),
-    TEAM_ONE_WAY_DELETE_MSG(14);
+
+    /**
+     * 点对点双向撤回
+     */
+    P2P_DELETE_MSG(ITalkService.SystemMsgType.P2P_DELETE_MSG),
+
+    /**
+     * 群双向撤回
+     */
+    TEAM_DELETE_MSG(ITalkService.SystemMsgType.TEAM_DELETE_MSG),
+
+    /**
+     * 超大群双向撤回
+     */
+    SUPER_TEAM_DELETE_MSG(ITalkService.SystemMsgType.SUPERTEAM_DELETE_MSG),
+
+    /**
+     * 点对点单向撤回
+     */
+    P2P_ONE_WAY_DELETE_MSG(ITalkService.SystemMsgType.P2P_ONE_WAY_DELETE_MSG),
+
+    /**
+     * 群单向撤回
+     */
+    TEAM_ONE_WAY_DELETE_MSG(ITalkService.SystemMsgType.TEAM_ONE_WAY_DELETE_MSG);
 
     private int value;
 
-    RevokeType(int i10) {
-        this.value = i10;
-    }
-
-    public static RevokeType typeOfValue(int i10) {
-        for (RevokeType revokeType : values()) {
-            if (revokeType.getValue() == i10) {
-                return revokeType;
-            }
-        }
-        return undefined;
+    RevokeType(int value) {
+        this.value = value;
     }
 
     public int getValue() {
-        return this.value;
+        return value;
+    }
+
+    public static RevokeType typeOfValue(int value) {
+        for (RevokeType e : values()) {
+            if (e.getValue() == value) {
+                return e;
+            }
+        }
+        return undefined;
     }
 }

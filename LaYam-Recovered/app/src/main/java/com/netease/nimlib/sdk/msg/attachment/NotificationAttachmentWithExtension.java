@@ -1,22 +1,28 @@
 package com.netease.nimlib.sdk.msg.attachment;
 
-import com.netease.nimlib.session.k;
-import java.util.Map;
+import com.netease.nimlib.session.MsgHelper;
+import com.netease.nimlib.util.JSONHelper;
+
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+import java.util.Map;
+
 public abstract class NotificationAttachmentWithExtension extends NotificationAttachment {
     private static final String TAG_ATTACH = "attach";
+
+    /**
+     * 扩展字段
+     */
     protected Map<String, Object> extension;
 
     public Map<String, Object> getExtension() {
-        return this.extension;
+        return extension;
     }
 
-    @Override // com.netease.nimlib.sdk.msg.attachment.NotificationAttachment
-    public void parse(JSONObject jSONObject) {
-        if (jSONObject.has(TAG_ATTACH)) {
-            this.extension = k.c(com.netease.nimlib.p.k.e(jSONObject, TAG_ATTACH));
+    @Override
+    public void parse(JSONObject json) {
+        if (json.has(TAG_ATTACH)) {
+            extension = MsgHelper.getMapFromJsonString(JSONHelper.getString(json, TAG_ATTACH));
         }
     }
 }

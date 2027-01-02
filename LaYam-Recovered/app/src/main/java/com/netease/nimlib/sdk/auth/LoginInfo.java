@@ -3,215 +3,353 @@ package com.netease.nimlib.sdk.auth;
 import android.os.Parcel;
 import android.os.Parcelable;
 import android.text.TextUtils;
+
 import androidx.annotation.NonNull;
-import java.io.Serializable;
-import java.util.Objects;
+
+import com.netease.nimlib.SDKCache;
+import com.netease.nimlib.biz.constant.IAuthService;
+import com.netease.nimlib.log.NimLog;
+import com.netease.nimlib.util.StringUtil;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
-public class LoginInfo implements Parcelable, Serializable {
-    public static final Parcelable.Creator<LoginInfo> CREATOR = new Parcelable.Creator<LoginInfo>() { // from class: com.netease.nimlib.sdk.auth.LoginInfo.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
-        public LoginInfo createFromParcel(Parcel parcel) {
-            return new LoginInfo(parcel);
-        }
+import java.io.Serializable;
+import java.util.Objects;
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
-        public LoginInfo[] newArray(int i10) {
-            return new LoginInfo[i10];
-        }
-    };
+/**
+ * 用户登录认证信息。
+ */
+public class LoginInfo implements Serializable, Parcelable {
     private static final String KEY_ACCOUNT = "KEY_ACCOUNT";
-    private static final String KEY_APP_KEY = "KEY_APP_KEY";
-    private static final String KEY_AUTH_TYPE = "KEY_AUTH_TYPE";
-    private static final String KEY_CUSTOM_CLIENT_TYPE = "KEY_CUSTOM_CLIENT_TYPE";
-    private static final String KEY_LOGIN_EXT = "KEY_LOGIN_EXT";
     private static final String KEY_TOKEN = "KEY_TOKEN";
+    private static final String KEY_AUTH_TYPE = "KEY_AUTH_TYPE";
+    private static final String KEY_LOGIN_EXT = "KEY_LOGIN_EXT";
+    private static final String KEY_APP_KEY = "KEY_APP_KEY";
+    private static final String KEY_CUSTOM_CLIENT_TYPE = "KEY_CUSTOM_CLIENT_TYPE";
+
+
     private final String account;
-    private String appKey;
-    private int authType;
-    private int customClientType;
-    private String loginExt;
+
     private final String token;
 
-    public static final class LoginInfoBuilder {
-        private String account;
-        private String appKey;
-        private int authType;
-        private int customClientType;
-        private String loginExt;
-        private String token;
+    private int authType;
 
-        public LoginInfoBuilder(String str, String str2, int i10, String str3) {
-            this.account = str;
-            this.token = str2;
-            this.authType = i10;
-            this.loginExt = str3;
+    private String loginExt;
+
+    private String appKey;
+
+    private int customClientType;
+
+    /**
+     * 构造用户登录信息。
+     * @par 参数说明：
+     * <table>
+     * <tr>
+     * <th>**参数名称**</th>
+     * <th>**描述**</th>
+     * </tr>
+     * <tr>
+     * <td>account</td>
+     * <td>用户账号，对应云信 IM 账号 accid</td>
+     * </tr>
+     * <tr>
+     * <td>token</td>
+     * <td>登录 token</td>
+     * </tr>
+     * </table>
+     */
+    public LoginInfo(String account, String token) {
+        this.account = account == null ? null : account.toLowerCase();
+        this.token = token;
+    }
+
+    /**
+     * 构造用户登录信息。
+     * @par 参数说明：
+     * <table>
+     * <tr>
+     * <th>**参数名称**</th>
+     * <th>**描述**</th>
+     * </tr>
+     * <tr>
+     * <td>account</td>
+     * <td>用户账号，对应云信 IM 账号 accid</td>
+     * </tr>
+     * <tr>
+     * <td>token</td>
+     * <td>登录 token</td>
+     * </tr>
+     * <tr>
+     * <td>appKey</td>
+     * <td>当前应用的 AppKey<br>一个 AppKey 对应一个账号体系，如果不填，则优先使用 SDKOptions 中配置的 AppKey，如果没有则使用 AndroidManifest 中配置的 AppKey<br>即 AppKey 的取值优先级为：LoginInfo中的>SDKOptions 中的>AndroidManifest 中的 AppKey</td>
+     * </tr>
+     * </table>
+     */
+    public LoginInfo(String account, String token, String appKey) {
+        this(account, token);
+        this.appKey = appKey;
+    }
+
+
+
+    /**
+     * 构造用户登录信息。
+     * @par 参数说明：
+     * <table>
+     * <tr>
+     * <th>**参数名称**</th>
+     * <th>**描述**</th>
+     * </tr>
+     * <tr>
+     * <td>account</td>
+     * <td>用户账号，对应云信 IM 账号 accid</td>
+     * </tr>
+     * <tr>
+     * <td>token</td>
+     * <td>登录 token</td>
+     * </tr>
+     * <tr>
+     * <td>appKey</td>
+     * <td>当前应用的 AppKey<br>一个 AppKey 对应一个账号体系，如果不填，则优先使用 SDKOptions 中配置的 AppKey，如果没有则使用 AndroidManifest 中配置的 AppKey<br>即 AppKey 的取值优先级为：LoginInfo中的>SDKOptions 中的>AndroidManifest 中的 AppKey</td>
+     * </tr>
+     * <tr>
+     * <td>customClientType</td>
+     * <td>自定义客户端类型，对应云信控制台中的自定义终端类型（需提前在控制台添加）。小于等于 0 视为没有自定义类型</td>
+     * </tr>
+     * </table>
+     */
+    public LoginInfo(String account, String token, String appKey, int customClientType) {
+        this(account, token, appKey);
+        this.customClientType = customClientType;
+    }
+
+    /**
+     * 构造用户登录信息。
+     * @par 使用场景：
+     * 当需要在登录时传入 authType 或 loginExt 时，即需要通过动态登录或第三方回调登录时，需要使用该构造函数。
+     * */
+    protected LoginInfo(Parcel in) {
+        account = in.readString();
+        token = in.readString();
+
+        authType = in.readInt();
+        loginExt = in.readString();
+
+        appKey = in.readString();
+        customClientType = in.readInt();
+    }
+
+    public static final Creator<LoginInfo> CREATOR = new Creator<LoginInfo>() {
+        @Override
+        public LoginInfo createFromParcel(Parcel in) {
+            return new LoginInfo(in);
         }
 
-        public static LoginInfoBuilder loginInfoDefault(String str, String str2) {
-            return new LoginInfoBuilder(str, str2, 0, "");
+        @Override
+        public LoginInfo[] newArray(int size) {
+            return new LoginInfo[size];
         }
+    };
 
-        public static LoginInfoBuilder loginInfoDynamic(String str, String str2) {
-            return new LoginInfoBuilder(str, str2, 1, "");
-        }
+    /**
+     * 用户账号，对应云信 IM 账号 accid。
+     */
+    public String getAccount() {
+        return account;
+    }
 
-        public static LoginInfoBuilder loginInfoThirdParty(String str, String str2, String str3) {
-            return new LoginInfoBuilder(str, str2, 2, str3);
-        }
+    /**
+     * 登录 token。
+     */
+    public String getToken() {
+        return token;
+    }
 
-        public static LoginInfoBuilder loginInfoThirdPartyDynamic(String str, String str2) {
-            return new LoginInfoBuilder(str, str2, 2, "");
-        }
+    /**
+     * SDK 登录 IM 的鉴权方式。
+     * <ul><li>0（默认）：表示最初的 loginToken的校验方式，即通过静态 token 鉴权。</li>
+     * <li>1：表示基于 appSecret 计算的 token 鉴权方式，即通过动态 token 鉴权。</li>
+     * <li>2：表示基于第三方回调的 token 鉴权方式，使用该方式时，登录信息中必须传入自定义扩展字段。</li></ul>
+     */
+    public int getAuthType() {
+        return authType;
+    }
 
-        public LoginInfo build() {
-            LoginInfo loginInfo = new LoginInfo(this.account, this.token);
-            loginInfo.authType = this.authType;
-            loginInfo.loginExt = this.loginExt;
-            loginInfo.appKey = this.appKey;
-            loginInfo.customClientType = this.customClientType;
-            return loginInfo;
-        }
+    /**
+     * 登录自定义扩展字段，用于第三方服务器鉴权。当 authType 为 2 时，必须传入该字段。
+     */
+    public String getLoginExt() {
+        return loginExt;
+    }
 
-        public LoginInfoBuilder withAppKey(String str) {
-            this.appKey = str;
-            return this;
-        }
+    /**
+     * 当前应用的 AppKey。
+     */
+    public String getAppKey() {
+        return appKey;
+    }
 
-        public LoginInfoBuilder withAuthType(int i10) {
-            this.authType = i10;
-            return this;
-        }
+    /**
+     * 自定义客户端类型，对应云信控制台中的自定义终端类型（需提前在控制台添加）。小于等于 0 视为没有自定义类型。
+     */
+    public int getCustomClientType() {
+        return customClientType;
+    }
 
-        public LoginInfoBuilder withCustomClientType(int i10) {
-            this.customClientType = i10;
-            return this;
-        }
-
-        public LoginInfoBuilder withLoginExt(String str) {
-            this.loginExt = str;
-            return this;
+    /**
+     * 检查用户登录信息，验证该用户是否已存在，该用户信息是否有效。
+     *
+     * @return 是否有效
+     */
+    public boolean valid() {
+        if (authType == IAuthService.AuthType.DEFAULT) {
+            return !TextUtils.isEmpty(account) && !TextUtils.isEmpty(token);
+        } else {
+            return !TextUtils.isEmpty(account);
         }
     }
 
-    public LoginInfo(String str, String str2) {
-        this.account = str == null ? null : str.toLowerCase();
-        this.token = str2;
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        LoginInfo loginInfo = (LoginInfo) o;
+        return authType == loginInfo.authType &&
+                customClientType == loginInfo.customClientType &&
+                Objects.equals(account, loginInfo.account) &&
+                Objects.equals(token, loginInfo.token) &&
+                Objects.equals(loginExt, loginInfo.loginExt) &&
+                Objects.equals(appKey, loginInfo.appKey);
     }
 
-    public static LoginInfo fromJson(JSONObject jSONObject) {
-        if (jSONObject == null) {
-            return null;
-        }
-        String strOptString = jSONObject.optString(KEY_ACCOUNT, null);
-        String strOptString2 = jSONObject.optString(KEY_TOKEN, null);
-        int iOptInt = jSONObject.optInt(KEY_AUTH_TYPE);
-        String strOptString3 = jSONObject.optString(KEY_LOGIN_EXT, null);
-        String strOptString4 = jSONObject.optString(KEY_APP_KEY, null);
-        return new LoginInfoBuilder(strOptString, strOptString2, iOptInt, strOptString3).withAppKey(strOptString4).withCustomClientType(jSONObject.optInt(KEY_CUSTOM_CLIENT_TYPE)).build();
+
+    @NonNull
+    @Override
+    public String toString() {
+        return "LoginInfo{" +
+                "account='" + account + '\'' +
+                ", authType=" + authType +
+                ", customClientType=" + customClientType +
+                '}';
     }
 
-    @Override // android.os.Parcelable
+    @Override
+    public int hashCode() {
+        return Objects.hash(account, token, authType, loginExt, appKey, customClientType);
+    }
+
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-        LoginInfo loginInfo = (LoginInfo) obj;
-        return this.authType == loginInfo.authType && this.customClientType == loginInfo.customClientType && Objects.equals(this.account, loginInfo.account) && Objects.equals(this.token, loginInfo.token) && Objects.equals(this.loginExt, loginInfo.loginExt) && Objects.equals(this.appKey, loginInfo.appKey);
-    }
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(account);
+        dest.writeString(token);
 
-    public String getAccount() {
-        return this.account;
-    }
+        dest.writeInt(authType);
+        dest.writeString(loginExt);
 
-    public String getAppKey() {
-        return this.appKey;
-    }
-
-    public int getAuthType() {
-        return this.authType;
-    }
-
-    public int getCustomClientType() {
-        return this.customClientType;
-    }
-
-    public String getLoginExt() {
-        return this.loginExt;
-    }
-
-    public String getToken() {
-        return this.token;
-    }
-
-    public int hashCode() {
-        return Objects.hash(this.account, this.token, Integer.valueOf(this.authType), this.loginExt, this.appKey, Integer.valueOf(this.customClientType));
+        dest.writeString(appKey);
+        dest.writeInt(customClientType);
     }
 
     public JSONObject toJson() {
-        JSONObject jSONObject = new JSONObject();
+        JSONObject object = new JSONObject();
         try {
-            jSONObject.putOpt(KEY_ACCOUNT, this.account);
-            jSONObject.putOpt(KEY_TOKEN, this.token);
-            jSONObject.putOpt(KEY_AUTH_TYPE, Integer.valueOf(this.authType));
-            jSONObject.putOpt(KEY_LOGIN_EXT, this.loginExt);
-            jSONObject.putOpt(KEY_APP_KEY, this.appKey);
-            jSONObject.putOpt(KEY_CUSTOM_CLIENT_TYPE, Integer.valueOf(this.customClientType));
-        } catch (JSONException e10) {
-            e10.printStackTrace();
+            object.putOpt(KEY_ACCOUNT, account);
+            object.putOpt(KEY_TOKEN, token);
+            object.putOpt(KEY_AUTH_TYPE, authType);
+            object.putOpt(KEY_LOGIN_EXT, loginExt);
+            object.putOpt(KEY_APP_KEY, appKey);
+            object.putOpt(KEY_CUSTOM_CLIENT_TYPE, customClientType);
+        } catch (JSONException e) {
+            e.printStackTrace();
         }
-        return jSONObject;
+        return object;
     }
 
-    @NonNull
-    public String toString() {
-        return "LoginInfo{account='" + this.account + "', authType=" + this.authType + ", customClientType=" + this.customClientType + '}';
-    }
-
-    public boolean valid() {
-        if (this.authType == 0) {
-            return (TextUtils.isEmpty(this.account) || TextUtils.isEmpty(this.token)) ? false : true;
+    public static LoginInfo fromJson(JSONObject object) {
+        if (object == null) {
+            return null;
         }
-        return !TextUtils.isEmpty(this.account);
+
+        final String account = object.optString(KEY_ACCOUNT, null);
+        final String token = object.optString(KEY_TOKEN, null);
+        final int authType = object.optInt(KEY_AUTH_TYPE);
+        final String loginExt = object.optString(KEY_LOGIN_EXT, null);
+        final String appKey = object.optString(KEY_APP_KEY, null);
+        final int customClientType = object.optInt(KEY_CUSTOM_CLIENT_TYPE);
+
+        return new LoginInfoBuilder(account, token, authType, loginExt).withAppKey(appKey).withCustomClientType(customClientType).build();
     }
 
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i10) {
-        parcel.writeString(this.account);
-        parcel.writeString(this.token);
-        parcel.writeInt(this.authType);
-        parcel.writeString(this.loginExt);
-        parcel.writeString(this.appKey);
-        parcel.writeInt(this.customClientType);
-    }
 
-    public LoginInfo(String str, String str2, String str3) {
-        this(str, str2);
-        this.appKey = str3;
-    }
+    public static final class LoginInfoBuilder {
+        private String account;
+        private String token;
 
-    public LoginInfo(String str, String str2, String str3, int i10) {
-        this(str, str2, str3);
-        this.customClientType = i10;
-    }
+        private int authType;
+        private String loginExt;
 
-    public LoginInfo(Parcel parcel) {
-        this.account = parcel.readString();
-        this.token = parcel.readString();
-        this.authType = parcel.readInt();
-        this.loginExt = parcel.readString();
-        this.appKey = parcel.readString();
-        this.customClientType = parcel.readInt();
+        private String appKey;
+        private int customClientType;
+
+        public LoginInfoBuilder(String account, String token, int authType, String loginExt) {
+            this.account = account;
+            this.token = token;
+
+            this.authType = authType;
+            this.loginExt = loginExt;
+        }
+
+        public static LoginInfoBuilder loginInfoDefault(String account, String token) {
+            return new LoginInfoBuilder(account, token, IAuthService.AuthType.DEFAULT, "");
+        }
+
+        public static LoginInfoBuilder loginInfoDynamic(String account, String token) {
+            return new LoginInfoBuilder(account, token, IAuthService.AuthType.DYNAMIC, "");
+        }
+
+        public static LoginInfoBuilder loginInfoThirdParty(String account, String token, String loginExt) {
+            return new LoginInfoBuilder(account, token, IAuthService.AuthType.THIRDPARTY, loginExt);
+        }
+
+        public static LoginInfoBuilder loginInfoThirdPartyDynamic(String account, String token) {
+            return new LoginInfoBuilder(account, token, IAuthService.AuthType.THIRDPARTY, "");
+        }
+
+        public LoginInfoBuilder withAppKey(String appKey) {
+            this.appKey = appKey;
+            return this;
+        }
+
+        public LoginInfoBuilder withCustomClientType(int customClientType) {
+            this.customClientType = customClientType;
+            return this;
+        }
+
+        public LoginInfoBuilder withAuthType(int authType) {
+            this.authType = authType;
+            return this;
+        }
+
+        public LoginInfoBuilder withLoginExt(String loginExt) {
+            this.loginExt = loginExt;
+            return this;
+        }
+
+        public LoginInfo build() {
+            LoginInfo loginInfo = new LoginInfo(account, token);
+
+            loginInfo.authType = this.authType;
+            loginInfo.loginExt = this.loginExt;
+
+            loginInfo.appKey = this.appKey;
+            loginInfo.customClientType = this.customClientType;
+            return loginInfo;
+        }
     }
 }

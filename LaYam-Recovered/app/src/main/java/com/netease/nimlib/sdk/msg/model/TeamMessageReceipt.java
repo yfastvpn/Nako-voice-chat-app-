@@ -1,33 +1,42 @@
 package com.netease.nimlib.sdk.msg.model;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * Created by huangjun on 2018/3/13.
+ */
+
 public class TeamMessageReceipt extends MessageReceipt {
-    private int ackCount;
+
     private String messageId;
-    private String newReaderAccount;
+
+    private int ackCount;
+
     private int unAckCount;
 
-    public TeamMessageReceipt(TeamMsgAckInfo teamMsgAckInfo) {
-        super(teamMsgAckInfo.getTeamId(), 0L);
-        this.messageId = teamMsgAckInfo.getMsgId();
-        this.ackCount = teamMsgAckInfo.getAckCount();
-        this.unAckCount = teamMsgAckInfo.getUnAckCount();
-        this.newReaderAccount = teamMsgAckInfo.getNewReaderAccount();
-    }
+    /** 新已读用户的账号 */
+    private String newReaderAccount;
 
-    public int getAckCount() {
-        return this.ackCount;
+    public TeamMessageReceipt(TeamMsgAckInfo msgAckInfo) {
+        super(msgAckInfo.getTeamId(), 0L);
+
+        this.messageId = msgAckInfo.getMsgId();
+        this.ackCount = msgAckInfo.getAckCount();
+        this.unAckCount = msgAckInfo.getUnAckCount();
+        this.newReaderAccount = msgAckInfo.getNewReaderAccount();
     }
 
     public String getMsgId() {
-        return this.messageId;
+        return messageId;
     }
 
-    public String getNewReaderAccount() {
-        return this.newReaderAccount;
+    public int getAckCount() {
+        return ackCount;
     }
 
     public int getUnAckCount() {
-        return this.unAckCount;
+        return unAckCount;
+    }
+
+    public String getNewReaderAccount() {
+        return newReaderAccount;
     }
 }

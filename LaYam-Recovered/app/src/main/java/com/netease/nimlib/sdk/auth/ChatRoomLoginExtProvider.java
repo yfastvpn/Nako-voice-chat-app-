@@ -1,6 +1,8 @@
 package com.netease.nimlib.sdk.auth;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * SDK通过该接口从App获取聊天室LoginExt
+ */
 public interface ChatRoomLoginExtProvider {
-    String getLoginExt(String str, String str2, String str3);
+    String getLoginExt(String account, String roomId, String appKey);
 }

@@ -1,71 +1,97 @@
 package com.netease.nimlib.sdk.friend.model;
 
+import com.netease.nimlib.biz.constant.IFriendService;
+
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 添加好友的事件通知
+ */
 public class AddFriendNotify implements Serializable {
-    private String account;
-    private Event event;
-    private String msg;
-    private String serverExt;
 
+    /**
+     * 收到的事件
+     */
     public enum Event {
-        RECV_ADD_FRIEND_DIRECT((byte) 1),
-        RECV_ADD_FRIEND_VERIFY_REQUEST((byte) 2),
-        RECV_AGREE_ADD_FRIEND((byte) 3),
-        RECV_REJECT_ADD_FRIEND((byte) 4);
+        /**
+         * 对方直接加你为好友
+         */
+        RECV_ADD_FRIEND_DIRECT(IFriendService.VerifyType.ADD),
+
+        /**
+         * 对方发起好友验证请求
+         */
+        RECV_ADD_FRIEND_VERIFY_REQUEST(IFriendService.VerifyType.ASK),
+
+        /**
+         * 对方同意加你为好友
+         */
+        RECV_AGREE_ADD_FRIEND(IFriendService.VerifyType.AGREE),
+
+        /**
+         * 对方拒绝加你为好友
+         */
+        RECV_REJECT_ADD_FRIEND(IFriendService.VerifyType.REJECT);
 
         private byte value;
 
-        Event(byte b10) {
-            this.value = b10;
+        Event(byte value) {
+            this.value = value;
         }
 
-        public static Event eventOfValue(byte b10) {
-            for (Event event : values()) {
-                if (event.getValue() == b10) {
-                    return event;
+        public static Event eventOfValue(byte type) {
+            for (Event e : values()) {
+                if (e.getValue() == type) {
+                    return e;
                 }
             }
             return null;
         }
 
         public byte getValue() {
-            return this.value;
+            return value;
         }
     }
 
-    public AddFriendNotify(String str, Event event) {
-        this.account = str;
+    private String account;
+
+    private Event event;
+
+    private String msg;
+
+    private String serverExt;
+
+    public AddFriendNotify(String account, Event event) {
+        this.account = account;
         this.event = event;
+    }
+
+    public AddFriendNotify(String account, Event event, String msg) {
+        this.account = account;
+        this.event = event;
+        this.msg = msg;
+    }
+
+    public AddFriendNotify(String account, Event event, String msg, String serverExt) {
+        this.account = account;
+        this.event = event;
+        this.msg = msg;
+        this.serverExt = serverExt;
     }
 
     public String getAccount() {
-        return this.account;
+        return account;
     }
 
     public Event getEvent() {
-        return this.event;
+        return event;
     }
 
     public String getMsg() {
-        return this.msg;
+        return msg;
     }
 
     public String getServerExt() {
-        return this.serverExt;
-    }
-
-    public AddFriendNotify(String str, Event event, String str2) {
-        this.account = str;
-        this.event = event;
-        this.msg = str2;
-    }
-
-    public AddFriendNotify(String str, Event event, String str2, String str3) {
-        this.account = str;
-        this.event = event;
-        this.msg = str2;
-        this.serverExt = str3;
+        return serverExt;
     }
 }

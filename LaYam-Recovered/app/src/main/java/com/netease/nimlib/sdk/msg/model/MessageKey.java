@@ -1,67 +1,100 @@
 package com.netease.nimlib.sdk.msg.model;
 
-import com.netease.nimlib.p.y;
-import com.netease.nimlib.push.packet.b.c;
+import com.netease.nimlib.biz.constant.ITalkService;
+import com.netease.nimlib.push.packet.marshal.Property;
 import com.netease.nimlib.sdk.msg.constant.SessionTypeEnum;
+import com.netease.nimlib.util.StringUtil;
+
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 消息的关键信息，通过这些信息可以从服务端查询到该消息的完整部分
+ * @see ITalkService.Tag
+ *
+ * @author chenjili
+ * @date 2020/3/31
+ */
 public class MessageKey implements Serializable {
-    private final String fromAccount;
-    private final long serverId;
     private final SessionTypeEnum sessionType;
-    private final long time;
+    private final String fromAccount;
     private final String toAccount;
+    private final long time;
+    private final long serverId;
     private final String uuid;
 
-    public MessageKey(SessionTypeEnum sessionTypeEnum, String str, String str2, long j10, long j11, String str3) {
-        this.sessionType = sessionTypeEnum;
-        this.fromAccount = str;
-        this.toAccount = str2;
-        this.time = j10;
-        this.serverId = j11;
-        this.uuid = str3;
+    public MessageKey(SessionTypeEnum sessionType, String fromAccount, String toAccount, long time, long serverId, String uuid) {
+        this.sessionType = sessionType;
+        this.fromAccount = fromAccount;
+        this.toAccount = toAccount;
+        this.time = time;
+        this.serverId = serverId;
+        this.uuid = uuid;
     }
 
-    public String getFromAccount() {
-        return this.fromAccount;
-    }
-
-    public long getServerId() {
-        return this.serverId;
+    public MessageKey(Property property) {
+        this.sessionType = SessionTypeEnum.typeOfValue(property.getInteger(ITalkService.Tag.ReceiverType));
+        this.fromAccount = property.get(ITalkService.Tag.fromAccount);
+        this.toAccount = property.get(ITalkService.Tag.ReceiverAccount);
+        this.time = property.getLong(ITalkService.Tag.time);
+        this.serverId = property.getLong(ITalkService.Tag.msgid_server);
+        this.uuid = property.get(ITalkService.Tag.msgid_client);
     }
 
     public SessionTypeEnum getSessionType() {
-        return this.sessionType;
+        return sessionType;
     }
 
-    public long getTime() {
-        return this.time;
+    public String getFromAccount() {
+        return fromAccount;
     }
 
     public String getToAccount() {
-        return this.toAccount;
+        return toAccount;
+    }
+
+    public long getTime() {
+        return time;
+    }
+
+    public long getServerId() {
+        return serverId;
     }
 
     public String getUuid() {
-        return this.uuid;
+        return uuid;
     }
 
     public boolean isValid() {
-        SessionTypeEnum sessionTypeEnum = this.sessionType;
-        return (sessionTypeEnum == SessionTypeEnum.P2P || sessionTypeEnum == SessionTypeEnum.Team || sessionTypeEnum == SessionTypeEnum.SUPER_TEAM) && this.fromAccount != null && this.toAccount != null && this.time > 0 && this.serverId >= 0 && !y.a((CharSequence) this.uuid);
+        if (sessionType != SessionTypeEnum.P2P && sessionType != SessionTypeEnum.Team && sessionType != SessionTypeEnum.SUPER_TEAM) {
+            return false;
+        }
+        if (fromAccount == null) {
+            return false;
+        }
+        if (toAccount == null) {
+            return false;
+        }
+        if (time <= 0) {
+            return false;
+        }
+        if (serverId < 0) {
+            return false;
+        }
+        if (StringUtil.isEmpty(uuid)) {
+            return false;
+        }
+        return true;
     }
 
+    @Override
     public String toString() {
-        return "MessageKey{sessionType=" + this.sessionType + ", fromAccount='" + this.fromAccount + "', toAccount='" + this.toAccount + "', time=" + this.time + ", serverId=" + this.serverId + ", uuid='" + this.uuid + "'}";
-    }
-
-    public MessageKey(c cVar) {
-        this.sessionType = SessionTypeEnum.typeOfValue(cVar.d(0));
-        this.fromAccount = cVar.c(2);
-        this.toAccount = cVar.c(1);
-        this.time = cVar.e(7);
-        this.serverId = cVar.e(12);
-        this.uuid = cVar.c(11);
+        return "MessageKey{" +
+                "sessionType=" + sessionType +
+                ", fromAccount='" + fromAccount + '\'' +
+                ", toAccount='" + toAccount + '\'' +
+                ", time=" + time +
+                ", serverId=" + serverId +
+                ", uuid='" + uuid + '\'' +
+                '}';
     }
 }

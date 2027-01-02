@@ -2,7 +2,15 @@ package com.netease.nimlib.sdk;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 通知观察器
+ * @param <T>
+ */
 public interface Observer<T> extends Serializable {
-    void onEvent(T t10);
+
+    /**
+     * 通知产生后的回调函数
+     * @param t 事件参数
+     */
+    public void onEvent(T t);
 }

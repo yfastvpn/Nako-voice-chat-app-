@@ -1,14 +1,38 @@
 package com.netease.nimlib.sdk.media.player;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * AudioPlayer的播放进度监听
+ *
+ */
 public interface OnPlayListener {
-    void onCompletion();
+    /**
+     * 文件解码完成，准备播放
+     */
+    public void onPrepared();
 
-    void onError(String str);
+    /**
+     * 播放完成
+     */
+    public void onCompletion();
 
-    void onInterrupt();
+    /**
+     * 中断播放
+     */
+    public void onInterrupt();
 
-    void onPlaying(long j10);
+    /**
+     * 出错
+     *
+     * @param error
+     *            错误原因
+     */
+    public void onError(String error);
 
-    void onPrepared();
+    /**
+     * 播放过程
+     *
+     * @param curPosition
+     *            音频当前播放位置
+     */
+    public void onPlaying(long curPosition);
 }

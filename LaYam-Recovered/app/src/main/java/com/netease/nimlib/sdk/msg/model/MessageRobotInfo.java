@@ -2,37 +2,43 @@ package com.netease.nimlib.sdk.msg.model;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
 public class MessageRobotInfo implements Serializable {
-    private final String account;
-    private final String customContent;
+
     private final String function;
     private final String topic;
+    private final String customContent;
+    private final String account;
 
-    public MessageRobotInfo(String str, String str2, String str3, String str4) {
-        this.function = str;
-        this.topic = str2;
-        this.customContent = str3;
-        this.account = str4;
-    }
-
-    public String getAccount() {
-        return this.account;
-    }
-
-    public String getCustomContent() {
-        return this.customContent;
+    public MessageRobotInfo(String function, String topic, String customContent, String account) {
+        this.function = function;
+        this.topic = topic;
+        this.customContent = customContent;
+        this.account = account;
     }
 
     public String getFunction() {
-        return this.function;
+        return function;
     }
 
     public String getTopic() {
-        return this.topic;
+        return topic;
     }
 
+    public String getCustomContent() {
+        return customContent;
+    }
+
+    public String getAccount() {
+        return account;
+    }
+
+    @Override
     public String toString() {
-        return "MessageRobotInfo{function='" + this.function + "', topic='" + this.topic + "', customContent='" + this.customContent + "', account='" + this.account + "'}";
+        return "MessageRobotInfo{" +
+                "function='" + function + '\'' +
+                ", topic='" + topic + '\'' +
+                ", customContent='" + customContent + '\'' +
+                ", account='" + account + '\'' +
+                '}';
     }
 }

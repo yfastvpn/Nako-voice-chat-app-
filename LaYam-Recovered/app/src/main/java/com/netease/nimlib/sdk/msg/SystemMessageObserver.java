@@ -1,13 +1,26 @@
 package com.netease.nimlib.sdk.msg;
 
-import com.netease.nimlib.k.d;
+import com.netease.nimlib.invocation.ObserverInterface;
 import com.netease.nimlib.sdk.Observer;
 import com.netease.nimlib.sdk.msg.model.SystemMessage;
 
-/* JADX INFO: loaded from: classes4.dex */
-@d
+/**
+ * 系统消息观察者接口
+ */
+@ObserverInterface
 public interface SystemMessageObserver {
-    void observeReceiveSystemMsg(Observer<SystemMessage> observer, boolean z10);
 
-    void observeUnreadCountChange(Observer<Integer> observer, boolean z10);
+    /**
+     * 注册/注销系统消息接收事件观察者
+     * @param observer 观察者， 参数为接收到的系统消息
+     * @param register true为注册，false为注销
+     */
+    public void observeReceiveSystemMsg(Observer<SystemMessage> observer, boolean register);
+
+    /**
+     * 注册/注销系统消息未读数变化事件观察者
+     * @param observer 观察者， 参数当前的系统消息未读数
+     * @param register true为注册，false为注销
+     */
+    public void observeUnreadCountChange(Observer<Integer> observer, boolean register);
 }

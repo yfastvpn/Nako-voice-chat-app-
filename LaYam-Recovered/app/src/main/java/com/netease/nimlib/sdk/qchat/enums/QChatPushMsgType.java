@@ -1,29 +1,48 @@
 package com.netease.nimlib.sdk.qchat.enums;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 推送消息类型选项
+ * 低等级消息：普通消息等（没有具体目标、没有@意愿） 中等级消息： @所有人等（没有具体目标、有@意愿） 高等级消息： @某些人等（有具体目标、有@意愿）
+ */
 public enum QChatPushMsgType {
-    ALL(1),
-    HIGH_MID_LEVEL(2),
-    HIGH_LEVEL(3),
-    NONE(4),
-    INHERIT(5);
+	/**
+	 *  推送全部类型消息
+	 */
+	ALL(1),
+	/**
+	 * 只推送高、中等级消息
+	 */
+	HIGH_MID_LEVEL(2),
+	/**
+	 * 只推送高等级消息
+	 */
+	HIGH_LEVEL(3),
+	/**
+	 * 全部消息都不推送
+	 */
+	NONE(4),
+	/**
+	 * 继承上一级配置
+	 */
+	INHERIT(5),
+	;
 
-    private int value;
+	private int value;
 
-    QChatPushMsgType(int i10) {
-        this.value = i10;
-    }
+	QChatPushMsgType(int value) {
+		this.value = value;
+	}
 
-    public static QChatPushMsgType typeOfValue(int i10) {
-        for (QChatPushMsgType qChatPushMsgType : values()) {
-            if (qChatPushMsgType.getValue() == i10) {
-                return qChatPushMsgType;
-            }
-        }
-        return null;
-    }
+	public int getValue() {
+		return value;
+	}
 
-    public int getValue() {
-        return this.value;
-    }
+	public static QChatPushMsgType typeOfValue(int value) {
+		for (QChatPushMsgType e : values()) {
+			if (e.getValue() == value) {
+				return e;
+			}
+		}
+		return null;
+	}
 }

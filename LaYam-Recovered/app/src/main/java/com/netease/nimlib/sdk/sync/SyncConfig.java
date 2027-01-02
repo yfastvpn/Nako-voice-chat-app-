@@ -4,115 +4,178 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
-public class SyncConfig implements Parcelable, Serializable {
-    public static final Parcelable.Creator<SyncConfig> CREATOR = new Parcelable.Creator<SyncConfig>() { // from class: com.netease.nimlib.sdk.sync.SyncConfig.1
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
-        public SyncConfig createFromParcel(Parcel parcel) {
-            return new SyncConfig(parcel);
-        }
+/**
+ * 同步设置项
+ */
+public class SyncConfig implements Serializable, Parcelable
+{
 
-        /* JADX WARN: Can't rename method to resolve collision */
-        @Override // android.os.Parcelable.Creator
-        public SyncConfig[] newArray(int i10) {
-            return new SyncConfig[i10];
-        }
-    };
-    private boolean enableSyncSuperTeamMember;
-    private boolean enableSyncSuperTeamMemberUserInfo;
-    private boolean enableSyncTeamMember;
-    private boolean enableSyncTeamMemberUserInfo;
+	/**
+	 * 是否同步群成员，默认为true
+	 */
+	private boolean enableSyncTeamMember = true;
+	/**
+	 * 是否同步群成员用户信息，enableSyncTeamMember为true时有效，默认为true
+	 */
+	private boolean enableSyncTeamMemberUserInfo = true;
+	/**
+	 * 是否同步超大群成员，默认为true
+	 */
+	private boolean enableSyncSuperTeamMember = true;
+	/**
+	 * 是否同步超大群成员用户信息，enableSyncSuperTeamMember为true时有效，默认为true
+	 */
+	private boolean enableSyncSuperTeamMemberUserInfo = true;
 
-    public static class Builder {
-        private boolean enableSyncTeamMember = true;
-        private boolean enableSyncTeamMemberUserInfo = true;
-        private boolean enableSyncSuperTeamMember = true;
-        private boolean enableSyncSuperTeamMemberUserInfo = true;
+	public SyncConfig(Builder builder)
+	{
+		if(builder == null){
+			return;
+		}
+		this.enableSyncTeamMember = builder.enableSyncTeamMember;
+		this.enableSyncTeamMemberUserInfo = builder.enableSyncTeamMemberUserInfo;
+		this.enableSyncSuperTeamMember = builder.enableSyncSuperTeamMember;
+		this.enableSyncSuperTeamMemberUserInfo = builder.enableSyncSuperTeamMemberUserInfo;
+	}
 
-        public SyncConfig build() {
-            return new SyncConfig(this);
-        }
+	/**
+	 * 是否同步群成员，默认为true
+	 * @return
+	 */
+	public boolean isEnableSyncTeamMember()
+	{
+		return enableSyncTeamMember;
+	}
 
-        public Builder setEnableSyncSuperTeamMember(boolean z10) {
-            this.enableSyncSuperTeamMember = z10;
-            return this;
-        }
+	/**
+	 * 是否同步超大群成员，默认为true
+	 * @return
+	 */
+	public boolean isEnableSyncSuperTeamMember()
+	{
+		return enableSyncSuperTeamMember;
+	}
 
-        public Builder setEnableSyncSuperTeamMemberUserInfo(boolean z10) {
-            this.enableSyncSuperTeamMemberUserInfo = z10;
-            return this;
-        }
+	/**
+	 * 是否同步群成员用户信息，enableSyncTeamMember为true时有效，默认为true
+	 * @return
+	 */
+	public boolean isEnableSyncTeamMemberUserInfo(){
+		return enableSyncTeamMemberUserInfo;
+	}
 
-        public Builder setEnableSyncTeamMember(boolean z10) {
-            this.enableSyncTeamMember = z10;
-            return this;
-        }
+	/**
+	 * 是否同步超大群成员用户信息，enableSyncSuperTeamMember为true时有效，默认为true
+	 * @return
+	 */
+	public boolean isEnableSyncSuperTeamMemberUserInfo(){
+		return enableSyncSuperTeamMemberUserInfo;
+	}
 
-        public Builder setEnableSyncTeamMemberUserInfo(boolean z10) {
-            this.enableSyncTeamMemberUserInfo = z10;
-            return this;
-        }
-    }
+	public static class Builder
+	{
+		/**
+		 * 是否同步群成员，默认为true
+		 */
+		private boolean enableSyncTeamMember = true;
+		/**
+		 * 是否同步群成员用户信息，enableSyncTeamMember为true时有效，默认为true
+		 */
+		private boolean enableSyncTeamMemberUserInfo = true;
+		/**
+		 * 是否同步超大群成员，默认为true
+		 */
+		private boolean enableSyncSuperTeamMember = true;
+		/**
+		 * 是否同步超大群成员用户信息，enableSyncSuperTeamMember为true时有效，默认为true
+		 */
+		private boolean enableSyncSuperTeamMemberUserInfo = true;
 
-    public SyncConfig(Builder builder) {
-        this.enableSyncTeamMember = true;
-        this.enableSyncTeamMemberUserInfo = true;
-        this.enableSyncSuperTeamMember = true;
-        this.enableSyncSuperTeamMemberUserInfo = true;
-        if (builder == null) {
-            return;
-        }
-        this.enableSyncTeamMember = builder.enableSyncTeamMember;
-        this.enableSyncTeamMemberUserInfo = builder.enableSyncTeamMemberUserInfo;
-        this.enableSyncSuperTeamMember = builder.enableSyncSuperTeamMember;
-        this.enableSyncSuperTeamMemberUserInfo = builder.enableSyncSuperTeamMemberUserInfo;
-    }
+		/**
+		 * 设置是否同步群成员
+		 * @param enableSyncTeamMember
+		 * @return
+		 */
+		public Builder setEnableSyncTeamMember(boolean enableSyncTeamMember)
+		{
+			this.enableSyncTeamMember = enableSyncTeamMember;
+			return this;
+		}
 
-    @Override // android.os.Parcelable
-    public int describeContents() {
-        return 0;
-    }
+		/**
+		 * 设置是否同步群成员用户信息
+		 * @param enableSyncTeamMemberUserInfo
+		 * @return
+		 */
+		public Builder setEnableSyncTeamMemberUserInfo(boolean enableSyncTeamMemberUserInfo) {
+			this.enableSyncTeamMemberUserInfo = enableSyncTeamMemberUserInfo;
+			return this;
+		}
 
-    public boolean isEnableSyncSuperTeamMember() {
-        return this.enableSyncSuperTeamMember;
-    }
+		/**
+		 * 设置是否同步超大群成员
+		 * @param enableSyncSuperTeamMember
+		 * @return
+		 */
+		public Builder setEnableSyncSuperTeamMember(boolean enableSyncSuperTeamMember)
+		{
+			this.enableSyncSuperTeamMember = enableSyncSuperTeamMember;
+			return this;
+		}
 
-    public boolean isEnableSyncSuperTeamMemberUserInfo() {
-        return this.enableSyncSuperTeamMemberUserInfo;
-    }
+		/**
+		 * 设置是否同步超大群成员用户信息
+		 * @param enableSyncSuperTeamMemberUserInfo
+		 * @return
+		 */
+		public Builder setEnableSyncSuperTeamMemberUserInfo(boolean enableSyncSuperTeamMemberUserInfo) {
+			this.enableSyncSuperTeamMemberUserInfo = enableSyncSuperTeamMemberUserInfo;
+			return this;
+		}
 
-    public boolean isEnableSyncTeamMember() {
-        return this.enableSyncTeamMember;
-    }
 
-    public boolean isEnableSyncTeamMemberUserInfo() {
-        return this.enableSyncTeamMemberUserInfo;
-    }
+		public SyncConfig build()
+		{
+			return new SyncConfig(this);
+		}
+	}
 
-    public void readFromParcel(Parcel parcel) {
-        this.enableSyncTeamMember = parcel.readByte() != 0;
-        this.enableSyncTeamMemberUserInfo = parcel.readByte() != 0;
-        this.enableSyncSuperTeamMember = parcel.readByte() != 0;
-        this.enableSyncSuperTeamMemberUserInfo = parcel.readByte() != 0;
-    }
+	@Override
+	public int describeContents() {
+		return 0;
+	}
 
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i10) {
-        parcel.writeByte(this.enableSyncTeamMember ? (byte) 1 : (byte) 0);
-        parcel.writeByte(this.enableSyncTeamMemberUserInfo ? (byte) 1 : (byte) 0);
-        parcel.writeByte(this.enableSyncSuperTeamMember ? (byte) 1 : (byte) 0);
-        parcel.writeByte(this.enableSyncSuperTeamMemberUserInfo ? (byte) 1 : (byte) 0);
-    }
+	@Override
+	public void writeToParcel(Parcel dest, int flags) {
+		dest.writeByte(this.enableSyncTeamMember ? (byte) 1 : (byte) 0);
+		dest.writeByte(this.enableSyncTeamMemberUserInfo ? (byte) 1 : (byte) 0);
+		dest.writeByte(this.enableSyncSuperTeamMember ? (byte) 1 : (byte) 0);
+		dest.writeByte(this.enableSyncSuperTeamMemberUserInfo ? (byte) 1 : (byte) 0);
+	}
 
-    public SyncConfig(Parcel parcel) {
-        this.enableSyncTeamMember = true;
-        this.enableSyncTeamMemberUserInfo = true;
-        this.enableSyncSuperTeamMember = true;
-        this.enableSyncSuperTeamMemberUserInfo = true;
-        this.enableSyncTeamMember = parcel.readByte() != 0;
-        this.enableSyncTeamMemberUserInfo = parcel.readByte() != 0;
-        this.enableSyncSuperTeamMember = parcel.readByte() != 0;
-        this.enableSyncSuperTeamMemberUserInfo = parcel.readByte() != 0;
-    }
+	public void readFromParcel(Parcel source) {
+		this.enableSyncTeamMember = source.readByte() != 0;
+		this.enableSyncTeamMemberUserInfo = source.readByte() != 0;
+		this.enableSyncSuperTeamMember = source.readByte() != 0;
+		this.enableSyncSuperTeamMemberUserInfo = source.readByte() != 0;
+	}
+
+	protected SyncConfig(Parcel in) {
+		this.enableSyncTeamMember = in.readByte() != 0;
+		this.enableSyncTeamMemberUserInfo = in.readByte() != 0;
+		this.enableSyncSuperTeamMember = in.readByte() != 0;
+		this.enableSyncSuperTeamMemberUserInfo = in.readByte() != 0;
+	}
+
+	public static final Creator<SyncConfig> CREATOR = new Creator<SyncConfig>() {
+		@Override
+		public SyncConfig createFromParcel(Parcel source) {
+			return new SyncConfig(source);
+		}
+
+		@Override
+		public SyncConfig[] newArray(int size) {
+			return new SyncConfig[size];
+		}
+	};
 }

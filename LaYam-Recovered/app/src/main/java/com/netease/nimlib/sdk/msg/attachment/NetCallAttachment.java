@@ -1,56 +1,120 @@
 package com.netease.nimlib.sdk.msg.attachment;
 
-import java.io.Serializable;
-import java.util.Iterator;
-import java.util.LinkedList;
-import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* JADX INFO: loaded from: classes4.dex */
+import java.io.Serializable;
+import java.util.LinkedList;
+import java.util.List;
+
 public class NetCallAttachment implements MsgAttachment {
-    private long channelId;
-    private List<Duration> durations;
-    private int status;
+
     private int type;
 
-    public static class Duration implements Serializable {
-        private String accid;
-        private int duration;
+    private long channelId;
 
-        public static Duration fromJson(JSONObject jSONObject) {
-            Duration duration = new Duration();
-            duration.accid = jSONObject.optString("accid");
-            duration.duration = jSONObject.optInt("duration");
-            return duration;
-        }
+    private int status;
 
-        public String getAccid() {
-            return this.accid;
-        }
+    private List<Duration> durations;
 
-        public int getDuration() {
-            return this.duration;
-        }
-
-        public JSONObject toJson() {
-            JSONObject jSONObject = new JSONObject();
-            try {
-                jSONObject.put("accid", this.accid);
-                jSONObject.put("duration", this.duration);
-            } catch (JSONException e10) {
-                e10.printStackTrace();
-            }
-            return jSONObject;
-        }
+    public int getType() {
+        return type;
     }
 
+    public long getChannelId() {
+        return channelId;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public List<Duration> getDurations() {
+        return durations;
+    }
+
+    @Override
+    public String toJson(boolean send) {
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("type", type);
+            jsonObject.put("channelId", channelId);
+            jsonObject.put("status", status);
+
+            JSONArray jsonArray = new JSONArray();
+            for (Duration duration : durations) {
+                jsonArray.put(duration.toJson());
+            }
+
+            jsonObject.put("durations", jsonArray);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        return jsonObject.toString();
+    }
+
+    public static NetCallAttachment fromJson(String jsonString) {
+        NetCallAttachment netCallAttachment = new NetCallAttachment();
+
+        try {
+            JSONObject jsonObject = new JSONObject(jsonString);
+            int type = jsonObject.optInt("type");
+            long channelId = jsonObject.optLong("channelId");
+            int status = jsonObject.optInt("status");
+
+            List<Duration> durations = new LinkedList<>();
+            JSONArray jsonArray = jsonObject.optJSONArray("durations");
+            if (jsonArray != null) {
+                for (int i = 0; i < jsonArray.length(); i++) {
+                    JSONObject durationJson = jsonArray.optJSONObject(i);
+                    if (durationJson != null) {
+                        durations.add(Duration.fromJson(durationJson));
+                    }
+                }
+            }
+
+            netCallAttachment.type = type;
+            netCallAttachment.channelId = channelId;
+            netCallAttachment.status = status;
+            netCallAttachment.durations = durations;
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        return netCallAttachment;
+    }
+
+
     public static final class NetCallAttachmentBuilder {
-        private long channelId;
-        private List<Duration> durations = new LinkedList();
-        private int status;
         private int type;
+        private long channelId;
+        private int status;
+        private List<Duration> durations = new LinkedList<>();
+
+        public NetCallAttachmentBuilder() {
+        }
+
+        public NetCallAttachmentBuilder withType(int type) {
+            this.type = type;
+            return this;
+        }
+
+        public NetCallAttachmentBuilder withChannelId(long channelId) {
+            this.channelId = channelId;
+            return this;
+        }
+
+        public NetCallAttachmentBuilder withStatus(int status) {
+            this.status = status;
+            return this;
+        }
+
+        public NetCallAttachmentBuilder withDurations(List<Duration> durations) {
+            this.durations = durations;
+            return this;
+        }
 
         public NetCallAttachment build() {
             NetCallAttachment netCallAttachment = new NetCallAttachment();
@@ -60,87 +124,36 @@ public class NetCallAttachment implements MsgAttachment {
             netCallAttachment.status = this.status;
             return netCallAttachment;
         }
-
-        public NetCallAttachmentBuilder withChannelId(long j10) {
-            this.channelId = j10;
-            return this;
-        }
-
-        public NetCallAttachmentBuilder withDurations(List<Duration> list) {
-            this.durations = list;
-            return this;
-        }
-
-        public NetCallAttachmentBuilder withStatus(int i10) {
-            this.status = i10;
-            return this;
-        }
-
-        public NetCallAttachmentBuilder withType(int i10) {
-            this.type = i10;
-            return this;
-        }
     }
 
-    public static NetCallAttachment fromJson(String str) {
-        NetCallAttachment netCallAttachment = new NetCallAttachment();
-        try {
-            JSONObject jSONObject = new JSONObject(str);
-            int iOptInt = jSONObject.optInt("type");
-            long jOptLong = jSONObject.optLong("channelId");
-            int iOptInt2 = jSONObject.optInt("status");
-            LinkedList linkedList = new LinkedList();
-            JSONArray jSONArrayOptJSONArray = jSONObject.optJSONArray("durations");
-            if (jSONArrayOptJSONArray != null) {
-                for (int i10 = 0; i10 < jSONArrayOptJSONArray.length(); i10++) {
-                    JSONObject jSONObjectOptJSONObject = jSONArrayOptJSONArray.optJSONObject(i10);
-                    if (jSONObjectOptJSONObject != null) {
-                        linkedList.add(Duration.fromJson(jSONObjectOptJSONObject));
-                    }
-                }
+    public static class Duration implements Serializable {
+        private String accid;
+        private int duration;
+
+        public String getAccid() {
+            return accid;
+        }
+
+        public int getDuration() {
+            return duration;
+        }
+
+        public JSONObject toJson() {
+            JSONObject durationJson = new JSONObject();
+            try {
+                durationJson.put("accid", accid);
+                durationJson.put("duration", duration);
+            } catch (JSONException e) {
+                e.printStackTrace();
             }
-            netCallAttachment.type = iOptInt;
-            netCallAttachment.channelId = jOptLong;
-            netCallAttachment.status = iOptInt2;
-            netCallAttachment.durations = linkedList;
-        } catch (JSONException e10) {
-            e10.printStackTrace();
+            return durationJson;
         }
-        return netCallAttachment;
-    }
 
-    public long getChannelId() {
-        return this.channelId;
-    }
-
-    public List<Duration> getDurations() {
-        return this.durations;
-    }
-
-    public int getStatus() {
-        return this.status;
-    }
-
-    public int getType() {
-        return this.type;
-    }
-
-    @Override // com.netease.nimlib.sdk.msg.attachment.MsgAttachment
-    public String toJson(boolean z10) {
-        JSONObject jSONObject = new JSONObject();
-        try {
-            jSONObject.put("type", this.type);
-            jSONObject.put("channelId", this.channelId);
-            jSONObject.put("status", this.status);
-            JSONArray jSONArray = new JSONArray();
-            Iterator<Duration> it = this.durations.iterator();
-            while (it.hasNext()) {
-                jSONArray.put(it.next().toJson());
-            }
-            jSONObject.put("durations", jSONArray);
-        } catch (JSONException e10) {
-            e10.printStackTrace();
+        public static Duration fromJson(JSONObject durationJson) {
+            Duration duration = new Duration();
+            duration.accid = durationJson.optString("accid");
+            duration.duration = durationJson.optInt("duration");
+            return duration;
         }
-        return jSONObject.toString();
     }
 }

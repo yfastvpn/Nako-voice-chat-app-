@@ -1,26 +1,36 @@
 package com.netease.nimlib.sdk.friend.constant;
 
-/* JADX INFO: loaded from: classes4.dex */
+import com.netease.nimlib.biz.constant.IFriendService;
+
+/**
+ * 好友请求的方式
+ */
 public enum VerifyType {
-    DIRECT_ADD((byte) 1),
-    VERIFY_REQUEST((byte) 2);
+    /**
+     * 直接加对方为好友
+     */
+    DIRECT_ADD(IFriendService.VerifyType.ADD),
+    /**
+     * 发起好友验证请求
+     */
+    VERIFY_REQUEST(IFriendService.VerifyType.ASK);
 
     private byte value;
 
-    VerifyType(byte b10) {
-        this.value = b10;
+    VerifyType(byte value) {
+        this.value = value;
     }
 
-    public static VerifyType verifyTypeOfValue(byte b10) {
-        for (VerifyType verifyType : values()) {
-            if (verifyType.getValue() == b10) {
-                return verifyType;
+    public static VerifyType verifyTypeOfValue(byte type) {
+        for (VerifyType e : values()) {
+            if (e.getValue() == type) {
+                return e;
             }
         }
         return null;
     }
 
     public byte getValue() {
-        return this.value;
+        return value;
     }
 }

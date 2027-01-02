@@ -1,6 +1,8 @@
 package com.netease.nimlib.sdk.auth;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * SDK通过该接口从App获取动态token
+ */
 public interface AuthProvider {
-    String getToken(String str);
+    String getToken(String account);
 }

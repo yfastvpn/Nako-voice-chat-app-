@@ -1,6 +1,8 @@
 package com.netease.nimlib.sdk.auth;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * SDK通过该接口从App获取LoginExt
+ */
 public interface LoginExtProvider {
-    String getLoginExt(String str);
+    String getLoginExt(String account);
 }

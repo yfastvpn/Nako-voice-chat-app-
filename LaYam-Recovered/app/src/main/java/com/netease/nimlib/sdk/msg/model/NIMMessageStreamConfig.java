@@ -5,60 +5,116 @@ import com.netease.nimlib.sdk.msg.enums.NIMMessageStreamStatus;
 import java.io.Serializable;
 import java.util.List;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 消息体当中的流式相关配置字段
+ */
 public class NIMMessageStreamConfig implements Serializable {
-    private NIMMessageStreamChunk lastChunk;
-    private List<NIMAIRAGInfo> rags;
-    private NIMMessageStreamStatus status;
+	/**
+	 * 流式消息状态
+	 */
+	private NIMMessageStreamStatus status = NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_NONE;
 
-    public NIMMessageStreamConfig() {
-        this.status = NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_NONE;
-    }
+	/**
+	 * 流式消息最近一个分片
+	 * 流式过程中才有该字段，最终完整消息无此字段
+	 * 注意：流式过程中的消息text是将接收到的分片组装好之后
+	 */
+	private NIMMessageStreamChunk lastChunk;
 
-    public NIMMessageStreamConfig copy() {
-        return new NIMMessageStreamConfig(this.status, this.lastChunk, this.rags);
-    }
+	/**
+	 * 流式消息引用资源列表
+	 * 可为null
+	 */
+	private List<NIMAIRAGInfo> rags;
 
-    public NIMMessageStreamChunk getLastChunk() {
-        return this.lastChunk;
-    }
+	public NIMMessageStreamConfig() {
+	}
 
-    public List<NIMAIRAGInfo> getRags() {
-        return this.rags;
-    }
+	/**
+	 * @param status 流式消息状态
+	 */
+	public NIMMessageStreamConfig(NIMMessageStreamStatus status) {
+		this.status = status;
+	}
 
-    public NIMMessageStreamStatus getStatus() {
-        NIMMessageStreamStatus nIMMessageStreamStatus = this.status;
-        return nIMMessageStreamStatus == null ? NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_NONE : nIMMessageStreamStatus;
-    }
+	/**
+	 * @param lastChunk 流式消息最近一个分片
+	 * @param status    流式消息状态
+	 */
+	public NIMMessageStreamConfig(NIMMessageStreamStatus status,NIMMessageStreamChunk lastChunk) {
+		this.status = status;
+		this.lastChunk = lastChunk;
+	}
 
-    public void setLastChunk(NIMMessageStreamChunk nIMMessageStreamChunk) {
-        this.lastChunk = nIMMessageStreamChunk;
-    }
+	/**
+	 * @param lastChunk 流式消息最近一个分片
+	 * @param status    流式消息状态
+	 * @param rags      流式消息引用资源列表
+	 */
+	public NIMMessageStreamConfig(NIMMessageStreamStatus status, NIMMessageStreamChunk lastChunk, List<NIMAIRAGInfo> rags) {
+		this.status = status;
+		this.lastChunk = lastChunk;
+		this.rags = rags;
+	}
 
-    public void setRags(List<NIMAIRAGInfo> list) {
-        this.rags = list;
-    }
+	/**
+	 * 获取流式消息状态
+	 *
+	 * @return 流式消息状态
+	 */
+	public NIMMessageStreamStatus getStatus() {
+		if (status == null) {
+			return NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_NONE;
+		}
+		return status;
+	}
 
-    public void setStatus(NIMMessageStreamStatus nIMMessageStreamStatus) {
-        this.status = nIMMessageStreamStatus;
-    }
+	/**
+	 * 设置流式消息状态
+	 *
+	 * @param status 流式消息状态
+	 */
+	public void setStatus(NIMMessageStreamStatus status) {
+		this.status = status;
+	}
 
-    public NIMMessageStreamConfig(NIMMessageStreamStatus nIMMessageStreamStatus) {
-        NIMMessageStreamStatus nIMMessageStreamStatus2 = NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_STREAMING;
-        this.status = nIMMessageStreamStatus;
-    }
+	/**
+	 * 获取流式消息最近一个分片
+	 *
+	 * @return 流式消息最近一个分片
+	 */
+	public NIMMessageStreamChunk getLastChunk() {
+		return lastChunk;
+	}
 
-    public NIMMessageStreamConfig(NIMMessageStreamStatus nIMMessageStreamStatus, NIMMessageStreamChunk nIMMessageStreamChunk) {
-        NIMMessageStreamStatus nIMMessageStreamStatus2 = NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_STREAMING;
-        this.status = nIMMessageStreamStatus;
-        this.lastChunk = nIMMessageStreamChunk;
-    }
+	/**
+	 * 设置流式消息最近一个分片
+	 *
+	 * @param lastChunk 流式消息最近一个分片
+	 */
+	public void setLastChunk(NIMMessageStreamChunk lastChunk) {
+		this.lastChunk = lastChunk;
+	}
 
-    public NIMMessageStreamConfig(NIMMessageStreamStatus nIMMessageStreamStatus, NIMMessageStreamChunk nIMMessageStreamChunk, List<NIMAIRAGInfo> list) {
-        NIMMessageStreamStatus nIMMessageStreamStatus2 = NIMMessageStreamStatus.NIM_MESSAGE_STREAM_STATUS_STREAMING;
-        this.status = nIMMessageStreamStatus;
-        this.lastChunk = nIMMessageStreamChunk;
-        this.rags = list;
-    }
+	/**
+	 * 获取流式消息引用资源列表
+	 *
+	 * @return 流式消息引用资源列表
+	 */
+	public List<NIMAIRAGInfo> getRags() {
+		return rags;
+	}
+
+	/**
+	 * 设置流式消息引用资源列表
+	 *
+	 * @param rags 流式消息引用资源列表
+	 */
+	public void setRags(List<NIMAIRAGInfo> rags) {
+		this.rags = rags;
+	}
+
+	public NIMMessageStreamConfig copy() {
+		return new NIMMessageStreamConfig(status, lastChunk, rags);
+	}
 }

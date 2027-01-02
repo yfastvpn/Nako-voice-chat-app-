@@ -1,34 +1,52 @@
 package com.netease.nimlib.sdk.friend.model;
 
 import com.netease.nimlib.sdk.friend.constant.VerifyType;
+
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 好友请求信息
+ */
 public class AddFriendData implements Serializable {
+
     private String account;
-    private String msg;
+
     private VerifyType verifyType;
 
-    public AddFriendData(String str, VerifyType verifyType) {
-        this.account = str;
+    private String msg;
+
+    public AddFriendData(String account, VerifyType verifyType) {
+        this.account = account;
         this.verifyType = verifyType;
     }
 
+    public AddFriendData(String account, VerifyType verifyType, String msg) {
+        this.account = account;
+        this.verifyType = verifyType;
+        this.msg = msg;
+    }
+
+    /**
+     * 获取帐号
+     * @return 帐号
+     */
     public String getAccount() {
-        return this.account;
+        return account;
     }
 
-    public String getMsg() {
-        return this.msg;
-    }
-
+    /**
+     * 获取好友请求方式
+     * @return 好友请求方式
+     */
     public VerifyType getVerifyType() {
-        return this.verifyType;
+        return verifyType;
     }
 
-    public AddFriendData(String str, VerifyType verifyType, String str2) {
-        this.account = str;
-        this.verifyType = verifyType;
-        this.msg = str2;
+    /**
+     * 获取好友请求附言
+     * @return 好友请求附言
+     */
+    public String getMsg() {
+        return msg;
     }
 }

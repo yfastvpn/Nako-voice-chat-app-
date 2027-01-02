@@ -2,44 +2,61 @@ package com.netease.nimlib.sdk.msg.model;
 
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
-public class BroadcastMessage implements Serializable {
-    private String content;
+/**
+ * 全员广播通知
+ */
+
+public class BroadcastMessage implements Serializable{
+
+    /**
+     * 广播id
+     */
+    private long id;
+
+    /**
+     * 广播发送者账号
+     */
     private String fromAccount;
 
-    /* JADX INFO: renamed from: id, reason: collision with root package name */
-    private long f24901id;
+    /**
+     * 广播消息时间戳
+     */
     private long time;
 
-    public String getContent() {
-        return this.content;
+    /**
+     * 广播消息内容
+     */
+    private String content;
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
     }
 
     public String getFromAccount() {
-        return this.fromAccount;
+        return fromAccount;
     }
 
-    public long getId() {
-        return this.f24901id;
+    public void setFromAccount(String fromAccount) {
+        this.fromAccount = fromAccount;
     }
 
     public long getTime() {
-        return this.time;
+        return time;
     }
 
-    public void setContent(String str) {
-        this.content = str;
+    public void setTime(long time) {
+        this.time = time;
     }
 
-    public void setFromAccount(String str) {
-        this.fromAccount = str;
+    public String getContent() {
+        return content;
     }
 
-    public void setId(long j10) {
-        this.f24901id = j10;
-    }
-
-    public void setTime(long j10) {
-        this.time = j10;
+    public void setContent(String content) {
+        this.content = content;
     }
 }

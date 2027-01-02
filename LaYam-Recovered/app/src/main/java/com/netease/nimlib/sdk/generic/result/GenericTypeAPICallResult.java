@@ -3,46 +3,85 @@ package com.netease.nimlib.sdk.generic.result;
 import androidx.annotation.NonNull;
 import java.io.Serializable;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 统一类型调用结果参数
+ */
 public class GenericTypeAPICallResult implements Serializable {
-    private Object data;
 
-    @NonNull
-    private final String name;
+	/**
+	 * 调用序列号,调用方产生,在执行结果中带回
+	 */
+	private long sn = 0L;
+	/**
+	 * 调用上下文数据,调用方产生,在执行结果中带回
+	 */
+	private Object data = null;
+	/**
+	 * api 名称
+	 */
+	@NonNull
+	private final String name;
+	/**
+	 * api响应，json format
+	 */
+	@NonNull
+	private final String result;
 
-    @NonNull
-    private final String result;
-    private long sn;
+	/**
+	 *
+	 * @param name api 名称
+	 * @param result api响应，json format
+	 */
+	public GenericTypeAPICallResult(@NonNull String name, @NonNull String result) {
+		this.name = name;
+		this.result = result;
+	}
 
-    public GenericTypeAPICallResult(@NonNull String str, @NonNull String str2) {
-        this.sn = 0L;
-        this.data = null;
-        this.name = str;
-        this.result = str2;
-    }
+	/**
+	 *
+	 * @param sn 调用序列号,调用方产生,在执行结果中带回
+	 * @param data 调用上下文数据,调用方产生,在执行结果中带回
+	 * @param name api 名称
+	 * @param result api响应，json format
+	 */
+	public GenericTypeAPICallResult(long sn, Object data, @NonNull String name, @NonNull String result) {
+		this.sn = sn;
+		this.data = data;
+		this.name = name;
+		this.result = result;
+	}
 
-    public Object getData() {
-        return this.data;
-    }
+	/**
+	 * 获取api 名称
+	 * @return
+	 */
+	@NonNull
+	public String getName() {
+		return name;
+	}
 
-    @NonNull
-    public String getName() {
-        return this.name;
-    }
+	/**
+	 * 获取api响应
+	 * @return
+	 */
+	@NonNull
+	public String getResult() {
+		return result;
+	}
 
-    @NonNull
-    public String getResult() {
-        return this.result;
-    }
+	/**
+	 * 获取调用序列号
+	 * @return
+	 */
+	public long getSn() {
+		return sn;
+	}
 
-    public long getSn() {
-        return this.sn;
-    }
-
-    public GenericTypeAPICallResult(long j10, Object obj, @NonNull String str, @NonNull String str2) {
-        this.sn = j10;
-        this.data = obj;
-        this.name = str;
-        this.result = str2;
-    }
+	/**
+	 * 获取上下文数据
+	 * @return
+	 */
+	public Object getData() {
+		return data;
+	}
 }
