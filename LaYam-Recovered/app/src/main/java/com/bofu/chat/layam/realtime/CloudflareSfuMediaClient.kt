@@ -54,8 +54,9 @@ class CloudflareSfuMediaClient(
     private var publisher: PeerConnection? = null
     private var publisherSessionId: String? = null
     private var publisherRoomId: String? = null
-    private val subscribers = LinkedHashMap<String, PeerConnection>()
-    private val subscriberSessionIds = LinkedHashMap<String, String>()
+    private var subscriberPeer: PeerConnection? = null
+    private var subscriberSessionId: String? = null
+    private var subscriberRoomId: String? = null
     private var bearerToken: String? = null
     private var closed = false
 
@@ -132,8 +133,9 @@ class CloudflareSfuMediaClient(
     }
 
     /**
-     * Subscribe to one authorized publication using its publisher sessionId and trackName.
-     * A separate receiving PeerConnection keeps SDP state isolated per publication.
+     * Subscribe to room publications over one receiving PeerConnection/session.
+     * Additional tracks are negotiated on the same connection to avoid one SFU
+     * session per participant track in larger voice rooms.
      */
     suspend fun subscribe(
         nakoRealtimeBearerToken: String,
@@ -141,13 +143,21 @@ class CloudflareSfuMediaClient(
         publication: CloudflareRealtimeApi.Publication
     ) {
         check(!closed) { "Media client is closed" }
-        val session = api.createSession(nakoRealtimeBearerToken, roomId, if (publication.trackName == "video") "video" else "voice")
-        val peer = createPeer(session.iceServers)
-        val publicationKey = publication.sessionId + ":" + publication.trackName
-        subscribers[publicationKey] = peer
-        subscriberSessionIds[publicationKey] = session.sessionId
+        bearerToken = nakoRealtimeBearerToken
+        if (subscriberRoomId != roomId || subscriberSessionId == null || subscriberPeer == null) {
+            val session = api.createSession(
+                nakoRealtimeBearerToken,
+                roomId,
+                if (publication.trackName == "video") "video" else "voice"
+            )
+            subscriberSessionId = session.sessionId
+            subscriberRoomId = roomId
+            subscriberPeer = createPeer(session.iceServers)
+        }
 
-        val response = api.subscribe(nakoRealtimeBearerToken, session.sessionId, publication)
+        val sessionId = subscriberSessionId ?: error("Subscriber SFU session was not created")
+        val peer = subscriberPeer ?: error("Subscriber PeerConnection was not created")
+        val response = api.subscribe(nakoRealtimeBearerToken, sessionId, publication)
         val offer = response.optJSONObject("sessionDescription")
             ?: error("Cloudflare SFU subscribe response did not include sessionDescription")
         peer.setRemoteDescriptionAwait(
@@ -161,7 +171,7 @@ class CloudflareSfuMediaClient(
         awaitIceGathering(peer)
         api.renegotiate(
             nakoRealtimeBearerToken,
-            session.sessionId,
+            sessionId,
             peer.localDescription?.description ?: answer.description
         )
     }
@@ -190,13 +200,15 @@ class CloudflareSfuMediaClient(
         publisherSessionId?.let { api.leaveSession(token, it) }
         publisherSessionId = null
         publisherRoomId = null
-        subscriberSessionIds.values.toList().forEach { api.leaveSession(token, it) }
-        subscriberSessionIds.clear()
+        subscriberSessionId?.let { api.leaveSession(token, it) }
+        subscriberSessionId = null
+        subscriberRoomId = null
         publisher?.close()
         publisher?.dispose()
         publisher = null
-        subscribers.values.forEach { it.close(); it.dispose() }
-        subscribers.clear()
+        subscriberPeer?.close()
+        subscriberPeer?.dispose()
+        subscriberPeer = null
         api.leaveRoom(token, roomId)
     }
 
@@ -344,9 +356,11 @@ class CloudflareSfuMediaClient(
         cameraTextureHelper?.dispose()
         publisher?.close()
         publisher?.dispose()
-        subscribers.values.forEach { it.close(); it.dispose() }
-        subscribers.clear()
-        subscriberSessionIds.clear()
+        subscriberPeer?.close()
+        subscriberPeer?.dispose()
+        subscriberPeer = null
+        subscriberSessionId = null
+        subscriberRoomId = null
         videoTrack?.dispose()
         videoSource?.dispose()
         audioTrack.dispose()
