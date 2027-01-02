@@ -17,8 +17,8 @@
   "cloudflare": {
     "authWorker": "nako-auth-api",
     "realtimeWorker": "nako-chat-api-staging",
-    "sfuApp": "nako-chat-staging-primary",
-    "sfuAppId": "a37b818d0a1dbce1600e98387d0629c3",
+    "sfuApp": "nako-chat-staging-direct-v2",
+    "sfuAppId": "b0cb483c3f26a5d25f45358d4148dbf0",
     "sfuSecret": "required-as-worker-secret-REALTIME_SFU_BEARER_TOKEN",
     "signaling": "https-json-via-worker",
     "media": "cloudflare-managed-realtime-sfu",
