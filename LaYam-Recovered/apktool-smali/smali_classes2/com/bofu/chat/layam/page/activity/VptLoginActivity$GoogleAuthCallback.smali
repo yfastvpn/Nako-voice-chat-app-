@@ -24,7 +24,7 @@
 .end method
 
 .method public run()V
-    .locals 13
+    .locals 14
     iget-object v1, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->activity:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
     iget-object v7, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->account:Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
     invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getEmail()Ljava/lang/String;
@@ -44,6 +44,16 @@
     invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
     move-result-object v10
     :photo_done
+    sget-object v13, Lcom/bofu/chat/layam/helper/d;->a:Lcom/bofu/chat/layam/helper/d;
+    invoke-virtual {v13}, Lcom/bofu/chat/layam/helper/d;->b()Lcom/bofu/library/entity/NoTokenSwitchEntity;
+    move-result-object v13
+    if-eqz v13, :google_standard_login
+    invoke-virtual {v13}, Lcom/bofu/library/entity/NoTokenSwitchEntity;->isYiDunRiskSwitch()Z
+    move-result v13
+    if-eqz v13, :google_standard_login
+    invoke-virtual {v1, v7, v10}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->X0(Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;Ljava/lang/String;)V
+    return-void
+    :google_standard_login
     const-string v11, ""
     const-string v12, ""
     invoke-virtual/range {v1 .. v12}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->U0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLcom/google/android/gms/auth/api/signin/GoogleSignInAccount;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
