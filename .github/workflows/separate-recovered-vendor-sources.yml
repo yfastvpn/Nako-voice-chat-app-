@@ -1,0 +1,76 @@
+name: Separate decompiled vendor sources from app compile tree
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/separate-recovered-vendor-sources.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  separate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Archive decompiled vendor namespaces with exact recovered AARs
+        shell: bash
+        run: |
+          set -euo pipefail
+          ROOT="LaYam-Recovered"
+          mkdir -p "$ROOT/decompiled-vendor-sources/facebook" "$ROOT/decompiled-vendor-sources/firebase" "$ROOT/decompiled-vendor-sources/datatransport"
+          if [ -d "$ROOT/app/src/main/java/com/facebook" ]; then
+            git mv "$ROOT/app/src/main/java/com/facebook" "$ROOT/decompiled-vendor-sources/facebook/com-facebook"
+          fi
+          if [ -d "$ROOT/app/src/main/java/com/google/firebase" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/firebase/com/google"
+            git mv "$ROOT/app/src/main/java/com/google/firebase" "$ROOT/decompiled-vendor-sources/firebase/com/google/firebase"
+          fi
+          if [ -d "$ROOT/app/src/main/java/com/google/android/datatransport" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/datatransport/com/google/android"
+            git mv "$ROOT/app/src/main/java/com/google/android/datatransport" "$ROOT/decompiled-vendor-sources/datatransport/com/google/android/datatransport"
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          roots = [
+              Path("LaYam-Recovered/decompiled-vendor-sources/facebook"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/firebase"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/datatransport"),
+          ]
+          lines = [
+              "# Decompiled vendor source archive",
+              "",
+              "- The following APK-decompiled vendor namespaces were moved out of the app compile tree because their exact-version AARs/POMs are recovered and will provide the compiled classes.",
+              "- Original decompiled files are preserved here for forensic comparison; they are not treated as the authoritative vendor source.",
+              "- Exact source JARs and AARs remain under dependency-artifacts/.",
+              "- No app-owned source, Agora source, manifest, resource, signing file, or production service was changed.",
+              "",
+              "| Vendor namespace archive | Decompiled files preserved |",
+              "|---|---:|",
+          ]
+          for root in roots:
+              count = sum(1 for p in root.rglob("*") if p.is_file()) if root.exists() else 0
+              lines.append(f"| {root.as_posix()} | {count} |")
+          Path("LaYam-Recovered/DECOMPILED-VENDOR-SOURCE-ARCHIVE-2027-01-02.md").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+          PY
+
+      - name: Commit separated vendor source archives
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A LaYam-Recovered/app/src/main/java/com/facebook LaYam-Recovered/app/src/main/java/com/google/firebase LaYam-Recovered/app/src/main/java/com/google/android/datatransport LaYam-Recovered/decompiled-vendor-sources LaYam-Recovered/DECOMPILED-VENDOR-SOURCE-ARCHIVE-2027-01-02.md
+          if git diff --cached --quiet; then
+            echo "Vendor source namespaces already separated."
+            exit 0
+          fi
+          git commit -m "Separate recovered Facebook and Firebase vendor sources"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
