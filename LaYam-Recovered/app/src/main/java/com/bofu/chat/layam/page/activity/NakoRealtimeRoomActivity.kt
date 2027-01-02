@@ -276,6 +276,9 @@ class NakoRealtimeRoomActivity : Activity() {
             } catch (error: Exception) {
                 status.text = "Leave warning: ${error.message}"
             } finally {
+                pollingJob?.cancel()
+                pollingJob = null
+                releaseRenderers()
                 media?.close()
                 media = null
                 roomId = null
