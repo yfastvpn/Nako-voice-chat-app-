@@ -7887,7 +7887,7 @@
 
     new-instance v9, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;
     move-object v14, v9
-    move-object v15, p0
+    move-object/from16 v15, p0
     move-object/from16 v16, v2
     move-object/from16 v17, v4
     move-object/from16 v18, v5
