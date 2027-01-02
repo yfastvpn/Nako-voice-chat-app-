@@ -87,6 +87,11 @@ public final class NakoPhoneAuthClient {
                 }
                 JSONObject response = new JSONObject(raw.toString());
                 if (status >= 200 && status < 300 && response.optBoolean("ok", false)) {
+                    String token = response.optString("token", "");
+                    if (!token.isEmpty()) {
+                        context.getSharedPreferences("nako_phone_auth", Context.MODE_PRIVATE)
+                                .edit().putString("access_token", token).apply();
+                    }
                     callback.onSuccess(response);
                 } else {
                     callback.onError(response.optString("error",
