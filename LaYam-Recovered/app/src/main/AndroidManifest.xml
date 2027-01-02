@@ -749,11 +749,11 @@
             android:name="com.netease.nimlib.ipc.NIMContentProvider"
             android:exported="false"
             android:process=":core"
-            android:authorities="com.yfast.nako.ipc.provider"/>
+            android:authorities="com.bofu.chat.layam.ipc.provider"/>
         <provider
             android:name="com.netease.nimlib.ipc.cp.provider.PreferenceContentProvider"
             android:exported="false"
-            android:authorities="com.yfast.nako.ipc.provider.preference"/>
+            android:authorities="com.bofu.chat.layam.ipc.provider.preference"/>
         <receiver
             android:name="com.bofu.chat.layam.receiver.NotificationClickReceiver"
             android:exported="false">
