@@ -26,7 +26,7 @@ The app reads the existing signed-in Nako access token from preference key `VPT_
 
 ## Health
 
-`GET /health` checks D1, the SFU App Secret, and TURN configuration. It should return HTTP 200 with `status: "ok"`, `sfuSecret: "configured"`, and `turn: "configured"`.
+`GET /health` was live-checked on 2027-01-02 and returned HTTP 200: `status: "ok"`, `database: "ok"`, `sfuSecret: "configured"`, and `turn: "configured"`.
 
 ## Safety
 
