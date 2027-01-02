@@ -43,4 +43,6 @@ android {
 dependencies {
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation 'androidx.multidex:multidex:2.0.1'
+    // LiveKit media client; Agora artifacts and existing integration are intentionally untouched.
+    implementation 'io.livekit:livekit-android:2.32.0'
 }
