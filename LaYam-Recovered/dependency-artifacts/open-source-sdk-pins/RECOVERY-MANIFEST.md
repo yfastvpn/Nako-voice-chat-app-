@@ -113,6 +113,14 @@
 - Class files: 29
 - SHA-256: 91a58261d112a932702eb4f82e9391321357d16bd802601948bbee1eabf92264
 
+
+### com.daimajia.androidanimations:library:2.4 — explicit Android AAR variant
+
+- Official AAR: https://repo.maven.apache.org/maven2/com/daimajia/androidanimations/library/2.4/library-2.4.aar
+- Verified class files: 76
+- SHA-256: a61c494769d513985630c6f1336f87fadbdc9c83467b6328e17470c26d829585
+- The POM-default JAR is retained separately; the upstream Gradle usage explicitly declares this module with @aar.
+
 ## Dependency graph boundary
 
 - Facebook module versions match the exact Facebook SDK bytecode version marker. The aggregator POM and modules are preserved for analysis; the original selected module set is not inferred from the marker alone.
