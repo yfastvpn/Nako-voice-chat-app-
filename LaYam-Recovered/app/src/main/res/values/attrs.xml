@@ -288,14 +288,6 @@
     </attr>
     <attr name="behavior_overlapTop" format="dimension">
     </attr>
-    <attr name="behavior_saveFlags" format="flags">
-        <flag name="peekHeight" value="0x1" />
-        <flag name="fitToContents" value="0x2" />
-        <flag name="hideable" value="0x4" />
-        <flag name="skipCollapsed" value="0x8" />
-        <flag name="all" value="-1" />
-        <flag name="none" value="0" />
-    </attr>
     <attr name="behavior_skipCollapsed" format="boolean">
     </attr>
     <attr name="bgColor" format="color">
@@ -858,10 +850,6 @@
         <enum name="rounded" value="0" />
         <enum name="cut" value="1" />
     </attr>
-    <attr name="cornerFamilyTopLeft" format="enum">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
-    </attr>
     <attr name="cornerFamilyTopRight" format="enum">
         <enum name="rounded" value="0" />
         <enum name="cut" value="1" />
@@ -1122,18 +1110,6 @@
     </attr>
     <attr name="expandedHintEnabled" format="boolean">
     </attr>
-    <attr name="expandedTitleGravity" format="flags">
-        <flag name="top" value="0x30" />
-        <flag name="bottom" value="0x50" />
-        <flag name="left" value="0x3" />
-        <flag name="right" value="0x5" />
-        <flag name="center_vertical" value="0x10" />
-        <flag name="fill_vertical" value="0x70" />
-        <flag name="center_horizontal" value="0x1" />
-        <flag name="center" value="0x11" />
-        <flag name="start" value="0x800003" />
-        <flag name="end" value="0x800005" />
-    </attr>
     <attr name="expandedTitleMargin" format="dimension">
     </attr>
     <attr name="expandedTitleMarginBottom" format="dimension">
@@ -1161,10 +1137,6 @@
     <attr name="extendedFloatingActionButtonTertiaryStyle" format="reference">
     </attr>
     <attr name="extraMultilineHeightEnabled" format="boolean">
-    </attr>
-    <attr name="fabAnimationMode" format="enum">
-        <enum name="scale" value="0" />
-        <enum name="slide" value="1" />
     </attr>
     <attr name="fabCradleMargin" format="dimension">
     </attr>
@@ -1394,11 +1366,6 @@
     </attr>
     <attr name="helperTextTextColor" format="color">
     </attr>
-    <attr name="hideAnimationBehavior" format="enum">
-        <enum name="none" value="0" />
-        <enum name="outward" value="1" />
-        <enum name="inward" value="2" />
-    </attr>
     <attr name="hideMotionSpec" format="reference">
     </attr>
     <attr name="hideOnContentScroll" format="boolean">
@@ -1529,14 +1496,6 @@
     </attr>
     <attr name="iconTint" format="color">
     </attr>
-    <attr name="iconTintMode" format="enum">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-        <enum name="add" value="16" />
-    </attr>
     <attr name="iconifiedByDefault" format="boolean">
     </attr>
     <attr name="ifTagNotSet" format="reference">
@@ -1558,12 +1517,6 @@
     <attr name="indeterminateProgressStyle" format="reference">
     </attr>
     <attr name="indicatorColor" format="reference|color">
-    </attr>
-    <attr name="indicatorDirectionLinear" format="enum">
-        <enum name="leftToRight" value="0" />
-        <enum name="rightToLeft" value="1" />
-        <enum name="startToEnd" value="2" />
-        <enum name="endToStart" value="3" />
     </attr>
     <attr name="indicatorInset" format="dimension">
     </attr>
@@ -2042,15 +1995,6 @@
     </attr>
     <attr name="layout_goneMarginTop" format="dimension">
     </attr>
-    <attr name="layout_insetEdge" format="enum">
-        <enum name="none" value="0x0" />
-        <enum name="top" value="0x30" />
-        <enum name="bottom" value="0x50" />
-        <enum name="left" value="0x3" />
-        <enum name="right" value="0x5" />
-        <enum name="start" value="0x800003" />
-        <enum name="end" value="0x800005" />
-    </attr>
     <attr name="layout_keyline" format="integer">
     </attr>
     <attr name="layout_marginBaseline" format="dimension">
@@ -2080,10 +2024,6 @@
         <flag name="grouping" value="1024" />
     </attr>
     <attr name="layout_order" format="integer">
-    </attr>
-    <attr name="layout_scrollEffect" format="enum">
-        <enum name="none" value="0" />
-        <enum name="compress" value="1" />
     </attr>
     <attr name="layout_scrollInterpolator" format="reference">
     </attr>
@@ -3185,13 +3125,6 @@
     </attr>
     <attr name="startIconTint" format="color">
     </attr>
-    <attr name="startIconTintMode" format="enum">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-    </attr>
     <attr name="startText" format="string">
     </attr>
     <attr name="state_above_anchor" format="boolean">
@@ -3418,11 +3351,6 @@
     <attr name="tabIndicator" format="reference">
     </attr>
     <attr name="tabIndicatorAnimationDuration" format="integer">
-    </attr>
-    <attr name="tabIndicatorAnimationMode" format="enum">
-        <enum name="linear" value="0" />
-        <enum name="elastic" value="1" />
-        <enum name="fade" value="2" />
     </attr>
     <attr name="tabIndicatorColor" format="color">
     </attr>
