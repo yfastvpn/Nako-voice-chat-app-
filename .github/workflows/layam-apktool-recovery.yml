@@ -172,8 +172,8 @@ jobs:
             --ks-pass pass:android --key-pass pass:android \
             --out build/NakoChat-recovered-debug.apk \
             build/layam-recovered-aligned.apk
-          "$BUILD_TOOLS/apksigner" verify --verbose build/LaYam-Nako-recovered-debug.apk
-          "$BUILD_TOOLS/aapt" dump badging build/LaYam-Nako-recovered-debug.apk | head -n 8
+          "$BUILD_TOOLS/apksigner" verify --verbose build/NakoChat-recovered-debug.apk
+          "$BUILD_TOOLS/aapt" dump badging build/NakoChat-recovered-debug.apk | head -n 8
 
       - name: Save stable Nako debug signing key
         if: always()
@@ -191,6 +191,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NakoChat-apktool-recovered-debug
-          path: build/LaYam-Nako-recovered-debug.apk
+          path: build/NakoChat-recovered-debug.apk
           if-no-files-found: error
           retention-days: 14
