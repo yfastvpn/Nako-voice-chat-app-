@@ -135,6 +135,10 @@ jobs:
 
       - name: Commit recovered NIM AARs
         run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add LaYam-Recovered/dependency-artifacts/netease-nim-9.21.0
@@ -143,5 +147,5 @@ jobs:
             exit 0
           fi
           git commit -m "Recover exact NetEase NIM 9.21.0 AARs"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
