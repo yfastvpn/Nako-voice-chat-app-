@@ -846,10 +846,6 @@
         <enum name="rounded" value="0" />
         <enum name="cut" value="1" />
     </attr>
-    <attr name="cornerFamilyBottomRight" format="enum">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
-    </attr>
     <attr name="cornerRadius" format="dimension">
     </attr>
     <attr name="cornerSize" format="dimension|fraction">
@@ -1061,13 +1057,6 @@
     <attr name="endIconDrawable" format="reference">
     </attr>
     <attr name="endIconTint" format="color">
-    </attr>
-    <attr name="endIconTintMode" format="enum">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
     </attr>
     <attr name="enforceMaterialTheme" format="boolean">
     </attr>
@@ -3311,11 +3300,6 @@
     <attr name="tabBackground" format="reference">
     </attr>
     <attr name="tabContentStart" format="dimension">
-    </attr>
-    <attr name="tabGravity" format="enum">
-        <enum name="fill" value="0" />
-        <enum name="center" value="1" />
-        <enum name="start" value="2" />
     </attr>
     <attr name="tabIconTint" format="color">
     </attr>
