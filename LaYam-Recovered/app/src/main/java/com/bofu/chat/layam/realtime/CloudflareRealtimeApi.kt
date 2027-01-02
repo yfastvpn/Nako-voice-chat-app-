@@ -61,6 +61,31 @@ class CloudflareRealtimeApi(
     suspend fun joinRoom(bearerToken: String, roomId: String): JSONObject =
         request("POST", "/v1/realtime/rooms/${safeId(roomId)}/join", bearerToken, JSONObject())
 
+    suspend fun inviteUser(bearerToken: String, roomId: String, userId: String): JSONObject {
+        require(userId.isNotBlank() && userId.length <= 128)
+        return request(
+            "POST",
+            "/v1/realtime/rooms/${safeId(roomId)}/invite",
+            bearerToken,
+            JSONObject().put("userId", userId)
+        )
+    }
+
+    suspend fun setSpeaker(
+        bearerToken: String,
+        roomId: String,
+        userId: String,
+        speaker: Boolean
+    ): JSONObject = request(
+        "POST",
+        "/v1/realtime/rooms/${safeId(roomId)}/speaker",
+        bearerToken,
+        JSONObject().put("userId", userId).put("role", if (speaker) "speaker" else "listener")
+    )
+
+    suspend fun terminateRoom(bearerToken: String, roomId: String): JSONObject =
+        request("POST", "/v1/realtime/rooms/${safeId(roomId)}/terminate", bearerToken, JSONObject())
+
     suspend fun createSession(
         bearerToken: String,
         roomId: String,
