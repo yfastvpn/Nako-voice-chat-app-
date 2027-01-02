@@ -4,63 +4,73 @@ Updated: 2027-01-02
 
 ## Provider decision
 
-- Production primary: **Cloudflare Realtime SFU** for voice rooms, one-to-one voice calls, and video calls.
-- Agora: **testing/diagnostic backup only**. Keep the recovered SDK and manager intact while migrating; do not route normal production calls through Agora.
+- Primary provider for voice rooms, one-to-one voice calls, and video calls: **Cloudflare Realtime SFU**.
+- **Agora stays installed for testing/diagnostics only**. It is not the normal production route, and automatic fallback to Agora is disabled so a Cloudflare failure cannot silently create Agora charges.
 - No Agora paid plan or purchase is assumed.
 
-## Dedicated Cloudflare environment
+## Dedicated Cloudflare staging resources
 
-- Cloudflare account: Soverixnet account.
-- SFU application: `nako-chat-staging`
-- SFU App ID: `dfec32979d9decf726065c079e180f5d`
-- Environment: staging only.
-- The App Secret must be stored as a Worker secret before backend deployment. It must never be added to Git, Android resources, APK assets, BuildConfig, logs, or client responses.
-- Existing Sharika SFU applications are not reused.
+- SFU app: `nako-chat-staging-primary`
+- SFU App ID: `a37b818d0a1dbce1600e98387d0629c3`
+- API Worker: `nako-chat-api-staging`
+- Auth Worker: `nako-auth-api`
+- Staging D1 database: `nako-chat-api-staging`
+- Worker endpoints use the account's `soverixnet.workers.dev` subdomain.
+- Sharika SFU apps, Workers, databases, and production resources are not reused.
 
-## Required architecture
+## Implemented staging backend
 
-1. Android client uses a native WebRTC implementation (`PeerConnection`) for microphone/camera capture, audio routing, video rendering, SDP negotiation, and reconnect handling.
-2. A Nako-owned Cloudflare Worker authenticates the existing Nako user session before authorizing any SFU operation.
-3. The Worker holds `REALTIME_SFU_APP_ID` and `REALTIME_SFU_BEARER_TOKEN` as server-side secrets and calls `https://rtc.live.cloudflare.com/v1/apps/{appId}`.
-4. A Durable Object (one logical room per object) owns participant membership, speaker/mic permissions, publication discovery, room termination, and cleanup.
-5. The Worker returns only the minimum session/track/SDP information the authenticated client needs. It never returns the SFU App Secret.
-6. Agora remains available behind a provider adapter for controlled testing only. Automatic production fallback to Agora is disabled by default so a Cloudflare failure cannot silently incur Agora usage or charges.
+- Auth Worker now exposes `POST /v1/realtime/token`. It accepts an existing Nako auth bearer token or a verified Firebase ID token and returns a five-minute realtime token.
+- Auth Worker now exposes `POST /v1/realtime/verify` for the Nako chat Worker to verify that short-lived token.
+- D1 room, member, invite, session, and publication tables have been created in the Nako Chat staging database.
+- The Cloudflare SFU room/session Worker source is in `cloudflare/nako-chat-api-staging/worker.js` and has been deployed to the staging Worker.
+- The SFU App Secret must be present as the Worker secret `REALTIME_SFU_BEARER_TOKEN`. It must never be added to Git, Android resources, APK assets, BuildConfig, logs, or client responses. The Worker health check reports degraded until this secret is configured.
 
-## SFU connection sequence
+## Backend API routes
 
-- Create a session with `POST /sessions/new`.
-- Publish local tracks with `POST /sessions/{sessionId}/tracks/new` and the gathered SDP offer.
-- Subscribe to authorized room publications with `POST /sessions/{sessionId}/tracks/new`.
-- Complete the SDP answer exchange with `PUT /sessions/{sessionId}/renegotiate`.
-- Close tracks and discard sessions on leave, disconnect, timeout, or room termination.
-- Each session's SDP mutations must be serialized; do not overlap renegotiations.
+- `POST /v1/realtime/rooms` — create a voice room, voice call, or video call.
+- `POST /v1/realtime/rooms/{roomId}/invite` — owner invites a user to a private room/call.
+- `POST /v1/realtime/rooms/{roomId}/join` — join an open room or invited private room.
+- `POST /v1/realtime/rooms/{roomId}/speaker` — owner promotes/demotes a room member.
+- `GET /v1/realtime/rooms/{roomId}/publications` — discover permitted audio/video publications.
+- `POST /v1/realtime/sessions/new` — create a Cloudflare SFU session for an authorized room member.
+- `POST /v1/realtime/sessions/{sessionId}/tracks/new` — publish or subscribe to audio/video tracks.
+- `PUT /v1/realtime/sessions/{sessionId}/renegotiate` — complete SDP renegotiation.
+- `POST /v1/realtime/sessions/{sessionId}/leave` — close session tracks and clean up state.
+- `POST /v1/realtime/rooms/{roomId}/leave` — leave a room.
+- `POST /v1/realtime/rooms/{roomId}/terminate` — owner terminates a room.
 
-## Blocking integration prerequisite
+All realtime routes require a short-lived token issued by Nako Auth. The SFU App Secret remains server-side.
 
-The recovered Android project contains a working-reference Agora RTC manager and room controller, but the original Admin/backend source and its authenticated session contract were not recovered. The existing old API host is not assumed to be owned by Nako and must not be used as a new trust boundary.
+## Android integration still required
 
-Before enabling public call endpoints, connect the Worker to Nako's own verified user-authentication mechanism. Never expose an unauthenticated endpoint that lets arbitrary visitors create SFU sessions. Then integrate the Android WebRTC client with the recovered room/call lifecycle and test on two physical devices.
+The recovered Android project contains Agora SDK/RTC code and audio-engine components, but no standalone native WebRTC PeerConnection client was found in the app's current source inventory. The client must add a supported Android WebRTC implementation and connect it to the backend routes above for microphone/camera capture, SDP offer/answer, audio routing, video rendering, network recovery, and lifecycle cleanup.
+
+Do not claim calls are working in the Android app until that integration is complete and two physical devices pass end-to-end tests. Existing Agora code should remain isolated behind the backup/testing adapter.
 
 ## Cost protection
 
-Cloudflare Realtime SFU and TURN share a monthly 1,000 GB free egress allowance; usage above the allowance is billed at USD $0.05/GB. This allowance is shared across Realtime SFU and TURN and is not a separate allowance for each SFU app. Workers and Durable Objects have their own pricing. Add usage monitoring, a conservative app-level stop threshold, and a visible admin warning before production rollout. Do not describe the service as unlimited or guaranteed to remain free.
+Cloudflare Realtime SFU and TURN share a monthly 1,000 GB free egress allowance; usage above the allowance is billed at USD $0.05/GB. The allowance is shared across Realtime SFU and TURN, not per SFU app. Workers and Durable Objects have separate pricing. Add usage monitoring and a conservative stop threshold before public production rollout. This is not unlimited free usage.
 
 ## Validation checklist
 
-- Authenticated users only; room owner, moderator, speaker, and listener permissions enforced server-side.
+- Authenticated users only; room owner, speaker, and listener permissions enforced server-side.
 - Two Android devices: voice room, one-to-one voice call, video call, mute/unmute, speaker route, camera switch, background/foreground, leave/rejoin.
-- Network tests on Wi-Fi and mobile data, including restrictive NAT/TURN, packet loss, reconnect, and app process death.
-- Verify no SFU secret in APK, Git history, client logs, or API responses.
-- Verify Agora is not selected for ordinary production sessions.
-- Check usage and cost guardrails before any production cutover.
+- Wi-Fi and mobile-data tests, including restrictive NAT/TURN, packet loss, reconnect, and app process death.
+- No SFU secret in APK, Git history, client logs, or API responses.
+- Agora is never selected for ordinary production sessions.
+- Usage and cost guardrails verified before production cutover.
 
 ## Current status
 
-- [x] Dedicated staging SFU app created.
-- [x] Provider policy documented: Cloudflare primary, Agora testing/backup.
-- [ ] Nako-authenticated Worker and Durable Object deployed.
-- [ ] Android WebRTC implementation integrated with room and direct-call flows.
-- [ ] Two-device end-to-end test passed.
-- [ ] Production cutover approved and completed.
+- [x] Dedicated Nako staging SFU app created.
+- [x] Cloudflare primary / Agora testing-only provider policy recorded.
+- [x] Auth Worker token issuance and verification routes deployed.
+- [x] Staging D1 room/session schema created.
+- [x] Realtime backend source committed and deployed to the staging API Worker.
+- [ ] Store the SFU App Secret in the staging API Worker's `REALTIME_SFU_BEARER_TOKEN` secret and verify health.
+- [ ] Integrate Android native WebRTC with room and direct-call UI.
+- [ ] Pass two-device end-to-end tests.
+- [ ] Production cutover separately approved and completed.
 
-No production SFU, app server, DNS, database, or existing Agora configuration was changed by this staging setup.
+No production SFU, production API Worker, DNS, or existing Agora configuration was changed.
