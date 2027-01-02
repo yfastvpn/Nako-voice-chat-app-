@@ -36,6 +36,8 @@ android {
                          // These obfuscated NIM protection classes include a class/package name collision; NIM AAR supplies runtime bytecode.
                          'com/netease/htprotect/O000000o/O00000o/O000000o.java',
                          'com/google/android/datatransport/**',
+                         // Kotlin runtime classes are supplied by the Kotlin/Android dependencies; do not compile JADX copies.
+                         'kotlin/**',
                          'android/app/**',
                          'android/graphics/**',
                          'android/location/**',
@@ -88,6 +90,8 @@ android {
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     exclude 'com/facebook/**'
     exclude 'com/google/firebase/**'
+    // Use the official Kotlin runtime instead of decompiled stdlib sources.
+    exclude 'kotlin/**'
     exclude 'org/json/**'
     exclude 'okhttp3/**'
     exclude 'okio/**'
