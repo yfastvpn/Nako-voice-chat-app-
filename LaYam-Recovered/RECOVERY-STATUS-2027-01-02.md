@@ -83,3 +83,20 @@ No production deployment, DNS change, database/server mutation, account deletion
 - No GitHub Actions artifacts were produced; no APK is available from this run.
 - Compiler output confirms additional decompiler failures in `u1/b.java` (enum reconstruction), `com/netease/nim/uikit/common/util/string/MD5.java`, `com/google/common/collect/m0.java` (nested enum reconstruction), `com/airbnb/lottie/h0.java` (interface field initializers), `a9/g.java`, `zb/a.java`, `androidx/core/widget/AutoSizeableTextView.java`, `androidx/exifinterface/media/ExifInterface.java`, and `androidx/constraintlayout/core/widgets/ConstraintWidget.java`. Additional compiler diagnostics in the same run may identify further files.
 - These are not safe to resolve by broad package exclusions or guessed substitutions. Recover the corresponding original Smali/source or verify exact replacement artifacts and class/package compatibility before changing build inputs.
+
+
+## Smali-guided source repairs — 2027-01-02
+
+Recovered original DEX Smali from the existing `main` branch's `LaYam-Recovered/apktool-smali/` tree and used it to repair decompiler output on `feature/nako-cloudflare-realtime-primary`:
+
+- `u1/b.java`: reconstructed the four-value NinePatch enum and RawNinePatch density-scaling behavior from `smali_classes2/u1/b.smali`.
+- `com/google/common/collect/m0.java`: reconstructed the KEY/VALUE enum from `smali_classes3/com/google/common/collect/m0.smali`.
+- `com/airbnb/lottie/h0.java`: restored interface constants from `smali/com/airbnb/lottie/h0.smali` static initializer.
+- `com/netease/nim/uikit/common/util/string/MD5.java`: rebuilt URI stream MD5 reading/cleanup from `smali_classes3/.../MD5.smali`.
+- `zb/a.java`: rebuilt Huawei BKS file copy/cleanup from `smali_classes3/zb/a.smali`.
+- `a9/g.java`: rebuilt the system-file parser from `smali_classes3/a9/g.smali` and corrected the bitmask integer type.
+- `androidx/core/widget/AutoSizeableTextView.java`: converted the static interface initializer to the equivalent initialized interface constant.
+
+Commits: `781b7435`, `a2251f34`, `45f18685`, `125e441e`, `ce471fc0`, `1ce22f5b`, `173b4cb3`.
+
+Latest Android build run `53261524631` (run #145, commit `ce471fc0`) reached `Assemble debug APK`; status was still in progress at the time of this report update. The run must finish and any resulting APK must be checked before claiming a successful build. The known remaining compiler diagnostics from run #140 included malformed decompiler output in `ExifInterface.java` and `ConstraintWidget.java`; verify whether these remain in the new run before attempting further edits.
