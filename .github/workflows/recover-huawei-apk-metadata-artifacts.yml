@@ -1,0 +1,134 @@
+name: Recover exact APK-marked Huawei and AGConnect artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-huawei-apk-metadata-artifacts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download exact Huawei APK metadata artifacts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repo = "https://developer.huawei.com/repo"
+          items = [
+              ("com.huawei.hms", "hatool", "6.8.0.300"),
+              ("com.huawei.agconnect", "agconnect-core", "1.7.2.300"),
+              ("com.huawei.hms", "network-common", "6.0.4.300"),
+              ("com.huawei.hms", "network-framework-compat", "6.0.4.300"),
+              ("com.huawei.hms", "network-grs", "6.0.4.300"),
+          ]
+          out = Path("LaYam-Recovered/dependency-artifacts/huawei-apk-metadata")
+          out.mkdir(parents=True, exist_ok=True)
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Dependency-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return response.read()
+
+          def val(root, name):
+              for e in root.iter():
+                  if e.tag.split("}")[-1] == name:
+                      return (e.text or "").strip()
+              return None
+
+          lines = [
+              "# Exact Huawei and AGConnect APK metadata artifact recovery",
+              "",
+              "- Component names and versions come from the preserved original APK META-INF metadata.",
+              "- Official source: Huawei Maven repository.",
+              "- Files are recovery evidence only; no Gradle dependency declaration is changed.",
+              "",
+              "| Coordinate | Packaging | Bytes | Class files | SHA-256 |",
+              "|---|---|---:|---:|---|",
+          ]
+          for group, artifact, version in items:
+              stem = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}"
+              pom_url = f"{repo}/{stem}.pom"
+              aar_url = f"{repo}/{stem}.aar"
+              pom = fetch(pom_url)
+              root = ET.fromstring(pom)
+              coords = {k: val(root, k) for k in ("groupId", "artifactId", "version")}
+              expected = {"groupId": group, "artifactId": artifact, "version": version}
+              if coords != expected:
+                  raise SystemExit(f"POM mismatch {expected}: {coords}")
+              packaging = val(root, "packaging") or "jar"
+              if packaging != "aar":
+                  raise SystemExit(f"Expected AAR packaging, found {packaging}: {group}:{artifact}:{version}")
+              aar = fetch(aar_url)
+              if aar[:4] != bytes.fromhex("504b0304"):
+                  raise SystemExit(f"Not a ZIP/AAR: {aar_url}")
+              with zipfile.ZipFile(io.BytesIO(aar)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt AAR member {bad}: {aar_url}")
+                  if "classes.jar" not in archive.namelist():
+                      raise SystemExit(f"Missing classes.jar: {aar_url}")
+                  jar = archive.read("classes.jar")
+                  with zipfile.ZipFile(io.BytesIO(jar)) as class_archive:
+                      bad = class_archive.testzip()
+                      if bad:
+                          raise SystemExit(f"Corrupt classes.jar member {bad}: {aar_url}")
+                      classes = sorted(n for n in class_archive.namelist() if n.endswith(".class"))
+              sha = hashlib.sha256(aar).hexdigest()
+              prefix = f"{artifact}-{version}"
+              (out / f"{prefix}.aar").write_bytes(aar)
+              (out / f"{prefix}.pom").write_bytes(pom)
+              (out / f"{prefix}-classes.txt").write_text(chr(10).join(classes) + (chr(10) if classes else ""), encoding="utf-8")
+              lines += [
+                  f"| {group}:{artifact}:{version} | aar | {len(aar)} | {len(classes)} | {sha} |",
+                  "",
+                  f"### {group}:{artifact}:{version}",
+                  "",
+                  f"- Official POM: {pom_url}",
+                  f"- Official AAR: {aar_url}",
+                  f"- Verified class files: {len(classes)}",
+                  f"- SHA-256: {sha}",
+                  "",
+              ]
+              print(f"VERIFIED {group}:{artifact}:{version} bytes={len(aar)} classes={len(classes)} sha256={sha}")
+
+          lines += [
+              "## Transitive dependency boundary",
+              "",
+              "- The downloaded AARs and POMs are exact APK-marked components. Their POM-declared dependencies are recorded as evidence, not automatically treated as the original final Gradle resolution.",
+              "- No inferred security-base/security-ssl/security-encrypt version is added unless separately corroborated by original APK metadata.",
+              "- No Gradle files, wrapper, app source, Agora code, signing files, or production services were changed.",
+              "- No APK was built.",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+          PY
+
+      - name: Commit exact recovery artifacts
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/dependency-artifacts/huawei-apk-metadata
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover exact APK-marked Huawei SDK artifacts"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
