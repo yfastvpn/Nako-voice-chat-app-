@@ -79,10 +79,7 @@ public final class GameCenterSelectEntity {
     /* JADX WARN: Type inference failed for: r0v9 */
     public int hashCode() {
         boolean z10 = this.isAll;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         int i10 = r10 * 31;
         String str = this.gameId;
         int iHashCode = (i10 + (str == null ? 0 : str.hashCode())) * 31;
