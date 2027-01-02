@@ -2,7 +2,8 @@
 .super Ljava/lang/Object;
 .source "SourceFile"
 
-.implements Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;
+ .implements Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;
+.implements Ljava/lang/Runnable;
 
 .field private final activity:Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;
 
@@ -14,6 +15,13 @@
 .end method
 
 .method public onSuccess(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 1
+    iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;->activity:Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;
+    invoke-virtual {v0, p0}, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+    return-void
+.end method
+
+.method public run()V
     .locals 1
     iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;->activity:Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;
     invoke-virtual {v0}, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;->t0Legacy()V
