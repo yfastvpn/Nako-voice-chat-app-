@@ -180,6 +180,10 @@ class CloudflareSfuMediaClient(
 
     fun publisherSessionId(): String? = publisherSessionId
 
+    fun localVideoTrack(): VideoTrack? = videoTrack
+
+    fun eglContext(): EglBase.Context = egl.eglBaseContext
+
     /** Close every active SFU session and remove this participant from the room. */
     suspend fun leaveRoom(roomId: String) {
         val token = bearerToken ?: return
