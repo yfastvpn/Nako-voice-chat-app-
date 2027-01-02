@@ -62,6 +62,21 @@ jobs:
                 fi
               fi
             done
+          for base in \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_background \
+            LaYam-Recovered/app/src/main/res/drawable-xxhdpi/ps_ic_trans_1px \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_red_round_button \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_bg_message_tip \
+            LaYam-Recovered/app/src/main/res/drawable-xhdpi/message_item_right_selector \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_emoji_ck_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_popup_menu_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box_pressed \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box; do
+            if [ -f "$base.9.png" ] && [ ! -f "$base.png" ]; then
+              mv "$base.9.png" "$base.png"
+            fi
+          done
       - name: Inspect recovered Java imports
         shell: bash
         run: |
