@@ -45,6 +45,61 @@ public final class NakoPhoneAuthClient {
         send(context, "/v1/phone/login", e164Phone, password, callback);
     }
 
+    /** Register a verified Firebase identity against the shared per-device account limit. */
+    public static void claimFirebaseIdentity(Context context, String idToken, Callback callback) {
+        final JSONObject body;
+        try {
+            if (idToken == null || idToken.trim().isEmpty()) {
+                callback.onError("Firebase identity token is missing.");
+                return;
+            }
+            body = new JSONObject();
+            body.put("idToken", idToken);
+            body.put("deviceId", stableDeviceId(context));
+            body.put("installId", installId(context));
+        } catch (Exception error) {
+            callback.onError("Device account check could not be prepared: " + error.getMessage());
+            return;
+        }
+        IO.execute(() -> {
+            HttpURLConnection connection = null;
+            try {
+                connection = (HttpURLConnection) new URL(API_BASE_URL + "/v1/firebase/claim").openConnection();
+                connection.setRequestMethod("POST");
+                connection.setConnectTimeout(15000);
+                connection.setReadTimeout(20000);
+                connection.setDoOutput(true);
+                connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                connection.setRequestProperty("Accept", "application/json");
+                try (OutputStream output = connection.getOutputStream()) {
+                    output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                }
+                int status = connection.getResponseCode();
+                InputStream stream = status >= 200 && status < 300
+                        ? connection.getInputStream() : connection.getErrorStream();
+                StringBuilder raw = new StringBuilder();
+                if (stream != null) {
+                    try (BufferedReader reader = new BufferedReader(
+                            new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = reader.readLine()) != null) raw.append(line);
+                    }
+                }
+                JSONObject response = new JSONObject(raw.toString());
+                if (status >= 200 && status < 300 && response.optBoolean("ok", false)) {
+                    callback.onSuccess(response);
+                } else {
+                    callback.onError(response.optString("error",
+                            "Device account limit check failed (" + status + ")."));
+                }
+            } catch (Exception error) {
+                callback.onError("Cloudflare device check failed: " + error.getMessage());
+            } finally {
+                if (connection != null) connection.disconnect();
+            }
+        });
+    }
+
     private static void send(Context context, String route, String phone, String password,
                              Callback callback) {
         final JSONObject body;
