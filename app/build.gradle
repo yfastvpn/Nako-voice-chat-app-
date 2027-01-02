@@ -20,6 +20,17 @@ android {
         main {
             manifest.srcFile '../LaYam-Recovered/app/src/main/AndroidManifest.xml'
             java.srcDirs = ['../LaYam-Recovered/app/src/main/java']
+            // Decompiled APK dumps can contain copies of Android framework API stubs.
+            // Compile against the Android SDK instead; retain android/support generated
+            // compatibility sources because app code may reference their Binder contracts.
+            java.exclude 'android/app/**',
+                         'android/graphics/**',
+                         'android/location/**',
+                         'android/media/**',
+                         'android/os/**',
+                         'android/telephony/**',
+                         'android/view/**',
+                         'android/window/**'
             res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
             assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
             jniLibs.srcDirs = ['../LaYam-Recovered/app/src/main/jniLibs']
