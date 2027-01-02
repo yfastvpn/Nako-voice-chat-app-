@@ -55,8 +55,12 @@ class NakoLiveKitClient(context: Context) {
         room.localParticipant.setCameraEnabled(enabled)
     }
 
-    suspend fun disconnect() {
+    fun disconnect() {
         room.disconnect()
+    }
+
+    fun release() {
+        room.release()
     }
 
     fun currentRoom(): Room = room
