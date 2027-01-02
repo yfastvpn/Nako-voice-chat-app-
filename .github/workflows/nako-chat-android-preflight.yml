@@ -41,6 +41,7 @@ jobs:
           grep -q "applicationId 'com.yfast.nako'" app/build.gradle
           grep -q "versionCode 1" app/build.gradle
           grep -q "versionName '1.0.0'" app/build.gradle
+          grep -q '<string name="app_name">Nako chat</string>' LaYam-Recovered/app/src/main/res/values/strings.xml
           test -f LaYam-Recovered/app/src/main/AndroidManifest.xml
           test -d LaYam-Recovered/app/src/main/java
           test -d LaYam-Recovered/app/src/main/res
