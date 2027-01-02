@@ -165,14 +165,14 @@ public final class NakoFirebaseAuth {
                                 context.getSharedPreferences("nako_phone_auth", Context.MODE_PRIVATE)
                                         .edit().putString("firebase_id_token", idToken)
                                         .putString("firebase_local_id", localId).apply();
-                                NakoFirebaseAuth.notify(context, () -> callback.onSuccess(idToken, localId));
+                                NakoFirebaseAuth.dispatchCallback(context, () -> callback.onSuccess(idToken, localId));
                             }
                             @Override public void onError(String message) {
-                                NakoFirebaseAuth.notify(context, () -> callback.onError(new IllegalStateException(message)));
+                                NakoFirebaseAuth.dispatchCallback(context, () -> callback.onError(new IllegalStateException(message)));
                             }
                         });
             } catch (Exception error) {
-                NakoFirebaseAuth.notify(context, () -> callback.onError(error));
+                NakoFirebaseAuth.dispatchCallback(context, () -> callback.onError(error));
             }
         });
     }
