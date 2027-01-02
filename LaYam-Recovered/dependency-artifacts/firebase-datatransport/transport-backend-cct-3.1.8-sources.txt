@@ -1,0 +1,14 @@
+com/google/android/datatransport/backend/cct/BuildConfig.java
+com/google/android/datatransport/cct/CCTDestination.java
+com/google/android/datatransport/cct/CctBackendFactory.java
+com/google/android/datatransport/cct/CctTransportBackend.java
+com/google/android/datatransport/cct/StringMerger.java
+com/google/android/datatransport/cct/internal/AndroidClientInfo.java
+com/google/android/datatransport/cct/internal/BatchedLogRequest.java
+com/google/android/datatransport/cct/internal/ClientInfo.java
+com/google/android/datatransport/cct/internal/LogEvent.java
+com/google/android/datatransport/cct/internal/LogRequest.java
+com/google/android/datatransport/cct/internal/LogResponse.java
+com/google/android/datatransport/cct/internal/NetworkConnectionInfo.java
+com/google/android/datatransport/cct/internal/QosTier.java
+com/google/android/datatransport/cct/package-info.java

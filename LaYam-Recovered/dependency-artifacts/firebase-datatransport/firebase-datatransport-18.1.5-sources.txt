@@ -1,0 +1,2 @@
+com/google/firebase/datatransport/TransportRegistrar.java
+com/google/firebase/datatransport/package-info.java
