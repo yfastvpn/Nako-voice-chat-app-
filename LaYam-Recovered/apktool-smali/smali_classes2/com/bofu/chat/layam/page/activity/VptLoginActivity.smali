@@ -7685,58 +7685,7 @@
     .line 116
     .line 117
     .line 118
-    new-instance v4, Ljava/lang/StringBuilder;
 
-    .line 119
-    .line 120
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
-
-    .line 121
-    .line 122
-    .line 123
-    const-string v5, "google signInResult:success token:"
-
-    .line 124
-    .line 125
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 126
-    .line 127
-    .line 128
-    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getIdToken()Ljava/lang/String;
-
-    .line 129
-    .line 130
-    .line 131
-    move-result-object v5
-
-    .line 132
-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 133
-    .line 134
-    .line 135
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    .line 136
-    .line 137
-    .line 138
-    move-result-object v4
-
-    .line 139
-    new-array v2, v2, [Ljava/lang/Object;
-
-    .line 140
-    .line 141
-    aput-object v3, v2, v1
-
-    .line 142
-    .line 143
-    aput-object v4, v2, v0
-
-    .line 144
-    .line 145
-    invoke-static {v2}, Lcom/blankj/utilcode/util/t;->k([Ljava/lang/Object;)V
 
     .line 146
     .line 147
@@ -7806,42 +7755,7 @@
 
     .line 173
     :goto_1
-    sget-object v0, Lcom/bofu/chat/layam/helper/d;->a:Lcom/bofu/chat/layam/helper/d;
 
-    .line 174
-    .line 175
-    invoke-virtual {v0}, Lcom/bofu/chat/layam/helper/d;->b()Lcom/bofu/library/entity/NoTokenSwitchEntity;
-
-    .line 176
-    .line 177
-    .line 178
-    move-result-object v0
-
-    .line 179
-    if-eqz v0, :cond_2
-
-    .line 180
-    .line 181
-    invoke-virtual {v0}, Lcom/bofu/library/entity/NoTokenSwitchEntity;->isYiDunRiskSwitch()Z
-
-    .line 182
-    .line 183
-    .line 184
-    move-result v0
-
-    .line 185
-    if-eqz v0, :cond_2
-
-    .line 186
-    .line 187
-    invoke-virtual {p0, v7, v10}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->X0(Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;Ljava/lang/String;)V
-
-    .line 188
-    .line 189
-    .line 190
-    goto :goto_3
-
-    .line 191
     :cond_2
     invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getEmail()Ljava/lang/String;
 
