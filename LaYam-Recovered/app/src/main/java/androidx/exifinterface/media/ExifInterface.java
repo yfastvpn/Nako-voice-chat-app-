@@ -3998,120 +3998,57 @@ public class ExifInterface {
     /* JADX WARN: Type inference failed for: r2v2, types: [java.io.Closeable] */
     /* JADX WARN: Type inference failed for: r2v3 */
     @Nullable
-    public byte[] getThumbnailBytes() throws Throwable {
-        FileDescriptor fileDescriptor;
-        Exception e10;
-        FileDescriptor fileDescriptor2;
-        ?? fileInputStream;
-        ?? r10 = 0;
-        r10 = 0;
+    public byte[] getThumbnailBytes() {
         if (!this.mHasThumbnail) {
             return null;
         }
-        ?? fileInputStream2 = this.mThumbnailBytes;
+        if (this.mThumbnailBytes != null) {
+            return this.mThumbnailBytes;
+        }
+
+        InputStream inputStream = null;
+        FileDescriptor duplicatedFileDescriptor = null;
         try {
-            if (fileInputStream2 != 0) {
-                return fileInputStream2;
-            }
-            try {
-                fileInputStream2 = this.mAssetInputStream;
-                if (fileInputStream2 != 0) {
-                    try {
-                        if (!fileInputStream2.markSupported()) {
-                            Log.d(TAG, "Cannot read thumbnail from inputstream without mark/reset support");
-                            ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                            return null;
-                        }
-                        fileInputStream2.reset();
-                        fileInputStream = fileInputStream2;
-                        fileDescriptor2 = null;
-                        fileInputStream2 = fileInputStream;
-                    } catch (Exception e11) {
-                        e10 = e11;
-                        fileDescriptor2 = null;
-                        Log.d(TAG, "Encountered exception while getting thumbnail", e10);
-                        ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                        if (fileDescriptor2 != null) {
-                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
-                        }
-                        return null;
-                    } catch (Throwable th) {
-                        th = th;
-                        fileDescriptor = null;
-                        r10 = fileInputStream2;
-                        ExifInterfaceUtils.closeQuietly(r10);
-                        if (fileDescriptor != null) {
-                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
-                        }
-                        throw th;
-                    }
-                } else if (this.mFilename != null) {
-                    fileInputStream = new FileInputStream(this.mFilename);
-                    fileDescriptor2 = null;
-                    fileInputStream2 = fileInputStream;
+            if (this.mAssetInputStream != null) {
+                inputStream = this.mAssetInputStream;
+                if (inputStream.markSupported()) {
+                    inputStream.reset();
                 } else {
-                    FileDescriptor fileDescriptorDup = ExifInterfaceUtils.Api21Impl.dup(this.mSeekableFileDescriptor);
-                    try {
-                        ExifInterfaceUtils.Api21Impl.lseek(fileDescriptorDup, 0L, OsConstants.SEEK_SET);
-                        fileDescriptor2 = fileDescriptorDup;
-                        fileInputStream2 = new FileInputStream(fileDescriptorDup);
-                    } catch (Exception e12) {
-                        e10 = e12;
-                        fileDescriptor2 = fileDescriptorDup;
-                        fileInputStream2 = 0;
-                        Log.d(TAG, "Encountered exception while getting thumbnail", e10);
-                        ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                        if (fileDescriptor2 != null) {
-                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
-                        }
-                        return null;
-                    } catch (Throwable th2) {
-                        th = th2;
-                        fileDescriptor = fileDescriptorDup;
-                        ExifInterfaceUtils.closeQuietly(r10);
-                        if (fileDescriptor != null) {
-                            ExifInterfaceUtils.closeFileDescriptor(fileDescriptor);
-                        }
-                        throw th;
-                    }
-                }
-                try {
-                    if (fileInputStream2.skip(this.mThumbnailOffset + this.mOffsetToExifData) != this.mThumbnailOffset + this.mOffsetToExifData) {
-                        throw new IOException("Corrupted image");
-                    }
-                    byte[] bArr = new byte[this.mThumbnailLength];
-                    if (fileInputStream2.read(bArr) != this.mThumbnailLength) {
-                        throw new IOException("Corrupted image");
-                    }
-                    this.mThumbnailBytes = bArr;
-                    ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                    if (fileDescriptor2 != null) {
-                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
-                    }
-                    return bArr;
-                } catch (Exception e13) {
-                    e10 = e13;
-                    Log.d(TAG, "Encountered exception while getting thumbnail", e10);
-                    ExifInterfaceUtils.closeQuietly(fileInputStream2);
-                    if (fileDescriptor2 != null) {
-                        ExifInterfaceUtils.closeFileDescriptor(fileDescriptor2);
-                    }
+                    Log.d("ExifInterface", "Cannot read thumbnail from inputstream without mark/reset support");
                     return null;
                 }
-            } catch (Exception e14) {
-                fileInputStream2 = 0;
-                e10 = e14;
-                fileDescriptor2 = null;
-            } catch (Throwable th3) {
-                th = th3;
-                fileDescriptor = null;
+            } else if (this.mFilename != null) {
+                inputStream = new FileInputStream(this.mFilename);
+            } else {
+                duplicatedFileDescriptor = Api21Impl.dup(this.mSeekableFileDescriptor);
+                Api21Impl.lseek(duplicatedFileDescriptor, 0L, OsConstants.SEEK_SET);
+                inputStream = new FileInputStream(duplicatedFileDescriptor);
             }
-        } catch (Throwable th4) {
-            th = th4;
+
+            long offset = (long) this.mThumbnailOffset + this.mOffsetToExifData;
+            long skipped = inputStream.skip(offset);
+            if (skipped != offset) {
+                throw new IOException("Corrupted image");
+            }
+
+            byte[] thumbnail = new byte[this.mThumbnailLength];
+            int bytesRead = inputStream.read(thumbnail);
+            if (bytesRead != this.mThumbnailLength) {
+                throw new IOException("Corrupted image");
+            }
+            this.mThumbnailBytes = thumbnail;
+            return thumbnail;
+        } catch (Exception exception) {
+            Log.d("ExifInterface", "Encountered exception while getting thumbnail", exception);
+            return null;
+        } finally {
+            ExifInterfaceUtils.closeQuietly(inputStream);
+            if (duplicatedFileDescriptor != null) {
+                ExifInterfaceUtils.closeFileDescriptor(duplicatedFileDescriptor);
+            }
         }
     }
 
-    @Nullable
     public long[] getThumbnailRange() {
         if (this.mModified) {
             throw new IllegalStateException("The underlying file has been modified since being parsed");
