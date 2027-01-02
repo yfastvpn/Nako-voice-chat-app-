@@ -62,6 +62,7 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Replaced the LiveKit Android dependency with a native WebRTC Android dependency.
 - [x] Added a native Cloudflare SFU API client, WebRTC publisher/subscriber engine, signed-in token bridge, short-lived realtime token exchange, and standalone voice/video room Activity.
 - [x] Registered a `nako://realtime?room_id=...` deep link for joining rooms.
+- [x] Added a `Share Room Link` action so users can send the deep link through their phone's share sheet.
 - [x] Added a separate `Nako Voice Room` app-drawer launcher alias without replacing the original app launcher.
 - [x] Added invite-based voice/video calls; invited call participants receive speaker permission automatically.
 - [x] Provisioned a dedicated Cloudflare Realtime SFU app and stored its App Secret in the staging Worker.
@@ -71,7 +72,7 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Implement Android WebRTC engine and authenticated API client.
 - [ ] Integrate the new standalone activity into the original home/room navigation; the recovered original activities are decompiled/obfuscated and their editable source was not found.
 - [x] Configure the SFU App Secret in the staging Worker (health endpoint should now pass the secret check; external health request still needs verification).
-- [x] `:app:compileDebugKotlin` completed successfully, including the new Cloudflare SFU Kotlin client, token provider, and room Activity.
+- [x] Dedicated GitHub Actions workflow `Nako Cloudflare Realtime Kotlin Check` passed; `:app:compileDebugKotlin` completed successfully, including the new Cloudflare SFU client, token provider, and room Activity.
 - [ ] Full `:app:assembleDebug` remains blocked at `:app:compileDebugJavaWithJavac` by pre-existing invalid JADX-decompiled Java files across the recovered app and vendor SDK sources (including Agora). No Agora files were edited to bypass these failures.
 - [ ] Recover the original Gradle project and exact vendor AAR/JAR dependency set before producing the integrated APK; then test voice room, voice call, video call, mute/unmute, camera, speaker routing, reconnect, and leave/rejoin on two physical devices.
 
