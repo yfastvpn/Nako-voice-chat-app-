@@ -120,7 +120,7 @@ required = {
     "Lcom/bofu/chat/layam/auth/NakoPhoneAuthClient;",
     "Lcom/bofu/chat/layam/auth/NakoPhoneAuthFlow;",
     "Lcom/bofu/chat/layam/auth/NakoRegistrationFlow;",
-    "Lcom/google/firebase/FirebaseApp;",
+    "Lr8/d;",
     "Lcom/google/firebase/provider/FirebaseInitProvider;",
 }
 found = set()
