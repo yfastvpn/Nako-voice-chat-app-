@@ -11,9 +11,8 @@ apk = Path(sys.argv[1])
 deps_dir = Path(sys.argv[2])
 helper_jar = Path(sys.argv[3])
 android_jar = Path(sys.argv[4])
-json_jar = Path(sys.argv[5])
-d8 = sys.argv[6]
-work = Path(sys.argv[7])
+d8 = sys.argv[5]
+work = Path(sys.argv[6])
 work.mkdir(parents=True, exist_ok=True)
 
 def uleb(data, offset):
@@ -91,7 +90,7 @@ for artifact in sorted(deps_dir.iterdir()):
             extracted.write_bytes(aar.read("classes.jar"))
             source = extracted
     elif artifact.suffix.lower() == ".jar":
-        if artifact.name in {"android-4.1.1.4.jar", json_jar.name}:
+        if artifact.name == android_jar.name:
             continue
         source = artifact
     else:
@@ -103,8 +102,7 @@ for artifact in sorted(deps_dir.iterdir()):
 
 out = work / "merged-dex"
 out.mkdir(exist_ok=True)
-cmd = [d8, "--release", "--min-api", "23", "--lib", str(android_jar),
-       "--lib", str(json_jar), "--output", str(out)]
+cmd = [d8, "--release", "--min-api", "23", "--lib", str(android_jar), "--output", str(out)]
 cmd.extend(str(p) for p in original_dex)
 cmd.extend(str(p) for p in program_jars)
 print("D8 inputs:", len(original_dex), "original DEX +", len(program_jars), "filtered JARs")
