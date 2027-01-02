@@ -27,19 +27,21 @@ public final class NakoPhoneAuthFlow {
                     new NakoPhoneAuthClient.Callback() {
                         @Override
                         public void onSuccess(JSONObject response) {
-                            try {
-                                if (useRiskLoginRoute) {
-                                    Method login = activity.getClass().getMethod(
-                                            "g0", String.class, String.class, int.class);
-                                    login.invoke(activity, localPhone, password, 0);
-                                } else {
-                                    Method login = activity.getClass().getMethod(
-                                            "f0", String.class, String.class, String.class, int.class);
-                                    login.invoke(activity, localPhone, password, "", 0);
+                            activity.runOnUiThread(() -> {
+                                try {
+                                    if (useRiskLoginRoute) {
+                                        Method login = activity.getClass().getMethod(
+                                                "g0", String.class, String.class, int.class);
+                                        login.invoke(activity, localPhone, password, 0);
+                                    } else {
+                                        Method login = activity.getClass().getMethod(
+                                                "f0", String.class, String.class, String.class, int.class);
+                                        login.invoke(activity, localPhone, password, "", 0);
+                                    }
+                                } catch (Exception error) {
+                                    show(activity, "Phone login session could not be opened: " + error.getMessage());
                                 }
-                            } catch (Exception error) {
-                                show(activity, "Phone login session could not be opened: " + error.getMessage());
-                            }
+                            });
                         }
 
                         @Override
