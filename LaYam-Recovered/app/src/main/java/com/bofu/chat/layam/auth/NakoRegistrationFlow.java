@@ -17,10 +17,10 @@ public final class NakoRegistrationFlow {
         }
         String value = account.trim();
         if (value.contains("@")) {
-            NakoFirebaseAuth.createEmailPasswordAccount(value, password,
+            NakoFirebaseAuth.createEmailPasswordAccount(activity, value, password,
                     new NakoFirebaseAuth.Callback() {
                         @Override
-                        public void onSuccess(com.google.firebase.auth.FirebaseUser user) {
+                        public void onSuccess(String idToken, String localId) {
                             continueLegacyRegistration(activity);
                         }
 
