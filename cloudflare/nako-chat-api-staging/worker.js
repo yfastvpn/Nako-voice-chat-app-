@@ -1,4 +1,4 @@
-const SFU_APP_ID = "a37b818d0a1dbce1600e98387d0629c3";
+const SFU_APP_ID = "1c4229597e08c3c127f5f834f1b595e5";
 const SFU_BASE = "https://rtc.live.cloudflare.com/v1/apps/" + SFU_APP_ID;
 const AUTH_VERIFY_URL = "https://nako-auth-api.soverixnet.workers.dev/v1/realtime/verify";
 
