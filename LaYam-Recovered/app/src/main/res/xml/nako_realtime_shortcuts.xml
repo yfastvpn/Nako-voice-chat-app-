@@ -3,8 +3,8 @@
     <shortcut
         android:shortcutId="nako_realtime"
         android:enabled="true"
-        android:shortcutShortLabel="Realtime Room"
-        android:shortcutLongLabel="Open Nako Realtime Room">
+        android:shortcutShortLabel="@string/nako_realtime_short_label"
+        android:shortcutLongLabel="@string/nako_realtime_long_label">
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="com.bofu.chat.layam"
