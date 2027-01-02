@@ -1,314 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:tag="layout/layout_my_guild_header_0"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <LinearLayout
-        android:orientation="vertical"
-        android:background="@drawable/bg_my_guild_top"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-        <LinearLayout
-            android:orientation="vertical"
-            android:background="@drawable/common_bg_radius_white"
-            android:padding="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="20dp">
-            <TextView
-                android:textStyle="bold"
-                android:textColor="@color/black"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/join_the_guild_security_code"/>
-            <LinearLayout
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="8dp"
-                android:layout_marginVertical="8dp">
-                <TextView
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/theme_Primary"
-                    android:id="@+id/tvPwd"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:inputType="numberPassword"/>
-                <ImageView
-                    android:id="@+id/ivShowHide"
-                    android:background="@drawable/icon_ho_guild_pwd_nosee_hide"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_marginLeft="12dp"
-                    android:layout_marginRight="12dp"
-                    android:layout_marginHorizontal="12dp"/>
-                <ImageView
-                    android:id="@+id/ivRefreshPwd"
-                    android:background="@drawable/icon_ho_guild_pwd_refresh"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"/>
+<LinearLayout android:orientation="vertical" android:tag="layout/layout_my_guild_header_0" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/bg_my_guild_top" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:orientation="vertical" android:background="@drawable/common_bg_radius_white" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="20.0dip">
+            <TextView android:textStyle="bold" android:textColor="@color/black" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/join_the_guild_security_code" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:layout_marginBottom="8.0dip" android:layout_marginVertical="8.0dip">
+                <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="@color/theme_Primary" android:id="@id/tvPwd" android:layout_width="80.0dip" android:layout_height="wrap_content" android:inputType="numberPassword" />
+                <ImageView android:id="@id/ivShowHide" android:background="@drawable/icon_ho_guild_pwd_nosee_hide" android:layout_width="16.0dip" android:layout_height="16.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="12.0dip" android:layout_marginHorizontal="12.0dip" />
+                <ImageView android:id="@id/ivRefreshPwd" android:background="@drawable/icon_ho_guild_pwd_refresh" android:layout_width="16.0dip" android:layout_height="16.0dip" />
             </LinearLayout>
-            <View
-                android:background="#05000000"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"/>
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="15dp">
-                <ImageView
-                    android:background="@drawable/icon_ho_guild_question_mark"
-                    android:layout_width="12dp"
-                    android:layout_height="12dp"/>
-                <TextView
-                    android:textSize="10sp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="8dp"
-                    android:text="@string/users_join_the_guild_by_entering_this_security_code_you_can_click_randomly_generate_a_new_security_code"/>
+            <View android:background="#05000000" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="15.0dip">
+                <ImageView android:background="@drawable/icon_ho_guild_question_mark" android:layout_width="12.0dip" android:layout_height="12.0dip" />
+                <TextView android:textSize="10.0sp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="@string/users_join_the_guild_by_entering_this_security_code_you_can_click_randomly_generate_a_new_security_code" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout
-            android:orientation="vertical"
-            android:background="@drawable/common_bg_radius_white"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="20dp"
-            android:layout_marginRight="20dp"
-            android:layout_marginBottom="20dp"
-            android:layout_marginHorizontal="20dp">
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="64dp">
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:id="@+id/llGiftToday"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
-                    <ImageView
-                        android:background="0x7f0804c7"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginLeft="12dp"
-                        android:layout_marginRight="8dp"/>
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:id="@+id/tvFlowingToday"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:textSize="10sp"
-                            android:textColor="@color/black_opacity_80"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/gift_flowing_today"/>
+        <LinearLayout android:orientation="vertical" android:background="@drawable/common_bg_radius_white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="20.0dip" android:layout_marginRight="20.0dip" android:layout_marginBottom="20.0dip" android:layout_marginHorizontal="20.0dip">
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="64.0dip">
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llGiftToday" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                    <ImageView android:background="@null" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="8.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvFlowingToday" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="10.0sp" android:textColor="@color/black_opacity_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gift_flowing_today" />
                     </LinearLayout>
                 </LinearLayout>
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:id="@+id/llGiftTotal"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
-                    <ImageView
-                        android:background="0x7f0804c7"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginLeft="12dp"
-                        android:layout_marginRight="8dp"/>
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:id="@+id/tvFlowingTotal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:textSize="10sp"
-                            android:textColor="@color/black_opacity_80"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/total_room_flowing"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llGiftTotal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                    <ImageView android:background="@null" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="8.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvFlowingTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="10.0sp" android:textColor="@color/black_opacity_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total_room_flowing" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="64dp"
-                android:layout_marginTop="10dp">
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:id="@+id/llCharmToday"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
-                    <ImageView
-                        android:background="@drawable/icon_ho_guild_charm_today"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginLeft="12dp"
-                        android:layout_marginRight="8dp"/>
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:id="@+id/tvCharmToday"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:textSize="10sp"
-                            android:textColor="@color/black_opacity_80"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/today_charm_value"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="64.0dip" android:layout_marginTop="10.0dip">
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llCharmToday" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                    <ImageView android:background="@drawable/icon_ho_guild_charm_today" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="8.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvCharmToday" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="10.0sp" android:textColor="@color/black_opacity_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today_charm_value" />
                     </LinearLayout>
                 </LinearLayout>
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:id="@+id/llCharmTotal"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
-                    <ImageView
-                        android:background="@drawable/icon_ho_guild_charm_total"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginLeft="12dp"
-                        android:layout_marginRight="8dp"/>
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:id="@+id/tvCharmTotal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:textSize="10sp"
-                            android:textColor="@color/black_opacity_80"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/total_charm_value"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llCharmTotal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                    <ImageView android:background="@drawable/icon_ho_guild_charm_total" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="8.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvCharmTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="10.0sp" android:textColor="@color/black_opacity_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total_charm_value" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="64dp"
-                android:layout_marginTop="10dp">
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:id="@+id/llInviteToday"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
-                    <ImageView
-                        android:background="@drawable/icon_ho_guild_invite_today"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginLeft="12dp"
-                        android:layout_marginRight="8dp"/>
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:id="@+id/tvInviteToday"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:textSize="10sp"
-                            android:textColor="@color/black_opacity_80"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/today_invited_reward"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="64.0dip" android:layout_marginTop="10.0dip">
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llInviteToday" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                    <ImageView android:background="@drawable/icon_ho_guild_invite_today" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="8.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvInviteToday" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="10.0sp" android:textColor="@color/black_opacity_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/today_invited_reward" />
                     </LinearLayout>
                 </LinearLayout>
-                <LinearLayout
-                    android:gravity="center_vertical"
-                    android:id="@+id/llInviteTotal"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1">
-                    <ImageView
-                        android:background="@drawable/icon_ho_guild_invite_total"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginLeft="12dp"
-                        android:layout_marginRight="8dp"/>
-                    <LinearLayout
-                        android:orientation="vertical"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-                        <TextView
-                            android:textStyle="bold"
-                            android:textColor="@color/black"
-                            android:id="@+id/tvInviteTotal"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        <TextView
-                            android:textSize="10sp"
-                            android:textColor="@color/black_opacity_80"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/total_invited_reward"/>
+                <LinearLayout android:gravity="center_vertical" android:id="@id/llInviteTotal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+                    <ImageView android:background="@drawable/icon_ho_guild_invite_total" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="12.0dip" android:layout_marginRight="8.0dip" />
+                    <LinearLayout android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                        <TextView android:textStyle="bold" android:textColor="@color/black" android:id="@id/tvInviteTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        <TextView android:textSize="10.0sp" android:textColor="@color/black_opacity_80" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/total_invited_reward" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
-    <RelativeLayout
-        android:orientation="horizontal"
-        android:background="@drawable/bg_my_guild_list_top_bg"
-        android:paddingLeft="12dp"
-        android:paddingTop="8dp"
-        android:paddingRight="12dp"
-        android:paddingBottom="8dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginLeft="12dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginRight="12dp"
-        android:layout_marginHorizontal="12dp"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="8dp">
-        <TextView
-            android:textSize="12sp"
-            android:textColor="@color/color_b3b3b3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/guild_members"
-            android:layout_alignParentLeft="true"/>
-        <TextView
-            android:textSize="12sp"
-            android:textColor="@color/color_b3b3b3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/contribution_value"
-            android:layout_alignParentRight="true"/>
+    <RelativeLayout android:orientation="horizontal" android:background="@drawable/bg_my_guild_list_top_bg" android:paddingLeft="12.0dip" android:paddingTop="8.0dip" android:paddingRight="12.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_marginTop="20.0dip" android:layout_marginRight="12.0dip" android:layout_marginHorizontal="12.0dip" android:paddingHorizontal="12.0dip" android:paddingVertical="8.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_b3b3b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guild_members" android:layout_alignParentLeft="true" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/color_b3b3b3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/contribution_value" android:layout_alignParentRight="true" />
     </RelativeLayout>
 </LinearLayout>
