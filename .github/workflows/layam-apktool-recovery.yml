@@ -92,8 +92,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Use Apktool's legacy aapt backend for the recovered nine-patch PNGs.
+          # Use the Android SDK's aapt1 binary for legacy nine-patch PNGs.
           java -jar apktool.jar b build/layam-apktool-project \
+            --use-aapt1 \
+            --aapt "$ANDROID_BUILD_TOOLS/aapt" \
             -o build/layam-recovered-unsigned.apk
 
       - name: Align and sign recovered APK
