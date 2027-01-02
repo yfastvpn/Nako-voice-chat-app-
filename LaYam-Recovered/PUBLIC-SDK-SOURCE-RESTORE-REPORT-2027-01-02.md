@@ -1,3 +1,7 @@
+## Current status — 2027-01-02
+
+The 473 exact public SDK source files were extracted and hashed for recovery analysis, but the temporary import into app/src/main/java was reverted to the APK-decompilation baseline after the build exposed duplicate vendor classes. The exact source JARs remain preserved under dependency-artifacts/open-source-sdk-pins/. This report is a source inventory, not a claim that those sources remain in the app compile tree.
+
 # Exact public Android SDK source restoration
 
 - All copied sources come from official/vendor-published source JARs for APK-pinned versions.
