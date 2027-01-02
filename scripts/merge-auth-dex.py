@@ -119,6 +119,8 @@ required = {
     "Lcom/bofu/chat/layam/auth/NakoPhoneAuthClient;",
     "Lcom/bofu/chat/layam/auth/NakoPhoneAuthFlow;",
     "Lcom/bofu/chat/layam/auth/NakoRegistrationFlow;",
+    "Lcom/google/firebase/FirebaseApp;",
+    "Lcom/google/firebase/provider/FirebaseInitProvider;",
 }
 found = set()
 for path in new_dex:
