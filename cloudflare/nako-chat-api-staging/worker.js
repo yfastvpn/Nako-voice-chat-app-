@@ -66,8 +66,9 @@ export default {
             .bind(roomId, user.userId).first();
           if (!invite) return json({ error: "invite_required" }, 403);
         }
+        const joinRole = room.room_type === "voice_call" || room.room_type === "video_call" ? "speaker" : "listener";
         await env.DB.prepare("INSERT OR IGNORE INTO nako_realtime_room_members (room_id,user_id,role,joined_at) VALUES (?,?,?,?)")
-          .bind(roomId, user.userId, "listener", nowSeconds()).run();
+          .bind(roomId, user.userId, joinRole, nowSeconds()).run();
         const member = await roomMember(env, roomId, user.userId);
         return json({ ok: true, roomId, role: member.role, roomType: room.room_type });
       }
