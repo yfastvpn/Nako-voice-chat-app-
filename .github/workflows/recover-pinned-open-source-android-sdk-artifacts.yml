@@ -45,6 +45,10 @@ jobs:
           ]
           out = Path("LaYam-Recovered/dependency-artifacts/open-source-sdk-pins")
           out.mkdir(parents=True, exist_ok=True)
+          # Remove ambiguous filenames from the earlier artifact-name-only pass; two Daimajia groups both publish artifactId=library, version=2.4.
+          for old in out.glob("library-2.4*"):
+              if old.is_file():
+                  old.unlink()
 
           def fetch(url):
               req = Request(url, headers={"User-Agent": "LaYam-Dependency-Recovery/1.0"})
@@ -111,7 +115,7 @@ jobs:
                           raise SystemExit(f"Corrupt classes.jar member {bad}: {binary_url}")
                       classes = sorted(n for n in class_archive.namelist() if n.endswith(".class"))
               sha = hashlib.sha256(binary).hexdigest()
-              prefix = f"{artifact}-{version}"
+              prefix = f"{group.replace(chr(46), chr(45))}-{artifact}-{version}"
               (out / f"{prefix}.{packaging}").write_bytes(binary)
               (out / f"{prefix}.pom").write_bytes(pom)
               (out / f"{prefix}-classes.txt").write_text(chr(10).join(classes) + (chr(10) if classes else ""), encoding="utf-8")
@@ -171,8 +175,8 @@ jobs:
                       raise SystemExit(f"Corrupt Daimajia classes.jar member {bad}")
                   aar_classes = sorted(n for n in class_archive.namelist() if n.endswith(".class"))
           aar_sha = hashlib.sha256(aar).hexdigest()
-          (out / "library-2.4.aar").write_bytes(aar)
-          (out / "library-2.4-aar-classes.txt").write_text(chr(10).join(aar_classes) + (chr(10) if aar_classes else ""), encoding="utf-8")
+          (out / "com-daimajia-androidanimations-library-2.4-explicit-aar.aar").write_bytes(aar)
+          (out / "com-daimajia-androidanimations-library-2.4-explicit-aar-classes.txt").write_text(chr(10).join(aar_classes) + (chr(10) if aar_classes else ""), encoding="utf-8")
           lines += [
               "",
               "### com.daimajia.androidanimations:library:2.4 — explicit Android AAR variant",
