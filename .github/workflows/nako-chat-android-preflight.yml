@@ -68,6 +68,43 @@ jobs:
               mv "$file" "$target"
             done
 
+      - name: Resolve duplicate recovered nine-patch resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The recovered APK contains byte-identical .9.png and .png pairs.
+          # Keep the ordinary PNG once; fail rather than silently choose if bytes differ.
+          find LaYam-Recovered/app/src/main/res -type f -name '*.9.png' -print0 |
+            while IFS= read -r -d '' file; do
+              base="$(printf '%s' "$file" | sed 's/\.9\.png$//')"
+              if [ -f "$base.png" ]; then
+                if cmp -s "$file" "$base.png"; then
+                  rm "$file"
+                else
+                  echo "Conflicting duplicate resource: $file and $base.png"
+                  exit 1
+                fi
+              fi
+            done
+          # These specific APK-extracted PNGs carry compiled npTc metadata and
+          # are not editable source nine-patches; use the already recovered
+          # byte-identical normal drawable form when no normal form exists.
+          for base in \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_background \
+            LaYam-Recovered/app/src/main/res/drawable-xxhdpi/ps_ic_trans_1px \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_red_round_button \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_bg_message_tip \
+            LaYam-Recovered/app/src/main/res/drawable-xhdpi/message_item_right_selector \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_watch_video_download_progress_foreground \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_emoji_ck_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_popup_menu_bg \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box_pressed \
+            LaYam-Recovered/app/src/main/res/drawable-hdpi/nim_message_input_edittext_box; do
+            if [ -f "$base.9.png" ] && [ ! -f "$base.png" ]; then
+              mv "$base.9.png" "$base.png"
+            fi
+          done
+
       - name: Assemble debug APK
         run: gradle --no-daemon :app:assembleDebug --stacktrace
 
