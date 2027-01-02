@@ -1,196 +1,215 @@
 package com.bofu.chat.layam.auth;
 
-import android.app.Activity;
 import android.content.Context;
+import android.util.Log;
 
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
-import com.google.android.gms.auth.api.signin.GoogleSignInClient;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.firebase.auth.AuthCredential;
-import com.google.firebase.auth.AuthResult;
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-import com.google.firebase.auth.FacebookAuthProvider;
-import com.google.firebase.auth.GoogleAuthProvider;
-import com.google.firebase.auth.UserProfileChangeRequest;
+import org.json.JSONObject;
 
-import androidx.annotation.NonNull;
-
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
- * Firebase authentication entry point for Nako Chat.
- *
- * Email/password account creation intentionally does not send an email
- * verification message. Google and Facebook sign-in exchange provider tokens for Firebase credentials. Phone-number/password accounts use the separate Cloudflare authentication service.
+ * Firebase Authentication REST bridge. No Firebase Auth SDK classes are needed
+ * in the recovered APK; Google/Facebook provider tokens are exchanged directly
+ * with Firebase Identity Toolkit and then checked by the Cloudflare device gate.
  */
 public final class NakoFirebaseAuth {
-    public interface Callback {
-        void onSuccess(@NonNull FirebaseUser user);
-        void onError(@NonNull Exception error);
-    }
+    private static final String TAG = "NakoFirebaseAuth";
+    private static final String API_KEY = "AIzaSyDWZvSCzSNtkkMjzZfVKctJ0PDOIfbjjhw";
+    private static final String IDENTITY_BASE =
+            "https://identitytoolkit.googleapis.com/v1/";
+    private static final ExecutorService IO = Executors.newSingleThreadExecutor();
 
-    private static final FirebaseAuth AUTH = FirebaseAuth.getInstance();
+    public interface Callback {
+        void onSuccess(String idToken, String localId);
+        void onError(Exception error);
+    }
 
     private NakoFirebaseAuth() {}
 
-    public static FirebaseUser currentUser() {
-        return AUTH.getCurrentUser();
-    }
-
     public static void createEmailPasswordAccount(
-            @NonNull String email,
-            @NonNull String password,
-            @NonNull Callback callback) {
+            Context context, String email, String password, Callback callback) {
         if (password == null || password.codePointCount(0, password.length()) < 8) {
             callback.onError(new IllegalArgumentException(
                     "Password কমপক্ষে ৮ অক্ষরের হতে হবে।"));
             return;
         }
-        AUTH.createUserWithEmailAndPassword(email.trim(), password)
-                .addOnCompleteListener(task -> deliver(task, callback));
+        JSONObject body = new JSONObject();
+        try {
+            body.put("email", email == null ? "" : email.trim());
+            body.put("password", password);
+            body.put("returnSecureToken", true);
+        } catch (Exception error) {
+            callback.onError(error);
+            return;
+        }
+        requestAndClaim(context, "accounts:signUp", body, callback);
     }
 
     public static void signInEmailPassword(
-            @NonNull String email,
-            @NonNull String password,
-            @NonNull Callback callback) {
-        AUTH.signInWithEmailAndPassword(email.trim(), password)
-                .addOnCompleteListener(task -> deliver(task, callback));
-    }
-
-    /** Uses the OAuth web client ID generated from app/google-services.json. */
-    public static GoogleSignInClient createGoogleSignInClient(@NonNull Activity activity) {
-        int resourceId = activity.getResources().getIdentifier(
-                "default_web_client_id", "string", activity.getPackageName());
-        if (resourceId == 0) {
-            throw new IllegalStateException(
-                    "Firebase config is missing default_web_client_id. Add app/google-services.json.");
-        }
-        return createGoogleSignInClient(activity, activity.getString(resourceId));
-    }
-
-    public static GoogleSignInClient createGoogleSignInClient(
-            @NonNull Activity activity,
-            @NonNull String webClientId) {
-        GoogleSignInOptions options = new GoogleSignInOptions.Builder(
-                GoogleSignInOptions.DEFAULT_SIGN_IN)
-                .requestEmail()
-                .requestIdToken(webClientId)
-                .build();
-        return GoogleSignIn.getClient(activity, options);
-    }
-
-    /** Convenience bridge for the recovered login flow; never writes ID tokens to logs. */
-    public static void signInGoogleIdToken(@NonNull String idToken) {
-        if (idToken.trim().isEmpty()) {
-            android.util.Log.e("NakoFirebaseAuth", "Google sign-in returned an empty ID token.");
+            Context context, String email, String password, Callback callback) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("email", email == null ? "" : email.trim());
+            body.put("password", password == null ? "" : password);
+            body.put("returnSecureToken", true);
+        } catch (Exception error) {
+            callback.onError(error);
             return;
         }
-        signInGoogleIdToken(idToken, new Callback() {
-            @Override
-            public void onSuccess(@NonNull FirebaseUser user) {
-                android.util.Log.i("NakoFirebaseAuth", "Firebase Google sign-in succeeded.");
-            }
+        requestAndClaim(context, "accounts:signInWithPassword", body, callback);
+    }
 
-            @Override
-            public void onError(@NonNull Exception error) {
-                android.util.Log.e("NakoFirebaseAuth", "Firebase Google sign-in failed.", error);
+    /** Google ID token obtained by the original Google Sign-In button. */
+    public static void signInGoogleIdToken(Context context, String idToken) {
+        signInProvider(context, "google.com", "id_token", idToken, new Callback() {
+            @Override public void onSuccess(String token, String uid) {
+                Log.i(TAG, "Firebase Google sign-in and device check succeeded.");
+            }
+            @Override public void onError(Exception error) {
+                Log.e(TAG, "Firebase Google sign-in failed.", error);
             }
         });
     }
 
-    public static void signInGoogleIdToken(
-            @NonNull String idToken,
-            @NonNull Callback callback) {
-        AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);
-        AUTH.signInWithCredential(credential)
-                .addOnCompleteListener(task -> deliver(task, callback));
-    }
-
-    /** Exchanges the Facebook SDK access token for a Firebase Facebook credential. */
-    public static void signInFacebookAccessToken(
-            @NonNull String accessToken,
-            @NonNull Callback callback) {
-        if (accessToken.trim().isEmpty()) {
-            callback.onError(new IllegalArgumentException("Facebook returned an empty access token."));
-            return;
-        }
-        AuthCredential credential = FacebookAuthProvider.getCredential(accessToken);
-        AUTH.signInWithCredential(credential)
-                .addOnCompleteListener(task -> deliver(task, callback));
-    }
-
-    /** Convenience bridge for the recovered Facebook login flow. */
-    public static void signInFacebookAccessToken(@NonNull String accessToken) {
-        signInFacebookAccessToken(accessToken, new Callback() {
-            @Override
-            public void onSuccess(@NonNull FirebaseUser user) {
-                android.util.Log.i("NakoFirebaseAuth", "Firebase Facebook sign-in succeeded.");
+    /** Facebook access token obtained by the original Facebook button. */
+    public static void signInFacebookAccessToken(Context context, String accessToken) {
+        signInProvider(context, "facebook.com", "access_token", accessToken, new Callback() {
+            @Override public void onSuccess(String token, String uid) {
+                Log.i(TAG, "Firebase Facebook sign-in and device check succeeded.");
             }
-
-            @Override
-            public void onError(@NonNull Exception error) {
-                android.util.Log.e("NakoFirebaseAuth", "Firebase Facebook sign-in failed.", error);
+            @Override public void onError(Exception error) {
+                Log.e(TAG, "Firebase Facebook sign-in failed.", error);
             }
         });
     }
 
-    public static void sendPasswordReset(
-            @NonNull String email,
-            @NonNull OnCompleteListener<Void> listener) {
-        AUTH.sendPasswordResetEmail(email.trim()).addOnCompleteListener(listener);
-    }
-
-    public static void signOut(@NonNull Context context) {
-        AUTH.signOut();
-        GoogleSignIn.getClient(
-                context,
-                new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                        .requestEmail()
-                        .build()
-        ).signOut();
-    }
-
-    private static void deliver(
-            @NonNull Task<AuthResult> task,
-            @NonNull Callback callback) {
-        if (!task.isSuccessful() || task.getResult() == null
-                || task.getResult().getUser() == null) {
-            Exception error = task.getException();
-            callback.onError(error != null
-                    ? error
-                    : new IllegalStateException("Authentication failed without an error detail."));
+    private static void signInProvider(Context context, String providerId,
+                                       String tokenField, String providerToken,
+                                       Callback callback) {
+        if (providerToken == null || providerToken.trim().isEmpty()) {
+            callback.onError(new IllegalArgumentException(
+                    providerId + " returned an empty provider token."));
             return;
         }
+        JSONObject body = new JSONObject();
+        try {
+            String postBody = tokenField + "=" + URLEncoder.encode(providerToken, "UTF-8")
+                    + "&providerId=" + URLEncoder.encode(providerId, "UTF-8");
+            body.put("postBody", postBody);
+            body.put("requestUri", "http://localhost");
+            body.put("returnIdpCredential", true);
+            body.put("returnSecureToken", true);
+        } catch (Exception error) {
+            callback.onError(error);
+            return;
+        }
+        requestAndClaim(context, "accounts:signInWithIdp", body, callback);
+    }
 
-        FirebaseUser user = task.getResult().getUser();
-        user.getIdToken(true).addOnCompleteListener(tokenTask -> {
-            if (!tokenTask.isSuccessful() || tokenTask.getResult() == null
-                    || tokenTask.getResult().getToken() == null) {
-                AUTH.signOut();
-                Exception error = tokenTask.getException();
-                callback.onError(error != null ? error
-                        : new IllegalStateException("Firebase identity token could not be obtained."));
-                return;
+    public static void sendPasswordReset(Context context, String email, Callback callback) {
+        JSONObject body = new JSONObject();
+        try {
+            body.put("requestType", "PASSWORD_RESET");
+            body.put("email", email == null ? "" : email.trim());
+        } catch (Exception error) {
+            callback.onError(error);
+            return;
+        }
+        IO.execute(() -> {
+            try {
+                JSONObject result = post("accounts:sendOobCode", body);
+                callback.onSuccess("", result.optString("email", email));
+            } catch (Exception error) {
+                callback.onError(error);
             }
-            NakoPhoneAuthClient.claimFirebaseIdentity(
-                    FirebaseApp.getInstance().getApplicationContext(),
-                    tokenTask.getResult().getToken(),
-                    new NakoPhoneAuthClient.Callback() {
-                        @Override
-                        public void onSuccess(@NonNull org.json.JSONObject response) {
-                            callback.onSuccess(user);
-                        }
-
-                        @Override
-                        public void onError(@NonNull String message) {
-                            AUTH.signOut();
-                            callback.onError(new IllegalStateException(message));
-                        }
-                    });
         });
+    }
+
+    public static void signOut(Context context) {
+        context.getSharedPreferences("nako_phone_auth", Context.MODE_PRIVATE)
+                .edit().remove("firebase_id_token").remove("firebase_local_id").apply();
+    }
+
+    private static void requestAndClaim(Context context, String endpoint,
+                                         JSONObject body, Callback callback) {
+        IO.execute(() -> {
+            try {
+                JSONObject result = post(endpoint, body);
+                String idToken = result.optString("idToken", "");
+                String localId = result.optString("localId", "");
+                if (idToken.isEmpty() || localId.isEmpty()) {
+                    throw new IllegalStateException("Firebase did not return a valid identity token.");
+                }
+                NakoPhoneAuthClient.claimFirebaseIdentity(context, idToken,
+                        new NakoPhoneAuthClient.Callback() {
+                            @Override public void onSuccess(JSONObject response) {
+                                context.getSharedPreferences("nako_phone_auth", Context.MODE_PRIVATE)
+                                        .edit().putString("firebase_id_token", idToken)
+                                        .putString("firebase_local_id", localId).apply();
+                                callback.onSuccess(idToken, localId);
+                            }
+                            @Override public void onError(String message) {
+                                callback.onError(new IllegalStateException(message));
+                            }
+                        });
+            } catch (Exception error) {
+                callback.onError(error);
+            }
+        });
+    }
+
+    private static JSONObject post(String endpoint, JSONObject body) throws Exception {
+        HttpURLConnection connection = null;
+        try {
+            URL url = new URL(IDENTITY_BASE + endpoint + "?key=" + API_KEY);
+            connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestMethod("POST");
+            connection.setConnectTimeout(15000);
+            connection.setReadTimeout(20000);
+            connection.setDoOutput(true);
+            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+            connection.setRequestProperty("Accept", "application/json");
+            try (OutputStream output = connection.getOutputStream()) {
+                output.write(body.toString().getBytes(StandardCharsets.UTF_8));
+            }
+            int status = connection.getResponseCode();
+            InputStream stream = status >= 200 && status < 300
+                    ? connection.getInputStream() : connection.getErrorStream();
+            StringBuilder raw = new StringBuilder();
+            if (stream != null) {
+                try (BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                    String line;
+                    while ((line = reader.readLine()) != null) raw.append(line);
+                }
+            }
+            JSONObject response = new JSONObject(raw.toString());
+            if (status >= 200 && status < 300) return response;
+            JSONObject error = response.optJSONObject("error");
+            String message = error == null ? "Firebase authentication failed (" + status + ")."
+                    : error.optString("message", "Firebase authentication failed.");
+            throw new IllegalStateException(mapError(message));
+        } finally {
+            if (connection != null) connection.disconnect();
+        }
+    }
+
+    private static String mapError(String error) {
+        if (error.contains("EMAIL_EXISTS")) return "এই email দিয়ে account আগে থেকেই আছে।";
+        if (error.contains("EMAIL_NOT_FOUND") || error.contains("INVALID_LOGIN_CREDENTIALS")
+                || error.contains("INVALID_PASSWORD")) return "Email অথবা password সঠিক নয়।";
+        if (error.contains("INVALID_EMAIL")) return "সঠিক email address দিন।";
+        if (error.contains("WEAK_PASSWORD")) return "Password কমপক্ষে ৮ অক্ষরের হতে হবে।";
+        if (error.contains("TOO_MANY_ATTEMPTS_TRY_LATER")) return "অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পরে আবার চেষ্টা করুন।";
+        return error;
     }
 }
