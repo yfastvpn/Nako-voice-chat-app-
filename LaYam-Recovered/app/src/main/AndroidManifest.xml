@@ -187,18 +187,6 @@
                 <data android:scheme="nako" android:host="realtime"/>
             </intent-filter>
         </activity>
-        <activity-alias
-            android:name="com.bofu.chat.layam.NakoRealtimeLauncher"
-            android:targetActivity="com.bofu.chat.layam.page.activity.NakoRealtimeRoomActivity"
-            android:label="Nako Voice Room"
-            android:icon="@mipmap/logo"
-            android:enabled="true"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
-        </activity-alias>
         <activity
             android:theme="@style/com_facebook_activity_theme"
             android:label="@string/app_name"
