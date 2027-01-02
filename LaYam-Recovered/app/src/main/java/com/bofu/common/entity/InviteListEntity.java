@@ -120,10 +120,7 @@ public final class InviteListEntity {
         Integer num2 = this.dreamNo;
         int iHashCode2 = (iHashCode + (num2 == null ? 0 : num2.hashCode())) * 31;
         boolean z10 = this.getRedEnvelope;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         int i10 = (iHashCode2 + r10) * 31;
         String str = this.icon;
         int iHashCode3 = (i10 + (str == null ? 0 : str.hashCode())) * 31;
