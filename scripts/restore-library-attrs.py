@@ -10,7 +10,7 @@ res = Path(sys.argv[1])
 aar_paths = [Path(p) for p in sys.argv[2:]]
 target = res / "values" / "attrs.xml"
 text = target.read_text(encoding="utf-8")
-existing = set(re.findall(r'<attr\\s+name="([^"]+)"', text))
+existing = set(re.findall(r'<attr\s+name="([^"]+)"', text))
 added = []
 for aar in aar_paths:
     with zipfile.ZipFile(aar) as zf:
@@ -24,10 +24,9 @@ for aar in aar_paths:
                 name = elem.attrib.get("name", "")
                 if not name or ":" in name or name in existing:
                     continue
-                # Copy only attr declarations, not the surrounding styleable.
                 added.append(ET.tostring(elem, encoding="unicode"))
                 existing.add(name)
 if added:
-    text = text.replace("</resources>", "\\n".join(added) + "\\n</resources>")
+    text = text.replace("</resources>", "\n".join(added) + "\n</resources>")
     target.write_text(text, encoding="utf-8")
 print(f"Restored {len(added)} missing attrs from AndroidX/Material AARs")
