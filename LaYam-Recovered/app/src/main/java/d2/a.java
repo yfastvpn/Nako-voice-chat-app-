@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import kotlin.jvm.internal.g;
 import kotlin.jvm.internal.p;
-import okhttp3.internal.http.HttpStatusCodesKt;
 import wd.f0;
 
 /* JADX INFO: loaded from: classes2.dex */
@@ -178,7 +177,7 @@ public final class a {
     public volatile int f26041y = 1;
 
     /* JADX INFO: renamed from: z, reason: collision with root package name */
-    public volatile int f26043z = HttpStatusCodesKt.HTTP_MULT_CHOICE;
+    public volatile int f26043z = 300;
     public volatile int A = -1;
     public volatile Boolean C = Boolean.FALSE;
     public volatile String L = "";
