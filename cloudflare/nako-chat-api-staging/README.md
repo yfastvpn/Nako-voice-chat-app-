@@ -8,18 +8,25 @@ Staging D1: `nako-chat-api-staging`
 
 - App name: `nako-chat-staging-direct-v2`
 - App ID: `b0cb483c3f26a5d25f45358d4148dbf0`
-- The app's App Secret is stored in Worker secret `REALTIME_SFU_BEARER_TOKEN`; it is not in Git or the Android client.
+- App Secret is stored only as Worker secret `REALTIME_SFU_BEARER_TOKEN`.
+
+## Cloudflare TURN
+
+- TURN key name: `nako-chat-staging`
+- TURN key ID and secret are stored only as Worker secrets `TURN_KEY_ID` and `TURN_KEY_API_TOKEN`.
+- Each SFU session receives short-lived ICE servers from Cloudflare TURN (24-hour credential TTL); the mobile app never receives the TURN key secret.
+- TURN is used together with Realtime SFU and does not require a separate TURN VPS.
 
 ## Authentication
 
 The Worker validates the short-lived Nako realtime bearer token through:
 `POST https://nako-auth-api.soverixnet.workers.dev/v1/realtime/verify`.
 
-The app reads the existing signed-in Nako token from the recovered app preference key `VPT_SP_APP_TOKEN_INFO`, then the Nako Auth Worker exchanges it for the short-lived realtime token according to the auth service contract.
+The app reads the existing signed-in Nako access token from preference key `VPT_SP_APP_TOKEN_INFO`, then exchanges it through `POST /v1/realtime/token` for a five-minute realtime bearer token.
 
 ## Health
 
-`GET /health` checks D1 and the SFU secret. It should return HTTP 200 with `sfuSecret: "configured"` after the secret was stored.
+`GET /health` checks D1, the SFU App Secret, and TURN configuration. It should return HTTP 200 with `status: "ok"`, `sfuSecret: "configured"`, and `turn: "configured"`.
 
 ## Safety
 
