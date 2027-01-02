@@ -7,6 +7,9 @@ on:
     paths:
       - '.github/workflows/layam-apktool-recovery.yml'
       - 'LaYam-Recovered/app/src/main/AndroidManifest.xml'
+      - 'LaYam-Recovered/app/src/main/java/**'
+      - 'app/**'
+      - 'cloudflare/**'
       - 'LaYam-Recovered/app/src/main/res/**'
       - 'LaYam-Recovered/app/src/main/assets/**'
       - 'LaYam-Recovered/app/src/main/jniLibs/**'
