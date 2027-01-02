@@ -2,36 +2,37 @@ package com.netease.nimlib.sdk;
 
 import java.io.Serializable;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class StatusCodeInfo implements Serializable {
-    private StatusCode status;
+    private int code;
     private String desc;
+    private StatusCode status;
 
-    private int code = 0;
-
-    public StatusCodeInfo(StatusCode status, String desc) {
-        this.status = status;
-        this.desc = desc;
-    }
-
-    public StatusCodeInfo(StatusCode status, String desc, int code) {
-        this.status = status;
-        this.desc = desc;
-        this.code = code;
-    }
-
-    public StatusCode getStatus() {
-        return status;
-    }
-
-    public String getDesc() {
-        return desc;
+    public StatusCodeInfo(StatusCode statusCode, String str) {
+        this.code = 0;
+        this.status = statusCode;
+        this.desc = str;
     }
 
     public int getCode() {
-        return code;
+        return this.code;
     }
 
-    public void setCode(int code) {
-        this.code = code;
+    public String getDesc() {
+        return this.desc;
+    }
+
+    public StatusCode getStatus() {
+        return this.status;
+    }
+
+    public void setCode(int i10) {
+        this.code = i10;
+    }
+
+    public StatusCodeInfo(StatusCode statusCode, String str, int i10) {
+        this.status = statusCode;
+        this.desc = str;
+        this.code = i10;
     }
 }

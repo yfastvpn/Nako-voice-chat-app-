@@ -1,134 +1,95 @@
-/*
- * Copyright 2020 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.google.android.exoplayer2.metadata.mp4;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.C;
+import com.google.android.exoplayer2.Format;
+import com.google.android.exoplayer2.MediaMetadata;
 import com.google.android.exoplayer2.metadata.Metadata;
 import com.google.common.primitives.Longs;
 
-/** Metadata of a motion photo file. */
+/* JADX INFO: loaded from: classes2.dex */
 public final class MotionPhotoMetadata implements Metadata.Entry {
-
-  /** The start offset of the photo data, in bytes. */
-  public final long photoStartPosition;
-  /** The size of the photo data, in bytes. */
-  public final long photoSize;
-  /**
-   * The presentation timestamp of the photo, in microseconds, or {@link C#TIME_UNSET} if unknown.
-   */
-  public final long photoPresentationTimestampUs;
-  /** The start offset of the video data, in bytes. */
-  public final long videoStartPosition;
-  /** The size of the video data, in bytes. */
-  public final long videoSize;
-
-  /** Creates an instance. */
-  public MotionPhotoMetadata(
-      long photoStartPosition,
-      long photoSize,
-      long photoPresentationTimestampUs,
-      long videoStartPosition,
-      long videoSize) {
-    this.photoStartPosition = photoStartPosition;
-    this.photoSize = photoSize;
-    this.photoPresentationTimestampUs = photoPresentationTimestampUs;
-    this.videoStartPosition = videoStartPosition;
-    this.videoSize = videoSize;
-  }
-
-  private MotionPhotoMetadata(Parcel in) {
-    photoStartPosition = in.readLong();
-    photoSize = in.readLong();
-    photoPresentationTimestampUs = in.readLong();
-    videoStartPosition = in.readLong();
-    videoSize = in.readLong();
-  }
-
-  @Override
-  public boolean equals(@Nullable Object obj) {
-    if (this == obj) {
-      return true;
-    }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
-    }
-    MotionPhotoMetadata other = (MotionPhotoMetadata) obj;
-    return photoStartPosition == other.photoStartPosition
-        && photoSize == other.photoSize
-        && photoPresentationTimestampUs == other.photoPresentationTimestampUs
-        && videoStartPosition == other.videoStartPosition
-        && videoSize == other.videoSize;
-  }
-
-  @Override
-  public int hashCode() {
-    int result = 17;
-    result = 31 * result + Longs.hashCode(photoStartPosition);
-    result = 31 * result + Longs.hashCode(photoSize);
-    result = 31 * result + Longs.hashCode(photoPresentationTimestampUs);
-    result = 31 * result + Longs.hashCode(videoStartPosition);
-    result = 31 * result + Longs.hashCode(videoSize);
-    return result;
-  }
-
-  @Override
-  public String toString() {
-    return "Motion photo metadata: photoStartPosition="
-        + photoStartPosition
-        + ", photoSize="
-        + photoSize
-        + ", photoPresentationTimestampUs="
-        + photoPresentationTimestampUs
-        + ", videoStartPosition="
-        + videoStartPosition
-        + ", videoSize="
-        + videoSize;
-  }
-
-  // Parcelable implementation.
-
-  @Override
-  public void writeToParcel(Parcel dest, int flags) {
-    dest.writeLong(photoStartPosition);
-    dest.writeLong(photoSize);
-    dest.writeLong(photoPresentationTimestampUs);
-    dest.writeLong(videoStartPosition);
-    dest.writeLong(videoSize);
-  }
-
-  @Override
-  public int describeContents() {
-    return 0;
-  }
-
-  public static final Parcelable.Creator<MotionPhotoMetadata> CREATOR =
-      new Parcelable.Creator<MotionPhotoMetadata>() {
-
-        @Override
-        public MotionPhotoMetadata createFromParcel(Parcel in) {
-          return new MotionPhotoMetadata(in);
+    public static final Parcelable.Creator<MotionPhotoMetadata> CREATOR = new Parcelable.Creator<MotionPhotoMetadata>() { // from class: com.google.android.exoplayer2.metadata.mp4.MotionPhotoMetadata.1
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public MotionPhotoMetadata createFromParcel(Parcel parcel) {
+            return new MotionPhotoMetadata(parcel);
         }
 
-        @Override
-        public MotionPhotoMetadata[] newArray(int size) {
-          return new MotionPhotoMetadata[size];
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public MotionPhotoMetadata[] newArray(int i10) {
+            return new MotionPhotoMetadata[i10];
         }
-      };
+    };
+    public final long photoPresentationTimestampUs;
+    public final long photoSize;
+    public final long photoStartPosition;
+    public final long videoSize;
+    public final long videoStartPosition;
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || MotionPhotoMetadata.class != obj.getClass()) {
+            return false;
+        }
+        MotionPhotoMetadata motionPhotoMetadata = (MotionPhotoMetadata) obj;
+        return this.photoStartPosition == motionPhotoMetadata.photoStartPosition && this.photoSize == motionPhotoMetadata.photoSize && this.photoPresentationTimestampUs == motionPhotoMetadata.photoPresentationTimestampUs && this.videoStartPosition == motionPhotoMetadata.videoStartPosition && this.videoSize == motionPhotoMetadata.videoSize;
+    }
+
+    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
+    public /* synthetic */ byte[] getWrappedMetadataBytes() {
+        return com.google.android.exoplayer2.metadata.a.a(this);
+    }
+
+    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
+    public /* synthetic */ Format getWrappedMetadataFormat() {
+        return com.google.android.exoplayer2.metadata.a.b(this);
+    }
+
+    public int hashCode() {
+        return ((((((((527 + Longs.d(this.photoStartPosition)) * 31) + Longs.d(this.photoSize)) * 31) + Longs.d(this.photoPresentationTimestampUs)) * 31) + Longs.d(this.videoStartPosition)) * 31) + Longs.d(this.videoSize);
+    }
+
+    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
+    public /* synthetic */ void populateMediaMetadata(MediaMetadata.Builder builder) {
+        com.google.android.exoplayer2.metadata.a.c(this, builder);
+    }
+
+    public String toString() {
+        return "Motion photo metadata: photoStartPosition=" + this.photoStartPosition + ", photoSize=" + this.photoSize + ", photoPresentationTimestampUs=" + this.photoPresentationTimestampUs + ", videoStartPosition=" + this.videoStartPosition + ", videoSize=" + this.videoSize;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i10) {
+        parcel.writeLong(this.photoStartPosition);
+        parcel.writeLong(this.photoSize);
+        parcel.writeLong(this.photoPresentationTimestampUs);
+        parcel.writeLong(this.videoStartPosition);
+        parcel.writeLong(this.videoSize);
+    }
+
+    public MotionPhotoMetadata(long j10, long j11, long j12, long j13, long j14) {
+        this.photoStartPosition = j10;
+        this.photoSize = j11;
+        this.photoPresentationTimestampUs = j12;
+        this.videoStartPosition = j13;
+        this.videoSize = j14;
+    }
+
+    private MotionPhotoMetadata(Parcel parcel) {
+        this.photoStartPosition = parcel.readLong();
+        this.photoSize = parcel.readLong();
+        this.photoPresentationTimestampUs = parcel.readLong();
+        this.videoStartPosition = parcel.readLong();
+        this.videoSize = parcel.readLong();
+    }
 }

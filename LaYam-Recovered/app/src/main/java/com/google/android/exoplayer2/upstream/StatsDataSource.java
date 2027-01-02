@@ -1,114 +1,78 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.upstream;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.util.Assertions;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/**
- * {@link DataSource} wrapper which keeps track of bytes transferred, redirected uris, and response
- * headers.
- */
+/* JADX INFO: loaded from: classes2.dex */
 public final class StatsDataSource implements DataSource {
+    private long bytesRead;
+    private final DataSource dataSource;
+    private Uri lastOpenedUri = Uri.EMPTY;
+    private Map<String, List<String>> lastResponseHeaders = Collections.emptyMap();
 
-  private final DataSource dataSource;
-
-  private long bytesRead;
-  private Uri lastOpenedUri;
-  private Map<String, List<String>> lastResponseHeaders;
-
-  /**
-   * Creates the stats data source.
-   *
-   * @param dataSource The wrapped {@link DataSource}.
-   */
-  public StatsDataSource(DataSource dataSource) {
-    this.dataSource = Assertions.checkNotNull(dataSource);
-    lastOpenedUri = Uri.EMPTY;
-    lastResponseHeaders = Collections.emptyMap();
-  }
-
-  /** Resets the number of bytes read as returned from {@link #getBytesRead()} to zero. */
-  public void resetBytesRead() {
-    bytesRead = 0;
-  }
-
-  /** Returns the total number of bytes that have been read from the data source. */
-  public long getBytesRead() {
-    return bytesRead;
-  }
-
-  /**
-   * Returns the {@link Uri} associated with the last {@link #open(DataSpec)} call. If redirection
-   * occurred, this is the redirected uri.
-   */
-  public Uri getLastOpenedUri() {
-    return lastOpenedUri;
-  }
-
-  /** Returns the response headers associated with the last {@link #open(DataSpec)} call. */
-  public Map<String, List<String>> getLastResponseHeaders() {
-    return lastResponseHeaders;
-  }
-
-  @Override
-  public void addTransferListener(TransferListener transferListener) {
-    Assertions.checkNotNull(transferListener);
-    dataSource.addTransferListener(transferListener);
-  }
-
-  @Override
-  public long open(DataSpec dataSpec) throws IOException {
-    // Reassign defaults in case dataSource.open throws an exception.
-    lastOpenedUri = dataSpec.uri;
-    lastResponseHeaders = Collections.emptyMap();
-    long availableBytes = dataSource.open(dataSpec);
-    lastOpenedUri = Assertions.checkNotNull(getUri());
-    lastResponseHeaders = getResponseHeaders();
-    return availableBytes;
-  }
-
-  @Override
-  public int read(byte[] buffer, int offset, int length) throws IOException {
-    int bytesRead = dataSource.read(buffer, offset, length);
-    if (bytesRead != C.RESULT_END_OF_INPUT) {
-      this.bytesRead += bytesRead;
+    public StatsDataSource(DataSource dataSource) {
+        this.dataSource = (DataSource) Assertions.checkNotNull(dataSource);
     }
-    return bytesRead;
-  }
 
-  @Override
-  @Nullable
-  public Uri getUri() {
-    return dataSource.getUri();
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public void addTransferListener(TransferListener transferListener) {
+        Assertions.checkNotNull(transferListener);
+        this.dataSource.addTransferListener(transferListener);
+    }
 
-  @Override
-  public Map<String, List<String>> getResponseHeaders() {
-    return dataSource.getResponseHeaders();
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public void close() throws IOException {
+        this.dataSource.close();
+    }
 
-  @Override
-  public void close() throws IOException {
-    dataSource.close();
-  }
+    public long getBytesRead() {
+        return this.bytesRead;
+    }
+
+    public Uri getLastOpenedUri() {
+        return this.lastOpenedUri;
+    }
+
+    public Map<String, List<String>> getLastResponseHeaders() {
+        return this.lastResponseHeaders;
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public Map<String, List<String>> getResponseHeaders() {
+        return this.dataSource.getResponseHeaders();
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    @Nullable
+    public Uri getUri() {
+        return this.dataSource.getUri();
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public long open(DataSpec dataSpec) throws IOException {
+        this.lastOpenedUri = dataSpec.uri;
+        this.lastResponseHeaders = Collections.emptyMap();
+        long jOpen = this.dataSource.open(dataSpec);
+        this.lastOpenedUri = (Uri) Assertions.checkNotNull(getUri());
+        this.lastResponseHeaders = getResponseHeaders();
+        return jOpen;
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.DataReader
+    public int read(byte[] bArr, int i10, int i11) throws IOException {
+        int i12 = this.dataSource.read(bArr, i10, i11);
+        if (i12 != -1) {
+            this.bytesRead += (long) i12;
+        }
+        return i12;
+    }
+
+    public void resetBytesRead() {
+        this.bytesRead = 0L;
+    }
 }

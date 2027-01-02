@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor.mp4;
 
 import androidx.annotation.Nullable;
@@ -21,81 +6,65 @@ import com.google.android.exoplayer2.extractor.TrackOutput;
 import com.google.android.exoplayer2.util.Assertions;
 import com.google.android.exoplayer2.util.Log;
 
-/**
- * Encapsulates information parsed from a track encryption (tenc) box or sample group description
- * (sgpd) box in an MP4 stream.
- */
+/* JADX INFO: loaded from: classes2.dex */
 public final class TrackEncryptionBox {
+    private static final String TAG = "TrackEncryptionBox";
+    public final TrackOutput.CryptoData cryptoData;
 
-  private static final String TAG = "TrackEncryptionBox";
+    @Nullable
+    public final byte[] defaultInitializationVector;
+    public final boolean isEncrypted;
+    public final int perSampleIvSize;
 
-  /** Indicates the encryption state of the samples in the sample group. */
-  public final boolean isEncrypted;
+    @Nullable
+    public final String schemeType;
 
-  /** The protection scheme type, as defined by the 'schm' box, or null if unknown. */
-  @Nullable public final String schemeType;
-
-  /**
-   * A {@link TrackOutput.CryptoData} instance containing the encryption information from this
-   * {@link TrackEncryptionBox}.
-   */
-  public final TrackOutput.CryptoData cryptoData;
-
-  /** The initialization vector size in bytes for the samples in the corresponding sample group. */
-  public final int perSampleIvSize;
-
-  /**
-   * If {@link #perSampleIvSize} is 0, holds the default initialization vector as defined in the
-   * track encryption box or sample group description box. Null otherwise.
-   */
-  @Nullable public final byte[] defaultInitializationVector;
-
-  /**
-   * @param isEncrypted See {@link #isEncrypted}.
-   * @param schemeType See {@link #schemeType}.
-   * @param perSampleIvSize See {@link #perSampleIvSize}.
-   * @param keyId See {@link TrackOutput.CryptoData#encryptionKey}.
-   * @param defaultEncryptedBlocks See {@link TrackOutput.CryptoData#encryptedBlocks}.
-   * @param defaultClearBlocks See {@link TrackOutput.CryptoData#clearBlocks}.
-   * @param defaultInitializationVector See {@link #defaultInitializationVector}.
-   */
-  public TrackEncryptionBox(
-      boolean isEncrypted,
-      @Nullable String schemeType,
-      int perSampleIvSize,
-      byte[] keyId,
-      int defaultEncryptedBlocks,
-      int defaultClearBlocks,
-      @Nullable byte[] defaultInitializationVector) {
-    Assertions.checkArgument(perSampleIvSize == 0 ^ defaultInitializationVector == null);
-    this.isEncrypted = isEncrypted;
-    this.schemeType = schemeType;
-    this.perSampleIvSize = perSampleIvSize;
-    this.defaultInitializationVector = defaultInitializationVector;
-    cryptoData =
-        new TrackOutput.CryptoData(
-            schemeToCryptoMode(schemeType), keyId, defaultEncryptedBlocks, defaultClearBlocks);
-  }
-
-  private static @C.CryptoMode int schemeToCryptoMode(@Nullable String schemeType) {
-    if (schemeType == null) {
-      // If unknown, assume cenc.
-      return C.CRYPTO_MODE_AES_CTR;
+    public TrackEncryptionBox(boolean z10, @Nullable String str, int i10, byte[] bArr, int i11, int i12, @Nullable byte[] bArr2) {
+        Assertions.checkArgument((bArr2 == null) ^ (i10 == 0));
+        this.isEncrypted = z10;
+        this.schemeType = str;
+        this.perSampleIvSize = i10;
+        this.defaultInitializationVector = bArr2;
+        this.cryptoData = new TrackOutput.CryptoData(schemeToCryptoMode(str), bArr, i11, i12);
     }
-    switch (schemeType) {
-      case C.CENC_TYPE_cenc:
-      case C.CENC_TYPE_cens:
-        return C.CRYPTO_MODE_AES_CTR;
-      case C.CENC_TYPE_cbc1:
-      case C.CENC_TYPE_cbcs:
-        return C.CRYPTO_MODE_AES_CBC;
-      default:
-        Log.w(
-            TAG,
-            "Unsupported protection scheme type '"
-                + schemeType
-                + "'. Assuming AES-CTR crypto mode.");
-        return C.CRYPTO_MODE_AES_CTR;
+
+    /* JADX WARN: Failed to restore switch over string. Please report as a decompilation issue */
+    private static int schemeToCryptoMode(@Nullable String str) {
+        if (str == null) {
+            return 1;
+        }
+        byte b10 = -1;
+        switch (str.hashCode()) {
+            case 3046605:
+                if (str.equals(C.CENC_TYPE_cbc1)) {
+                    b10 = 0;
+                }
+                break;
+            case 3046671:
+                if (str.equals(C.CENC_TYPE_cbcs)) {
+                    b10 = 1;
+                }
+                break;
+            case 3049879:
+                if (str.equals(C.CENC_TYPE_cenc)) {
+                    b10 = 2;
+                }
+                break;
+            case 3049895:
+                if (str.equals(C.CENC_TYPE_cens)) {
+                    b10 = 3;
+                }
+                break;
+        }
+        switch (b10) {
+            case 0:
+            case 1:
+                return 2;
+            default:
+                Log.w(TAG, "Unsupported protection scheme type '" + str + "'. Assuming AES-CTR crypto mode.");
+            case 2:
+            case 3:
+                return 1;
+        }
     }
-  }
 }

@@ -2,115 +2,96 @@ package com.netease.nimlib.sdk.msg.model;
 
 import java.io.Serializable;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class MsgThreadOption implements Serializable {
-
-    /** 被回复消息的消息发送者 */
-    private String replyMsgFromAccount = "";
-
-    /** 被回复消息的消息接受者，群的话是tid */
-    private String replyMsgToAccount = "";
-
-    /** 被回复消息的消息发送时间 */
-    private long replyMsgTime;
-
-    /** 被回复消息的消息ServerID */
     private long replyMsgIdServer;
-
-    /** 被回复消息的UUID */
-    private String replyMsgIdClient = "";
-
-    /** thread消息的消息发送者 */
-    private String threadMsgFromAccount = "";
-
-    /** thread消息的消息接受者，群的话是tid */
-    private String threadMsgToAccount = "";
-
-    /** thread消息的消息发送时间 */
-    private long threadMsgTime;
-
-    /** thread消息的消息ServerID */
+    private long replyMsgTime;
     private long threadMsgIdServer;
-
-    /** thread消息的UUID */
+    private long threadMsgTime;
+    private String replyMsgFromAccount = "";
+    private String replyMsgToAccount = "";
+    private String replyMsgIdClient = "";
+    private String threadMsgFromAccount = "";
+    private String threadMsgToAccount = "";
     private String threadMsgIdClient = "";
 
     public String getReplyMsgFromAccount() {
-        return replyMsgFromAccount;
-    }
-
-    public void setReplyMsgFromAccount(String replyMsgFromAccount) {
-        this.replyMsgFromAccount = replyMsgFromAccount;
-    }
-
-    public String getReplyMsgToAccount() {
-        return replyMsgToAccount;
-    }
-
-    public void setReplyMsgToAccount(String replyMsgToAccount) {
-        this.replyMsgToAccount = replyMsgToAccount;
-    }
-
-    public long getReplyMsgTime() {
-        return replyMsgTime;
-    }
-
-    public void setReplyMsgTime(long replyMsgTime) {
-        this.replyMsgTime = replyMsgTime;
-    }
-
-    public long getReplyMsgIdServer() {
-        return replyMsgIdServer;
-    }
-
-    public void setReplyMsgIdServer(long replyMsgIdServer) {
-        this.replyMsgIdServer = replyMsgIdServer;
+        return this.replyMsgFromAccount;
     }
 
     public String getReplyMsgIdClient() {
-        return replyMsgIdClient;
+        return this.replyMsgIdClient;
     }
 
-    public void setReplyMsgIdClient(String replyMsgIdClient) {
-        this.replyMsgIdClient = replyMsgIdClient;
+    public long getReplyMsgIdServer() {
+        return this.replyMsgIdServer;
+    }
+
+    public long getReplyMsgTime() {
+        return this.replyMsgTime;
+    }
+
+    public String getReplyMsgToAccount() {
+        return this.replyMsgToAccount;
     }
 
     public String getThreadMsgFromAccount() {
-        return threadMsgFromAccount;
-    }
-
-    public void setThreadMsgFromAccount(String threadMsgFromAccount) {
-        this.threadMsgFromAccount = threadMsgFromAccount;
-    }
-
-    public String getThreadMsgToAccount() {
-        return threadMsgToAccount;
-    }
-
-    public void setThreadMsgToAccount(String threadMsgToAccount) {
-        this.threadMsgToAccount = threadMsgToAccount;
-    }
-
-    public long getThreadMsgTime() {
-        return threadMsgTime;
-    }
-
-    public void setThreadMsgTime(long threadMsgTime) {
-        this.threadMsgTime = threadMsgTime;
-    }
-
-    public long getThreadMsgIdServer() {
-        return threadMsgIdServer;
-    }
-
-    public void setThreadMsgIdServer(long threadMsgIdServer) {
-        this.threadMsgIdServer = threadMsgIdServer;
+        return this.threadMsgFromAccount;
     }
 
     public String getThreadMsgIdClient() {
-        return threadMsgIdClient;
+        return this.threadMsgIdClient;
     }
 
-    public void setThreadMsgIdClient(String threadMsgIdClient) {
-        this.threadMsgIdClient = threadMsgIdClient;
+    public long getThreadMsgIdServer() {
+        return this.threadMsgIdServer;
+    }
+
+    public long getThreadMsgTime() {
+        return this.threadMsgTime;
+    }
+
+    public String getThreadMsgToAccount() {
+        return this.threadMsgToAccount;
+    }
+
+    public void setReplyMsgFromAccount(String str) {
+        this.replyMsgFromAccount = str;
+    }
+
+    public void setReplyMsgIdClient(String str) {
+        this.replyMsgIdClient = str;
+    }
+
+    public void setReplyMsgIdServer(long j10) {
+        this.replyMsgIdServer = j10;
+    }
+
+    public void setReplyMsgTime(long j10) {
+        this.replyMsgTime = j10;
+    }
+
+    public void setReplyMsgToAccount(String str) {
+        this.replyMsgToAccount = str;
+    }
+
+    public void setThreadMsgFromAccount(String str) {
+        this.threadMsgFromAccount = str;
+    }
+
+    public void setThreadMsgIdClient(String str) {
+        this.threadMsgIdClient = str;
+    }
+
+    public void setThreadMsgIdServer(long j10) {
+        this.threadMsgIdServer = j10;
+    }
+
+    public void setThreadMsgTime(long j10) {
+        this.threadMsgTime = j10;
+    }
+
+    public void setThreadMsgToAccount(String str) {
+        this.threadMsgToAccount = str;
     }
 }

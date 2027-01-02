@@ -1,51 +1,35 @@
 package com.netease.nimlib.sdk.friend.constant;
 
-import com.netease.nimlib.biz.constant.IFriendService;
-
 import java.util.Map;
 
-/**
- * 修改好友关系时的域定义
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum FriendFieldEnum {
-
-    /**
-     * 未定义的域
-     */
     undefined(-1, null),
+    ALIAS(8, String.class),
+    EXTENSION(10, Map.class);
 
-    /**
-     * 备注名
-     */
-    ALIAS(IFriendService.FriendTag.ALIAS, String.class),
-
-    /**
-     * 扩展字段
-     */
-    EXTENSION(IFriendService.FriendTag.EX, Map.class);
-
-    private int value;
     private Class fieldType;
+    private int value;
 
-    FriendFieldEnum(int value, Class fieldType) {
-        this.value = value;
-        this.fieldType = fieldType;
+    FriendFieldEnum(int i10, Class cls) {
+        this.value = i10;
+        this.fieldType = cls;
     }
 
-    public static FriendFieldEnum typeOfValue(int value) {
-        for (FriendFieldEnum type : values()) {
-            if (type.value == value) {
-                return type;
+    public static FriendFieldEnum typeOfValue(int i10) {
+        for (FriendFieldEnum friendFieldEnum : values()) {
+            if (friendFieldEnum.value == i10) {
+                return friendFieldEnum;
             }
         }
         return undefined;
     }
 
-    public int getValue() {
-        return value;
+    public Class getFieldType() {
+        return this.fieldType;
     }
 
-    public Class getFieldType() {
-        return fieldType;
+    public int getValue() {
+        return this.value;
     }
 }

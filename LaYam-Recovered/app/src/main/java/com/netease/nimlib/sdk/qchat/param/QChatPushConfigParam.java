@@ -2,151 +2,73 @@ package com.netease.nimlib.sdk.qchat.param;
 
 import com.netease.nimlib.sdk.qchat.enums.QChatPushMsgType;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class QChatPushConfigParam {
+    private Boolean isNoDisturbOpen;
+    private Boolean isPushShowNoDetail;
+    private QChatPushMsgType pushMsgType;
+    private String startNoDisturbTime;
+    private String stopNoDisturbTime;
 
-	/**
-	 * 推送是否不显示详情
-	 */
-	private Boolean            isPushShowNoDetail;
-	/**
-	 * 是否开启免打扰
-	 */
-	private Boolean            isNoDisturbOpen;
-	/**
-	 * 免打扰开始时间，格式 HH:mm
-	 */
-	private String                startNoDisturbTime;
-	/**
-	 * 免打扰结束时间，格式 HH:mm
-	 */
-	private String           stopNoDisturbTime;
-	/**
-	 * 消息推送类型选项
-	 */
-	private QChatPushMsgType pushMsgType;
+    public QChatPushConfigParam(Boolean bool, Boolean bool2, String str, String str2, QChatPushMsgType qChatPushMsgType) {
+        this.isPushShowNoDetail = bool;
+        this.isNoDisturbOpen = bool2;
+        this.startNoDisturbTime = str;
+        this.stopNoDisturbTime = str2;
+        this.pushMsgType = qChatPushMsgType;
+    }
 
-	/**
-	 *
-	 * @param isPushShowNoDetail 推送是否不显示详情
-	 * @param isNoDisturbOpen 是否开启免打扰
-	 * @param startNoDisturbTime 免打扰开始时间，格式 HH:mm
-	 * @param stopNoDisturbTime 免打扰结束时间，格式 HH:mm
-	 * @param pushMsgType 消息推送类型选项
-	 */
-	public QChatPushConfigParam(Boolean isPushShowNoDetail, Boolean isNoDisturbOpen, String startNoDisturbTime, String stopNoDisturbTime,
-			QChatPushMsgType pushMsgType) {
-		this.isPushShowNoDetail = isPushShowNoDetail;
-		this.isNoDisturbOpen = isNoDisturbOpen;
-		this.startNoDisturbTime = startNoDisturbTime;
-		this.stopNoDisturbTime = stopNoDisturbTime;
-		this.pushMsgType = pushMsgType;
-	}
+    public Boolean getNoDisturbOpen() {
+        return this.isNoDisturbOpen;
+    }
 
-	/**
-	 *
-	 * @param isNoDisturbOpen 是否开启免打扰
-	 * @param startNoDisturbTime 免打扰开始时间，格式 HH:mm
-	 * @param stopNoDisturbTime 免打扰结束时间，格式 HH:mm
-	 */
-	public QChatPushConfigParam(Boolean isNoDisturbOpen, String startNoDisturbTime, String stopNoDisturbTime) {
-		this.isNoDisturbOpen = isNoDisturbOpen;
-		this.startNoDisturbTime = startNoDisturbTime;
-		this.stopNoDisturbTime = stopNoDisturbTime;
-	}
+    public QChatPushMsgType getPushMsgType() {
+        return this.pushMsgType;
+    }
 
-	/**
-	 *
-	 * @param isPushShowNoDetail 推送是否不显示详情
-	 */
-	public QChatPushConfigParam(Boolean isPushShowNoDetail) {
-		this.isPushShowNoDetail = isPushShowNoDetail;
-	}
+    public Boolean getPushShowNoDetail() {
+        return this.isPushShowNoDetail;
+    }
 
-	/**
-	 *
-	 * @param pushMsgType 消息推送类型选项
-	 */
-	public QChatPushConfigParam(QChatPushMsgType pushMsgType) {
-		this.pushMsgType = pushMsgType;
-	}
+    public String getStartNoDisturbTime() {
+        return this.startNoDisturbTime;
+    }
 
-	/**
-	 * 获取推送是否不显示详情
-	 * @return
-	 */
-	public Boolean getPushShowNoDetail() {
-		return isPushShowNoDetail;
-	}
+    public String getStopNoDisturbTime() {
+        return this.stopNoDisturbTime;
+    }
 
-	/**
-	 * 获取是否开启免打扰
-	 * @return
-	 */
-	public Boolean getNoDisturbOpen() {
-		return isNoDisturbOpen;
-	}
+    public void setNoDisturbOpen(Boolean bool) {
+        this.isNoDisturbOpen = bool;
+    }
 
-	/**
-	 * 获取免打扰开始时间，格式 HH:mm
-	 * @return
-	 */
-	public String getStartNoDisturbTime() {
-		return startNoDisturbTime;
-	}
+    public void setPushMsgType(QChatPushMsgType qChatPushMsgType) {
+        this.pushMsgType = qChatPushMsgType;
+    }
 
-	/**
-	 * 获取免打扰结束时间，格式 HH:mm
-	 * @return
-	 */
-	public String getStopNoDisturbTime() {
-		return stopNoDisturbTime;
-	}
+    public void setPushShowNoDetail(Boolean bool) {
+        this.isPushShowNoDetail = bool;
+    }
 
-	/**
-	 * 获取消息推送类型选项
-	 * @return
-	 */
-	public QChatPushMsgType getPushMsgType() {
-		return pushMsgType;
-	}
+    public void setStartNoDisturbTime(String str) {
+        this.startNoDisturbTime = str;
+    }
 
-	/**
-	 * 设置推送是否不显示详情
-	 * @param pushShowNoDetail 推送是否不显示详情
-	 */
-	public void setPushShowNoDetail(Boolean pushShowNoDetail) {
-		isPushShowNoDetail = pushShowNoDetail;
-	}
+    public void setStopNoDisturbTime(String str) {
+        this.stopNoDisturbTime = str;
+    }
 
-	/**
-	 * 设置是否开启免打扰
-	 * @param noDisturbOpen 是否开启免打扰
-	 */
-	public void setNoDisturbOpen(Boolean noDisturbOpen) {
-		isNoDisturbOpen = noDisturbOpen;
-	}
+    public QChatPushConfigParam(Boolean bool, String str, String str2) {
+        this.isNoDisturbOpen = bool;
+        this.startNoDisturbTime = str;
+        this.stopNoDisturbTime = str2;
+    }
 
-	/**
-	 * 设置免打扰开始时间，格式 HH:mm
-	 * @param startNoDisturbTime 免打扰开始时间，格式 HH:mm
-	 */
-	public void setStartNoDisturbTime(String startNoDisturbTime) {
-		this.startNoDisturbTime = startNoDisturbTime;
-	}
+    public QChatPushConfigParam(Boolean bool) {
+        this.isPushShowNoDetail = bool;
+    }
 
-	/**
-	 * 设置免打扰结束时间，格式 HH:mm
-	 * @param stopNoDisturbTime 免打扰结束时间，格式 HH:mm
-	 */
-	public void setStopNoDisturbTime(String stopNoDisturbTime) {
-		this.stopNoDisturbTime = stopNoDisturbTime;
-	}
-
-	/**
-	 * 设置消息推送类型选项
-	 * @param pushMsgType 消息推送类型选项
-	 */
-	public void setPushMsgType(QChatPushMsgType pushMsgType) {
-		this.pushMsgType = pushMsgType;
-	}
+    public QChatPushConfigParam(QChatPushMsgType qChatPushMsgType) {
+        this.pushMsgType = qChatPushMsgType;
+    }
 }

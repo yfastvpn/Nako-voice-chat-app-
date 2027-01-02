@@ -1,239 +1,125 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.util;
 
 import androidx.annotation.GuardedBy;
 import com.google.android.exoplayer2.C;
 
-/**
- * Adjusts and offsets sample timestamps. MPEG-2 TS timestamps scaling and adjustment is supported,
- * taking into account timestamp rollover.
- */
+/* JADX INFO: loaded from: classes.dex */
 public final class TimestampAdjuster {
+    private static final long MAX_PTS_PLUS_ONE = 8589934592L;
+    public static final long MODE_NO_OFFSET = Long.MAX_VALUE;
+    public static final long MODE_SHARED = 9223372036854775806L;
 
-  /**
-   * A special {@code firstSampleTimestampUs} value indicating that presentation timestamps should
-   * not be offset. In this mode:
-   *
-   * <ul>
-   *   <li>{@link #getFirstSampleTimestampUs()} will always return {@link C#TIME_UNSET}.
-   *   <li>The only timestamp adjustment performed is to account for MPEG-2 TS timestamp rollover.
-   * </ul>
-   */
-  public static final long MODE_NO_OFFSET = Long.MAX_VALUE;
+    @GuardedBy("this")
+    private long firstSampleTimestampUs;
 
-  /**
-   * A special {@code firstSampleTimestampUs} value indicating that the adjuster will be shared by
-   * multiple threads. In this mode:
-   *
-   * <ul>
-   *   <li>{@link #getFirstSampleTimestampUs()} will always return {@link C#TIME_UNSET}.
-   *   <li>Calling threads must call {@link #sharedInitializeOrWait} prior to adjusting timestamps.
-   * </ul>
-   */
-  public static final long MODE_SHARED = Long.MAX_VALUE - 1;
+    @GuardedBy("this")
+    private long lastUnadjustedTimestampUs;
+    private final ThreadLocal<Long> nextSampleTimestampUs = new ThreadLocal<>();
 
-  /**
-   * The value one greater than the largest representable (33 bit) MPEG-2 TS 90 kHz clock
-   * presentation timestamp.
-   */
-  private static final long MAX_PTS_PLUS_ONE = 0x200000000L;
+    @GuardedBy("this")
+    private long timestampOffsetUs;
 
-  @GuardedBy("this")
-  private long firstSampleTimestampUs;
-
-  @GuardedBy("this")
-  private long timestampOffsetUs;
-
-  @GuardedBy("this")
-  private long lastUnadjustedTimestampUs;
-
-  /**
-   * Next sample timestamps for calling threads in shared mode when {@link #timestampOffsetUs} has
-   * not yet been set.
-   */
-  private final ThreadLocal<Long> nextSampleTimestampUs;
-
-  /**
-   * @param firstSampleTimestampUs The desired value of the first adjusted sample timestamp in
-   *     microseconds, or {@link #MODE_NO_OFFSET} if timestamps should not be offset, or {@link
-   *     #MODE_SHARED} if the adjuster will be used in shared mode.
-   */
-  public TimestampAdjuster(long firstSampleTimestampUs) {
-    nextSampleTimestampUs = new ThreadLocal<>();
-    reset(firstSampleTimestampUs);
-  }
-
-  /**
-   * For shared timestamp adjusters, performs necessary initialization actions for a caller.
-   *
-   * <ul>
-   *   <li>If the adjuster has already established a {@link #getTimestampOffsetUs timestamp offset}
-   *       then this method is a no-op.
-   *   <li>If {@code canInitialize} is {@code true} and the adjuster has not yet established a
-   *       timestamp offset, then the adjuster records the desired first sample timestamp for the
-   *       calling thread and returns to allow the caller to proceed. If the timestamp offset has
-   *       still not been established when the caller attempts to adjust its first timestamp, then
-   *       the recorded timestamp is used to set it.
-   *   <li>If {@code canInitialize} is {@code false} and the adjuster has not yet established a
-   *       timestamp offset, then the call blocks until the timestamp offset is set.
-   * </ul>
-   *
-   * @param canInitialize Whether the caller is able to initialize the adjuster, if needed.
-   * @param nextSampleTimestampUs The desired timestamp for the next sample loaded by the calling
-   *     thread, in microseconds. Only used if {@code canInitialize} is {@code true}.
-   * @throws InterruptedException If the thread is interrupted whilst blocked waiting for
-   *     initialization to complete.
-   */
-  public synchronized void sharedInitializeOrWait(boolean canInitialize, long nextSampleTimestampUs)
-      throws InterruptedException {
-    Assertions.checkState(firstSampleTimestampUs == MODE_SHARED);
-    if (timestampOffsetUs != C.TIME_UNSET) {
-      // Already initialized.
-      return;
-    } else if (canInitialize) {
-      this.nextSampleTimestampUs.set(nextSampleTimestampUs);
-    } else {
-      // Wait for another calling thread to complete initialization.
-      while (timestampOffsetUs == C.TIME_UNSET) {
-        wait();
-      }
+    public TimestampAdjuster(long j10) {
+        reset(j10);
     }
-  }
 
-  /**
-   * Returns the value of the first adjusted sample timestamp in microseconds, or {@link
-   * C#TIME_UNSET} if timestamps will not be offset or if the adjuster is in shared mode.
-   */
-  public synchronized long getFirstSampleTimestampUs() {
-    return firstSampleTimestampUs == MODE_NO_OFFSET || firstSampleTimestampUs == MODE_SHARED
-        ? C.TIME_UNSET
-        : firstSampleTimestampUs;
-  }
-
-  /**
-   * Returns the last adjusted timestamp, in microseconds. If no timestamps have been adjusted yet
-   * then the result of {@link #getFirstSampleTimestampUs()} is returned.
-   */
-  public synchronized long getLastAdjustedTimestampUs() {
-    return lastUnadjustedTimestampUs != C.TIME_UNSET
-        ? lastUnadjustedTimestampUs + timestampOffsetUs
-        : getFirstSampleTimestampUs();
-  }
-
-  /**
-   * Returns the offset between the input of {@link #adjustSampleTimestamp(long)} and its output, or
-   * {@link C#TIME_UNSET} if the offset has not yet been determined.
-   */
-  public synchronized long getTimestampOffsetUs() {
-    return timestampOffsetUs;
-  }
-
-  /**
-   * Resets the instance.
-   *
-   * @param firstSampleTimestampUs The desired value of the first adjusted sample timestamp after
-   *     this reset in microseconds, or {@link #MODE_NO_OFFSET} if timestamps should not be offset,
-   *     or {@link #MODE_SHARED} if the adjuster will be used in shared mode.
-   */
-  public synchronized void reset(long firstSampleTimestampUs) {
-    this.firstSampleTimestampUs = firstSampleTimestampUs;
-    timestampOffsetUs = firstSampleTimestampUs == MODE_NO_OFFSET ? 0 : C.TIME_UNSET;
-    lastUnadjustedTimestampUs = C.TIME_UNSET;
-  }
-
-  /**
-   * Scales and offsets an MPEG-2 TS presentation timestamp considering wraparound.
-   *
-   * @param pts90Khz A 90 kHz clock MPEG-2 TS presentation timestamp.
-   * @return The adjusted timestamp in microseconds.
-   */
-  public synchronized long adjustTsTimestamp(long pts90Khz) {
-    if (pts90Khz == C.TIME_UNSET) {
-      return C.TIME_UNSET;
+    public static long ptsToUs(long j10) {
+        return (j10 * 1000000) / 90000;
     }
-    if (lastUnadjustedTimestampUs != C.TIME_UNSET) {
-      // The wrap count for the current PTS may be closestWrapCount or (closestWrapCount - 1),
-      // and we need to snap to the one closest to lastSampleTimestampUs.
-      long lastPts = usToNonWrappedPts(lastUnadjustedTimestampUs);
-      long closestWrapCount = (lastPts + (MAX_PTS_PLUS_ONE / 2)) / MAX_PTS_PLUS_ONE;
-      long ptsWrapBelow = pts90Khz + (MAX_PTS_PLUS_ONE * (closestWrapCount - 1));
-      long ptsWrapAbove = pts90Khz + (MAX_PTS_PLUS_ONE * closestWrapCount);
-      pts90Khz =
-          Math.abs(ptsWrapBelow - lastPts) < Math.abs(ptsWrapAbove - lastPts)
-              ? ptsWrapBelow
-              : ptsWrapAbove;
+
+    public static long usToNonWrappedPts(long j10) {
+        return (j10 * 90000) / 1000000;
     }
-    return adjustSampleTimestamp(ptsToUs(pts90Khz));
-  }
 
-  /**
-   * Offsets a timestamp in microseconds.
-   *
-   * @param timeUs The timestamp to adjust in microseconds.
-   * @return The adjusted timestamp in microseconds.
-   */
-  public synchronized long adjustSampleTimestamp(long timeUs) {
-    if (timeUs == C.TIME_UNSET) {
-      return C.TIME_UNSET;
+    public static long usToWrappedPts(long j10) {
+        return usToNonWrappedPts(j10) % MAX_PTS_PLUS_ONE;
     }
-    if (timestampOffsetUs == C.TIME_UNSET) {
-      long desiredSampleTimestampUs =
-          firstSampleTimestampUs == MODE_SHARED
-              ? Assertions.checkNotNull(nextSampleTimestampUs.get())
-              : firstSampleTimestampUs;
-      timestampOffsetUs = desiredSampleTimestampUs - timeUs;
-      // Notify threads waiting for the timestamp offset to be determined.
-      notifyAll();
+
+    public synchronized long adjustSampleTimestamp(long j10) {
+        if (j10 == C.TIME_UNSET) {
+            return C.TIME_UNSET;
+        }
+        try {
+            if (this.timestampOffsetUs == C.TIME_UNSET) {
+                long jLongValue = this.firstSampleTimestampUs;
+                if (jLongValue == MODE_SHARED) {
+                    jLongValue = ((Long) Assertions.checkNotNull(this.nextSampleTimestampUs.get())).longValue();
+                }
+                this.timestampOffsetUs = jLongValue - j10;
+                notifyAll();
+            }
+            this.lastUnadjustedTimestampUs = j10;
+            return j10 + this.timestampOffsetUs;
+        } catch (Throwable th) {
+            throw th;
+        }
     }
-    lastUnadjustedTimestampUs = timeUs;
-    return timeUs + timestampOffsetUs;
-  }
 
-  /**
-   * Converts a 90 kHz clock timestamp to a timestamp in microseconds.
-   *
-   * @param pts A 90 kHz clock timestamp.
-   * @return The corresponding value in microseconds.
-   */
-  public static long ptsToUs(long pts) {
-    return (pts * C.MICROS_PER_SECOND) / 90000;
-  }
+    public synchronized long adjustTsTimestamp(long j10) {
+        if (j10 == C.TIME_UNSET) {
+            return C.TIME_UNSET;
+        }
+        try {
+            long j11 = this.lastUnadjustedTimestampUs;
+            if (j11 != C.TIME_UNSET) {
+                long jUsToNonWrappedPts = usToNonWrappedPts(j11);
+                long j12 = (4294967296L + jUsToNonWrappedPts) / MAX_PTS_PLUS_ONE;
+                long j13 = ((j12 - 1) * MAX_PTS_PLUS_ONE) + j10;
+                j10 += j12 * MAX_PTS_PLUS_ONE;
+                if (Math.abs(j13 - jUsToNonWrappedPts) < Math.abs(j10 - jUsToNonWrappedPts)) {
+                    j10 = j13;
+                }
+            }
+            return adjustSampleTimestamp(ptsToUs(j10));
+        } catch (Throwable th) {
+            throw th;
+        }
+    }
 
-  /**
-   * Converts a timestamp in microseconds to a 90 kHz clock timestamp, performing wraparound to keep
-   * the result within 33-bits.
-   *
-   * @param us A value in microseconds.
-   * @return The corresponding value as a 90 kHz clock timestamp, wrapped to 33 bits.
-   */
-  public static long usToWrappedPts(long us) {
-    return usToNonWrappedPts(us) % MAX_PTS_PLUS_ONE;
-  }
+    public synchronized long getFirstSampleTimestampUs() {
+        long j10;
+        j10 = this.firstSampleTimestampUs;
+        if (j10 == Long.MAX_VALUE || j10 == MODE_SHARED) {
+            j10 = C.TIME_UNSET;
+        }
+        return j10;
+    }
 
-  /**
-   * Converts a timestamp in microseconds to a 90 kHz clock timestamp.
-   *
-   * <p>Does not perform any wraparound. To get a 90 kHz timestamp suitable for use with MPEG-TS,
-   * use {@link #usToWrappedPts(long)}.
-   *
-   * @param us A value in microseconds.
-   * @return The corresponding value as a 90 kHz clock timestamp.
-   */
-  public static long usToNonWrappedPts(long us) {
-    return (us * 90000) / C.MICROS_PER_SECOND;
-  }
+    public synchronized long getLastAdjustedTimestampUs() {
+        long j10;
+        try {
+            j10 = this.lastUnadjustedTimestampUs;
+        } catch (Throwable th) {
+            throw th;
+        }
+        return j10 != C.TIME_UNSET ? j10 + this.timestampOffsetUs : getFirstSampleTimestampUs();
+    }
+
+    public synchronized long getTimestampOffsetUs() {
+        return this.timestampOffsetUs;
+    }
+
+    public synchronized void reset(long j10) {
+        this.firstSampleTimestampUs = j10;
+        this.timestampOffsetUs = j10 == Long.MAX_VALUE ? 0L : -9223372036854775807L;
+        this.lastUnadjustedTimestampUs = C.TIME_UNSET;
+    }
+
+    public synchronized void sharedInitializeOrWait(boolean z10, long j10) throws InterruptedException {
+        try {
+            Assertions.checkState(this.firstSampleTimestampUs == MODE_SHARED);
+            if (this.timestampOffsetUs != C.TIME_UNSET) {
+                return;
+            }
+            if (z10) {
+                this.nextSampleTimestampUs.set(Long.valueOf(j10));
+            } else {
+                while (this.timestampOffsetUs == C.TIME_UNSET) {
+                    wait();
+                }
+            }
+        } catch (Throwable th) {
+            throw th;
+        }
+    }
 }

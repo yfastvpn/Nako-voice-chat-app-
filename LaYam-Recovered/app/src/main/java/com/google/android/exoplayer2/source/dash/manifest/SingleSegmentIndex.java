@@ -1,82 +1,47 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.source.dash.manifest;
 
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.source.dash.DashSegmentIndex;
 
-/** A {@link DashSegmentIndex} that defines a single segment. */
-/* package */ final class SingleSegmentIndex implements DashSegmentIndex {
+/* JADX INFO: loaded from: classes2.dex */
+final class SingleSegmentIndex implements DashSegmentIndex {
+    private final RangedUri uri;
 
-  private final RangedUri uri;
+    public SingleSegmentIndex(RangedUri rangedUri) {
+        this.uri = rangedUri;
+    }
 
-  /**
-   * @param uri A {@link RangedUri} defining the location of the segment data.
-   */
-  public SingleSegmentIndex(RangedUri uri) {
-    this.uri = uri;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getDurationUs(long j10, long j11) {
+        return j11;
+    }
 
-  @Override
-  public long getSegmentNum(long timeUs, long periodDurationUs) {
-    return 0;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getFirstSegmentNum() {
+        return 0L;
+    }
 
-  @Override
-  public long getTimeUs(long segmentNum) {
-    return 0;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public int getSegmentCount(long j10) {
+        return 1;
+    }
 
-  @Override
-  public long getDurationUs(long segmentNum, long periodDurationUs) {
-    return periodDurationUs;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getSegmentNum(long j10, long j11) {
+        return 0L;
+    }
 
-  @Override
-  public RangedUri getSegmentUrl(long segmentNum) {
-    return uri;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public RangedUri getSegmentUrl(long j10) {
+        return this.uri;
+    }
 
-  @Override
-  public long getFirstSegmentNum() {
-    return 0;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getTimeUs(long j10) {
+        return 0L;
+    }
 
-  @Override
-  public long getFirstAvailableSegmentNum(long periodDurationUs, long nowUnixTimeUs) {
-    return 0;
-  }
-
-  @Override
-  public long getSegmentCount(long periodDurationUs) {
-    return 1;
-  }
-
-  @Override
-  public long getAvailableSegmentCount(long periodDurationUs, long nowUnixTimeUs) {
-    return 1;
-  }
-
-  @Override
-  public long getNextSegmentAvailableTimeUs(long periodDurationUs, long nowUnixTimeUs) {
-    return C.TIME_UNSET;
-  }
-
-  @Override
-  public boolean isExplicit() {
-    return true;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public boolean isExplicit() {
+        return true;
+    }
 }

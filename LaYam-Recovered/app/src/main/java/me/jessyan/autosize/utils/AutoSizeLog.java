@@ -1,29 +1,8 @@
-/*
- * Copyright 2018 JessYan
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package me.jessyan.autosize.utils;
 
 import android.util.Log;
 
-/**
- * ================================================
- * Created by JessYan on 2018/8/8 18:48
- * <a href="mailto:jess.yan.effort@gmail.com">Contact me</a>
- * <a href="https://github.com/JessYanCoding">Follow me</a>
- * ================================================
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class AutoSizeLog {
     private static final String TAG = "AndroidAutoSize";
     private static boolean debug;
@@ -32,29 +11,29 @@ public class AutoSizeLog {
         throw new IllegalStateException("you can't instantiate me!");
     }
 
+    public static void d(String str) {
+        if (debug) {
+            Log.d(TAG, str);
+        }
+    }
+
+    public static void e(String str) {
+        if (debug) {
+            Log.e(TAG, str);
+        }
+    }
+
     public static boolean isDebug() {
         return debug;
     }
 
-    public static void setDebug(boolean debug) {
-        AutoSizeLog.debug = debug;
+    public static void setDebug(boolean z10) {
+        debug = z10;
     }
 
-    public static void d(String message) {
+    public static void w(String str) {
         if (debug) {
-            Log.d(TAG, message);
-        }
-    }
-
-    public static void w(String message) {
-        if (debug) {
-            Log.w(TAG, message);
-        }
-    }
-
-    public static void e(String message) {
-        if (debug) {
-            Log.e(TAG, message);
+            Log.w(TAG, str);
         }
     }
 }

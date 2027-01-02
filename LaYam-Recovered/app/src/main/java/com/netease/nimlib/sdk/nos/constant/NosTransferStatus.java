@@ -1,43 +1,28 @@
 package com.netease.nimlib.sdk.nos.constant;
 
-/**
- * NOS文件传输状态枚举类
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum NosTransferStatus {
-
-    /**
-     * 默认状态，未开始
-     */
     def(0),
-    /**
-     * 正在传输
-     */
     transferring(1),
-    /**
-     * 传输成功
-     */
     transferred(2),
-    /**
-     * 传输失败
-     */
     fail(3);
 
     private int value;
 
-    NosTransferStatus(int value){
-        this.value = value;
+    NosTransferStatus(int i10) {
+        this.value = i10;
     }
 
-    public static NosTransferStatus statusOfValue(int status) {
-        for (NosTransferStatus e : values()) {
-            if (e.getValue() == status) {
-                return e;
+    public static NosTransferStatus statusOfValue(int i10) {
+        for (NosTransferStatus nosTransferStatus : values()) {
+            if (nosTransferStatus.getValue() == i10) {
+                return nosTransferStatus;
             }
         }
         return def;
     }
 
-    public int getValue(){
-        return value;
+    public int getValue() {
+        return this.value;
     }
 }

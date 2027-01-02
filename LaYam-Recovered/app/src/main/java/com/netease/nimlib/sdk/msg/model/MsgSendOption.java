@@ -1,29 +1,14 @@
 package com.netease.nimlib.sdk.msg.model;
 
-
-/**
- * 消息发送选项
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class MsgSendOption {
+    private NIMMessageAIConfigParams aiConfigParams;
 
-	/**
-	 * 用于配置 消息 AI 的参数类
-	 */
-	private NIMMessageAIConfigParams aiConfigParams;
+    public NIMMessageAIConfigParams getAiConfigParams() {
+        return this.aiConfigParams;
+    }
 
-	/**
-	 * 获取用于配置 消息 AI 的参数类
-	 * @return
-	 */
-	public NIMMessageAIConfigParams getAiConfigParams() {
-		return aiConfigParams;
-	}
-
-	/**
-	 * 设置用于配置 消息 AI 的参数类
-	 * @param aiConfigParams 用于配置 消息 AI 的参数类
-	 */
-	public void setAiConfigParams(NIMMessageAIConfigParams aiConfigParams) {
-		this.aiConfigParams = aiConfigParams;
-	}
+    public void setAiConfigParams(NIMMessageAIConfigParams nIMMessageAIConfigParams) {
+        this.aiConfigParams = nIMMessageAIConfigParams;
+    }
 }

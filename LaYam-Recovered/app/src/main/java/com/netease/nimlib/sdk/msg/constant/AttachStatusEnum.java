@@ -1,49 +1,29 @@
 package com.netease.nimlib.sdk.msg.constant;
 
-/**
- * 附件传输状态枚举类
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum AttachStatusEnum {
-
-    /**
-     * 默认状态，未开始
-     */
     def(0),
-    /**
-     * 正在传输
-     */
     transferring(1),
-    /**
-     * 传输成功
-     */
     transferred(2),
-
-    /**
-     * 传输失败
-     */
     fail(3),
-
-    /**
-     * 传输取消
-     */
     cancel(4);
 
     private int value;
 
-    AttachStatusEnum(int value) {
-        this.value = value;
+    AttachStatusEnum(int i10) {
+        this.value = i10;
     }
 
-    public static AttachStatusEnum statusOfValue(int status) {
-        for (AttachStatusEnum e : values()) {
-            if (e.getValue() == status) {
-                return e;
+    public static AttachStatusEnum statusOfValue(int i10) {
+        for (AttachStatusEnum attachStatusEnum : values()) {
+            if (attachStatusEnum.getValue() == i10) {
+                return attachStatusEnum;
             }
         }
         return def;
     }
 
     public int getValue() {
-        return value;
+        return this.value;
     }
 }

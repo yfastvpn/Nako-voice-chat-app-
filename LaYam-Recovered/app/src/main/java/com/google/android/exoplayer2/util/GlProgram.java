@@ -1,24 +1,6 @@
-/*
- * Copyright (C) 2022 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.util;
 
-import static com.google.android.exoplayer2.util.Assertions.checkNotNull;
-
 import android.content.Context;
-import android.opengl.GLES11Ext;
 import android.opengl.GLES20;
 import androidx.annotation.Nullable;
 import java.io.IOException;
@@ -26,385 +8,251 @@ import java.nio.Buffer;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Represents a GLSL shader program.
- *
- * <p>After constructing a program, keep a reference for its lifetime and call {@link #delete()} (or
- * release the current GL context) when it's no longer needed.
- */
+/* JADX INFO: loaded from: classes.dex */
 public final class GlProgram {
+    private static final int GL_SAMPLER_EXTERNAL_2D_Y2Y_EXT = 35815;
+    private final Map<String, Attribute> attributeByName;
+    private final Attribute[] attributes;
+    private final int programId;
+    private final Map<String, Uniform> uniformByName;
+    private final Uniform[] uniforms;
 
-  // https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_YUV_target.txt
-  private static final int GL_SAMPLER_EXTERNAL_2D_Y2Y_EXT = 0x8BE7;
-  /** The identifier of a compiled and linked GLSL shader program. */
-  private final int programId;
+    public static final class Attribute {
 
-  private final Attribute[] attributes;
-  private final Uniform[] uniforms;
-  private final Map<String, Attribute> attributeByName;
-  private final Map<String, Uniform> uniformByName;
+        @Nullable
+        private Buffer buffer;
+        private final int index;
+        private final int location;
+        public final String name;
+        private int size;
 
-  /**
-   * Compiles a GL shader program from vertex and fragment shader GLSL GLES20 code.
-   *
-   * @param context The {@link Context}.
-   * @param vertexShaderFilePath The path to a vertex shader program.
-   * @param fragmentShaderFilePath The path to a fragment shader program.
-   * @throws IOException When failing to read shader files.
-   */
-  public GlProgram(Context context, String vertexShaderFilePath, String fragmentShaderFilePath)
-      throws IOException {
-    this(
-        GlUtil.loadAsset(context, vertexShaderFilePath),
-        GlUtil.loadAsset(context, fragmentShaderFilePath));
-  }
+        private Attribute(String str, int i10, int i11) {
+            this.name = str;
+            this.index = i10;
+            this.location = i11;
+        }
 
-  /**
-   * Creates a GL shader program from vertex and fragment shader GLSL GLES20 code.
-   *
-   * <p>This involves slow steps, like compiling, linking, and switching the GL program, so do not
-   * call this in fast rendering loops.
-   *
-   * @param vertexShaderGlsl The vertex shader program.
-   * @param fragmentShaderGlsl The fragment shader program.
-   */
-  public GlProgram(String vertexShaderGlsl, String fragmentShaderGlsl) {
-    programId = GLES20.glCreateProgram();
-    GlUtil.checkGlError();
+        public static Attribute create(int i10, int i11) {
+            int[] iArr = new int[1];
+            GLES20.glGetProgramiv(i10, 35722, iArr, 0);
+            int i12 = iArr[0];
+            byte[] bArr = new byte[i12];
+            GLES20.glGetActiveAttrib(i10, i11, i12, new int[1], 0, new int[1], 0, new int[1], 0, bArr, 0);
+            String str = new String(bArr, 0, GlProgram.getCStringLength(bArr));
+            return new Attribute(str, i11, GlProgram.getAttributeLocation(i10, str));
+        }
 
-    // Add the vertex and fragment shaders.
-    addShader(programId, GLES20.GL_VERTEX_SHADER, vertexShaderGlsl);
-    addShader(programId, GLES20.GL_FRAGMENT_SHADER, fragmentShaderGlsl);
+        public void bind() {
+            Buffer buffer = (Buffer) Assertions.checkNotNull(this.buffer, "call setBuffer before bind");
+            GLES20.glBindBuffer(34962, 0);
+            GLES20.glVertexAttribPointer(this.location, this.size, 5126, false, 0, buffer);
+            GLES20.glEnableVertexAttribArray(this.index);
+            GlUtil.checkGlError();
+        }
 
-    // Link and use the program, and enumerate attributes/uniforms.
-    GLES20.glLinkProgram(programId);
-    int[] linkStatus = new int[] {GLES20.GL_FALSE};
-    GLES20.glGetProgramiv(programId, GLES20.GL_LINK_STATUS, linkStatus, /* offset= */ 0);
-    if (linkStatus[0] != GLES20.GL_TRUE) {
-      GlUtil.throwGlException(
-          "Unable to link shader program: \n" + GLES20.glGetProgramInfoLog(programId));
-    }
-    GLES20.glUseProgram(programId);
-    attributeByName = new HashMap<>();
-    int[] attributeCount = new int[1];
-    GLES20.glGetProgramiv(programId, GLES20.GL_ACTIVE_ATTRIBUTES, attributeCount, /* offset= */ 0);
-    attributes = new Attribute[attributeCount[0]];
-    for (int i = 0; i < attributeCount[0]; i++) {
-      Attribute attribute = Attribute.create(programId, i);
-      attributes[i] = attribute;
-      attributeByName.put(attribute.name, attribute);
-    }
-    uniformByName = new HashMap<>();
-    int[] uniformCount = new int[1];
-    GLES20.glGetProgramiv(programId, GLES20.GL_ACTIVE_UNIFORMS, uniformCount, /* offset= */ 0);
-    uniforms = new Uniform[uniformCount[0]];
-    for (int i = 0; i < uniformCount[0]; i++) {
-      Uniform uniform = Uniform.create(programId, i);
-      uniforms[i] = uniform;
-      uniformByName.put(uniform.name, uniform);
-    }
-    GlUtil.checkGlError();
-  }
-
-  private static void addShader(int programId, int type, String glsl) {
-    int shader = GLES20.glCreateShader(type);
-    GLES20.glShaderSource(shader, glsl);
-    GLES20.glCompileShader(shader);
-
-    int[] result = new int[] {GLES20.GL_FALSE};
-    GLES20.glGetShaderiv(shader, GLES20.GL_COMPILE_STATUS, result, /* offset= */ 0);
-    if (result[0] != GLES20.GL_TRUE) {
-      GlUtil.throwGlException(GLES20.glGetShaderInfoLog(shader) + ", source: " + glsl);
+        public void setBuffer(float[] fArr, int i10) {
+            this.buffer = GlUtil.createBuffer(fArr);
+            this.size = i10;
+        }
     }
 
-    GLES20.glAttachShader(programId, shader);
-    GLES20.glDeleteShader(shader);
-    GlUtil.checkGlError();
-  }
+    public static final class Uniform {
+        private final int location;
+        public final String name;
+        private int texId;
+        private int texUnitIndex;
+        private final int type;
+        private final float[] value = new float[16];
 
-  private static int getAttributeLocation(int programId, String attributeName) {
-    return GLES20.glGetAttribLocation(programId, attributeName);
-  }
+        private Uniform(String str, int i10, int i11) {
+            this.name = str;
+            this.location = i10;
+            this.type = i11;
+        }
 
-  /** Returns the location of an {@link Attribute}. */
-  private int getAttributeLocation(String attributeName) {
-    return getAttributeLocation(programId, attributeName);
-  }
+        public static Uniform create(int i10, int i11) {
+            int[] iArr = new int[1];
+            GLES20.glGetProgramiv(i10, 35719, iArr, 0);
+            int[] iArr2 = new int[1];
+            int i12 = iArr[0];
+            byte[] bArr = new byte[i12];
+            GLES20.glGetActiveUniform(i10, i11, i12, new int[1], 0, new int[1], 0, iArr2, 0, bArr, 0);
+            String str = new String(bArr, 0, GlProgram.getCStringLength(bArr));
+            return new Uniform(str, GlProgram.getUniformLocation(i10, str), iArr2[0]);
+        }
 
-  private static int getUniformLocation(int programId, String uniformName) {
-    return GLES20.glGetUniformLocation(programId, uniformName);
-  }
+        public void bind() {
+            switch (this.type) {
+                case 5126:
+                    GLES20.glUniform1fv(this.location, 1, this.value, 0);
+                    GlUtil.checkGlError();
+                    return;
+                case 35664:
+                    GLES20.glUniform2fv(this.location, 1, this.value, 0);
+                    GlUtil.checkGlError();
+                    return;
+                case 35665:
+                    GLES20.glUniform3fv(this.location, 1, this.value, 0);
+                    GlUtil.checkGlError();
+                    return;
+                case 35675:
+                    GLES20.glUniformMatrix3fv(this.location, 1, false, this.value, 0);
+                    GlUtil.checkGlError();
+                    return;
+                case 35676:
+                    GLES20.glUniformMatrix4fv(this.location, 1, false, this.value, 0);
+                    GlUtil.checkGlError();
+                    return;
+                case 35678:
+                case GlProgram.GL_SAMPLER_EXTERNAL_2D_Y2Y_EXT /* 35815 */:
+                case 36198:
+                    if (this.texId == 0) {
+                        throw new IllegalStateException("No call to setSamplerTexId() before bind.");
+                    }
+                    GLES20.glActiveTexture(this.texUnitIndex + 33984);
+                    GlUtil.checkGlError();
+                    GlUtil.bindTexture(this.type == 35678 ? 3553 : 36197, this.texId);
+                    GLES20.glUniform1i(this.location, this.texUnitIndex);
+                    GlUtil.checkGlError();
+                    return;
+                default:
+                    throw new IllegalStateException("Unexpected uniform type: " + this.type);
+            }
+        }
 
-  /** Returns the location of a {@link Uniform}. */
-  public int getUniformLocation(String uniformName) {
-    return getUniformLocation(programId, uniformName);
-  }
+        public void setFloat(float f10) {
+            this.value[0] = f10;
+        }
 
-  /**
-   * Uses the program.
-   *
-   * <p>Call this in the rendering loop to switch between different programs.
-   */
-  public void use() {
-    GLES20.glUseProgram(programId);
-    GlUtil.checkGlError();
-  }
+        public void setFloats(float[] fArr) {
+            System.arraycopy(fArr, 0, this.value, 0, fArr.length);
+        }
 
-  /** Deletes the program. Deleted programs cannot be used again. */
-  public void delete() {
-    GLES20.glDeleteProgram(programId);
-    GlUtil.checkGlError();
-  }
-
-  /**
-   * Returns the location of an {@link Attribute}, which has been enabled as a vertex attribute
-   * array.
-   */
-  public int getAttributeArrayLocationAndEnable(String attributeName) {
-    int location = getAttributeLocation(attributeName);
-    GLES20.glEnableVertexAttribArray(location);
-    GlUtil.checkGlError();
-    return location;
-  }
-
-  /** Sets a float buffer type attribute. */
-  public void setBufferAttribute(String name, float[] values, int size) {
-    checkNotNull(attributeByName.get(name)).setBuffer(values, size);
-  }
-
-  /**
-   * Sets a texture sampler type uniform.
-   *
-   * @param name The uniform's name.
-   * @param texId The texture identifier.
-   * @param texUnitIndex The texture unit index. Use a different index (0, 1, 2, ...) for each
-   *     texture sampler in the program.
-   */
-  public void setSamplerTexIdUniform(String name, int texId, int texUnitIndex) {
-    checkNotNull(uniformByName.get(name)).setSamplerTexId(texId, texUnitIndex);
-  }
-
-  /** Sets a float type uniform. */
-  public void setFloatUniform(String name, float value) {
-    checkNotNull(uniformByName.get(name)).setFloat(value);
-  }
-
-  /** Sets a float array type uniform. */
-  public void setFloatsUniform(String name, float[] value) {
-    checkNotNull(uniformByName.get(name)).setFloats(value);
-  }
-
-  /** Binds all attributes and uniforms in the program. */
-  public void bindAttributesAndUniforms() {
-    for (Attribute attribute : attributes) {
-      attribute.bind();
-    }
-    for (Uniform uniform : uniforms) {
-      uniform.bind();
-    }
-  }
-
-  /** Returns the length of the null-terminated C string in {@code cString}. */
-  private static int getCStringLength(byte[] cString) {
-    for (int i = 0; i < cString.length; ++i) {
-      if (cString[i] == '\0') {
-        return i;
-      }
-    }
-    return cString.length;
-  }
-
-  /**
-   * GL attribute, which can be attached to a buffer with {@link Attribute#setBuffer(float[], int)}.
-   */
-  private static final class Attribute {
-
-    /* Returns the attribute at the given index in the program. */
-    public static Attribute create(int programId, int index) {
-      int[] length = new int[1];
-      GLES20.glGetProgramiv(
-          programId, GLES20.GL_ACTIVE_ATTRIBUTE_MAX_LENGTH, length, /* offset= */ 0);
-      byte[] nameBytes = new byte[length[0]];
-
-      GLES20.glGetActiveAttrib(
-          programId,
-          index,
-          length[0],
-          /* unusedLength */ new int[1],
-          /* lengthOffset= */ 0,
-          /* unusedSize */ new int[1],
-          /* sizeOffset= */ 0,
-          /* unusedType */ new int[1],
-          /* typeOffset= */ 0,
-          nameBytes,
-          /* nameOffset= */ 0);
-      String name = new String(nameBytes, /* offset= */ 0, getCStringLength(nameBytes));
-      int location = getAttributeLocation(programId, name);
-
-      return new Attribute(name, index, location);
+        public void setSamplerTexId(int i10, int i11) {
+            this.texId = i10;
+            this.texUnitIndex = i11;
+        }
     }
 
-    /** The name of the attribute in the GLSL sources. */
-    public final String name;
-
-    private final int index;
-    private final int location;
-
-    @Nullable private Buffer buffer;
-    private int size;
-
-    private Attribute(String name, int index, int location) {
-      this.name = name;
-      this.index = index;
-      this.location = location;
+    public GlProgram(Context context, String str, String str2) throws IOException {
+        this(GlUtil.loadAsset(context, str), GlUtil.loadAsset(context, str2));
     }
 
-    /**
-     * Configures {@link #bind()} to attach vertices in {@code buffer} (each of size {@code size}
-     * elements) to this {@link Attribute}.
-     *
-     * @param buffer Buffer to bind to this attribute.
-     * @param size Number of elements per vertex.
-     */
-    public void setBuffer(float[] buffer, int size) {
-      this.buffer = GlUtil.createBuffer(buffer);
-      this.size = size;
+    private static void addShader(int i10, int i11, String str) {
+        int iGlCreateShader = GLES20.glCreateShader(i11);
+        GLES20.glShaderSource(iGlCreateShader, str);
+        GLES20.glCompileShader(iGlCreateShader);
+        int[] iArr = {0};
+        GLES20.glGetShaderiv(iGlCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 1) {
+            GlUtil.throwGlException(GLES20.glGetShaderInfoLog(iGlCreateShader) + ", source: " + str);
+        }
+        GLES20.glAttachShader(i10, iGlCreateShader);
+        GLES20.glDeleteShader(iGlCreateShader);
+        GlUtil.checkGlError();
     }
 
-    /**
-     * Sets the vertex attribute to whatever was attached via {@link #setBuffer(float[], int)}.
-     *
-     * <p>Should be called before each drawing call.
-     */
-    public void bind() {
-      Buffer buffer = checkNotNull(this.buffer, "call setBuffer before bind");
-      GLES20.glBindBuffer(GLES20.GL_ARRAY_BUFFER, /* buffer= */ 0);
-      GLES20.glVertexAttribPointer(
-          location, size, GLES20.GL_FLOAT, /* normalized= */ false, /* stride= */ 0, buffer);
-      GLES20.glEnableVertexAttribArray(index);
-      GlUtil.checkGlError();
-    }
-  }
-
-  /**
-   * GL uniform, which can be attached to a sampler using {@link Uniform#setSamplerTexId(int, int)}.
-   */
-  private static final class Uniform {
-
-    /** Returns the uniform at the given index in the program. */
-    public static Uniform create(int programId, int index) {
-      int[] length = new int[1];
-      GLES20.glGetProgramiv(
-          programId, GLES20.GL_ACTIVE_UNIFORM_MAX_LENGTH, length, /* offset= */ 0);
-
-      int[] type = new int[1];
-      byte[] nameBytes = new byte[length[0]];
-
-      GLES20.glGetActiveUniform(
-          programId,
-          index,
-          length[0],
-          /* unusedLength */ new int[1],
-          /* lengthOffset= */ 0,
-          /* unusedSize */ new int[1],
-          /*sizeOffset= */ 0,
-          type,
-          /* typeOffset= */ 0,
-          nameBytes,
-          /* nameOffset= */ 0);
-      String name = new String(nameBytes, /* offset= */ 0, getCStringLength(nameBytes));
-      int location = getUniformLocation(programId, name);
-
-      return new Uniform(name, location, type[0]);
+    /* JADX INFO: Access modifiers changed from: private */
+    public static int getAttributeLocation(int i10, String str) {
+        return GLES20.glGetAttribLocation(i10, str);
     }
 
-    /** The name of the uniform in the GLSL sources. */
-    public final String name;
-
-    private final int location;
-    private final int type;
-    private final float[] value;
-
-    private int texId;
-    private int texUnitIndex;
-
-    private Uniform(String name, int location, int type) {
-      this.name = name;
-      this.location = location;
-      this.type = type;
-      this.value = new float[16];
+    /* JADX INFO: Access modifiers changed from: private */
+    public static int getCStringLength(byte[] bArr) {
+        for (int i10 = 0; i10 < bArr.length; i10++) {
+            if (bArr[i10] == 0) {
+                return i10;
+            }
+        }
+        return bArr.length;
     }
 
-    /**
-     * Configures {@link #bind()} to use the specified {@code texId} for this sampler uniform.
-     *
-     * @param texId The GL texture identifier from which to sample.
-     * @param texUnitIndex The GL texture unit index.
-     */
-    public void setSamplerTexId(int texId, int texUnitIndex) {
-      this.texId = texId;
-      this.texUnitIndex = texUnitIndex;
+    /* JADX INFO: Access modifiers changed from: private */
+    public static int getUniformLocation(int i10, String str) {
+        return GLES20.glGetUniformLocation(i10, str);
     }
 
-    /** Configures {@link #bind()} to use the specified float {@code value} for this uniform. */
-    public void setFloat(float value) {
-      this.value[0] = value;
+    public void bindAttributesAndUniforms() {
+        for (Attribute attribute : this.attributes) {
+            attribute.bind();
+        }
+        for (Uniform uniform : this.uniforms) {
+            uniform.bind();
+        }
     }
 
-    /** Configures {@link #bind()} to use the specified float[] {@code value} for this uniform. */
-    public void setFloats(float[] value) {
-      System.arraycopy(value, /* srcPos= */ 0, this.value, /* destPos= */ 0, value.length);
+    public void delete() {
+        GLES20.glDeleteProgram(this.programId);
+        GlUtil.checkGlError();
     }
 
-    /**
-     * Sets the uniform to whatever value was passed via {@link #setSamplerTexId(int, int)}, {@link
-     * #setFloat(float)} or {@link #setFloats(float[])}.
-     *
-     * <p>Should be called before each drawing call.
-     */
-    public void bind() {
-      switch (type) {
-        case GLES20.GL_FLOAT:
-          GLES20.glUniform1fv(location, /* count= */ 1, value, /* offset= */ 0);
-          GlUtil.checkGlError();
-          break;
-        case GLES20.GL_FLOAT_VEC2:
-          GLES20.glUniform2fv(location, /* count= */ 1, value, /* offset= */ 0);
-          GlUtil.checkGlError();
-          break;
-        case GLES20.GL_FLOAT_VEC3:
-          GLES20.glUniform3fv(location, /* count= */ 1, value, /* offset= */ 0);
-          GlUtil.checkGlError();
-          break;
-        case GLES20.GL_FLOAT_MAT3:
-          GLES20.glUniformMatrix3fv(
-              location, /* count= */ 1, /* transpose= */ false, value, /* offset= */ 0);
-          GlUtil.checkGlError();
-          break;
-        case GLES20.GL_FLOAT_MAT4:
-          GLES20.glUniformMatrix4fv(
-              location, /* count= */ 1, /* transpose= */ false, value, /* offset= */ 0);
-          GlUtil.checkGlError();
-          break;
-        case GLES20.GL_SAMPLER_2D:
-        case GLES11Ext.GL_SAMPLER_EXTERNAL_OES:
-        case GL_SAMPLER_EXTERNAL_2D_Y2Y_EXT:
-          if (texId == 0) {
-            throw new IllegalStateException("No call to setSamplerTexId() before bind.");
-          }
-          GLES20.glActiveTexture(GLES20.GL_TEXTURE0 + texUnitIndex);
-          GlUtil.checkGlError();
-          GlUtil.bindTexture(
-              type == GLES20.GL_SAMPLER_2D
-                  ? GLES20.GL_TEXTURE_2D
-                  : GLES11Ext.GL_TEXTURE_EXTERNAL_OES,
-              texId);
-          GLES20.glUniform1i(location, texUnitIndex);
-          GlUtil.checkGlError();
-          break;
-        default:
-          throw new IllegalStateException("Unexpected uniform type: " + type);
-      }
+    public int getAttributeArrayLocationAndEnable(String str) {
+        int attributeLocation = getAttributeLocation(str);
+        GLES20.glEnableVertexAttribArray(attributeLocation);
+        GlUtil.checkGlError();
+        return attributeLocation;
     }
-  }
+
+    public void setBufferAttribute(String str, float[] fArr, int i10) {
+        ((Attribute) Assertions.checkNotNull(this.attributeByName.get(str))).setBuffer(fArr, i10);
+    }
+
+    public void setFloatUniform(String str, float f10) {
+        ((Uniform) Assertions.checkNotNull(this.uniformByName.get(str))).setFloat(f10);
+    }
+
+    public void setFloatsUniform(String str, float[] fArr) {
+        ((Uniform) Assertions.checkNotNull(this.uniformByName.get(str))).setFloats(fArr);
+    }
+
+    public void setSamplerTexIdUniform(String str, int i10, int i11) {
+        ((Uniform) Assertions.checkNotNull(this.uniformByName.get(str))).setSamplerTexId(i10, i11);
+    }
+
+    public void use() {
+        GLES20.glUseProgram(this.programId);
+        GlUtil.checkGlError();
+    }
+
+    private int getAttributeLocation(String str) {
+        return getAttributeLocation(this.programId, str);
+    }
+
+    public int getUniformLocation(String str) {
+        return getUniformLocation(this.programId, str);
+    }
+
+    public GlProgram(String str, String str2) {
+        int iGlCreateProgram = GLES20.glCreateProgram();
+        this.programId = iGlCreateProgram;
+        GlUtil.checkGlError();
+        addShader(iGlCreateProgram, 35633, str);
+        addShader(iGlCreateProgram, 35632, str2);
+        GLES20.glLinkProgram(iGlCreateProgram);
+        int[] iArr = {0};
+        GLES20.glGetProgramiv(iGlCreateProgram, 35714, iArr, 0);
+        if (iArr[0] != 1) {
+            GlUtil.throwGlException("Unable to link shader program: \n" + GLES20.glGetProgramInfoLog(iGlCreateProgram));
+        }
+        GLES20.glUseProgram(iGlCreateProgram);
+        this.attributeByName = new HashMap();
+        int[] iArr2 = new int[1];
+        GLES20.glGetProgramiv(iGlCreateProgram, 35721, iArr2, 0);
+        this.attributes = new Attribute[iArr2[0]];
+        for (int i10 = 0; i10 < iArr2[0]; i10++) {
+            Attribute attributeCreate = Attribute.create(this.programId, i10);
+            this.attributes[i10] = attributeCreate;
+            this.attributeByName.put(attributeCreate.name, attributeCreate);
+        }
+        this.uniformByName = new HashMap();
+        int[] iArr3 = new int[1];
+        GLES20.glGetProgramiv(this.programId, 35718, iArr3, 0);
+        this.uniforms = new Uniform[iArr3[0]];
+        for (int i11 = 0; i11 < iArr3[0]; i11++) {
+            Uniform uniformCreate = Uniform.create(this.programId, i11);
+            this.uniforms[i11] = uniformCreate;
+            this.uniformByName.put(uniformCreate.name, uniformCreate);
+        }
+        GlUtil.checkGlError();
+    }
 }

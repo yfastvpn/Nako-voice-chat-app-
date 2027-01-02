@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.drm;
 
 import android.os.Parcel;
@@ -21,7 +6,6 @@ import android.text.TextUtils;
 import androidx.annotation.CheckResult;
 import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.C;
-import com.google.android.exoplayer2.drm.DrmInitData.SchemeData;
 import com.google.android.exoplayer2.util.Assertions;
 import com.google.android.exoplayer2.util.Util;
 import java.util.ArrayList;
@@ -30,370 +14,250 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 
-/** Initialization data for one or more DRM schemes. */
+/* JADX INFO: loaded from: classes2.dex */
 public final class DrmInitData implements Comparator<SchemeData>, Parcelable {
-
-  /**
-   * Merges {@link DrmInitData} obtained from a media manifest and a media stream.
-   *
-   * <p>The result is generated as follows.
-   *
-   * <ol>
-   *   <li>Include all {@link SchemeData}s from {@code manifestData} where {@link
-   *       SchemeData#hasData()} is true.
-   *   <li>Include all {@link SchemeData}s in {@code mediaData} where {@link SchemeData#hasData()}
-   *       is true and for which we did not include an entry from the manifest targeting the same
-   *       UUID.
-   *   <li>If available, the scheme type from the manifest is used. If not, the scheme type from the
-   *       media is used.
-   * </ol>
-   *
-   * @param manifestData DRM session acquisition data obtained from the manifest.
-   * @param mediaData DRM session acquisition data obtained from the media.
-   * @return A {@link DrmInitData} obtained from merging a media manifest and a media stream.
-   */
-  @Nullable
-  public static DrmInitData createSessionCreationData(
-      @Nullable DrmInitData manifestData, @Nullable DrmInitData mediaData) {
-    ArrayList<SchemeData> result = new ArrayList<>();
-    String schemeType = null;
-    if (manifestData != null) {
-      schemeType = manifestData.schemeType;
-      for (SchemeData data : manifestData.schemeDatas) {
-        if (data.hasData()) {
-          result.add(data);
-        }
-      }
-    }
-
-    if (mediaData != null) {
-      if (schemeType == null) {
-        schemeType = mediaData.schemeType;
-      }
-      int manifestDatasCount = result.size();
-      for (SchemeData data : mediaData.schemeDatas) {
-        if (data.hasData() && !containsSchemeDataWithUuid(result, manifestDatasCount, data.uuid)) {
-          result.add(data);
-        }
-      }
-    }
-
-    return result.isEmpty() ? null : new DrmInitData(schemeType, result);
-  }
-
-  private final SchemeData[] schemeDatas;
-
-  // Lazily initialized hashcode.
-  private int hashCode;
-
-  /** The protection scheme type, or null if not applicable or unknown. */
-  @Nullable public final String schemeType;
-
-  /** Number of {@link SchemeData}s. */
-  public final int schemeDataCount;
-
-  /**
-   * @param schemeDatas Scheme initialization data for possibly multiple DRM schemes.
-   */
-  public DrmInitData(List<SchemeData> schemeDatas) {
-    this(null, false, schemeDatas.toArray(new SchemeData[0]));
-  }
-
-  /**
-   * @param schemeType See {@link #schemeType}.
-   * @param schemeDatas Scheme initialization data for possibly multiple DRM schemes.
-   */
-  public DrmInitData(@Nullable String schemeType, List<SchemeData> schemeDatas) {
-    this(schemeType, false, schemeDatas.toArray(new SchemeData[0]));
-  }
-
-  /**
-   * @param schemeDatas Scheme initialization data for possibly multiple DRM schemes.
-   */
-  public DrmInitData(SchemeData... schemeDatas) {
-    this(null, schemeDatas);
-  }
-
-  /**
-   * @param schemeType See {@link #schemeType}.
-   * @param schemeDatas Scheme initialization data for possibly multiple DRM schemes.
-   */
-  public DrmInitData(@Nullable String schemeType, SchemeData... schemeDatas) {
-    this(schemeType, true, schemeDatas);
-  }
-
-  private DrmInitData(
-      @Nullable String schemeType, boolean cloneSchemeDatas, SchemeData... schemeDatas) {
-    this.schemeType = schemeType;
-    if (cloneSchemeDatas) {
-      schemeDatas = schemeDatas.clone();
-    }
-    this.schemeDatas = schemeDatas;
-    schemeDataCount = schemeDatas.length;
-    // Sorting ensures that universal scheme data (i.e. data that applies to all schemes) is matched
-    // last. It's also required by the equals and hashcode implementations.
-    Arrays.sort(this.schemeDatas, this);
-  }
-
-  /* package */ DrmInitData(Parcel in) {
-    schemeType = in.readString();
-    schemeDatas = Util.castNonNull(in.createTypedArray(SchemeData.CREATOR));
-    schemeDataCount = schemeDatas.length;
-  }
-
-  /**
-   * Retrieves the {@link SchemeData} at a given index.
-   *
-   * @param index The index of the scheme to return. Must not exceed {@link #schemeDataCount}.
-   * @return The {@link SchemeData} at the specified index.
-   */
-  public SchemeData get(int index) {
-    return schemeDatas[index];
-  }
-
-  /**
-   * Returns a copy with the specified protection scheme type.
-   *
-   * @param schemeType A protection scheme type. May be null.
-   * @return A copy with the specified protection scheme type.
-   */
-  @CheckResult
-  public DrmInitData copyWithSchemeType(@Nullable String schemeType) {
-    if (Util.areEqual(this.schemeType, schemeType)) {
-      return this;
-    }
-    return new DrmInitData(schemeType, false, schemeDatas);
-  }
-
-  /**
-   * Returns an instance containing the {@link #schemeDatas} from both this and {@code other}. The
-   * {@link #schemeType} of the instances being merged must either match, or at least one scheme
-   * type must be {@code null}.
-   *
-   * @param drmInitData The instance to merge.
-   * @return The merged result.
-   */
-  public DrmInitData merge(DrmInitData drmInitData) {
-    Assertions.checkState(
-        schemeType == null
-            || drmInitData.schemeType == null
-            || TextUtils.equals(schemeType, drmInitData.schemeType));
-    String mergedSchemeType = schemeType != null ? this.schemeType : drmInitData.schemeType;
-    SchemeData[] mergedSchemeDatas =
-        Util.nullSafeArrayConcatenation(schemeDatas, drmInitData.schemeDatas);
-    return new DrmInitData(mergedSchemeType, mergedSchemeDatas);
-  }
-
-  @Override
-  public int hashCode() {
-    if (hashCode == 0) {
-      int result = (schemeType == null ? 0 : schemeType.hashCode());
-      result = 31 * result + Arrays.hashCode(schemeDatas);
-      hashCode = result;
-    }
-    return hashCode;
-  }
-
-  @Override
-  public boolean equals(@Nullable Object obj) {
-    if (this == obj) {
-      return true;
-    }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
-    }
-    DrmInitData other = (DrmInitData) obj;
-    return Util.areEqual(schemeType, other.schemeType)
-        && Arrays.equals(schemeDatas, other.schemeDatas);
-  }
-
-  @Override
-  public int compare(SchemeData first, SchemeData second) {
-    return C.UUID_NIL.equals(first.uuid)
-        ? (C.UUID_NIL.equals(second.uuid) ? 0 : 1)
-        : first.uuid.compareTo(second.uuid);
-  }
-
-  // Parcelable implementation.
-
-  @Override
-  public int describeContents() {
-    return 0;
-  }
-
-  @Override
-  public void writeToParcel(Parcel dest, int flags) {
-    dest.writeString(schemeType);
-    dest.writeTypedArray(schemeDatas, 0);
-  }
-
-  public static final Parcelable.Creator<DrmInitData> CREATOR =
-      new Parcelable.Creator<DrmInitData>() {
-
-        @Override
-        public DrmInitData createFromParcel(Parcel in) {
-          return new DrmInitData(in);
+    public static final Parcelable.Creator<DrmInitData> CREATOR = new Parcelable.Creator<DrmInitData>() { // from class: com.google.android.exoplayer2.drm.DrmInitData.1
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public DrmInitData createFromParcel(Parcel parcel) {
+            return new DrmInitData(parcel);
         }
 
-        @Override
-        public DrmInitData[] newArray(int size) {
-          return new DrmInitData[size];
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public DrmInitData[] newArray(int i10) {
+            return new DrmInitData[i10];
         }
-      };
-
-  // Internal methods.
-
-  private static boolean containsSchemeDataWithUuid(
-      ArrayList<SchemeData> datas, int limit, UUID uuid) {
-    for (int i = 0; i < limit; i++) {
-      if (datas.get(i).uuid.equals(uuid)) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /** Scheme initialization data. */
-  public static final class SchemeData implements Parcelable {
-
-    // Lazily initialized hashcode.
+    };
     private int hashCode;
+    public final int schemeDataCount;
+    private final SchemeData[] schemeDatas;
 
-    /**
-     * The {@link UUID} of the DRM scheme, or {@link C#UUID_NIL} if the data is universal (i.e.
-     * applies to all schemes).
-     */
-    public final UUID uuid;
-    /** The URL of the server to which license requests should be made. May be null if unknown. */
-    @Nullable public final String licenseServerUrl;
-    /** The mimeType of {@link #data}. */
-    public final String mimeType;
-    /** The initialization data. May be null for scheme support checks only. */
-    @Nullable public final byte[] data;
+    @Nullable
+    public final String schemeType;
 
-    /**
-     * @param uuid The {@link UUID} of the DRM scheme, or {@link C#UUID_NIL} if the data is
-     *     universal (i.e. applies to all schemes).
-     * @param mimeType See {@link #mimeType}.
-     * @param data See {@link #data}.
-     */
-    public SchemeData(UUID uuid, String mimeType, @Nullable byte[] data) {
-      this(uuid, /* licenseServerUrl= */ null, mimeType, data);
-    }
+    public static final class SchemeData implements Parcelable {
+        public static final Parcelable.Creator<SchemeData> CREATOR = new Parcelable.Creator<SchemeData>() { // from class: com.google.android.exoplayer2.drm.DrmInitData.SchemeData.1
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // android.os.Parcelable.Creator
+            public SchemeData createFromParcel(Parcel parcel) {
+                return new SchemeData(parcel);
+            }
 
-    /**
-     * @param uuid The {@link UUID} of the DRM scheme, or {@link C#UUID_NIL} if the data is
-     *     universal (i.e. applies to all schemes).
-     * @param licenseServerUrl See {@link #licenseServerUrl}.
-     * @param mimeType See {@link #mimeType}.
-     * @param data See {@link #data}.
-     */
-    public SchemeData(
-        UUID uuid, @Nullable String licenseServerUrl, String mimeType, @Nullable byte[] data) {
-      this.uuid = Assertions.checkNotNull(uuid);
-      this.licenseServerUrl = licenseServerUrl;
-      this.mimeType = Assertions.checkNotNull(mimeType);
-      this.data = data;
-    }
-
-    /* package */ SchemeData(Parcel in) {
-      uuid = new UUID(in.readLong(), in.readLong());
-      licenseServerUrl = in.readString();
-      mimeType = Util.castNonNull(in.readString());
-      data = in.createByteArray();
-    }
-
-    /**
-     * Returns whether this initialization data applies to the specified scheme.
-     *
-     * @param schemeUuid The scheme {@link UUID}.
-     * @return Whether this initialization data applies to the specified scheme.
-     */
-    public boolean matches(UUID schemeUuid) {
-      return C.UUID_NIL.equals(uuid) || schemeUuid.equals(uuid);
-    }
-
-    /**
-     * Returns whether this {@link SchemeData} can be used to replace {@code other}.
-     *
-     * @param other A {@link SchemeData}.
-     * @return Whether this {@link SchemeData} can be used to replace {@code other}.
-     */
-    public boolean canReplace(SchemeData other) {
-      return hasData() && !other.hasData() && matches(other.uuid);
-    }
-
-    /** Returns whether {@link #data} is non-null. */
-    public boolean hasData() {
-      return data != null;
-    }
-
-    /**
-     * Returns a copy of this instance with the specified data.
-     *
-     * @param data The data to include in the copy.
-     * @return The new instance.
-     */
-    @CheckResult
-    public SchemeData copyWithData(@Nullable byte[] data) {
-      return new SchemeData(uuid, licenseServerUrl, mimeType, data);
-    }
-
-    @Override
-    public boolean equals(@Nullable Object obj) {
-      if (!(obj instanceof SchemeData)) {
-        return false;
-      }
-      if (obj == this) {
-        return true;
-      }
-      SchemeData other = (SchemeData) obj;
-      return Util.areEqual(licenseServerUrl, other.licenseServerUrl)
-          && Util.areEqual(mimeType, other.mimeType)
-          && Util.areEqual(uuid, other.uuid)
-          && Arrays.equals(data, other.data);
-    }
-
-    @Override
-    public int hashCode() {
-      if (hashCode == 0) {
-        int result = uuid.hashCode();
-        result = 31 * result + (licenseServerUrl == null ? 0 : licenseServerUrl.hashCode());
-        result = 31 * result + mimeType.hashCode();
-        result = 31 * result + Arrays.hashCode(data);
-        hashCode = result;
-      }
-      return hashCode;
-    }
-
-    // Parcelable implementation.
-
-    @Override
-    public int describeContents() {
-      return 0;
-    }
-
-    @Override
-    public void writeToParcel(Parcel dest, int flags) {
-      dest.writeLong(uuid.getMostSignificantBits());
-      dest.writeLong(uuid.getLeastSignificantBits());
-      dest.writeString(licenseServerUrl);
-      dest.writeString(mimeType);
-      dest.writeByteArray(data);
-    }
-
-    public static final Parcelable.Creator<SchemeData> CREATOR =
-        new Parcelable.Creator<SchemeData>() {
-
-          @Override
-          public SchemeData createFromParcel(Parcel in) {
-            return new SchemeData(in);
-          }
-
-          @Override
-          public SchemeData[] newArray(int size) {
-            return new SchemeData[size];
-          }
+            /* JADX WARN: Can't rename method to resolve collision */
+            @Override // android.os.Parcelable.Creator
+            public SchemeData[] newArray(int i10) {
+                return new SchemeData[i10];
+            }
         };
-  }
+
+        @Nullable
+        public final byte[] data;
+        private int hashCode;
+
+        @Nullable
+        public final String licenseServerUrl;
+        public final String mimeType;
+        public final UUID uuid;
+
+        public SchemeData(UUID uuid, String str, @Nullable byte[] bArr) {
+            this(uuid, null, str, bArr);
+        }
+
+        public boolean canReplace(SchemeData schemeData) {
+            return hasData() && !schemeData.hasData() && matches(schemeData.uuid);
+        }
+
+        @CheckResult
+        public SchemeData copyWithData(@Nullable byte[] bArr) {
+            return new SchemeData(this.uuid, this.licenseServerUrl, this.mimeType, bArr);
+        }
+
+        @Override // android.os.Parcelable
+        public int describeContents() {
+            return 0;
+        }
+
+        public boolean equals(@Nullable Object obj) {
+            if (!(obj instanceof SchemeData)) {
+                return false;
+            }
+            if (obj == this) {
+                return true;
+            }
+            SchemeData schemeData = (SchemeData) obj;
+            return Util.areEqual(this.licenseServerUrl, schemeData.licenseServerUrl) && Util.areEqual(this.mimeType, schemeData.mimeType) && Util.areEqual(this.uuid, schemeData.uuid) && Arrays.equals(this.data, schemeData.data);
+        }
+
+        public boolean hasData() {
+            return this.data != null;
+        }
+
+        public int hashCode() {
+            if (this.hashCode == 0) {
+                int iHashCode = this.uuid.hashCode() * 31;
+                String str = this.licenseServerUrl;
+                this.hashCode = ((((iHashCode + (str == null ? 0 : str.hashCode())) * 31) + this.mimeType.hashCode()) * 31) + Arrays.hashCode(this.data);
+            }
+            return this.hashCode;
+        }
+
+        public boolean matches(UUID uuid) {
+            return C.UUID_NIL.equals(this.uuid) || uuid.equals(this.uuid);
+        }
+
+        @Override // android.os.Parcelable
+        public void writeToParcel(Parcel parcel, int i10) {
+            parcel.writeLong(this.uuid.getMostSignificantBits());
+            parcel.writeLong(this.uuid.getLeastSignificantBits());
+            parcel.writeString(this.licenseServerUrl);
+            parcel.writeString(this.mimeType);
+            parcel.writeByteArray(this.data);
+        }
+
+        public SchemeData(UUID uuid, @Nullable String str, String str2, @Nullable byte[] bArr) {
+            this.uuid = (UUID) Assertions.checkNotNull(uuid);
+            this.licenseServerUrl = str;
+            this.mimeType = (String) Assertions.checkNotNull(str2);
+            this.data = bArr;
+        }
+
+        public SchemeData(Parcel parcel) {
+            this.uuid = new UUID(parcel.readLong(), parcel.readLong());
+            this.licenseServerUrl = parcel.readString();
+            this.mimeType = (String) Util.castNonNull(parcel.readString());
+            this.data = parcel.createByteArray();
+        }
+    }
+
+    public DrmInitData(List<SchemeData> list) {
+        this(null, false, (SchemeData[]) list.toArray(new SchemeData[0]));
+    }
+
+    private static boolean containsSchemeDataWithUuid(ArrayList<SchemeData> arrayList, int i10, UUID uuid) {
+        for (int i11 = 0; i11 < i10; i11++) {
+            if (arrayList.get(i11).uuid.equals(uuid)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Nullable
+    public static DrmInitData createSessionCreationData(@Nullable DrmInitData drmInitData, @Nullable DrmInitData drmInitData2) {
+        String str;
+        ArrayList arrayList = new ArrayList();
+        if (drmInitData != null) {
+            str = drmInitData.schemeType;
+            for (SchemeData schemeData : drmInitData.schemeDatas) {
+                if (schemeData.hasData()) {
+                    arrayList.add(schemeData);
+                }
+            }
+        } else {
+            str = null;
+        }
+        if (drmInitData2 != null) {
+            if (str == null) {
+                str = drmInitData2.schemeType;
+            }
+            int size = arrayList.size();
+            for (SchemeData schemeData2 : drmInitData2.schemeDatas) {
+                if (schemeData2.hasData() && !containsSchemeDataWithUuid(arrayList, size, schemeData2.uuid)) {
+                    arrayList.add(schemeData2);
+                }
+            }
+        }
+        if (arrayList.isEmpty()) {
+            return null;
+        }
+        return new DrmInitData(str, arrayList);
+    }
+
+    @CheckResult
+    public DrmInitData copyWithSchemeType(@Nullable String str) {
+        return Util.areEqual(this.schemeType, str) ? this : new DrmInitData(str, false, this.schemeDatas);
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override // java.util.Comparator
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || DrmInitData.class != obj.getClass()) {
+            return false;
+        }
+        DrmInitData drmInitData = (DrmInitData) obj;
+        return Util.areEqual(this.schemeType, drmInitData.schemeType) && Arrays.equals(this.schemeDatas, drmInitData.schemeDatas);
+    }
+
+    public SchemeData get(int i10) {
+        return this.schemeDatas[i10];
+    }
+
+    public int hashCode() {
+        if (this.hashCode == 0) {
+            String str = this.schemeType;
+            this.hashCode = ((str == null ? 0 : str.hashCode()) * 31) + Arrays.hashCode(this.schemeDatas);
+        }
+        return this.hashCode;
+    }
+
+    public DrmInitData merge(DrmInitData drmInitData) {
+        String str;
+        String str2 = this.schemeType;
+        Assertions.checkState(str2 == null || (str = drmInitData.schemeType) == null || TextUtils.equals(str2, str));
+        String str3 = this.schemeType;
+        if (str3 == null) {
+            str3 = drmInitData.schemeType;
+        }
+        return new DrmInitData(str3, (SchemeData[]) Util.nullSafeArrayConcatenation(this.schemeDatas, drmInitData.schemeDatas));
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i10) {
+        parcel.writeString(this.schemeType);
+        parcel.writeTypedArray(this.schemeDatas, 0);
+    }
+
+    public DrmInitData(@Nullable String str, List<SchemeData> list) {
+        this(str, false, (SchemeData[]) list.toArray(new SchemeData[0]));
+    }
+
+    @Override // java.util.Comparator
+    public int compare(SchemeData schemeData, SchemeData schemeData2) {
+        UUID uuid = C.UUID_NIL;
+        if (uuid.equals(schemeData.uuid)) {
+            return uuid.equals(schemeData2.uuid) ? 0 : 1;
+        }
+        return schemeData.uuid.compareTo(schemeData2.uuid);
+    }
+
+    public DrmInitData(SchemeData... schemeDataArr) {
+        this((String) null, schemeDataArr);
+    }
+
+    public DrmInitData(@Nullable String str, SchemeData... schemeDataArr) {
+        this(str, true, schemeDataArr);
+    }
+
+    private DrmInitData(@Nullable String str, boolean z10, SchemeData... schemeDataArr) {
+        this.schemeType = str;
+        schemeDataArr = z10 ? (SchemeData[]) schemeDataArr.clone() : schemeDataArr;
+        this.schemeDatas = schemeDataArr;
+        this.schemeDataCount = schemeDataArr.length;
+        Arrays.sort(schemeDataArr, this);
+    }
+
+    public DrmInitData(Parcel parcel) {
+        this.schemeType = parcel.readString();
+        SchemeData[] schemeDataArr = (SchemeData[]) Util.castNonNull((SchemeData[]) parcel.createTypedArray(SchemeData.CREATOR));
+        this.schemeDatas = schemeDataArr;
+        this.schemeDataCount = schemeDataArr.length;
+    }
 }

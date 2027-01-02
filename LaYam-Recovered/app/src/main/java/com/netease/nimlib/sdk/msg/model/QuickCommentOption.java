@@ -1,108 +1,80 @@
 package com.netease.nimlib.sdk.msg.model;
 
-import com.netease.nimlib.biz.constant.ITalkExtensionService;
-import com.netease.nimlib.push.packet.marshal.Property;
-import com.netease.nimlib.session.MsgHelper;
-
-import org.json.JSONObject;
-
+import com.netease.nimlib.push.packet.b.c;
+import com.netease.nimlib.session.k;
 import java.io.Serializable;
 import java.util.Map;
+import org.json.JSONObject;
 
-/**
- * 快速评论的信息
- *
- * @author chenjili
- * @date 2020/4/01
- * @see ITalkExtensionService.QuickCommentTag
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class QuickCommentOption implements Serializable {
-    private final String fromAccount;
-    private final long replyType;
-    private final long time;
     private final String ext;
-    private final boolean needPush;
+    private final String fromAccount;
     private final boolean needBadge;
-    private final String pushTitle;
+    private final boolean needPush;
     private final String pushContent;
     private final Map<String, Object> pushPayload;
+    private final String pushTitle;
+    private final long replyType;
+    private final long time;
 
-    public static QuickCommentOption fromProperty(Property property) {
-        String fromAccount = property.get(ITalkExtensionService.QuickCommentTag.fromAccount);
-        long replyType = property.getLong(ITalkExtensionService.QuickCommentTag.replyType);
-        long time = property.getLong(ITalkExtensionService.QuickCommentTag.time);
-        String ext = property.get(ITalkExtensionService.QuickCommentTag.ext);
-        boolean needPush = property.getInteger(ITalkExtensionService.QuickCommentTag.needPush) == 1;
-        boolean needBadge = property.getInteger(ITalkExtensionService.QuickCommentTag.needBadge) == 1;
-        String pushTitle = property.get(ITalkExtensionService.QuickCommentTag.pushTitle);
-        String pushContent = property.get(ITalkExtensionService.QuickCommentTag.pushContent);
-        Map<String, Object> pushPayload = MsgHelper.getMapFromJsonString(property.get(ITalkExtensionService.QuickCommentTag.pushPayload));
-        return new QuickCommentOption(fromAccount, replyType, time, ext, needPush, needBadge, pushTitle, pushContent, pushPayload);
+    public QuickCommentOption(String str, long j10, long j11, String str2) {
+        this(str, j10, j11, str2, false, false, "", "", null);
     }
 
-    public static QuickCommentOption fromJson(final JSONObject obj) {
-        String fromAccount = obj.optString(String.valueOf(ITalkExtensionService.QuickCommentTag.fromAccount));
-        long replyType = obj.optLong(String.valueOf(ITalkExtensionService.QuickCommentTag.replyType));
-        long time = obj.optLong(String.valueOf(ITalkExtensionService.QuickCommentTag.time));
-        String ext = obj.optString(String.valueOf(ITalkExtensionService.QuickCommentTag.ext));
-        boolean needPush = obj.optInt(String.valueOf(ITalkExtensionService.QuickCommentTag.needPush)) == 1;
-        boolean needBadge = obj.optInt(String.valueOf(ITalkExtensionService.QuickCommentTag.needBadge)) == 1;
-        String pushTitle = obj.optString(String.valueOf(ITalkExtensionService.QuickCommentTag.pushTitle));
-        String pushContent = obj.optString(String.valueOf(ITalkExtensionService.QuickCommentTag.pushContent));
-        Map<String, Object> pushPayload = MsgHelper.getMapFromJsonString(obj.optString(String.valueOf(ITalkExtensionService.QuickCommentTag.pushPayload)));
-        return new QuickCommentOption(fromAccount, replyType, time, ext, needPush, needBadge, pushTitle, pushContent, pushPayload);
+    public static QuickCommentOption fromJson(JSONObject jSONObject) {
+        return new QuickCommentOption(jSONObject.optString(String.valueOf(1)), jSONObject.optLong(String.valueOf(2)), jSONObject.optLong(String.valueOf(3)), jSONObject.optString(String.valueOf(4)), jSONObject.optInt(String.valueOf(5)) == 1, jSONObject.optInt(String.valueOf(6)) == 1, jSONObject.optString(String.valueOf(7)), jSONObject.optString(String.valueOf(8)), k.c(jSONObject.optString(String.valueOf(9))));
     }
 
-    public QuickCommentOption(String fromAccount, long replyType, long time, String ext) {
-        this(fromAccount, replyType, time, ext, false, false, "", "", null);
-    }
-
-    public QuickCommentOption(String fromAccount, long replyType, long time, String ext, boolean needPush,
-                              boolean needBadge, String pushTitle, String pushContent, Map<String, Object> pushPayload) {
-        this.fromAccount = fromAccount;
-        this.replyType = replyType;
-        this.time = time;
-        this.ext = ext;
-        this.needPush = needPush;
-        this.needBadge = needBadge;
-        this.pushTitle = pushTitle;
-        this.pushContent = pushContent;
-        this.pushPayload = pushPayload;
-    }
-
-    public String getFromAccount() {
-        return fromAccount;
-    }
-
-    public long getReplyType() {
-        return replyType;
-    }
-
-    public long getTime() {
-        return time;
+    public static QuickCommentOption fromProperty(c cVar) {
+        return new QuickCommentOption(cVar.c(1), cVar.e(2), cVar.e(3), cVar.c(4), cVar.d(5) == 1, cVar.d(6) == 1, cVar.c(7), cVar.c(8), k.c(cVar.c(9)));
     }
 
     public String getExt() {
-        return ext;
+        return this.ext;
     }
 
-    public boolean isNeedPush() {
-        return needPush;
-    }
-
-    public boolean isNeedBadge() {
-        return needBadge;
-    }
-
-    public String getPushTitle() {
-        return pushTitle;
+    public String getFromAccount() {
+        return this.fromAccount;
     }
 
     public String getPushContent() {
-        return pushContent;
+        return this.pushContent;
     }
 
     public Map<String, Object> getPushPayload() {
-        return pushPayload;
+        return this.pushPayload;
+    }
+
+    public String getPushTitle() {
+        return this.pushTitle;
+    }
+
+    public long getReplyType() {
+        return this.replyType;
+    }
+
+    public long getTime() {
+        return this.time;
+    }
+
+    public boolean isNeedBadge() {
+        return this.needBadge;
+    }
+
+    public boolean isNeedPush() {
+        return this.needPush;
+    }
+
+    public QuickCommentOption(String str, long j10, long j11, String str2, boolean z10, boolean z11, String str3, String str4, Map<String, Object> map) {
+        this.fromAccount = str;
+        this.replyType = j10;
+        this.time = j11;
+        this.ext = str2;
+        this.needPush = z10;
+        this.needBadge = z11;
+        this.pushTitle = str3;
+        this.pushContent = str4;
+        this.pushPayload = map;
     }
 }

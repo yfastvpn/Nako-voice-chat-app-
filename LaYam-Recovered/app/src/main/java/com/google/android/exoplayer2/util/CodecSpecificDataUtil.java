@@ -1,291 +1,171 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.util;
-
-import static com.google.android.exoplayer2.util.Assertions.checkArgument;
 
 import android.util.Pair;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.C;
+import androidx.exifinterface.media.ExifInterface;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** Provides utilities for handling various types of codec-specific data. */
+/* JADX INFO: loaded from: classes.dex */
 public final class CodecSpecificDataUtil {
+    private static final int EXTENDED_PAR = 15;
+    private static final int RECTANGULAR = 0;
+    private static final int VISUAL_OBJECT_LAYER = 1;
+    private static final int VISUAL_OBJECT_LAYER_START = 32;
+    private static final byte[] NAL_START_CODE = {0, 0, 0, 1};
+    private static final String[] HEVC_GENERAL_PROFILE_SPACE_STRINGS = {"", ExifInterface.GPS_MEASUREMENT_IN_PROGRESS, "B", "C"};
 
-  private static final byte[] NAL_START_CODE = new byte[] {0, 0, 0, 1};
-  private static final String[] HEVC_GENERAL_PROFILE_SPACE_STRINGS =
-      new String[] {"", "A", "B", "C"};
-
-  // MP4V-ES
-  private static final int VISUAL_OBJECT_LAYER = 1;
-  private static final int VISUAL_OBJECT_LAYER_START = 0x20;
-  private static final int EXTENDED_PAR = 0x0F;
-  private static final int RECTANGULAR = 0x00;
-
-  /**
-   * Parses an ALAC AudioSpecificConfig (i.e. an <a
-   * href="https://github.com/macosforge/alac/blob/master/ALACMagicCookieDescription.txt">ALACSpecificConfig</a>).
-   *
-   * @param audioSpecificConfig A byte array containing the AudioSpecificConfig to parse.
-   * @return A pair consisting of the sample rate in Hz and the channel count.
-   */
-  public static Pair<Integer, Integer> parseAlacAudioSpecificConfig(byte[] audioSpecificConfig) {
-    ParsableByteArray byteArray = new ParsableByteArray(audioSpecificConfig);
-    byteArray.setPosition(9);
-    int channelCount = byteArray.readUnsignedByte();
-    byteArray.setPosition(20);
-    int sampleRate = byteArray.readUnsignedIntToInt();
-    return Pair.create(sampleRate, channelCount);
-  }
-
-  /**
-   * Returns initialization data for formats with MIME type {@link MimeTypes#APPLICATION_CEA708}.
-   *
-   * @param isWideAspectRatio Whether the CEA-708 closed caption service is formatted for displays
-   *     with 16:9 aspect ratio.
-   * @return Initialization data for formats with MIME type {@link MimeTypes#APPLICATION_CEA708}.
-   */
-  public static List<byte[]> buildCea708InitializationData(boolean isWideAspectRatio) {
-    return Collections.singletonList(isWideAspectRatio ? new byte[] {1} : new byte[] {0});
-  }
-
-  /**
-   * Returns whether the CEA-708 closed caption service with the given initialization data is
-   * formatted for displays with 16:9 aspect ratio.
-   *
-   * @param initializationData The initialization data to parse.
-   * @return Whether the CEA-708 closed caption service is formatted for displays with 16:9 aspect
-   *     ratio.
-   */
-  public static boolean parseCea708InitializationData(List<byte[]> initializationData) {
-    return initializationData.size() == 1
-        && initializationData.get(0).length == 1
-        && initializationData.get(0)[0] == 1;
-  }
-
-  /**
-   * Parses an MPEG-4 Visual configuration information, as defined in ISO/IEC14496-2.
-   *
-   * @param videoSpecificConfig A byte array containing the MPEG-4 Visual configuration information
-   *     to parse.
-   * @return A pair of the video's width and height.
-   */
-  public static Pair<Integer, Integer> getVideoResolutionFromMpeg4VideoConfig(
-      byte[] videoSpecificConfig) {
-    int offset = 0;
-    boolean foundVOL = false;
-    ParsableByteArray scratchBytes = new ParsableByteArray(videoSpecificConfig);
-    while (offset + 3 < videoSpecificConfig.length) {
-      if (scratchBytes.readUnsignedInt24() != VISUAL_OBJECT_LAYER
-          || (videoSpecificConfig[offset + 3] & 0xF0) != VISUAL_OBJECT_LAYER_START) {
-        scratchBytes.setPosition(scratchBytes.getPosition() - 2);
-        offset++;
-        continue;
-      }
-      foundVOL = true;
-      break;
+    private CodecSpecificDataUtil() {
     }
 
-    checkArgument(foundVOL, "Invalid input: VOL not found.");
-
-    ParsableBitArray scratchBits = new ParsableBitArray(videoSpecificConfig);
-    // Skip the start codecs from the bitstream
-    scratchBits.skipBits((offset + 4) * 8);
-    scratchBits.skipBits(1); // random_accessible_vol
-    scratchBits.skipBits(8); // video_object_type_indication
-
-    if (scratchBits.readBit()) { // object_layer_identifier
-      scratchBits.skipBits(4); // video_object_layer_verid
-      scratchBits.skipBits(3); // video_object_layer_priority
+    public static String buildAvcCodecString(int i10, int i11, int i12) {
+        return String.format("avc1.%02X%02X%02X", Integer.valueOf(i10), Integer.valueOf(i11), Integer.valueOf(i12));
     }
 
-    int aspectRatioInfo = scratchBits.readBits(4);
-    if (aspectRatioInfo == EXTENDED_PAR) {
-      scratchBits.skipBits(8); // par_width
-      scratchBits.skipBits(8); // par_height
+    public static List<byte[]> buildCea708InitializationData(boolean z10) {
+        return Collections.singletonList(z10 ? new byte[]{1} : new byte[]{0});
     }
 
-    if (scratchBits.readBit()) { // vol_control_parameters
-      scratchBits.skipBits(2); // chroma_format
-      scratchBits.skipBits(1); // low_delay
-      if (scratchBits.readBit()) { // vbv_parameters
-        scratchBits.skipBits(79);
-      }
+    public static String buildHevcCodecString(int i10, boolean z10, int i11, int i12, int[] iArr, int i13) {
+        StringBuilder sb2 = new StringBuilder(Util.formatInvariant("hvc1.%s%d.%X.%c%d", HEVC_GENERAL_PROFILE_SPACE_STRINGS[i10], Integer.valueOf(i11), Integer.valueOf(i12), Character.valueOf(z10 ? 'H' : 'L'), Integer.valueOf(i13)));
+        int length = iArr.length;
+        while (length > 0 && iArr[length - 1] == 0) {
+            length--;
+        }
+        for (int i14 = 0; i14 < length; i14++) {
+            sb2.append(String.format(".%02X", Integer.valueOf(iArr[i14])));
+        }
+        return sb2.toString();
     }
 
-    int videoObjectLayerShape = scratchBits.readBits(2);
-    checkArgument(
-        videoObjectLayerShape == RECTANGULAR,
-        "Only supports rectangular video object layer shape.");
-
-    checkArgument(scratchBits.readBit()); // marker_bit
-    int vopTimeIncrementResolution = scratchBits.readBits(16);
-    checkArgument(scratchBits.readBit()); // marker_bit
-
-    if (scratchBits.readBit()) { // fixed_vop_rate
-      checkArgument(vopTimeIncrementResolution > 0);
-      vopTimeIncrementResolution--;
-      int numBitsToSkip = 0;
-      while (vopTimeIncrementResolution > 0) {
-        numBitsToSkip++;
-        vopTimeIncrementResolution >>= 1;
-      }
-      scratchBits.skipBits(numBitsToSkip); // fixed_vop_time_increment
+    public static byte[] buildNalUnit(byte[] bArr, int i10, int i11) {
+        byte[] bArr2 = NAL_START_CODE;
+        byte[] bArr3 = new byte[bArr2.length + i11];
+        System.arraycopy(bArr2, 0, bArr3, 0, bArr2.length);
+        System.arraycopy(bArr, i10, bArr3, bArr2.length, i11);
+        return bArr3;
     }
 
-    checkArgument(scratchBits.readBit()); // marker_bit
-    int videoObjectLayerWidth = scratchBits.readBits(13);
-    checkArgument(scratchBits.readBit()); // marker_bit
-    int videoObjectLayerHeight = scratchBits.readBits(13);
-    checkArgument(scratchBits.readBit()); // marker_bit
-
-    scratchBits.skipBits(1); // interlaced
-
-    return Pair.create(videoObjectLayerWidth, videoObjectLayerHeight);
-  }
-
-  /**
-   * Builds an RFC 6381 AVC codec string using the provided parameters.
-   *
-   * @param profileIdc The encoding profile.
-   * @param constraintsFlagsAndReservedZero2Bits The constraint flags followed by the reserved zero
-   *     2 bits, all contained in the least significant byte of the integer.
-   * @param levelIdc The encoding level.
-   * @return An RFC 6381 AVC codec string built using the provided parameters.
-   */
-  public static String buildAvcCodecString(
-      int profileIdc, int constraintsFlagsAndReservedZero2Bits, int levelIdc) {
-    return String.format(
-        "avc1.%02X%02X%02X", profileIdc, constraintsFlagsAndReservedZero2Bits, levelIdc);
-  }
-
-  /** Builds an RFC 6381 HEVC codec string using the provided parameters. */
-  public static String buildHevcCodecString(
-      int generalProfileSpace,
-      boolean generalTierFlag,
-      int generalProfileIdc,
-      int generalProfileCompatibilityFlags,
-      int[] constraintBytes,
-      int generalLevelIdc) {
-    StringBuilder builder =
-        new StringBuilder(
-            Util.formatInvariant(
-                "hvc1.%s%d.%X.%c%d",
-                HEVC_GENERAL_PROFILE_SPACE_STRINGS[generalProfileSpace],
-                generalProfileIdc,
-                generalProfileCompatibilityFlags,
-                generalTierFlag ? 'H' : 'L',
-                generalLevelIdc));
-    // Omit trailing zero bytes.
-    int trailingZeroIndex = constraintBytes.length;
-    while (trailingZeroIndex > 0 && constraintBytes[trailingZeroIndex - 1] == 0) {
-      trailingZeroIndex--;
+    private static int findNalStartCode(byte[] bArr, int i10) {
+        int length = bArr.length - NAL_START_CODE.length;
+        while (i10 <= length) {
+            if (isNalStartCode(bArr, i10)) {
+                return i10;
+            }
+            i10++;
+        }
+        return -1;
     }
-    for (int i = 0; i < trailingZeroIndex; i++) {
-      builder.append(String.format(".%02X", constraintBytes[i]));
-    }
-    return builder.toString();
-  }
 
-  /**
-   * Constructs a NAL unit consisting of the NAL start code followed by the specified data.
-   *
-   * @param data An array containing the data that should follow the NAL start code.
-   * @param offset The start offset into {@code data}.
-   * @param length The number of bytes to copy from {@code data}
-   * @return The constructed NAL unit.
-   */
-  public static byte[] buildNalUnit(byte[] data, int offset, int length) {
-    byte[] nalUnit = new byte[length + NAL_START_CODE.length];
-    System.arraycopy(NAL_START_CODE, 0, nalUnit, 0, NAL_START_CODE.length);
-    System.arraycopy(data, offset, nalUnit, NAL_START_CODE.length, length);
-    return nalUnit;
-  }
+    public static Pair<Integer, Integer> getVideoResolutionFromMpeg4VideoConfig(byte[] bArr) {
+        boolean z10;
+        ParsableByteArray parsableByteArray = new ParsableByteArray(bArr);
+        int i10 = 0;
+        int i11 = 0;
+        while (true) {
+            int i12 = i11 + 3;
+            if (i12 >= bArr.length) {
+                z10 = false;
+                break;
+            }
+            if (parsableByteArray.readUnsignedInt24() == 1 && (bArr[i12] & 240) == 32) {
+                z10 = true;
+                break;
+            }
+            parsableByteArray.setPosition(parsableByteArray.getPosition() - 2);
+            i11++;
+        }
+        Assertions.checkArgument(z10, "Invalid input: VOL not found.");
+        ParsableBitArray parsableBitArray = new ParsableBitArray(bArr);
+        parsableBitArray.skipBits((i11 + 4) * 8);
+        parsableBitArray.skipBits(1);
+        parsableBitArray.skipBits(8);
+        if (parsableBitArray.readBit()) {
+            parsableBitArray.skipBits(4);
+            parsableBitArray.skipBits(3);
+        }
+        if (parsableBitArray.readBits(4) == 15) {
+            parsableBitArray.skipBits(8);
+            parsableBitArray.skipBits(8);
+        }
+        if (parsableBitArray.readBit()) {
+            parsableBitArray.skipBits(2);
+            parsableBitArray.skipBits(1);
+            if (parsableBitArray.readBit()) {
+                parsableBitArray.skipBits(79);
+            }
+        }
+        Assertions.checkArgument(parsableBitArray.readBits(2) == 0, "Only supports rectangular video object layer shape.");
+        Assertions.checkArgument(parsableBitArray.readBit());
+        int bits = parsableBitArray.readBits(16);
+        Assertions.checkArgument(parsableBitArray.readBit());
+        if (parsableBitArray.readBit()) {
+            Assertions.checkArgument(bits > 0);
+            for (int i13 = bits - 1; i13 > 0; i13 >>= 1) {
+                i10++;
+            }
+            parsableBitArray.skipBits(i10);
+        }
+        Assertions.checkArgument(parsableBitArray.readBit());
+        int bits2 = parsableBitArray.readBits(13);
+        Assertions.checkArgument(parsableBitArray.readBit());
+        int bits3 = parsableBitArray.readBits(13);
+        Assertions.checkArgument(parsableBitArray.readBit());
+        parsableBitArray.skipBits(1);
+        return Pair.create(Integer.valueOf(bits2), Integer.valueOf(bits3));
+    }
 
-  /**
-   * Splits an array of NAL units.
-   *
-   * <p>If the input consists of NAL start code delimited units, then the returned array consists of
-   * the split NAL units, each of which is still prefixed with the NAL start code. For any other
-   * input, null is returned.
-   *
-   * @param data An array of data.
-   * @return The individual NAL units, or null if the input did not consist of NAL start code
-   *     delimited units.
-   */
-  @Nullable
-  public static byte[][] splitNalUnits(byte[] data) {
-    if (!isNalStartCode(data, 0)) {
-      // data does not consist of NAL start code delimited units.
-      return null;
+    private static boolean isNalStartCode(byte[] bArr, int i10) {
+        if (bArr.length - i10 <= NAL_START_CODE.length) {
+            return false;
+        }
+        int i11 = 0;
+        while (true) {
+            byte[] bArr2 = NAL_START_CODE;
+            if (i11 >= bArr2.length) {
+                return true;
+            }
+            if (bArr[i10 + i11] != bArr2[i11]) {
+                return false;
+            }
+            i11++;
+        }
     }
-    List<Integer> starts = new ArrayList<>();
-    int nalUnitIndex = 0;
-    do {
-      starts.add(nalUnitIndex);
-      nalUnitIndex = findNalStartCode(data, nalUnitIndex + NAL_START_CODE.length);
-    } while (nalUnitIndex != C.INDEX_UNSET);
-    byte[][] split = new byte[starts.size()][];
-    for (int i = 0; i < starts.size(); i++) {
-      int startIndex = starts.get(i);
-      int endIndex = i < starts.size() - 1 ? starts.get(i + 1) : data.length;
-      byte[] nal = new byte[endIndex - startIndex];
-      System.arraycopy(data, startIndex, nal, 0, nal.length);
-      split[i] = nal;
-    }
-    return split;
-  }
 
-  /**
-   * Finds the next occurrence of the NAL start code from a given index.
-   *
-   * @param data The data in which to search.
-   * @param index The first index to test.
-   * @return The index of the first byte of the found start code, or {@link C#INDEX_UNSET}.
-   */
-  private static int findNalStartCode(byte[] data, int index) {
-    int endIndex = data.length - NAL_START_CODE.length;
-    for (int i = index; i <= endIndex; i++) {
-      if (isNalStartCode(data, i)) {
-        return i;
-      }
+    public static Pair<Integer, Integer> parseAlacAudioSpecificConfig(byte[] bArr) {
+        ParsableByteArray parsableByteArray = new ParsableByteArray(bArr);
+        parsableByteArray.setPosition(9);
+        int unsignedByte = parsableByteArray.readUnsignedByte();
+        parsableByteArray.setPosition(20);
+        return Pair.create(Integer.valueOf(parsableByteArray.readUnsignedIntToInt()), Integer.valueOf(unsignedByte));
     }
-    return C.INDEX_UNSET;
-  }
 
-  /**
-   * Tests whether there exists a NAL start code at a given index.
-   *
-   * @param data The data.
-   * @param index The index to test.
-   * @return Whether there exists a start code that begins at {@code index}.
-   */
-  private static boolean isNalStartCode(byte[] data, int index) {
-    if (data.length - index <= NAL_START_CODE.length) {
-      return false;
+    public static boolean parseCea708InitializationData(List<byte[]> list) {
+        return list.size() == 1 && list.get(0).length == 1 && list.get(0)[0] == 1;
     }
-    for (int j = 0; j < NAL_START_CODE.length; j++) {
-      if (data[index + j] != NAL_START_CODE[j]) {
-        return false;
-      }
-    }
-    return true;
-  }
 
-  private CodecSpecificDataUtil() {}
+    @Nullable
+    public static byte[][] splitNalUnits(byte[] bArr) {
+        if (!isNalStartCode(bArr, 0)) {
+            return null;
+        }
+        ArrayList arrayList = new ArrayList();
+        int iFindNalStartCode = 0;
+        do {
+            arrayList.add(Integer.valueOf(iFindNalStartCode));
+            iFindNalStartCode = findNalStartCode(bArr, iFindNalStartCode + NAL_START_CODE.length);
+        } while (iFindNalStartCode != -1);
+        byte[][] bArr2 = new byte[arrayList.size()][];
+        int i10 = 0;
+        while (i10 < arrayList.size()) {
+            int iIntValue = ((Integer) arrayList.get(i10)).intValue();
+            int iIntValue2 = (i10 < arrayList.size() + (-1) ? ((Integer) arrayList.get(i10 + 1)).intValue() : bArr.length) - iIntValue;
+            byte[] bArr3 = new byte[iIntValue2];
+            System.arraycopy(bArr, iIntValue, bArr3, 0, iIntValue2);
+            bArr2[i10] = bArr3;
+            i10++;
+        }
+        return bArr2;
+    }
 }

@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.video.spherical;
 
 import android.content.Context;
@@ -22,111 +7,66 @@ import android.view.MotionEvent;
 import android.view.View;
 import androidx.annotation.BinderThread;
 
-/**
- * Basic touch input system.
- *
- * <p>Mixing touch input and gyro input results in a complicated UI so this should be used
- * carefully. This touch system implements a basic (X, Y) -> (yaw, pitch) transform. This works for
- * basic UI but fails in edge cases where the user tries to drag scene up or down. There is no good
- * UX solution for this. The least bad solution is to disable pitch manipulation and only let the
- * user adjust yaw. This example tries to limit the awkwardness by restricting pitch manipulation to
- * +/- 45 degrees.
- *
- * <p>It is also important to get the order of operations correct. To match what users expect, touch
- * interaction manipulates the scene by rotating the world by the yaw offset and tilting the camera
- * by the pitch offset. If the order of operations is incorrect, the sensors & touch rotations will
- * have strange interactions. The roll of the phone is also tracked so that the x & y are correctly
- * mapped to yaw & pitch no matter how the user holds their phone.
- *
- * <p>This class doesn't handle any scrolling inertia but Android's
- * com.google.vr.sdk.widgets.common.TouchTracker.FlingGestureListener can be used with this code for
- * a nicer UI. An even more advanced UI would reproject the user's touch point into 3D and drag the
- * Mesh as the user moves their finger. However, that requires quaternion interpolation.
- */
-/* package */ final class TouchTracker extends GestureDetector.SimpleOnGestureListener
-    implements View.OnTouchListener, OrientationListener.Listener {
+/* JADX INFO: loaded from: classes.dex */
+final class TouchTracker extends GestureDetector.SimpleOnGestureListener implements View.OnTouchListener, OrientationListener.Listener {
+    static final float MAX_PITCH_DEGREES = 45.0f;
+    private final GestureDetector gestureDetector;
+    private final Listener listener;
+    private final float pxPerDegrees;
+    private final PointF previousTouchPointPx = new PointF();
+    private final PointF accumulatedTouchOffsetDegrees = new PointF();
+    private volatile float roll = 3.1415927f;
 
-  public interface Listener {
-    void onScrollChange(PointF scrollOffsetDegrees);
+    public interface Listener {
+        void onScrollChange(PointF pointF);
 
-    default boolean onSingleTapUp(MotionEvent event) {
-      return false;
+        boolean onSingleTapUp(MotionEvent motionEvent);
     }
-  }
 
-  // Touch input won't change the pitch beyond +/- 45 degrees. This reduces awkward situations
-  // where the touch-based pitch and gyro-based pitch interact badly near the poles.
-  /* package */ static final float MAX_PITCH_DEGREES = 45;
+    public TouchTracker(Context context, Listener listener, float f10) {
+        this.listener = listener;
+        this.pxPerDegrees = f10;
+        this.gestureDetector = new GestureDetector(context, this);
+    }
 
-  // With every touch event, update the accumulated degrees offset by the new pixel amount.
-  private final PointF previousTouchPointPx = new PointF();
-  private final PointF accumulatedTouchOffsetDegrees = new PointF();
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public boolean onDown(MotionEvent motionEvent) {
+        this.previousTouchPointPx.set(motionEvent.getX(), motionEvent.getY());
+        return true;
+    }
 
-  private final Listener listener;
-  private final float pxPerDegrees;
-  private final GestureDetector gestureDetector;
-  // The conversion from touch to yaw & pitch requires compensating for device roll. This is set
-  // on the sensor thread and read on the UI thread.
-  private volatile float roll;
+    @Override // com.google.android.exoplayer2.video.spherical.OrientationListener.Listener
+    @BinderThread
+    public void onOrientationChange(float[] fArr, float f10) {
+        this.roll = -f10;
+    }
 
-  @SuppressWarnings({"nullness:assignment", "nullness:argument"})
-  public TouchTracker(Context context, Listener listener, float pxPerDegrees) {
-    this.listener = listener;
-    this.pxPerDegrees = pxPerDegrees;
-    gestureDetector = new GestureDetector(context, this);
-    roll = SphericalGLSurfaceView.UPRIGHT_ROLL;
-  }
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f10, float f11) {
+        float x10 = (motionEvent2.getX() - this.previousTouchPointPx.x) / this.pxPerDegrees;
+        float y10 = motionEvent2.getY();
+        PointF pointF = this.previousTouchPointPx;
+        float f12 = (y10 - pointF.y) / this.pxPerDegrees;
+        pointF.set(motionEvent2.getX(), motionEvent2.getY());
+        double d10 = this.roll;
+        float fCos = (float) Math.cos(d10);
+        float fSin = (float) Math.sin(d10);
+        PointF pointF2 = this.accumulatedTouchOffsetDegrees;
+        pointF2.x -= (fCos * x10) - (fSin * f12);
+        float f13 = pointF2.y + (fSin * x10) + (fCos * f12);
+        pointF2.y = f13;
+        pointF2.y = Math.max(-45.0f, Math.min(MAX_PITCH_DEGREES, f13));
+        this.listener.onScrollChange(this.accumulatedTouchOffsetDegrees);
+        return true;
+    }
 
-  /**
-   * Converts ACTION_MOVE events to pitch & yaw events while compensating for device roll.
-   *
-   * @return true if we handled the event
-   */
-  @Override
-  public boolean onTouch(View v, MotionEvent event) {
-    return gestureDetector.onTouchEvent(event);
-  }
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public boolean onSingleTapUp(MotionEvent motionEvent) {
+        return this.listener.onSingleTapUp(motionEvent);
+    }
 
-  @Override
-  public boolean onDown(MotionEvent e) {
-    // Initialize drag gesture.
-    previousTouchPointPx.set(e.getX(), e.getY());
-    return true;
-  }
-
-  @Override
-  public boolean onScroll(MotionEvent e1, MotionEvent e2, float distanceX, float distanceY) {
-    // Calculate the touch delta in screen space.
-    float touchX = (e2.getX() - previousTouchPointPx.x) / pxPerDegrees;
-    float touchY = (e2.getY() - previousTouchPointPx.y) / pxPerDegrees;
-    previousTouchPointPx.set(e2.getX(), e2.getY());
-
-    float r = roll; // Copy volatile state.
-    float cr = (float) Math.cos(r);
-    float sr = (float) Math.sin(r);
-    // To convert from screen space to the 3D space, we need to adjust the drag vector based
-    // on the roll of the phone. This is standard rotationMatrix(roll) * vector math but has
-    // an inverted y-axis due to the screen-space coordinates vs GL coordinates.
-    // Handle yaw.
-    accumulatedTouchOffsetDegrees.x -= cr * touchX - sr * touchY;
-    // Handle pitch and limit it to 45 degrees.
-    accumulatedTouchOffsetDegrees.y += sr * touchX + cr * touchY;
-    accumulatedTouchOffsetDegrees.y =
-        Math.max(-MAX_PITCH_DEGREES, Math.min(MAX_PITCH_DEGREES, accumulatedTouchOffsetDegrees.y));
-
-    listener.onScrollChange(accumulatedTouchOffsetDegrees);
-    return true;
-  }
-
-  @Override
-  public boolean onSingleTapUp(MotionEvent e) {
-    return listener.onSingleTapUp(e);
-  }
-
-  @Override
-  @BinderThread
-  public void onOrientationChange(float[] deviceOrientationMatrix, float roll) {
-    // We compensate for roll by rotating in the opposite direction.
-    this.roll = -roll;
-  }
+    @Override // android.view.View.OnTouchListener
+    public boolean onTouch(View view, MotionEvent motionEvent) {
+        return this.gestureDetector.onTouchEvent(motionEvent);
+    }
 }

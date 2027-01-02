@@ -1,176 +1,91 @@
-/*
- * Copyright (C) 2017 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.source.hls.offline;
 
 import android.net.Uri;
-import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.MediaItem;
+import com.google.android.exoplayer2.offline.DownloaderConstructorHelper;
 import com.google.android.exoplayer2.offline.SegmentDownloader;
+import com.google.android.exoplayer2.source.hls.playlist.HlsMasterPlaylist;
 import com.google.android.exoplayer2.source.hls.playlist.HlsMediaPlaylist;
-import com.google.android.exoplayer2.source.hls.playlist.HlsMultivariantPlaylist;
 import com.google.android.exoplayer2.source.hls.playlist.HlsPlaylist;
 import com.google.android.exoplayer2.source.hls.playlist.HlsPlaylistParser;
+import com.google.android.exoplayer2.source.hls.playlist.RenditionKey;
 import com.google.android.exoplayer2.upstream.DataSource;
 import com.google.android.exoplayer2.upstream.DataSpec;
-import com.google.android.exoplayer2.upstream.ParsingLoadable.Parser;
-import com.google.android.exoplayer2.upstream.cache.CacheDataSource;
+import com.google.android.exoplayer2.upstream.ParsingLoadable;
 import com.google.android.exoplayer2.util.UriUtil;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.concurrent.Executor;
 
-/**
- * A downloader for HLS streams.
- *
- * <p>Example usage:
- *
- * <pre>{@code
- * SimpleCache cache = new SimpleCache(downloadFolder, new NoOpCacheEvictor(), databaseProvider);
- * CacheDataSource.Factory cacheDataSourceFactory =
- *     new CacheDataSource.Factory()
- *         .setCache(cache)
- *         .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory());
- * // Create a downloader for the first variant in a multivariant playlist.
- * HlsDownloader hlsDownloader =
- *     new HlsDownloader(
- *         new MediaItem.Builder()
- *             .setUri(playlistUri)
- *             .setStreamKeys(
- *                 Collections.singletonList(
- *                     new StreamKey(HlsMultivariantPlaylist.GROUP_INDEX_VARIANT, 0)))
- *             .build(),
- *         Collections.singletonList();
- * // Perform the download.
- * hlsDownloader.download(progressListener);
- * // Use the downloaded data for playback.
- * HlsMediaSource mediaSource =
- *     new HlsMediaSource.Factory(cacheDataSourceFactory).createMediaSource(mediaItem);
- * }</pre>
- */
-public final class HlsDownloader extends SegmentDownloader<HlsPlaylist> {
-
-  /**
-   * Creates a new instance.
-   *
-   * @param mediaItem The {@link MediaItem} to be downloaded.
-   * @param cacheDataSourceFactory A {@link CacheDataSource.Factory} for the cache into which the
-   *     download will be written.
-   */
-  public HlsDownloader(MediaItem mediaItem, CacheDataSource.Factory cacheDataSourceFactory) {
-    this(mediaItem, cacheDataSourceFactory, Runnable::run);
-  }
-
-  /**
-   * Creates a new instance.
-   *
-   * @param mediaItem The {@link MediaItem} to be downloaded.
-   * @param cacheDataSourceFactory A {@link CacheDataSource.Factory} for the cache into which the
-   *     download will be written.
-   * @param executor An {@link Executor} used to make requests for the media being downloaded.
-   *     Providing an {@link Executor} that uses multiple threads will speed up the download by
-   *     allowing parts of it to be executed in parallel.
-   */
-  public HlsDownloader(
-      MediaItem mediaItem, CacheDataSource.Factory cacheDataSourceFactory, Executor executor) {
-    this(mediaItem, new HlsPlaylistParser(), cacheDataSourceFactory, executor);
-  }
-
-  /**
-   * Creates a new instance.
-   *
-   * @param mediaItem The {@link MediaItem} to be downloaded.
-   * @param manifestParser A parser for HLS playlists.
-   * @param cacheDataSourceFactory A {@link CacheDataSource.Factory} for the cache into which the
-   *     download will be written.
-   * @param executor An {@link Executor} used to make requests for the media being downloaded.
-   *     Providing an {@link Executor} that uses multiple threads will speed up the download by
-   *     allowing parts of it to be executed in parallel.
-   */
-  public HlsDownloader(
-      MediaItem mediaItem,
-      Parser<HlsPlaylist> manifestParser,
-      CacheDataSource.Factory cacheDataSourceFactory,
-      Executor executor) {
-    super(mediaItem, manifestParser, cacheDataSourceFactory, executor);
-  }
-
-  @Override
-  protected List<Segment> getSegments(DataSource dataSource, HlsPlaylist playlist, boolean removing)
-      throws IOException, InterruptedException {
-    ArrayList<DataSpec> mediaPlaylistDataSpecs = new ArrayList<>();
-    if (playlist instanceof HlsMultivariantPlaylist) {
-      HlsMultivariantPlaylist multivariantPlaylist = (HlsMultivariantPlaylist) playlist;
-      addMediaPlaylistDataSpecs(multivariantPlaylist.mediaPlaylistUrls, mediaPlaylistDataSpecs);
-    } else {
-      mediaPlaylistDataSpecs.add(
-          SegmentDownloader.getCompressibleDataSpec(Uri.parse(playlist.baseUri)));
+/* JADX INFO: loaded from: classes2.dex */
+public final class HlsDownloader extends SegmentDownloader {
+    public HlsDownloader(Uri uri, List<RenditionKey> list, DownloaderConstructorHelper downloaderConstructorHelper) {
+        super(uri, list, downloaderConstructorHelper);
     }
 
-    ArrayList<Segment> segments = new ArrayList<>();
-    HashSet<Uri> seenEncryptionKeyUris = new HashSet<>();
-    for (DataSpec mediaPlaylistDataSpec : mediaPlaylistDataSpecs) {
-      segments.add(new Segment(/* startTimeUs= */ 0, mediaPlaylistDataSpec));
-      HlsMediaPlaylist mediaPlaylist;
-      try {
-        mediaPlaylist = (HlsMediaPlaylist) getManifest(dataSource, mediaPlaylistDataSpec, removing);
-      } catch (IOException e) {
-        if (!removing) {
-          throw e;
+    private static void addResolvedUris(String str, List<HlsMasterPlaylist.HlsUrl> list, List<Uri> list2) {
+        for (int i10 = 0; i10 < list.size(); i10++) {
+            list2.add(UriUtil.resolveToUri(str, list.get(i10).url));
         }
-        // Generating an incomplete segment list is allowed. Advance to the next media playlist.
-        continue;
-      }
-      @Nullable HlsMediaPlaylist.Segment lastInitSegment = null;
-      List<HlsMediaPlaylist.Segment> hlsSegments = mediaPlaylist.segments;
-      for (int i = 0; i < hlsSegments.size(); i++) {
-        HlsMediaPlaylist.Segment segment = hlsSegments.get(i);
-        HlsMediaPlaylist.Segment initSegment = segment.initializationSegment;
-        if (initSegment != null && initSegment != lastInitSegment) {
-          lastInitSegment = initSegment;
-          addSegment(mediaPlaylist, initSegment, seenEncryptionKeyUris, segments);
+    }
+
+    private static void addSegment(ArrayList<SegmentDownloader.Segment> arrayList, HlsMediaPlaylist hlsMediaPlaylist, HlsMediaPlaylist.Segment segment, HashSet<Uri> hashSet) {
+        long j10 = hlsMediaPlaylist.startTimeUs + segment.relativeStartTimeUs;
+        String str = segment.fullSegmentEncryptionKeyUri;
+        if (str != null) {
+            Uri uriResolveToUri = UriUtil.resolveToUri(hlsMediaPlaylist.baseUri, str);
+            if (hashSet.add(uriResolveToUri)) {
+                arrayList.add(new SegmentDownloader.Segment(j10, new DataSpec(uriResolveToUri)));
+            }
         }
-        addSegment(mediaPlaylist, segment, seenEncryptionKeyUris, segments);
-      }
+        arrayList.add(new SegmentDownloader.Segment(j10, new DataSpec(UriUtil.resolveToUri(hlsMediaPlaylist.baseUri, segment.url), segment.byterangeOffset, segment.byterangeLength, null)));
     }
-    return segments;
-  }
 
-  private void addMediaPlaylistDataSpecs(List<Uri> mediaPlaylistUrls, List<DataSpec> out) {
-    for (int i = 0; i < mediaPlaylistUrls.size(); i++) {
-      out.add(SegmentDownloader.getCompressibleDataSpec(mediaPlaylistUrls.get(i)));
+    private static HlsPlaylist loadManifest(DataSource dataSource, Uri uri) throws IOException {
+        ParsingLoadable parsingLoadable = new ParsingLoadable(dataSource, uri, 4, new HlsPlaylistParser());
+        parsingLoadable.load();
+        return (HlsPlaylist) parsingLoadable.getResult();
     }
-  }
 
-  private void addSegment(
-      HlsMediaPlaylist mediaPlaylist,
-      HlsMediaPlaylist.Segment segment,
-      HashSet<Uri> seenEncryptionKeyUris,
-      ArrayList<Segment> out) {
-    String baseUri = mediaPlaylist.baseUri;
-    long startTimeUs = mediaPlaylist.startTimeUs + segment.relativeStartTimeUs;
-    if (segment.fullSegmentEncryptionKeyUri != null) {
-      Uri keyUri = UriUtil.resolveToUri(baseUri, segment.fullSegmentEncryptionKeyUri);
-      if (seenEncryptionKeyUris.add(keyUri)) {
-        out.add(new Segment(startTimeUs, SegmentDownloader.getCompressibleDataSpec(keyUri)));
-      }
+    public HlsPlaylist getManifest(DataSource dataSource, Uri uri) throws IOException {
+        return loadManifest(dataSource, uri);
     }
-    Uri segmentUri = UriUtil.resolveToUri(baseUri, segment.url);
-    DataSpec dataSpec = new DataSpec(segmentUri, segment.byteRangeOffset, segment.byteRangeLength);
-    out.add(new Segment(startTimeUs, dataSpec));
-  }
+
+    @Override // com.google.android.exoplayer2.offline.SegmentDownloader
+    public List<SegmentDownloader.Segment> getSegments(DataSource dataSource, HlsPlaylist hlsPlaylist, boolean z10) throws IOException {
+        ArrayList<Uri> arrayList = new ArrayList();
+        if (hlsPlaylist instanceof HlsMasterPlaylist) {
+            HlsMasterPlaylist hlsMasterPlaylist = (HlsMasterPlaylist) hlsPlaylist;
+            addResolvedUris(hlsMasterPlaylist.baseUri, hlsMasterPlaylist.variants, arrayList);
+            addResolvedUris(hlsMasterPlaylist.baseUri, hlsMasterPlaylist.audios, arrayList);
+            addResolvedUris(hlsMasterPlaylist.baseUri, hlsMasterPlaylist.subtitles, arrayList);
+        } else {
+            arrayList.add(Uri.parse(hlsPlaylist.baseUri));
+        }
+        ArrayList arrayList2 = new ArrayList();
+        HashSet hashSet = new HashSet();
+        for (Uri uri : arrayList) {
+            try {
+                HlsMediaPlaylist hlsMediaPlaylist = (HlsMediaPlaylist) loadManifest(dataSource, uri);
+                arrayList2.add(new SegmentDownloader.Segment(hlsMediaPlaylist.startTimeUs, new DataSpec(uri)));
+                List<HlsMediaPlaylist.Segment> list = hlsMediaPlaylist.segments;
+                HlsMediaPlaylist.Segment segment = null;
+                for (int i10 = 0; i10 < list.size(); i10++) {
+                    HlsMediaPlaylist.Segment segment2 = list.get(i10);
+                    HlsMediaPlaylist.Segment segment3 = segment2.initializationSegment;
+                    if (segment3 != null && segment3 != segment) {
+                        addSegment(arrayList2, hlsMediaPlaylist, segment3, hashSet);
+                        segment = segment3;
+                    }
+                    addSegment(arrayList2, hlsMediaPlaylist, segment2, hashSet);
+                }
+            } catch (IOException e10) {
+                if (!z10) {
+                    throw e10;
+                }
+                arrayList2.add(new SegmentDownloader.Segment(0L, new DataSpec(uri)));
+            }
+        }
+        return arrayList2;
+    }
 }

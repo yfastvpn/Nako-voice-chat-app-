@@ -4,40 +4,26 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 机器人改变通知
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class RobotChangedNotify implements Serializable {
+    private List<NimRobotInfo> updatedRobots = new ArrayList();
+    private List<String> deletedRobots = new ArrayList();
 
-    private List<NimRobotInfo> updatedRobots = new ArrayList<>();
-
-    private List<String> deletedRobots = new ArrayList<>();
-
-    public RobotChangedNotify(List<NimRobotInfo> updatedRobots, List<String> deletedRobots) {
-        if (updatedRobots != null && !updatedRobots.isEmpty()) {
-            this.updatedRobots.addAll(updatedRobots);
+    public RobotChangedNotify(List<NimRobotInfo> list, List<String> list2) {
+        if (list != null && !list.isEmpty()) {
+            this.updatedRobots.addAll(list);
         }
-
-        if (deletedRobots != null && !deletedRobots.isEmpty()) {
-            this.deletedRobots.addAll(deletedRobots);
+        if (list2 == null || list2.isEmpty()) {
+            return;
         }
+        this.deletedRobots.addAll(list2);
     }
 
-    /**
-     * 返回增加或者发生变更的机器人
-     *
-     * @return 机器人信息集合
-     */
     public List<NimRobotInfo> getAddedOrUpdatedRobots() {
-        return updatedRobots;
+        return this.updatedRobots;
     }
 
-    /**
-     * 返回被删除的的机器人账号
-     *
-     * @return 机器人账号集合
-     */
     public List<String> getDeletedRobots() {
-        return deletedRobots;
+        return this.deletedRobots;
     }
 }

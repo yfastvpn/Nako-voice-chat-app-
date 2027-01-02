@@ -1,95 +1,65 @@
 package com.netease.nimlib.sdk.msg.attachment;
 
-import com.netease.nimlib.util.JSONHelper;
-
+import com.netease.nimlib.p.k;
 import org.json.JSONObject;
 
-/**
- * 地理位置附件
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class LocationAttachment implements MsgAttachment {
-
-    private double latitude;
-    private double longitude;
-    private String address;
-
-    public LocationAttachment() {
-
-    }
-
-    public LocationAttachment(String attach) {
-        fromJson(attach);
-    }
-    /**
-     * 获取纬度
-     * @return 纬度
-     */
-    public double getLatitude() {
-        return latitude;
-    }
-
-    /**
-     * 设置纬度
-     * @param latitude 纬度
-     */
-    public void setLatitude(double latitude) {
-        this.latitude = latitude;
-    }
-
-    /**
-     * 获取经度
-     * @return 经度
-     */
-    public double getLongitude() {
-        return longitude;
-    }
-
-    /**
-     * 设置经度
-     * @param longitude 经度
-     */
-    public void setLongitude(double longitude) {
-        this.longitude = longitude;
-    }
-
-    /**
-     * 获取地理位置描述信息
-     * @return 地理位置描述
-     */
-    public String getAddress() {
-        return address;
-    }
-
-    /**
-     * 设置地理位置描述信息
-     * @param address
-     */
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
+    private static final String KEY_DESC = "title";
     private static final String KEY_LATITUDE = "lat";
     private static final String KEY_LONGITUDE = "lng";
-    private static final String KEY_DESC = "title";
+    private String address;
+    private double latitude;
+    private double longitude;
 
-    private void fromJson(String attach) {
-        JSONObject json = JSONHelper.parse(attach);
-        latitude = JSONHelper.getDouble(json, KEY_LATITUDE);
-        longitude = JSONHelper.getDouble(json, KEY_LONGITUDE);
-        address = JSONHelper.getString(json, KEY_DESC);
+    public LocationAttachment() {
     }
 
-    @Override
-    public String toJson(boolean send) {
-        JSONObject object = new JSONObject();
-        try {
-            object.put(KEY_LATITUDE, latitude);
-            object.put(KEY_LONGITUDE, longitude);
-            object.put(KEY_DESC, address);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    private void fromJson(String str) {
+        JSONObject jSONObjectA = k.a(str);
+        this.latitude = k.d(jSONObjectA, KEY_LATITUDE);
+        this.longitude = k.d(jSONObjectA, KEY_LONGITUDE);
+        this.address = k.e(jSONObjectA, "title");
+    }
 
-        return object.toString();
+    public String getAddress() {
+        return this.address;
+    }
+
+    public double getLatitude() {
+        return this.latitude;
+    }
+
+    public double getLongitude() {
+        return this.longitude;
+    }
+
+    public void setAddress(String str) {
+        this.address = str;
+    }
+
+    public void setLatitude(double d10) {
+        this.latitude = d10;
+    }
+
+    public void setLongitude(double d10) {
+        this.longitude = d10;
+    }
+
+    @Override // com.netease.nimlib.sdk.msg.attachment.MsgAttachment
+    public String toJson(boolean z10) {
+        JSONObject jSONObject = new JSONObject();
+        try {
+            jSONObject.put(KEY_LATITUDE, this.latitude);
+            jSONObject.put(KEY_LONGITUDE, this.longitude);
+            jSONObject.put("title", this.address);
+        } catch (Exception e10) {
+            e10.printStackTrace();
+        }
+        return jSONObject.toString();
+    }
+
+    public LocationAttachment(String str) {
+        fromJson(str);
     }
 }

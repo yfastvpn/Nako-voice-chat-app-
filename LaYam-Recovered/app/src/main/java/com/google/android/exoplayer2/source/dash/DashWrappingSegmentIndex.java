@@ -1,90 +1,50 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.source.dash;
 
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.extractor.ChunkIndex;
 import com.google.android.exoplayer2.source.dash.manifest.RangedUri;
 
-/**
- * An implementation of {@link DashSegmentIndex} that wraps a {@link ChunkIndex} parsed from a media
- * stream.
- */
+/* JADX INFO: loaded from: classes2.dex */
 public final class DashWrappingSegmentIndex implements DashSegmentIndex {
+    private final ChunkIndex chunkIndex;
 
-  private final ChunkIndex chunkIndex;
-  private final long timeOffsetUs;
+    public DashWrappingSegmentIndex(ChunkIndex chunkIndex) {
+        this.chunkIndex = chunkIndex;
+    }
 
-  /**
-   * @param chunkIndex The {@link ChunkIndex} to wrap.
-   * @param timeOffsetUs An offset to subtract from the times in the wrapped index, in microseconds.
-   */
-  public DashWrappingSegmentIndex(ChunkIndex chunkIndex, long timeOffsetUs) {
-    this.chunkIndex = chunkIndex;
-    this.timeOffsetUs = timeOffsetUs;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getDurationUs(long j10, long j11) {
+        return this.chunkIndex.durationsUs[(int) j10];
+    }
 
-  @Override
-  public long getFirstSegmentNum() {
-    return 0;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getFirstSegmentNum() {
+        return 0L;
+    }
 
-  @Override
-  public long getFirstAvailableSegmentNum(long periodDurationUs, long nowUnixTimeUs) {
-    return 0;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public int getSegmentCount(long j10) {
+        return this.chunkIndex.length;
+    }
 
-  @Override
-  public long getSegmentCount(long periodDurationUs) {
-    return chunkIndex.length;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getSegmentNum(long j10, long j11) {
+        return this.chunkIndex.getChunkIndex(j10);
+    }
 
-  @Override
-  public long getAvailableSegmentCount(long periodDurationUs, long nowUnixTimeUs) {
-    return chunkIndex.length;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public RangedUri getSegmentUrl(long j10) {
+        ChunkIndex chunkIndex = this.chunkIndex;
+        int i10 = (int) j10;
+        return new RangedUri(null, chunkIndex.offsets[i10], chunkIndex.sizes[i10]);
+    }
 
-  @Override
-  public long getNextSegmentAvailableTimeUs(long periodDurationUs, long nowUnixTimeUs) {
-    return C.TIME_UNSET;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public long getTimeUs(long j10) {
+        return this.chunkIndex.timesUs[(int) j10];
+    }
 
-  @Override
-  public long getTimeUs(long segmentNum) {
-    return chunkIndex.timesUs[(int) segmentNum] - timeOffsetUs;
-  }
-
-  @Override
-  public long getDurationUs(long segmentNum, long periodDurationUs) {
-    return chunkIndex.durationsUs[(int) segmentNum];
-  }
-
-  @Override
-  public RangedUri getSegmentUrl(long segmentNum) {
-    return new RangedUri(
-        null, chunkIndex.offsets[(int) segmentNum], chunkIndex.sizes[(int) segmentNum]);
-  }
-
-  @Override
-  public long getSegmentNum(long timeUs, long periodDurationUs) {
-    return chunkIndex.getChunkIndex(timeUs + timeOffsetUs);
-  }
-
-  @Override
-  public boolean isExplicit() {
-    return true;
-  }
+    @Override // com.google.android.exoplayer2.source.dash.DashSegmentIndex
+    public boolean isExplicit() {
+        return true;
+    }
 }

@@ -1,104 +1,63 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor.ts;
 
 import com.google.android.exoplayer2.util.Assertions;
 import java.util.Arrays;
 
-/**
- * A buffer that fills itself with data corresponding to a specific NAL unit, as it is encountered
- * in the stream.
- */
-/* package */ final class NalUnitTargetBuffer {
+/* JADX INFO: loaded from: classes2.dex */
+final class NalUnitTargetBuffer {
+    private boolean isCompleted;
+    private boolean isFilling;
+    public byte[] nalData;
+    public int nalLength;
+    private final int targetType;
 
-  private final int targetType;
-
-  private boolean isFilling;
-  private boolean isCompleted;
-
-  public byte[] nalData;
-  public int nalLength;
-
-  public NalUnitTargetBuffer(int targetType, int initialCapacity) {
-    this.targetType = targetType;
-
-    // Initialize data with a start code in the first three bytes.
-    nalData = new byte[3 + initialCapacity];
-    nalData[2] = 1;
-  }
-
-  /** Resets the buffer, clearing any data that it holds. */
-  public void reset() {
-    isFilling = false;
-    isCompleted = false;
-  }
-
-  /** Returns whether the buffer currently holds a complete NAL unit of the target type. */
-  public boolean isCompleted() {
-    return isCompleted;
-  }
-
-  /**
-   * Called to indicate that a NAL unit has started.
-   *
-   * @param type The type of the NAL unit.
-   */
-  public void startNalUnit(int type) {
-    Assertions.checkState(!isFilling);
-    isFilling = type == targetType;
-    if (isFilling) {
-      // Skip the three byte start code when writing data.
-      nalLength = 3;
-      isCompleted = false;
+    public NalUnitTargetBuffer(int i10, int i11) {
+        this.targetType = i10;
+        byte[] bArr = new byte[i11 + 3];
+        this.nalData = bArr;
+        bArr[2] = 1;
     }
-  }
 
-  /**
-   * Called to pass stream data. The data passed should not include the 3 byte start code.
-   *
-   * @param data Holds the data being passed.
-   * @param offset The offset of the data in {@code data}.
-   * @param limit The limit (exclusive) of the data in {@code data}.
-   */
-  public void appendToNalUnit(byte[] data, int offset, int limit) {
-    if (!isFilling) {
-      return;
+    public void appendToNalUnit(byte[] bArr, int i10, int i11) {
+        if (this.isFilling) {
+            int i12 = i11 - i10;
+            byte[] bArr2 = this.nalData;
+            int length = bArr2.length;
+            int i13 = this.nalLength;
+            if (length < i13 + i12) {
+                this.nalData = Arrays.copyOf(bArr2, (i13 + i12) * 2);
+            }
+            System.arraycopy(bArr, i10, this.nalData, this.nalLength, i12);
+            this.nalLength += i12;
+        }
     }
-    int readLength = limit - offset;
-    if (nalData.length < nalLength + readLength) {
-      nalData = Arrays.copyOf(nalData, (nalLength + readLength) * 2);
-    }
-    System.arraycopy(data, offset, nalData, nalLength, readLength);
-    nalLength += readLength;
-  }
 
-  /**
-   * Called to indicate that a NAL unit has ended.
-   *
-   * @param discardPadding The number of excess bytes that were passed to {@link
-   *     #appendToNalUnit(byte[], int, int)}, which should be discarded.
-   * @return Whether the ended NAL unit is of the target type.
-   */
-  public boolean endNalUnit(int discardPadding) {
-    if (!isFilling) {
-      return false;
+    public boolean endNalUnit(int i10) {
+        if (!this.isFilling) {
+            return false;
+        }
+        this.nalLength -= i10;
+        this.isFilling = false;
+        this.isCompleted = true;
+        return true;
     }
-    nalLength -= discardPadding;
-    isFilling = false;
-    isCompleted = true;
-    return true;
-  }
+
+    public boolean isCompleted() {
+        return this.isCompleted;
+    }
+
+    public void reset() {
+        this.isFilling = false;
+        this.isCompleted = false;
+    }
+
+    public void startNalUnit(int i10) {
+        Assertions.checkState(!this.isFilling);
+        boolean z10 = i10 == this.targetType;
+        this.isFilling = z10;
+        if (z10) {
+            this.nalLength = 3;
+            this.isCompleted = false;
+        }
+    }
 }

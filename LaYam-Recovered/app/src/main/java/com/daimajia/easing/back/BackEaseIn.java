@@ -1,47 +1,27 @@
-/*
- * The MIT License (MIT)
- *
- * Copyright (c) 2014 daimajia
- *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- * SOFTWARE.
- */
-
 package com.daimajia.easing.back;
 
 import com.daimajia.easing.BaseEasingMethod;
 
-public class BackEaseIn extends BaseEasingMethod{
+/* JADX INFO: loaded from: classes2.dex */
+public class BackEaseIn extends BaseEasingMethod {
 
-    private float s = 1.70158f;
+    /* JADX INFO: renamed from: s, reason: collision with root package name */
+    private float f15972s;
 
-    public BackEaseIn(float duration) {
-        super(duration);
+    public BackEaseIn(float f10) {
+        super(f10);
+        this.f15972s = 1.70158f;
     }
 
-    public BackEaseIn(float duration, float back){
-        this(duration);
-        s = back;
+    @Override // com.daimajia.easing.BaseEasingMethod
+    public Float calculate(float f10, float f11, float f12, float f13) {
+        float f14 = f10 / f13;
+        float f15 = this.f15972s;
+        return Float.valueOf((f12 * f14 * f14 * (((1.0f + f15) * f14) - f15)) + f11);
     }
 
-    @Override
-    public Float calculate(float t, float b, float c, float d) {
-        return c*(t/=d)*t*((s+1)*t - s) + b;
+    public BackEaseIn(float f10, float f11) {
+        this(f10);
+        this.f15972s = f11;
     }
-
 }

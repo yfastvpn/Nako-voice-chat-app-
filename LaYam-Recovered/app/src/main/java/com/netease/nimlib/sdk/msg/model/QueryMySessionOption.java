@@ -2,27 +2,12 @@ package com.netease.nimlib.sdk.msg.model;
 
 import java.io.Serializable;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class QueryMySessionOption implements Serializable {
-    /**
-     * 最小时间戳，作为请求参数时表示增量获取Session列表
-     * 默认0，0表示客户端一点数据都没有，其他表示返回[大于等于]这个时间戳的session列表
-     */
-    private long minTimestamp;
-    /**
-     * 最大时间戳，翻页时使用
-     * 默认0，0表示请求的是最近的N条，翻页时选上一次列表中Session的updateTime的最小值，会返回[小于等于]这个时间戳的session列表,所以翻页时可能会重复返回上一页的session
-     */
-    private long maxTimestamp;
-    /**
-     * 是否需要lastMsg
-     * 默认true
-     */
-    private boolean needLastMsg;
-    /**
-     * 结果集limit
-     * 默认100，最大100
-     */
     private int limit;
+    private long maxTimestamp;
+    private long minTimestamp;
+    private boolean needLastMsg;
 
     public QueryMySessionOption() {
         this.minTimestamp = 0L;
@@ -31,52 +16,46 @@ public class QueryMySessionOption implements Serializable {
         this.limit = 100;
     }
 
-    public QueryMySessionOption(long minTimestamp, long maxTimestamp, boolean needLastMsg, int limit) {
-        this.minTimestamp = minTimestamp;
-        this.maxTimestamp = maxTimestamp;
-        this.needLastMsg = needLastMsg;
-        this.limit = limit;
-    }
-
-    public long getMinTimestamp() {
-        return minTimestamp;
-    }
-
-    public void setMinTimestamp(long minTimestamp) {
-        this.minTimestamp = minTimestamp;
+    public int getLimit() {
+        return this.limit;
     }
 
     public long getMaxTimestamp() {
-        return maxTimestamp;
+        return this.maxTimestamp;
     }
 
-    public void setMaxTimestamp(long maxTimestamp) {
-        this.maxTimestamp = maxTimestamp;
+    public long getMinTimestamp() {
+        return this.minTimestamp;
     }
 
     public boolean isNeedLastMsg() {
-        return needLastMsg;
+        return this.needLastMsg;
     }
 
-    public void setNeedLastMsg(boolean needLastMsg) {
-        this.needLastMsg = needLastMsg;
+    public void setLimit(int i10) {
+        this.limit = i10;
     }
 
-    public int getLimit() {
-        return limit;
+    public void setMaxTimestamp(long j10) {
+        this.maxTimestamp = j10;
     }
 
-    public void setLimit(int limit) {
-        this.limit = limit;
+    public void setMinTimestamp(long j10) {
+        this.minTimestamp = j10;
     }
 
-    @Override
+    public void setNeedLastMsg(boolean z10) {
+        this.needLastMsg = z10;
+    }
+
     public String toString() {
-        return "QueryMySessionOption{" +
-                "minTimestamp=" + minTimestamp +
-                ", maxTimestamp=" + maxTimestamp +
-                ", needLastMsg=" + needLastMsg +
-                ", limit=" + limit +
-                '}';
+        return "QueryMySessionOption{minTimestamp=" + this.minTimestamp + ", maxTimestamp=" + this.maxTimestamp + ", needLastMsg=" + this.needLastMsg + ", limit=" + this.limit + '}';
+    }
+
+    public QueryMySessionOption(long j10, long j11, boolean z10, int i10) {
+        this.minTimestamp = j10;
+        this.maxTimestamp = j11;
+        this.needLastMsg = z10;
+        this.limit = i10;
     }
 }

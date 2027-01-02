@@ -1,8 +1,6 @@
 package com.netease.nimlib.sdk.auth;
 
-/**
- * SDK通过该接口从App获取聊天室动态token
- */
+/* JADX INFO: loaded from: classes4.dex */
 public interface ChatRoomAuthProvider {
-    String getToken(String account, String roomId, String appKey);
+    String getToken(String str, String str2, String str3);
 }

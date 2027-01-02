@@ -2,17 +2,19 @@ package com.netease.nimlib.sdk.msg;
 
 import com.netease.nimlib.sdk.msg.model.IMMessage;
 
-public abstract class MessageNotifierCustomizationCompat implements MessageNotifierCustomization{
-
-    public abstract CharSequence makeNotifyContentChars(final String nick, final IMMessage message);
-
-    public abstract CharSequence makeTickerChars(final String nick, final IMMessage message);
-
-    public final String makeNotifyContent(final String nick, final IMMessage message){
+/* JADX INFO: loaded from: classes4.dex */
+public abstract class MessageNotifierCustomizationCompat implements MessageNotifierCustomization {
+    @Override // com.netease.nimlib.sdk.msg.MessageNotifierCustomization
+    public final String makeNotifyContent(String str, IMMessage iMMessage) {
         return null;
     }
 
-    public final String makeTicker(final String nick, final IMMessage message){
+    public abstract CharSequence makeNotifyContentChars(String str, IMMessage iMMessage);
+
+    @Override // com.netease.nimlib.sdk.msg.MessageNotifierCustomization
+    public final String makeTicker(String str, IMMessage iMMessage) {
         return null;
     }
+
+    public abstract CharSequence makeTickerChars(String str, IMMessage iMMessage);
 }

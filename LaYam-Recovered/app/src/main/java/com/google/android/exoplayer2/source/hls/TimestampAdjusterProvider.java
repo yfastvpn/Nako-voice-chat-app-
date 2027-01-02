@@ -1,55 +1,23 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.source.hls;
 
-import static com.google.android.exoplayer2.util.TimestampAdjuster.MODE_SHARED;
-
 import android.util.SparseArray;
-import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.util.TimestampAdjuster;
 
-/** Provides {@link TimestampAdjuster} instances for use during HLS playbacks. */
+/* JADX INFO: loaded from: classes2.dex */
 public final class TimestampAdjusterProvider {
+    private final SparseArray<TimestampAdjuster> timestampAdjusters = new SparseArray<>();
 
-  // TODO: Prevent this array from growing indefinitely large by removing adjusters that are no
-  // longer required.
-  private final SparseArray<TimestampAdjuster> timestampAdjusters;
-
-  public TimestampAdjusterProvider() {
-    timestampAdjusters = new SparseArray<>();
-  }
-
-  /**
-   * Returns a {@link TimestampAdjuster} suitable for adjusting the pts timestamps contained in a
-   * chunk with a given discontinuity sequence.
-   *
-   * @param discontinuitySequence The chunk's discontinuity sequence.
-   * @return A {@link TimestampAdjuster}.
-   */
-  public TimestampAdjuster getAdjuster(int discontinuitySequence) {
-    @Nullable TimestampAdjuster adjuster = timestampAdjusters.get(discontinuitySequence);
-    if (adjuster == null) {
-      adjuster = new TimestampAdjuster(MODE_SHARED);
-      timestampAdjusters.put(discontinuitySequence, adjuster);
+    public TimestampAdjuster getAdjuster(int i10) {
+        TimestampAdjuster timestampAdjuster = this.timestampAdjusters.get(i10);
+        if (timestampAdjuster != null) {
+            return timestampAdjuster;
+        }
+        TimestampAdjuster timestampAdjuster2 = new TimestampAdjuster(Long.MAX_VALUE);
+        this.timestampAdjusters.put(i10, timestampAdjuster2);
+        return timestampAdjuster2;
     }
-    return adjuster;
-  }
 
-  /** Resets the provider. */
-  public void reset() {
-    timestampAdjusters.clear();
-  }
+    public void reset() {
+        this.timestampAdjusters.clear();
+    }
 }

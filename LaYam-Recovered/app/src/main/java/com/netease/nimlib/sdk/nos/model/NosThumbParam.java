@@ -2,20 +2,15 @@ package com.netease.nimlib.sdk.nos.model;
 
 import java.io.Serializable;
 
-/**
- * 向NOS请求下载缩略图的参数
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class NosThumbParam implements Serializable {
+    public int height;
+    public ThumbType thumb = ThumbType.Crop;
+    public int width;
 
     public enum ThumbType implements Serializable {
         Internal,
         Crop,
         External
     }
-
-    public ThumbType thumb = ThumbType.Crop;
-
-    public int width;
-
-    public int height;
 }

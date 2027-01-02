@@ -1,139 +1,67 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor.mp4;
 
-import static java.lang.annotation.ElementType.TYPE_USE;
-
-import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.Format;
 import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** Encapsulates information describing an MP4 track. */
+/* JADX INFO: loaded from: classes2.dex */
 public final class Track {
+    public static final int TRANSFORMATION_CEA608_CDAT = 1;
+    public static final int TRANSFORMATION_NONE = 0;
+    public final long durationUs;
 
-  /**
-   * The transformation to apply to samples in the track, if any. One of {@link
-   * #TRANSFORMATION_NONE} or {@link #TRANSFORMATION_CEA608_CDAT}.
-   */
-  @Documented
-  @Retention(RetentionPolicy.SOURCE)
-  @Target(TYPE_USE)
-  @IntDef({TRANSFORMATION_NONE, TRANSFORMATION_CEA608_CDAT})
-  public @interface Transformation {}
-  /** A no-op sample transformation. */
-  public static final int TRANSFORMATION_NONE = 0;
-  /** A transformation for caption samples in cdat atoms. */
-  public static final int TRANSFORMATION_CEA608_CDAT = 1;
+    @Nullable
+    public final long[] editListDurations;
 
-  /** The track identifier. */
-  public final int id;
+    @Nullable
+    public final long[] editListMediaTimes;
+    public final Format format;
 
-  /**
-   * One of {@link C#TRACK_TYPE_AUDIO}, {@link C#TRACK_TYPE_VIDEO} and {@link C#TRACK_TYPE_TEXT}.
-   */
-  public final @C.TrackType int type;
+    /* JADX INFO: renamed from: id, reason: collision with root package name */
+    public final int f16770id;
+    public final long movieTimescale;
+    public final int nalUnitLengthFieldLength;
 
-  /** The track timescale, defined as the number of time units that pass in one second. */
-  public final long timescale;
+    @Nullable
+    private final TrackEncryptionBox[] sampleDescriptionEncryptionBoxes;
+    public final int sampleTransformation;
+    public final long timescale;
+    public final int type;
 
-  /** The movie timescale. */
-  public final long movieTimescale;
+    @Target({ElementType.TYPE_USE})
+    @Documented
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface Transformation {
+    }
 
-  /** The duration of the track in microseconds, or {@link C#TIME_UNSET} if unknown. */
-  public final long durationUs;
+    public Track(int i10, int i11, long j10, long j11, long j12, Format format, int i12, @Nullable TrackEncryptionBox[] trackEncryptionBoxArr, int i13, @Nullable long[] jArr, @Nullable long[] jArr2) {
+        this.f16770id = i10;
+        this.type = i11;
+        this.timescale = j10;
+        this.movieTimescale = j11;
+        this.durationUs = j12;
+        this.format = format;
+        this.sampleTransformation = i12;
+        this.sampleDescriptionEncryptionBoxes = trackEncryptionBoxArr;
+        this.nalUnitLengthFieldLength = i13;
+        this.editListDurations = jArr;
+        this.editListMediaTimes = jArr2;
+    }
 
-  /** The format. */
-  public final Format format;
+    public Track copyWithFormat(Format format) {
+        return new Track(this.f16770id, this.type, this.timescale, this.movieTimescale, this.durationUs, format, this.sampleTransformation, this.sampleDescriptionEncryptionBoxes, this.nalUnitLengthFieldLength, this.editListDurations, this.editListMediaTimes);
+    }
 
-  /**
-   * One of {@code TRANSFORMATION_*}. Defines the transformation to apply before outputting each
-   * sample.
-   */
-  public final @Transformation int sampleTransformation;
-
-  /** Durations of edit list segments in the movie timescale. Null if there is no edit list. */
-  @Nullable public final long[] editListDurations;
-
-  /** Media times for edit list segments in the track timescale. Null if there is no edit list. */
-  @Nullable public final long[] editListMediaTimes;
-
-  /**
-   * For H264 video tracks, the length in bytes of the NALUnitLength field in each sample. 0 for
-   * other track types.
-   */
-  public final int nalUnitLengthFieldLength;
-
-  @Nullable private final TrackEncryptionBox[] sampleDescriptionEncryptionBoxes;
-
-  public Track(
-      int id,
-      @C.TrackType int type,
-      long timescale,
-      long movieTimescale,
-      long durationUs,
-      Format format,
-      @Transformation int sampleTransformation,
-      @Nullable TrackEncryptionBox[] sampleDescriptionEncryptionBoxes,
-      int nalUnitLengthFieldLength,
-      @Nullable long[] editListDurations,
-      @Nullable long[] editListMediaTimes) {
-    this.id = id;
-    this.type = type;
-    this.timescale = timescale;
-    this.movieTimescale = movieTimescale;
-    this.durationUs = durationUs;
-    this.format = format;
-    this.sampleTransformation = sampleTransformation;
-    this.sampleDescriptionEncryptionBoxes = sampleDescriptionEncryptionBoxes;
-    this.nalUnitLengthFieldLength = nalUnitLengthFieldLength;
-    this.editListDurations = editListDurations;
-    this.editListMediaTimes = editListMediaTimes;
-  }
-
-  /**
-   * Returns the {@link TrackEncryptionBox} for the given sample description index.
-   *
-   * @param sampleDescriptionIndex The given sample description index
-   * @return The {@link TrackEncryptionBox} for the given sample description index. Maybe null if no
-   *     such entry exists.
-   */
-  @Nullable
-  public TrackEncryptionBox getSampleDescriptionEncryptionBox(int sampleDescriptionIndex) {
-    return sampleDescriptionEncryptionBoxes == null
-        ? null
-        : sampleDescriptionEncryptionBoxes[sampleDescriptionIndex];
-  }
-
-  public Track copyWithFormat(Format format) {
-    return new Track(
-        id,
-        type,
-        timescale,
-        movieTimescale,
-        durationUs,
-        format,
-        sampleTransformation,
-        sampleDescriptionEncryptionBoxes,
-        nalUnitLengthFieldLength,
-        editListDurations,
-        editListMediaTimes);
-  }
+    @Nullable
+    public TrackEncryptionBox getSampleDescriptionEncryptionBox(int i10) {
+        TrackEncryptionBox[] trackEncryptionBoxArr = this.sampleDescriptionEncryptionBoxes;
+        if (trackEncryptionBoxArr == null) {
+            return null;
+        }
+        return trackEncryptionBoxArr[i10];
+    }
 }

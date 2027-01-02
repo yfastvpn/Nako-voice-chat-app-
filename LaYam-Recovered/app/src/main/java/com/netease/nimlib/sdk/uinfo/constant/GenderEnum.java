@@ -1,8 +1,6 @@
 package com.netease.nimlib.sdk.uinfo.constant;
 
-/**
- * Created by huangjun on 2015/9/17.
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum GenderEnum {
     UNKNOWN(0),
     MALE(1),
@@ -10,20 +8,20 @@ public enum GenderEnum {
 
     private Integer value;
 
-    GenderEnum(int value) {
-        this.value = value;
+    GenderEnum(int i10) {
+        this.value = Integer.valueOf(i10);
     }
 
-    public static GenderEnum genderOfValue(int status) {
-        for (GenderEnum e : values()) {
-            if (e.getValue() == status) {
-                return e;
+    public static GenderEnum genderOfValue(int i10) {
+        for (GenderEnum genderEnum : values()) {
+            if (genderEnum.getValue().intValue() == i10) {
+                return genderEnum;
             }
         }
         return UNKNOWN;
     }
 
     public Integer getValue() {
-        return value;
+        return this.value;
     }
 }

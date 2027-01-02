@@ -1,42 +1,27 @@
 package com.netease.nimlib.sdk.team.constant;
 
-/**
- * 申请加入群组时的验证类型
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum VerifyTypeEnum {
-
-    /**
-     * 可以自由加入，无需管理员验证
-     */
     Free(0),
-
-    /**
-     * 需要先申请，管理员统一方可加入
-     */
     Apply(1),
-
-    /**
-     * 私有群，不接受申请，仅能通过邀请方式入群
-     */
-    Private(2),
-    ;
+    Private(2);
 
     private int value;
 
-    VerifyTypeEnum(int value) {
-        this.value = value;
+    VerifyTypeEnum(int i10) {
+        this.value = i10;
     }
 
-    public static VerifyTypeEnum typeOfValue(int value) {
-        for (VerifyTypeEnum type : values()) {
-            if (type.value == value) {
-                return type;
+    public static VerifyTypeEnum typeOfValue(int i10) {
+        for (VerifyTypeEnum verifyTypeEnum : values()) {
+            if (verifyTypeEnum.value == i10) {
+                return verifyTypeEnum;
             }
         }
         return Apply;
     }
 
     public int getValue() {
-        return value;
+        return this.value;
     }
 }

@@ -1,48 +1,28 @@
 package com.netease.nimlib.sdk.team.constant;
 
-import com.netease.nimlib.biz.constant.ITeamService;
-
-/**
- * 群组成员类型定义
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum TeamMemberType {
-    /**
-     *  普通成员
-     */
-    Normal(ITeamService.TeamUserType.NORMAL),
-
-    /**
-     * 创建者
-     */
-    Owner(ITeamService.TeamUserType.OWNER),
-
-    /**
-     * 管理员
-     */
-    Manager(ITeamService.TeamUserType.MANAGER),
-
-    /**
-     * 待审核的申请加入用户
-     */
-    Apply(ITeamService.TeamUserType.APPLY),
-    ;
+    Normal(0),
+    Owner(1),
+    Manager(2),
+    Apply(3);
 
     private int value;
 
-    TeamMemberType(int value) {
-        this.value = value;
+    TeamMemberType(int i10) {
+        this.value = i10;
     }
 
-    public static TeamMemberType typeOfValue(int value) {
-        for (TeamMemberType type : values()) {
-            if (type.value == value) {
-                return type;
+    public static TeamMemberType typeOfValue(int i10) {
+        for (TeamMemberType teamMemberType : values()) {
+            if (teamMemberType.value == i10) {
+                return teamMemberType;
             }
         }
         return Normal;
     }
 
     public int getValue() {
-        return value;
+        return this.value;
     }
 }

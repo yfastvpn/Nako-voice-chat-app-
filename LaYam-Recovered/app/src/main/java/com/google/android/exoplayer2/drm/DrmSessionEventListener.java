@@ -1,237 +1,178 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.drm;
-
-import static com.google.android.exoplayer2.util.Util.postOrRun;
 
 import android.os.Handler;
 import androidx.annotation.CheckResult;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.Player;
-import com.google.android.exoplayer2.source.MediaSource.MediaPeriodId;
+import com.google.android.exoplayer2.source.MediaSource;
 import com.google.android.exoplayer2.util.Assertions;
+import com.google.android.exoplayer2.util.Util;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/** Listener of {@link DrmSessionManager} events. */
+/* JADX INFO: loaded from: classes2.dex */
 public interface DrmSessionEventListener {
 
-  /**
-   * @deprecated Implement {@link #onDrmSessionAcquired(int, MediaPeriodId, int)} instead.
-   */
-  @Deprecated
-  default void onDrmSessionAcquired(int windowIndex, @Nullable MediaPeriodId mediaPeriodId) {}
+    public static class EventDispatcher {
+        private final CopyOnWriteArrayList<ListenerAndHandler> listenerAndHandlers;
 
-  /**
-   * Called each time a drm session is acquired.
-   *
-   * @param windowIndex The window index in the timeline this media period belongs to.
-   * @param mediaPeriodId The {@link MediaPeriodId} associated with the drm session.
-   * @param state The {@link DrmSession.State} of the session when the acquisition completed.
-   */
-  default void onDrmSessionAcquired(
-      int windowIndex, @Nullable MediaPeriodId mediaPeriodId, @DrmSession.State int state) {}
+        @Nullable
+        public final MediaSource.MediaPeriodId mediaPeriodId;
+        public final int windowIndex;
 
-  /**
-   * Called each time keys are loaded.
-   *
-   * @param windowIndex The window index in the timeline this media period belongs to.
-   * @param mediaPeriodId The {@link MediaPeriodId} associated with the drm session.
-   */
-  default void onDrmKeysLoaded(int windowIndex, @Nullable MediaPeriodId mediaPeriodId) {}
+        public static final class ListenerAndHandler {
+            public Handler handler;
+            public DrmSessionEventListener listener;
 
-  /**
-   * Called when a drm error occurs.
-   *
-   * <p>This method being called does not indicate that playback has failed, or that it will fail.
-   * The player may be able to recover from the error and continue. Hence applications should
-   * <em>not</em> implement this method to display a user visible error or initiate an application
-   * level retry ({@link Player.Listener#onPlayerError} is the appropriate place to implement such
-   * behavior). This method is called to provide the application with an opportunity to log the
-   * error if it wishes to do so.
-   *
-   * @param windowIndex The window index in the timeline this media period belongs to.
-   * @param mediaPeriodId The {@link MediaPeriodId} associated with the drm session.
-   * @param error The corresponding exception.
-   */
-  default void onDrmSessionManagerError(
-      int windowIndex, @Nullable MediaPeriodId mediaPeriodId, Exception error) {}
-
-  /**
-   * Called each time offline keys are restored.
-   *
-   * @param windowIndex The window index in the timeline this media period belongs to.
-   * @param mediaPeriodId The {@link MediaPeriodId} associated with the drm session.
-   */
-  default void onDrmKeysRestored(int windowIndex, @Nullable MediaPeriodId mediaPeriodId) {}
-
-  /**
-   * Called each time offline keys are removed.
-   *
-   * @param windowIndex The window index in the timeline this media period belongs to.
-   * @param mediaPeriodId The {@link MediaPeriodId} associated with the drm session.
-   */
-  default void onDrmKeysRemoved(int windowIndex, @Nullable MediaPeriodId mediaPeriodId) {}
-
-  /**
-   * Called each time a drm session is released.
-   *
-   * @param windowIndex The window index in the timeline this media period belongs to.
-   * @param mediaPeriodId The {@link MediaPeriodId} associated with the drm session.
-   */
-  default void onDrmSessionReleased(int windowIndex, @Nullable MediaPeriodId mediaPeriodId) {}
-
-  /** Dispatches events to {@link DrmSessionEventListener DrmSessionEventListeners}. */
-  class EventDispatcher {
-
-    /** The timeline window index reported with the events. */
-    public final int windowIndex;
-    /** The {@link MediaPeriodId} reported with the events. */
-    @Nullable public final MediaPeriodId mediaPeriodId;
-
-    private final CopyOnWriteArrayList<EventDispatcher.ListenerAndHandler> listenerAndHandlers;
-
-    /** Creates an event dispatcher. */
-    public EventDispatcher() {
-      this(
-          /* listenerAndHandlers= */ new CopyOnWriteArrayList<>(),
-          /* windowIndex= */ 0,
-          /* mediaPeriodId= */ null);
-    }
-
-    private EventDispatcher(
-        CopyOnWriteArrayList<EventDispatcher.ListenerAndHandler> listenerAndHandlers,
-        int windowIndex,
-        @Nullable MediaPeriodId mediaPeriodId) {
-      this.listenerAndHandlers = listenerAndHandlers;
-      this.windowIndex = windowIndex;
-      this.mediaPeriodId = mediaPeriodId;
-    }
-
-    /**
-     * Creates a view of the event dispatcher with the provided window index and media period id.
-     *
-     * @param windowIndex The timeline window index to be reported with the events.
-     * @param mediaPeriodId The {@link MediaPeriodId} to be reported with the events.
-     * @return A view of the event dispatcher with the pre-configured parameters.
-     */
-    @CheckResult
-    public EventDispatcher withParameters(int windowIndex, @Nullable MediaPeriodId mediaPeriodId) {
-      return new EventDispatcher(listenerAndHandlers, windowIndex, mediaPeriodId);
-    }
-
-    /**
-     * Adds a listener to the event dispatcher.
-     *
-     * @param handler A handler on the which listener events will be posted.
-     * @param eventListener The listener to be added.
-     */
-    public void addEventListener(Handler handler, DrmSessionEventListener eventListener) {
-      Assertions.checkNotNull(handler);
-      Assertions.checkNotNull(eventListener);
-      listenerAndHandlers.add(new ListenerAndHandler(handler, eventListener));
-    }
-
-    /**
-     * Removes a listener from the event dispatcher.
-     *
-     * @param eventListener The listener to be removed.
-     */
-    public void removeEventListener(DrmSessionEventListener eventListener) {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        if (listenerAndHandler.listener == eventListener) {
-          listenerAndHandlers.remove(listenerAndHandler);
+            public ListenerAndHandler(Handler handler, DrmSessionEventListener drmSessionEventListener) {
+                this.handler = handler;
+                this.listener = drmSessionEventListener;
+            }
         }
-      }
+
+        public EventDispatcher() {
+            this(new CopyOnWriteArrayList(), 0, null);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$drmKeysLoaded$1(DrmSessionEventListener drmSessionEventListener) {
+            drmSessionEventListener.onDrmKeysLoaded(this.windowIndex, this.mediaPeriodId);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$drmKeysRemoved$4(DrmSessionEventListener drmSessionEventListener) {
+            drmSessionEventListener.onDrmKeysRemoved(this.windowIndex, this.mediaPeriodId);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$drmKeysRestored$3(DrmSessionEventListener drmSessionEventListener) {
+            drmSessionEventListener.onDrmKeysRestored(this.windowIndex, this.mediaPeriodId);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$drmSessionAcquired$0(DrmSessionEventListener drmSessionEventListener, int i10) {
+            drmSessionEventListener.onDrmSessionAcquired(this.windowIndex, this.mediaPeriodId);
+            drmSessionEventListener.onDrmSessionAcquired(this.windowIndex, this.mediaPeriodId, i10);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$drmSessionManagerError$2(DrmSessionEventListener drmSessionEventListener, Exception exc) {
+            drmSessionEventListener.onDrmSessionManagerError(this.windowIndex, this.mediaPeriodId, exc);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public /* synthetic */ void lambda$drmSessionReleased$5(DrmSessionEventListener drmSessionEventListener) {
+            drmSessionEventListener.onDrmSessionReleased(this.windowIndex, this.mediaPeriodId);
+        }
+
+        public void addEventListener(Handler handler, DrmSessionEventListener drmSessionEventListener) {
+            Assertions.checkNotNull(handler);
+            Assertions.checkNotNull(drmSessionEventListener);
+            this.listenerAndHandlers.add(new ListenerAndHandler(handler, drmSessionEventListener));
+        }
+
+        public void drmKeysLoaded() {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                final DrmSessionEventListener drmSessionEventListener = listenerAndHandler.listener;
+                Util.postOrRun(listenerAndHandler.handler, new Runnable() { // from class: com.google.android.exoplayer2.drm.n
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f16751a.lambda$drmKeysLoaded$1(drmSessionEventListener);
+                    }
+                });
+            }
+        }
+
+        public void drmKeysRemoved() {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                final DrmSessionEventListener drmSessionEventListener = listenerAndHandler.listener;
+                Util.postOrRun(listenerAndHandler.handler, new Runnable() { // from class: com.google.android.exoplayer2.drm.k
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f16744a.lambda$drmKeysRemoved$4(drmSessionEventListener);
+                    }
+                });
+            }
+        }
+
+        public void drmKeysRestored() {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                final DrmSessionEventListener drmSessionEventListener = listenerAndHandler.listener;
+                Util.postOrRun(listenerAndHandler.handler, new Runnable() { // from class: com.google.android.exoplayer2.drm.l
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f16746a.lambda$drmKeysRestored$3(drmSessionEventListener);
+                    }
+                });
+            }
+        }
+
+        public void drmSessionAcquired(final int i10) {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                final DrmSessionEventListener drmSessionEventListener = listenerAndHandler.listener;
+                Util.postOrRun(listenerAndHandler.handler, new Runnable() { // from class: com.google.android.exoplayer2.drm.p
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f16755a.lambda$drmSessionAcquired$0(drmSessionEventListener, i10);
+                    }
+                });
+            }
+        }
+
+        public void drmSessionManagerError(final Exception exc) {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                final DrmSessionEventListener drmSessionEventListener = listenerAndHandler.listener;
+                Util.postOrRun(listenerAndHandler.handler, new Runnable() { // from class: com.google.android.exoplayer2.drm.m
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f16748a.lambda$drmSessionManagerError$2(drmSessionEventListener, exc);
+                    }
+                });
+            }
+        }
+
+        public void drmSessionReleased() {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                final DrmSessionEventListener drmSessionEventListener = listenerAndHandler.listener;
+                Util.postOrRun(listenerAndHandler.handler, new Runnable() { // from class: com.google.android.exoplayer2.drm.o
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        this.f16753a.lambda$drmSessionReleased$5(drmSessionEventListener);
+                    }
+                });
+            }
+        }
+
+        public void removeEventListener(DrmSessionEventListener drmSessionEventListener) {
+            for (ListenerAndHandler listenerAndHandler : this.listenerAndHandlers) {
+                if (listenerAndHandler.listener == drmSessionEventListener) {
+                    this.listenerAndHandlers.remove(listenerAndHandler);
+                }
+            }
+        }
+
+        @CheckResult
+        public EventDispatcher withParameters(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId) {
+            return new EventDispatcher(this.listenerAndHandlers, i10, mediaPeriodId);
+        }
+
+        private EventDispatcher(CopyOnWriteArrayList<ListenerAndHandler> copyOnWriteArrayList, int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId) {
+            this.listenerAndHandlers = copyOnWriteArrayList;
+            this.windowIndex = i10;
+            this.mediaPeriodId = mediaPeriodId;
+        }
     }
 
-    /**
-     * Dispatches {@link #onDrmSessionAcquired(int, MediaPeriodId, int)} and {@link
-     * #onDrmSessionAcquired(int, MediaPeriodId)}.
-     */
-    @SuppressWarnings("deprecation") // Calls deprecated listener method.
-    public void drmSessionAcquired(@DrmSession.State int state) {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        DrmSessionEventListener listener = listenerAndHandler.listener;
-        postOrRun(
-            listenerAndHandler.handler,
-            () -> {
-              listener.onDrmSessionAcquired(windowIndex, mediaPeriodId);
-              listener.onDrmSessionAcquired(windowIndex, mediaPeriodId, state);
-            });
-      }
-    }
+    void onDrmKeysLoaded(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId);
 
-    /** Dispatches {@link #onDrmKeysLoaded(int, MediaPeriodId)}. */
-    public void drmKeysLoaded() {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        DrmSessionEventListener listener = listenerAndHandler.listener;
-        postOrRun(
-            listenerAndHandler.handler, () -> listener.onDrmKeysLoaded(windowIndex, mediaPeriodId));
-      }
-    }
+    void onDrmKeysRemoved(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId);
 
-    /** Dispatches {@link #onDrmSessionManagerError(int, MediaPeriodId, Exception)}. */
-    public void drmSessionManagerError(Exception error) {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        DrmSessionEventListener listener = listenerAndHandler.listener;
-        postOrRun(
-            listenerAndHandler.handler,
-            () -> listener.onDrmSessionManagerError(windowIndex, mediaPeriodId, error));
-      }
-    }
+    void onDrmKeysRestored(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId);
 
-    /** Dispatches {@link #onDrmKeysRestored(int, MediaPeriodId)}. */
-    public void drmKeysRestored() {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        DrmSessionEventListener listener = listenerAndHandler.listener;
-        postOrRun(
-            listenerAndHandler.handler,
-            () -> listener.onDrmKeysRestored(windowIndex, mediaPeriodId));
-      }
-    }
+    @Deprecated
+    void onDrmSessionAcquired(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId);
 
-    /** Dispatches {@link #onDrmKeysRemoved(int, MediaPeriodId)}. */
-    public void drmKeysRemoved() {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        DrmSessionEventListener listener = listenerAndHandler.listener;
-        postOrRun(
-            listenerAndHandler.handler,
-            () -> listener.onDrmKeysRemoved(windowIndex, mediaPeriodId));
-      }
-    }
+    void onDrmSessionAcquired(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId, int i11);
 
-    /** Dispatches {@link #onDrmSessionReleased(int, MediaPeriodId)}. */
-    public void drmSessionReleased() {
-      for (ListenerAndHandler listenerAndHandler : listenerAndHandlers) {
-        DrmSessionEventListener listener = listenerAndHandler.listener;
-        postOrRun(
-            listenerAndHandler.handler,
-            () -> listener.onDrmSessionReleased(windowIndex, mediaPeriodId));
-      }
-    }
+    void onDrmSessionManagerError(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId, Exception exc);
 
-    private static final class ListenerAndHandler {
-
-      public Handler handler;
-      public DrmSessionEventListener listener;
-
-      public ListenerAndHandler(Handler handler, DrmSessionEventListener listener) {
-        this.handler = handler;
-        this.listener = listener;
-      }
-    }
-  }
+    void onDrmSessionReleased(int i10, @Nullable MediaSource.MediaPeriodId mediaPeriodId);
 }

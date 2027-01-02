@@ -1,24 +1,16 @@
 package com.netease.nimlib.sdk.event.model;
 
-/**
- * 云信预定义事件类型，范围为：1～99999
- */
-
+/* JADX INFO: loaded from: classes4.dex */
 public enum NimEventType {
-
-    /**
-     * 在线状态事件，类型为1，事件值参考
-     * {@link NimOnlineStateEvent.OnlineStateEventValue}
-     */
     ONLINE_STATE(1);
 
     private int eventType;
 
-    public int getValue() {
-        return eventType;
+    NimEventType(int i10) {
+        this.eventType = i10;
     }
 
-    NimEventType(int eventType) {
-        this.eventType = eventType;
+    public int getValue() {
+        return this.eventType;
     }
 }

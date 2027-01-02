@@ -1,57 +1,47 @@
 package com.netease.nimlib.sdk.misc.model;
 
 import android.text.TextUtils;
-
 import androidx.annotation.NonNull;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class NosConfig {
-    /** nos的桶名 nim*/
-    final private String bucket;
-    /** cdn下载域名 https://imtest.netease.im/chat-cdn*/
-    final private String cdnDomain;
-    /** 失效时间戳，单位毫秒，如：31104000 -1*/
-    final private long deadline;
-    /** objectName匹配前缀，端侧可根据字符串匹配获取ObjectName来拼接替换cdn域名 */
-    final private String objectNamePrefix;
+    private final String bucket;
+    private final String cdnDomain;
+    private final long deadline;
+    private final String objectNamePrefix;
 
-    public NosConfig(String bucket, @NonNull String cdnDomain, long deadline, String objectNamePrefix) {
-        this.bucket = bucket;
-        this.cdnDomain = cdnDomain;
-        this.deadline = deadline;
-        this.objectNamePrefix = objectNamePrefix;
+    public NosConfig(String str, @NonNull String str2, long j10, String str3) {
+        this.bucket = str;
+        this.cdnDomain = str2;
+        this.deadline = j10;
+        this.objectNamePrefix = str3;
     }
 
     public String getBucket() {
-        return bucket;
+        return this.bucket;
     }
 
     public String getCdnDomain() {
-        return cdnDomain;
+        return this.cdnDomain;
     }
 
     public long getDeadline() {
-        return deadline;
+        return this.deadline;
     }
 
     public String getObjectNamePrefix() {
-        return objectNamePrefix;
+        return this.objectNamePrefix;
     }
 
     public boolean isValid() {
-        return deadline != 0 && !TextUtils.isEmpty(cdnDomain);
+        return (this.deadline == 0 || TextUtils.isEmpty(this.cdnDomain)) ? false : true;
     }
 
     public boolean isValidForever() {
-        return deadline == -1;
+        return this.deadline == -1;
     }
 
-    @Override
     public String toString() {
-        return "NosConfig{" +
-                "bucket='" + bucket + '\'' +
-                ", cdnDomain='" + cdnDomain + '\'' +
-                ", deadline=" + deadline +
-                ", objectNamePrefix='" + objectNamePrefix + '\'' +
-                '}';
+        return "NosConfig{bucket='" + this.bucket + "', cdnDomain='" + this.cdnDomain + "', deadline=" + this.deadline + ", objectNamePrefix='" + this.objectNamePrefix + "'}";
     }
 }

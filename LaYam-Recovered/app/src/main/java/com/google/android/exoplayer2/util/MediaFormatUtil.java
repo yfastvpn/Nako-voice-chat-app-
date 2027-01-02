@@ -1,256 +1,138 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.util;
 
 import android.annotation.SuppressLint;
-import android.media.AudioFormat;
 import android.media.MediaFormat;
 import androidx.annotation.Nullable;
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.Format;
 import com.google.android.exoplayer2.video.ColorInfo;
 import java.nio.ByteBuffer;
 import java.util.List;
 
-/** Helper class containing utility methods for managing {@link MediaFormat} instances. */
+/* JADX INFO: loaded from: classes.dex */
 public final class MediaFormatUtil {
+    public static final String KEY_MAX_BIT_RATE = "max-bitrate";
+    public static final String KEY_PCM_ENCODING_EXTENDED = "exo-pcm-encoding-int";
+    public static final String KEY_PIXEL_WIDTH_HEIGHT_RATIO_FLOAT = "exo-pixel-width-height-ratio-float";
+    private static final int MAX_POWER_OF_TWO_INT = 1073741824;
 
-  /**
-   * Custom {@link MediaFormat} key associated with a float representing the ratio between a pixel's
-   * width and height.
-   */
-  // The constant value must not be changed, because it's also set by the framework MediaParser API.
-  public static final String KEY_PIXEL_WIDTH_HEIGHT_RATIO_FLOAT =
-      "exo-pixel-width-height-ratio-float";
-
-  /**
-   * Custom {@link MediaFormat} key associated with an integer representing the PCM encoding.
-   *
-   * <p>Equivalent to {@link MediaFormat#KEY_PCM_ENCODING}, except it allows additional values
-   * defined by {@link C.PcmEncoding}, including {@link C#ENCODING_PCM_16BIT_BIG_ENDIAN}, {@link
-   * C#ENCODING_PCM_24BIT}, and {@link C#ENCODING_PCM_32BIT}.
-   */
-  // The constant value must not be changed, because it's also set by the framework MediaParser API.
-  public static final String KEY_PCM_ENCODING_EXTENDED = "exo-pcm-encoding-int";
-
-  /**
-   * The {@link MediaFormat} key for the maximum bitrate in bits per second.
-   *
-   * <p>The associated value is an integer.
-   *
-   * <p>The key string constant is the same as {@code MediaFormat#KEY_MAX_BITRATE}. Values for it
-   * are already returned by the framework MediaExtractor; the key is a hidden field in {@code
-   * MediaFormat} though, which is why it's being replicated here.
-   */
-  // The constant value must not be changed, because it's also set by the framework MediaParser and
-  // MediaExtractor APIs.
-  public static final String KEY_MAX_BIT_RATE = "max-bitrate";
-
-  private static final int MAX_POWER_OF_TWO_INT = 1 << 30;
-
-  /**
-   * Returns a {@link MediaFormat} representing the given ExoPlayer {@link Format}.
-   *
-   * <p>May include the following custom keys:
-   *
-   * <ul>
-   *   <li>{@link #KEY_PIXEL_WIDTH_HEIGHT_RATIO_FLOAT}.
-   *   <li>{@link #KEY_PCM_ENCODING_EXTENDED}.
-   * </ul>
-   */
-  @SuppressLint("InlinedApi") // Inlined MediaFormat keys.
-  public static MediaFormat createMediaFormatFromFormat(Format format) {
-    MediaFormat result = new MediaFormat();
-    maybeSetInteger(result, MediaFormat.KEY_BIT_RATE, format.bitrate);
-    maybeSetInteger(result, KEY_MAX_BIT_RATE, format.peakBitrate);
-    maybeSetInteger(result, MediaFormat.KEY_CHANNEL_COUNT, format.channelCount);
-
-    maybeSetColorInfo(result, format.colorInfo);
-
-    maybeSetString(result, MediaFormat.KEY_MIME, format.sampleMimeType);
-    maybeSetString(result, MediaFormat.KEY_CODECS_STRING, format.codecs);
-    maybeSetFloat(result, MediaFormat.KEY_FRAME_RATE, format.frameRate);
-    maybeSetInteger(result, MediaFormat.KEY_WIDTH, format.width);
-    maybeSetInteger(result, MediaFormat.KEY_HEIGHT, format.height);
-
-    setCsdBuffers(result, format.initializationData);
-    maybeSetPcmEncoding(result, format.pcmEncoding);
-    maybeSetString(result, MediaFormat.KEY_LANGUAGE, format.language);
-    maybeSetInteger(result, MediaFormat.KEY_MAX_INPUT_SIZE, format.maxInputSize);
-    maybeSetInteger(result, MediaFormat.KEY_SAMPLE_RATE, format.sampleRate);
-    maybeSetInteger(result, MediaFormat.KEY_CAPTION_SERVICE_NUMBER, format.accessibilityChannel);
-    result.setInteger(MediaFormat.KEY_ROTATION, format.rotationDegrees);
-
-    int selectionFlags = format.selectionFlags;
-    setBooleanAsInt(
-        result, MediaFormat.KEY_IS_AUTOSELECT, selectionFlags & C.SELECTION_FLAG_AUTOSELECT);
-    setBooleanAsInt(result, MediaFormat.KEY_IS_DEFAULT, selectionFlags & C.SELECTION_FLAG_DEFAULT);
-    setBooleanAsInt(
-        result, MediaFormat.KEY_IS_FORCED_SUBTITLE, selectionFlags & C.SELECTION_FLAG_FORCED);
-
-    result.setInteger(MediaFormat.KEY_ENCODER_DELAY, format.encoderDelay);
-    result.setInteger(MediaFormat.KEY_ENCODER_PADDING, format.encoderPadding);
-
-    maybeSetPixelAspectRatio(result, format.pixelWidthHeightRatio);
-    return result;
-  }
-
-  /**
-   * Sets a {@link MediaFormat} {@link String} value. Does nothing if {@code value} is null.
-   *
-   * @param format The {@link MediaFormat} being configured.
-   * @param key The key to set.
-   * @param value The value to set.
-   */
-  public static void maybeSetString(MediaFormat format, String key, @Nullable String value) {
-    if (value != null) {
-      format.setString(key, value);
+    private MediaFormatUtil() {
     }
-  }
 
-  /**
-   * Sets a {@link MediaFormat}'s codec specific data buffers.
-   *
-   * @param format The {@link MediaFormat} being configured.
-   * @param csdBuffers The csd buffers to set.
-   */
-  public static void setCsdBuffers(MediaFormat format, List<byte[]> csdBuffers) {
-    for (int i = 0; i < csdBuffers.size(); i++) {
-      format.setByteBuffer("csd-" + i, ByteBuffer.wrap(csdBuffers.get(i)));
+    @SuppressLint({"InlinedApi"})
+    public static MediaFormat createMediaFormatFromFormat(Format format) {
+        MediaFormat mediaFormat = new MediaFormat();
+        maybeSetInteger(mediaFormat, "bitrate", format.bitrate);
+        maybeSetInteger(mediaFormat, KEY_MAX_BIT_RATE, format.peakBitrate);
+        maybeSetInteger(mediaFormat, "channel-count", format.channelCount);
+        maybeSetColorInfo(mediaFormat, format.colorInfo);
+        maybeSetString(mediaFormat, "mime", format.sampleMimeType);
+        maybeSetString(mediaFormat, "codecs-string", format.codecs);
+        maybeSetFloat(mediaFormat, "frame-rate", format.frameRate);
+        maybeSetInteger(mediaFormat, "width", format.width);
+        maybeSetInteger(mediaFormat, "height", format.height);
+        setCsdBuffers(mediaFormat, format.initializationData);
+        maybeSetPcmEncoding(mediaFormat, format.pcmEncoding);
+        maybeSetString(mediaFormat, "language", format.language);
+        maybeSetInteger(mediaFormat, "max-input-size", format.maxInputSize);
+        maybeSetInteger(mediaFormat, "sample-rate", format.sampleRate);
+        maybeSetInteger(mediaFormat, "caption-service-number", format.accessibilityChannel);
+        mediaFormat.setInteger("rotation-degrees", format.rotationDegrees);
+        int i10 = format.selectionFlags;
+        setBooleanAsInt(mediaFormat, "is-autoselect", i10 & 4);
+        setBooleanAsInt(mediaFormat, "is-default", i10 & 1);
+        setBooleanAsInt(mediaFormat, "is-forced-subtitle", i10 & 2);
+        mediaFormat.setInteger("encoder-delay", format.encoderDelay);
+        mediaFormat.setInteger("encoder-padding", format.encoderPadding);
+        maybeSetPixelAspectRatio(mediaFormat, format.pixelWidthHeightRatio);
+        return mediaFormat;
     }
-  }
 
-  /**
-   * Sets a {@link MediaFormat} integer value. Does nothing if {@code value} is {@link
-   * Format#NO_VALUE}.
-   *
-   * @param format The {@link MediaFormat} being configured.
-   * @param key The key to set.
-   * @param value The value to set.
-   */
-  public static void maybeSetInteger(MediaFormat format, String key, int value) {
-    if (value != Format.NO_VALUE) {
-      format.setInteger(key, value);
+    public static void maybeSetByteBuffer(MediaFormat mediaFormat, String str, @Nullable byte[] bArr) {
+        if (bArr != null) {
+            mediaFormat.setByteBuffer(str, ByteBuffer.wrap(bArr));
+        }
     }
-  }
 
-  /**
-   * Sets a {@link MediaFormat} float value. Does nothing if {@code value} is {@link
-   * Format#NO_VALUE}.
-   *
-   * @param format The {@link MediaFormat} being configured.
-   * @param key The key to set.
-   * @param value The value to set.
-   */
-  public static void maybeSetFloat(MediaFormat format, String key, float value) {
-    if (value != Format.NO_VALUE) {
-      format.setFloat(key, value);
+    public static void maybeSetColorInfo(MediaFormat mediaFormat, @Nullable ColorInfo colorInfo) {
+        if (colorInfo != null) {
+            maybeSetInteger(mediaFormat, "color-transfer", colorInfo.colorTransfer);
+            maybeSetInteger(mediaFormat, "color-standard", colorInfo.colorSpace);
+            maybeSetInteger(mediaFormat, "color-range", colorInfo.colorRange);
+            maybeSetByteBuffer(mediaFormat, "hdr-static-info", colorInfo.hdrStaticInfo);
+        }
     }
-  }
 
-  /**
-   * Sets a {@link MediaFormat} {@link ByteBuffer} value. Does nothing if {@code value} is null.
-   *
-   * @param format The {@link MediaFormat} being configured.
-   * @param key The key to set.
-   * @param value The byte array that will be wrapped to obtain the value.
-   */
-  public static void maybeSetByteBuffer(MediaFormat format, String key, @Nullable byte[] value) {
-    if (value != null) {
-      format.setByteBuffer(key, ByteBuffer.wrap(value));
+    public static void maybeSetFloat(MediaFormat mediaFormat, String str, float f10) {
+        if (f10 != -1.0f) {
+            mediaFormat.setFloat(str, f10);
+        }
     }
-  }
 
-  /**
-   * Sets a {@link MediaFormat}'s color information. Does nothing if {@code colorInfo} is null.
-   *
-   * @param format The {@link MediaFormat} being configured.
-   * @param colorInfo The color info to set.
-   */
-  @SuppressWarnings("InlinedApi")
-  public static void maybeSetColorInfo(MediaFormat format, @Nullable ColorInfo colorInfo) {
-    if (colorInfo != null) {
-      maybeSetInteger(format, MediaFormat.KEY_COLOR_TRANSFER, colorInfo.colorTransfer);
-      maybeSetInteger(format, MediaFormat.KEY_COLOR_STANDARD, colorInfo.colorSpace);
-      maybeSetInteger(format, MediaFormat.KEY_COLOR_RANGE, colorInfo.colorRange);
-      maybeSetByteBuffer(format, MediaFormat.KEY_HDR_STATIC_INFO, colorInfo.hdrStaticInfo);
+    public static void maybeSetInteger(MediaFormat mediaFormat, String str, int i10) {
+        if (i10 != -1) {
+            mediaFormat.setInteger(str, i10);
+        }
     }
-  }
 
-  // Internal methods.
-
-  private static void setBooleanAsInt(MediaFormat format, String key, int value) {
-    format.setInteger(key, value != 0 ? 1 : 0);
-  }
-
-  // Inlined MediaFormat.KEY_PIXEL_ASPECT_RATIO_WIDTH and MediaFormat.KEY_PIXEL_ASPECT_RATIO_HEIGHT.
-  @SuppressLint("InlinedApi")
-  private static void maybeSetPixelAspectRatio(
-      MediaFormat mediaFormat, float pixelWidthHeightRatio) {
-    mediaFormat.setFloat(KEY_PIXEL_WIDTH_HEIGHT_RATIO_FLOAT, pixelWidthHeightRatio);
-    int pixelAspectRatioWidth = 1;
-    int pixelAspectRatioHeight = 1;
-    // ExoPlayer extractors output the pixel aspect ratio as a float. Do our best to recreate the
-    // pixel aspect ratio width and height by using a large power of two factor.
-    if (pixelWidthHeightRatio < 1.0f) {
-      pixelAspectRatioHeight = MAX_POWER_OF_TWO_INT;
-      pixelAspectRatioWidth = (int) (pixelWidthHeightRatio * pixelAspectRatioHeight);
-    } else if (pixelWidthHeightRatio > 1.0f) {
-      pixelAspectRatioWidth = MAX_POWER_OF_TWO_INT;
-      pixelAspectRatioHeight = (int) (pixelAspectRatioWidth / pixelWidthHeightRatio);
+    @SuppressLint({"InlinedApi"})
+    private static void maybeSetPcmEncoding(MediaFormat mediaFormat, int i10) {
+        int i11;
+        if (i10 == -1) {
+            return;
+        }
+        maybeSetInteger(mediaFormat, KEY_PCM_ENCODING_EXTENDED, i10);
+        if (i10 == 0) {
+            i11 = 0;
+        } else if (i10 == 536870912) {
+            i11 = 21;
+        } else if (i10 != 805306368) {
+            i11 = 2;
+            if (i10 != 2) {
+                i11 = 3;
+                if (i10 != 3) {
+                    i11 = 4;
+                    if (i10 != 4) {
+                        return;
+                    }
+                }
+            }
+        } else {
+            i11 = 22;
+        }
+        mediaFormat.setInteger("pcm-encoding", i11);
     }
-    mediaFormat.setInteger(MediaFormat.KEY_PIXEL_ASPECT_RATIO_WIDTH, pixelAspectRatioWidth);
-    mediaFormat.setInteger(MediaFormat.KEY_PIXEL_ASPECT_RATIO_HEIGHT, pixelAspectRatioHeight);
-  }
 
-  @SuppressLint("InlinedApi") // Inlined KEY_PCM_ENCODING.
-  private static void maybeSetPcmEncoding(
-      MediaFormat mediaFormat, @C.PcmEncoding int exoPcmEncoding) {
-    if (exoPcmEncoding == Format.NO_VALUE) {
-      return;
+    @SuppressLint({"InlinedApi"})
+    private static void maybeSetPixelAspectRatio(MediaFormat mediaFormat, float f10) {
+        int i10;
+        mediaFormat.setFloat(KEY_PIXEL_WIDTH_HEIGHT_RATIO_FLOAT, f10);
+        int i11 = 1073741824;
+        if (f10 < 1.0f) {
+            i11 = (int) (f10 * 1073741824);
+            i10 = 1073741824;
+        } else if (f10 > 1.0f) {
+            i10 = (int) (1073741824 / f10);
+        } else {
+            i11 = 1;
+            i10 = 1;
+        }
+        mediaFormat.setInteger("sar-width", i11);
+        mediaFormat.setInteger("sar-height", i10);
     }
-    int mediaFormatPcmEncoding;
-    maybeSetInteger(mediaFormat, KEY_PCM_ENCODING_EXTENDED, exoPcmEncoding);
-    switch (exoPcmEncoding) {
-      case C.ENCODING_PCM_8BIT:
-        mediaFormatPcmEncoding = AudioFormat.ENCODING_PCM_8BIT;
-        break;
-      case C.ENCODING_PCM_16BIT:
-        mediaFormatPcmEncoding = AudioFormat.ENCODING_PCM_16BIT;
-        break;
-      case C.ENCODING_PCM_FLOAT:
-        mediaFormatPcmEncoding = AudioFormat.ENCODING_PCM_FLOAT;
-        break;
-      case C.ENCODING_PCM_24BIT:
-        mediaFormatPcmEncoding = AudioFormat.ENCODING_PCM_24BIT_PACKED;
-        break;
-      case C.ENCODING_PCM_32BIT:
-        mediaFormatPcmEncoding = AudioFormat.ENCODING_PCM_32BIT;
-        break;
-      case C.ENCODING_INVALID:
-        mediaFormatPcmEncoding = AudioFormat.ENCODING_INVALID;
-        break;
-      case Format.NO_VALUE:
-      case C.ENCODING_PCM_16BIT_BIG_ENDIAN:
-      default:
-        // No matching value. Do nothing.
-        return;
-    }
-    mediaFormat.setInteger(MediaFormat.KEY_PCM_ENCODING, mediaFormatPcmEncoding);
-  }
 
-  private MediaFormatUtil() {}
+    public static void maybeSetString(MediaFormat mediaFormat, String str, @Nullable String str2) {
+        if (str2 != null) {
+            mediaFormat.setString(str, str2);
+        }
+    }
+
+    private static void setBooleanAsInt(MediaFormat mediaFormat, String str, int i10) {
+        mediaFormat.setInteger(str, i10 != 0 ? 1 : 0);
+    }
+
+    public static void setCsdBuffers(MediaFormat mediaFormat, List<byte[]> list) {
+        for (int i10 = 0; i10 < list.size(); i10++) {
+            mediaFormat.setByteBuffer("csd-" + i10, ByteBuffer.wrap(list.get(i10)));
+        }
+    }
 }

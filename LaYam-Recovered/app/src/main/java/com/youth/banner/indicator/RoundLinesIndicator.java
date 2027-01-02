@@ -5,47 +5,43 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.util.AttributeSet;
-
 import androidx.annotation.Nullable;
 
-import com.youth.banner.util.BannerUtils;
-
+/* JADX INFO: loaded from: classes4.dex */
 public class RoundLinesIndicator extends BaseIndicator {
-
     public RoundLinesIndicator(Context context) {
         this(context, null);
     }
 
-    public RoundLinesIndicator(Context context, @Nullable AttributeSet attrs) {
-        this(context, attrs, 0);
-    }
-
-    public RoundLinesIndicator(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
-        mPaint.setStyle(Paint.Style.FILL);
-    }
-
-    @Override
-    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-        int count = config.getIndicatorSize();
-        if (count <= 1) return;
-        setMeasuredDimension((int) (config.getSelectedWidth() * count), config.getHeight());
-    }
-
-    @Override
-    protected void onDraw(Canvas canvas) {
+    @Override // android.view.View
+    public void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int count = config.getIndicatorSize();
-        if (count <= 1) return;
+        if (this.config.getIndicatorSize() <= 1) {
+            return;
+        }
+        this.mPaint.setColor(this.config.getNormalColor());
+        canvas.drawRoundRect(new RectF(0.0f, 0.0f, canvas.getWidth(), this.config.getHeight()), this.config.getRadius(), this.config.getRadius(), this.mPaint);
+        this.mPaint.setColor(this.config.getSelectedColor());
+        int currentPosition = this.config.getCurrentPosition() * this.config.getSelectedWidth();
+        canvas.drawRoundRect(new RectF(currentPosition, 0.0f, currentPosition + this.config.getSelectedWidth(), this.config.getHeight()), this.config.getRadius(), this.config.getRadius(), this.mPaint);
+    }
 
-        mPaint.setColor(config.getNormalColor());
-        RectF oval = new RectF(0, 0, canvas.getWidth(), config.getHeight());
-        canvas.drawRoundRect(oval, config.getRadius(), config.getRadius(), mPaint);
+    @Override // android.view.View
+    public void onMeasure(int i10, int i11) {
+        super.onMeasure(i10, i11);
+        int indicatorSize = this.config.getIndicatorSize();
+        if (indicatorSize <= 1) {
+            return;
+        }
+        setMeasuredDimension(this.config.getSelectedWidth() * indicatorSize, this.config.getHeight());
+    }
 
-        mPaint.setColor(config.getSelectedColor());
-        int left = config.getCurrentPosition() * config.getSelectedWidth();
-        RectF rectF = new RectF(left, 0, left + config.getSelectedWidth(), config.getHeight());
-        canvas.drawRoundRect(rectF, config.getRadius(), config.getRadius(), mPaint);
+    public RoundLinesIndicator(Context context, @Nullable AttributeSet attributeSet) {
+        this(context, attributeSet, 0);
+    }
+
+    public RoundLinesIndicator(Context context, @Nullable AttributeSet attributeSet, int i10) {
+        super(context, attributeSet, i10);
+        this.mPaint.setStyle(Paint.Style.FILL);
     }
 }

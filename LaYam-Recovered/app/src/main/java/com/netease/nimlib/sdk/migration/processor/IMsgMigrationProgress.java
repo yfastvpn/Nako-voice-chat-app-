@@ -1,10 +1,6 @@
 package com.netease.nimlib.sdk.migration.processor;
 
+/* JADX INFO: loaded from: classes4.dex */
 public interface IMsgMigrationProgress {
-
-
-    /**
-     * 进度通知，此方法运行UI线程，可以直接更新UI
-     */
-    void progressUpdate(int progress, int state);
+    void progressUpdate(int i10, int i11);
 }

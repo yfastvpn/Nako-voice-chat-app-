@@ -4,50 +4,35 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * 黑名单变更通知
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class BlackListChangedNotify implements Serializable {
+    private List<String> addedAccounts = new ArrayList();
+    private List<String> removedAccounts = new ArrayList();
 
-    private List<String> addedAccounts = new ArrayList<>();
-
-    private List<String> removedAccounts = new ArrayList<>();
-
-    public BlackListChangedNotify(List<String> addedAccounts, List<String> removedAccounts) {
-        if (addedAccounts != null && !addedAccounts.isEmpty()) {
-            this.addedAccounts.addAll(addedAccounts);
+    public BlackListChangedNotify(List<String> list, List<String> list2) {
+        if (list != null && !list.isEmpty()) {
+            this.addedAccounts.addAll(list);
         }
-
-        if (removedAccounts != null && !removedAccounts.isEmpty()) {
-            this.removedAccounts.addAll(removedAccounts);
+        if (list2 == null || list2.isEmpty()) {
+            return;
         }
+        this.removedAccounts.addAll(list2);
     }
 
-    public BlackListChangedNotify(String addedAccounts, String removedAccounts) {
-        if (addedAccounts != null) {
-            this.addedAccounts.add(addedAccounts);
-        }
-
-        if (removedAccounts != null) {
-            this.removedAccounts.add(removedAccounts);
-        }
-    }
-
-    /**
-     * 返回被加入到黑名单的用户账号
-     *
-     * @return 拉黑账号集合
-     */
     public List<String> getAddedAccounts() {
-        return addedAccounts;
+        return this.addedAccounts;
     }
 
-    /**
-     * 返回移出黑名单的用户账号
-     *
-     * @return 移出黑名单账号集合
-     */
     public List<String> getRemovedAccounts() {
-        return removedAccounts;
+        return this.removedAccounts;
+    }
+
+    public BlackListChangedNotify(String str, String str2) {
+        if (str != null) {
+            this.addedAccounts.add(str);
+        }
+        if (str2 != null) {
+            this.removedAccounts.add(str2);
+        }
     }
 }

@@ -2,356 +2,278 @@ package com.netease.nimlib.sdk.media.player;
 
 import android.content.Context;
 import android.media.AudioManager;
-import android.media.AudioManager.OnAudioFocusChangeListener;
 import android.media.MediaPlayer;
-import android.media.MediaPlayer.OnCompletionListener;
-import android.media.MediaPlayer.OnErrorListener;
-import android.media.MediaPlayer.OnPreparedListener;
 import android.os.Handler;
 import android.os.Message;
 import android.text.TextUtils;
-
-import com.netease.nimlib.log.NimLog;
-
+import com.netease.nimlib.log.b;
+import com.netease.nimlib.log.c.b.a;
 import java.io.File;
 
-/**
- * 和AudioRecorder对应音频播放器。<br>
- *     AudioRecorder的录音格式可以是aac，但在低版本系统上，MediaPlayer是不支持aac格式的。这个类对aac格式做了兼容处理。<br>
- *     同时针对会话场景的语音播放，将MediaPlayer的回调接口做了封装，以方便使用。
- */
+/* JADX INFO: loaded from: classes4.dex */
 public final class AudioPlayer {
-	public static final String TAG = "AudioPlayer";
+    public static final String TAG = "AudioPlayer";
+    private static final int WHAT_COUNT_PLAY = 0;
+    private static final int WHAT_DECODE_FAILED = 2;
+    private static final int WHAT_DECODE_SUCCEED = 1;
+    private AudioManager audioManager;
+    private int audioStreamType;
+    private String mAudioFile;
+    private Handler mHandler;
+    private long mIntervalTime;
+    private OnPlayListener mListener;
+    private MediaPlayer mPlayer;
+    AudioManager.OnAudioFocusChangeListener onAudioFocusChangeListener;
 
-	private MediaPlayer mPlayer;
-
-	private String mAudioFile;
-
-	private long mIntervalTime = 500L;
-
-	private AudioManager audioManager;
-
-	private OnPlayListener mListener;
-
-    private int audioStreamType = AudioManager.STREAM_VOICE_CALL;
-
-	private static final int WHAT_COUNT_PLAY = 0x000;
-
-	private static final int WHAT_DECODE_SUCCEED = 0x001;
-
-	private static final int WHAT_DECODE_FAILED = 0x002;
-
-    /**
-     *  音频播放器构造函数
-     * @param context 上下文参数
-     */
     public AudioPlayer(Context context) {
         this(context, null, null);
     }
 
-    /**
-     * 音频播放器构造函数
-     * @param context 上下文参数
-     * @param audioFile 待播放音频的文件路径
-     * @param listener 播放进度监听者
-     */
-    public AudioPlayer(Context context, String audioFile, OnPlayListener listener) {
-        audioManager = (AudioManager) context.getSystemService(Context.AUDIO_SERVICE);
-        mAudioFile = audioFile;
-        mListener = listener;
-    }
-
-    /**
-     * 设置音频来源
-     *
-     * @param audioFile 待播放音频的文件路径
-     */
-    public void setDataSource(String audioFile) {
-        if (!TextUtils.equals(audioFile, mAudioFile)) {
-            NimLog.audio("start play audio file" + audioFile);
-            mAudioFile = audioFile;
+    private void deleteOnExit() {
+        File file = new File(this.mAudioFile);
+        if (file.exists()) {
+            file.deleteOnExit();
         }
     }
 
-    /**
-     * 设置播放监听
-     *
-     * @param listener
-     */
-    public void setOnPlayListener(OnPlayListener listener) {
-        mListener = listener;
-    }
-
-    public OnPlayListener getOnPlayListener() {
-        return mListener;
-    }
-
-    /**
-     * 开始播放
-     * @param audioStreamType 设置播放音频流类型, 用于切换听筒/耳机播放 取值见android.media.AudioManager
-     */
-    public void start(int audioStreamType) {
-        this.audioStreamType = audioStreamType;
-        startPlay();
-    }
-
-    /**
-     * 停止播放
-     */
-    public void stop() {
-        if (mPlayer != null) {
-            endPlay();
-            if (mListener != null) {
-                mListener.onInterrupt();
-            }
-        }
-    }
-
-    /**
-     * 查询是否正在播放
-     *
-     * @return 如果为true，表示正在播放，否则没有播放
-     */
-    public boolean isPlaying() {
-        try {
-            return mPlayer != null && mPlayer.isPlaying();
-        } catch (Throwable e) {
-            e.printStackTrace();
-            NimLog.e(TAG, "isPlaying error", e);
-            return false;
-        }
-    }
-
-    /**
-     * 获取音频持续时间长度
-     *
-     * @return 持续时间
-     */
-    public long getDuration() {
-        if (mPlayer != null) {
+    /* JADX INFO: Access modifiers changed from: private */
+    public void endPlay() {
+        this.audioManager.abandonAudioFocus(this.onAudioFocusChangeListener);
+        MediaPlayer mediaPlayer = this.mPlayer;
+        if (mediaPlayer != null) {
             try {
-                return mPlayer.getDuration();
-            } catch (Throwable e) {
-                e.printStackTrace();
-                NimLog.e(TAG, "getDuration error", e);
-                return 0;
+                mediaPlayer.stop();
+            } catch (Throwable th) {
+                th.printStackTrace();
+                a.e(TAG, "endPlay error", th);
             }
-        } else {
-            return 0;
-        }
-    }
-
-    /**
-     * 获取当前音频播放进度
-     *
-     * @return 当前播放进度
-     */
-    public long getCurrentPosition() {
-        if (mPlayer != null) {
             try {
-                return mPlayer.getCurrentPosition();
-            } catch (Throwable e) {
-                e.printStackTrace();
-                NimLog.e(TAG, "getCurrentPosition error", e);
-                return 0;
+                this.mPlayer.release();
+            } catch (Throwable th2) {
+                th2.printStackTrace();
+                a.e(TAG, "endPlay error", th2);
             }
-        } else {
-            return 0;
+            this.mPlayer = null;
+            this.mHandler.removeMessages(0);
         }
     }
 
-    /**
-     * 让播放器跳转到指定位置继续播放
-     *
-     * @param msec 指定播放位置，单位为毫秒
-     */
-    public void seekTo(int msec) {
-        try {
-            mPlayer.seekTo(msec);
-        } catch (Throwable e) {
-            e.printStackTrace();
-            NimLog.e(TAG, "seekTo error", e);
-        }
-    }
-
-    private void setVolume(float leftVolume, float rightVolume) {
-        if (mPlayer == null) {
+    /* JADX INFO: Access modifiers changed from: private */
+    public void setVolume(float f10, float f11) {
+        MediaPlayer mediaPlayer = this.mPlayer;
+        if (mediaPlayer == null) {
             return;
         }
         try {
-            mPlayer.setVolume(leftVolume, rightVolume);
-        } catch (Throwable e) {
-            e.printStackTrace();
-            NimLog.e(TAG, "setVolume error", e);
+            mediaPlayer.setVolume(f10, f11);
+        } catch (Throwable th) {
+            th.printStackTrace();
+            a.e(TAG, "setVolume error", th);
         }
     }
 
-    private void startPlay() {
-        NimLog.d(TAG, "start() called");
-
-        endPlay();
-
-        startInner();
-    }
-
-	private void endPlay() {
-		audioManager.abandonAudioFocus(onAudioFocusChangeListener);
-
-		if (mPlayer != null) {
-		    try {
-                mPlayer.stop();
-            } catch (Throwable e) {
-		        e.printStackTrace();
-		        NimLog.e(TAG, "endPlay error", e);
-            }
-            try {
-                mPlayer.release();
-            } catch (Throwable e) {
-                e.printStackTrace();
-                NimLog.e(TAG, "endPlay error", e);
-            }
-			mPlayer = null;
-			mHandler.removeMessages(WHAT_COUNT_PLAY);
-		}
-	}
-
-    private Handler mHandler = new Handler() {
-        @Override
-        public void handleMessage(Message msg) {
-            switch (msg.what) {
-            case WHAT_COUNT_PLAY:
-                try {
-                    if (mListener != null) {
-                        mListener.onPlaying(mPlayer.getCurrentPosition());
-                    }
-                } catch (Throwable e) {
-                    e.printStackTrace();
-                    NimLog.e(TAG, " error", e);
-                }
-                sendEmptyMessageDelayed(WHAT_COUNT_PLAY, mIntervalTime);
-                break;
-            case WHAT_DECODE_FAILED: {
-                //ToastUtil.showToast(mContext, "语音播放失败");
-                NimLog.e(TAG, "convert() error: " + mAudioFile);
-            }
-            break;
-            case WHAT_DECODE_SUCCEED:
-                startInner();
-                break;
-            }
-        }
-    };
-
-
-    private void startInner() {
-        mPlayer = new MediaPlayer();
+    /* JADX INFO: Access modifiers changed from: private */
+    public void startInner() {
+        MediaPlayer mediaPlayer = new MediaPlayer();
+        this.mPlayer = mediaPlayer;
         try {
-            mPlayer.setLooping(false);
-            mPlayer.setAudioStreamType(audioStreamType);
-
-            if (audioStreamType == AudioManager.STREAM_MUSIC) {
-                audioManager.setSpeakerphoneOn(true);
+            mediaPlayer.setLooping(false);
+            this.mPlayer.setAudioStreamType(this.audioStreamType);
+            if (this.audioStreamType == 3) {
+                this.audioManager.setSpeakerphoneOn(true);
             } else {
-                audioManager.setSpeakerphoneOn(false);
+                this.audioManager.setSpeakerphoneOn(false);
             }
-
-            audioManager.requestAudioFocus(
-                    onAudioFocusChangeListener,
-                    audioStreamType,
-                    AudioManager.AUDIOFOCUS_GAIN_TRANSIENT);
-
-            mPlayer.setOnPreparedListener(new OnPreparedListener() {
-                @Override
-                public void onPrepared(MediaPlayer mp) {
-                    NimLog.d(TAG, "player:onPrepared");
-                    mHandler.sendEmptyMessage(WHAT_COUNT_PLAY);
-                    if (mListener != null) {
-                        mListener.onPrepared();
+            this.audioManager.requestAudioFocus(this.onAudioFocusChangeListener, this.audioStreamType, 2);
+            this.mPlayer.setOnPreparedListener(new MediaPlayer.OnPreparedListener() { // from class: com.netease.nimlib.sdk.media.player.AudioPlayer.2
+                @Override // android.media.MediaPlayer.OnPreparedListener
+                public void onPrepared(MediaPlayer mediaPlayer2) {
+                    a.c(AudioPlayer.TAG, "player:onPrepared");
+                    AudioPlayer.this.mHandler.sendEmptyMessage(0);
+                    if (AudioPlayer.this.mListener != null) {
+                        AudioPlayer.this.mListener.onPrepared();
                     }
                 }
             });
-
-            mPlayer.setOnCompletionListener(new OnCompletionListener() {
-                @Override
-                public void onCompletion(MediaPlayer mp) {
-                    NimLog.d(TAG, "player:onCompletion");
-                    endPlay();
-                    if (mListener != null) {
-                        mListener.onCompletion();
+            this.mPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { // from class: com.netease.nimlib.sdk.media.player.AudioPlayer.3
+                @Override // android.media.MediaPlayer.OnCompletionListener
+                public void onCompletion(MediaPlayer mediaPlayer2) {
+                    a.c(AudioPlayer.TAG, "player:onCompletion");
+                    AudioPlayer.this.endPlay();
+                    if (AudioPlayer.this.mListener != null) {
+                        AudioPlayer.this.mListener.onCompletion();
                     }
                 }
             });
-
-            mPlayer.setOnErrorListener(new OnErrorListener() {
-                @Override
-                public boolean onError(MediaPlayer mp, int what, int extra) {
-                    NimLog.e(TAG, String.format("player:onOnError what:%d extra:%d", what, extra));
-                    endPlay();
-                    if (mListener != null) {
-                        mListener.onError(String.format("OnErrorListener what:%d extra:%d", what, extra));
+            this.mPlayer.setOnErrorListener(new MediaPlayer.OnErrorListener() { // from class: com.netease.nimlib.sdk.media.player.AudioPlayer.4
+                @Override // android.media.MediaPlayer.OnErrorListener
+                public boolean onError(MediaPlayer mediaPlayer2, int i10, int i11) {
+                    a.f(AudioPlayer.TAG, String.format("player:onOnError what:%d extra:%d", Integer.valueOf(i10), Integer.valueOf(i11)));
+                    AudioPlayer.this.endPlay();
+                    if (AudioPlayer.this.mListener != null) {
+                        AudioPlayer.this.mListener.onError(String.format("OnErrorListener what:%d extra:%d", Integer.valueOf(i10), Integer.valueOf(i11)));
                     }
                     return true;
                 }
             });
-
-            if (mAudioFile != null) {
-                mPlayer.setDataSource(mAudioFile);
-            } else {
-                if (mListener != null) {
-                    mListener.onError("no datasource");
+            String str = this.mAudioFile;
+            if (str == null) {
+                OnPlayListener onPlayListener = this.mListener;
+                if (onPlayListener != null) {
+                    onPlayListener.onError("no datasource");
+                    return;
                 }
                 return;
             }
-
-            mPlayer.prepare();
-            mPlayer.start();
-
-            NimLog.d(TAG, "player:start ok---->" + mAudioFile);
-        } catch (Throwable e) {
-            e.printStackTrace();
-            NimLog.e(TAG, "player:onOnError Exception\n" + e.toString());
+            this.mPlayer.setDataSource(str);
+            this.mPlayer.prepare();
+            this.mPlayer.start();
+            a.c(TAG, "player:start ok---->" + this.mAudioFile);
+        } catch (Throwable th) {
+            th.printStackTrace();
+            a.f(TAG, "player:onOnError Exception\n" + th.toString());
             endPlay();
-            if (mListener != null) {
-                mListener.onError("Exception\n" + e.toString());
+            OnPlayListener onPlayListener2 = this.mListener;
+            if (onPlayListener2 != null) {
+                onPlayListener2.onError("Exception\n" + th.toString());
             }
         }
     }
 
-    private void deleteOnExit() {
-        File converted = new File(mAudioFile);
-        if (converted.exists()) {
-            converted.deleteOnExit();
+    private void startPlay() {
+        a.c(TAG, "start() called");
+        endPlay();
+        startInner();
+    }
+
+    public long getCurrentPosition() {
+        MediaPlayer mediaPlayer = this.mPlayer;
+        if (mediaPlayer != null) {
+            try {
+                return mediaPlayer.getCurrentPosition();
+            } catch (Throwable th) {
+                th.printStackTrace();
+                a.e(TAG, "getCurrentPosition error", th);
+            }
+        }
+        return 0L;
+    }
+
+    public long getDuration() {
+        MediaPlayer mediaPlayer = this.mPlayer;
+        if (mediaPlayer != null) {
+            try {
+                return mediaPlayer.getDuration();
+            } catch (Throwable th) {
+                th.printStackTrace();
+                a.e(TAG, "getDuration error", th);
+            }
+        }
+        return 0L;
+    }
+
+    public OnPlayListener getOnPlayListener() {
+        return this.mListener;
+    }
+
+    public boolean isPlaying() {
+        try {
+            MediaPlayer mediaPlayer = this.mPlayer;
+            return mediaPlayer != null && mediaPlayer.isPlaying();
+        } catch (Throwable th) {
+            th.printStackTrace();
+            a.e(TAG, "isPlaying error", th);
+            return false;
         }
     }
 
-    OnAudioFocusChangeListener onAudioFocusChangeListener = new OnAudioFocusChangeListener() {
+    public void seekTo(int i10) {
+        try {
+            this.mPlayer.seekTo(i10);
+        } catch (Throwable th) {
+            th.printStackTrace();
+            a.e(TAG, "seekTo error", th);
+        }
+    }
 
-        @Override
-        public void onAudioFocusChange(int focusChange) {
-            switch (focusChange) {
-            case AudioManager.AUDIOFOCUS_GAIN:
-                // 获得音频焦点
-                if (isPlaying()) {
-                    setVolume(1.0f, 1.0f);
-                }
-                break;
+    public void setDataSource(String str) {
+        if (TextUtils.equals(str, this.mAudioFile)) {
+            return;
+        }
+        b.s("start play audio file" + str);
+        this.mAudioFile = str;
+    }
 
-            case AudioManager.AUDIOFOCUS_LOSS:
-                // 长久的失去音频焦点，释放MediaPlayer
-                stop();
-                break;
+    public void setOnPlayListener(OnPlayListener onPlayListener) {
+        this.mListener = onPlayListener;
+    }
 
-            case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT:
-                // 展示失去音频焦点，暂停播放等待重新获得音频焦点
-                stop();
-                break;
-            case AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK:
-                // 失去音频焦点，无需停止播放，降低声音即可
-                if (isPlaying()) {
-                    setVolume(0.1f, 0.1f);
-                }
-                break;
+    public void start(int i10) {
+        this.audioStreamType = i10;
+        startPlay();
+    }
+
+    public void stop() {
+        if (this.mPlayer != null) {
+            endPlay();
+            OnPlayListener onPlayListener = this.mListener;
+            if (onPlayListener != null) {
+                onPlayListener.onInterrupt();
             }
         }
-    };
+    }
+
+    public AudioPlayer(Context context, String str, OnPlayListener onPlayListener) {
+        this.mIntervalTime = 500L;
+        this.audioStreamType = 0;
+        this.mHandler = new Handler() { // from class: com.netease.nimlib.sdk.media.player.AudioPlayer.1
+            @Override // android.os.Handler
+            public void handleMessage(Message message) {
+                int i10 = message.what;
+                if (i10 == 0) {
+                    try {
+                        if (AudioPlayer.this.mListener != null) {
+                            AudioPlayer.this.mListener.onPlaying(AudioPlayer.this.mPlayer.getCurrentPosition());
+                        }
+                    } catch (Throwable th) {
+                        th.printStackTrace();
+                        a.e(AudioPlayer.TAG, " error", th);
+                    }
+                    sendEmptyMessageDelayed(0, AudioPlayer.this.mIntervalTime);
+                    return;
+                }
+                if (i10 == 1) {
+                    AudioPlayer.this.startInner();
+                } else {
+                    if (i10 != 2) {
+                        return;
+                    }
+                    a.f(AudioPlayer.TAG, "convert() error: " + AudioPlayer.this.mAudioFile);
+                }
+            }
+        };
+        this.onAudioFocusChangeListener = new AudioManager.OnAudioFocusChangeListener() { // from class: com.netease.nimlib.sdk.media.player.AudioPlayer.5
+            @Override // android.media.AudioManager.OnAudioFocusChangeListener
+            public void onAudioFocusChange(int i10) {
+                if (i10 == -3) {
+                    if (AudioPlayer.this.isPlaying()) {
+                        AudioPlayer.this.setVolume(0.1f, 0.1f);
+                    }
+                } else {
+                    if (i10 == -2) {
+                        AudioPlayer.this.stop();
+                        return;
+                    }
+                    if (i10 == -1) {
+                        AudioPlayer.this.stop();
+                    } else if (i10 == 1 && AudioPlayer.this.isPlaying()) {
+                        AudioPlayer.this.setVolume(1.0f, 1.0f);
+                    }
+                }
+            }
+        };
+        this.audioManager = (AudioManager) context.getSystemService("audio");
+        this.mAudioFile = str;
+        this.mListener = onPlayListener;
+    }
 }

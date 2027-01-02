@@ -1,14 +1,12 @@
 package com.netease.nimlib.sdk.search.model;
 
-/**
- * 全文检索记录高亮区域
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class RecordHitInfo {
-    public RecordHitInfo(int start, int end) {
-        this.start = start;
-        this.end = end;
-    }
-
-    public int start;
     public int end;
+    public int start;
+
+    public RecordHitInfo(int i10, int i11) {
+        this.start = i10;
+        this.end = i11;
+    }
 }

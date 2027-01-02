@@ -1,45 +1,33 @@
 package com.netease.nimlib.sdk;
 
+/* JADX INFO: loaded from: classes4.dex */
 public enum NotificationFoldStyle {
-    /**
-     * 折叠所有通知栏消息为一条通知
-     */
     ALL(0, "all"),
-
-    /**
-     * 不折叠通知栏消息
-     */
     EXPAND(1, "expand"),
-
-    /**
-     * 将同一个会话下的消息折叠为一条通知，不同会话之间不折叠
-     */
     CONTACT(2, "contact");
 
-    private int value;
     private String msg;
+    private int value;
 
-    NotificationFoldStyle(int value, String msg) {
-        this.value = value;
-        this.msg = msg;
+    NotificationFoldStyle(int i10, String str) {
+        this.value = i10;
+        this.msg = str;
     }
 
-    public int getValue() {
-        return value;
-    }
-
-    public String getMsg() {
-        return msg;
-    }
-
-    public static NotificationFoldStyle value(int value) {
-        for (NotificationFoldStyle v : NotificationFoldStyle.values()) {
-            if (v.value == value) {
-                return v;
+    public static NotificationFoldStyle value(int i10) {
+        for (NotificationFoldStyle notificationFoldStyle : values()) {
+            if (notificationFoldStyle.value == i10) {
+                return notificationFoldStyle;
             }
         }
         return ALL;
     }
 
-    
+    public String getMsg() {
+        return this.msg;
+    }
+
+    public int getValue() {
+        return this.value;
+    }
 }

@@ -1,112 +1,78 @@
-/*
- * Copyright (C) 2019 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.mediacodec;
 
 import java.util.NoSuchElementException;
 
-/**
- * Array-based unbounded queue for int primitives with amortized O(1) add and remove.
- *
- * <p>Use this class instead of a {@link java.util.Deque} to avoid boxing int primitives to {@link
- * Integer} instances.
- */
-/* package */ final class IntArrayQueue {
+/* JADX INFO: loaded from: classes2.dex */
+final class IntArrayQueue {
+    private static final int DEFAULT_INITIAL_CAPACITY = 16;
+    private int[] data;
+    private int wrapAroundMask;
+    private int headIndex = 0;
+    private int tailIndex = -1;
+    private int size = 0;
 
-  /** Default capacity needs to be a power of 2. */
-  private static final int DEFAULT_INITIAL_CAPACITY = 16;
-
-  private int headIndex;
-  private int tailIndex;
-  private int size;
-  private int[] data;
-  private int wrapAroundMask;
-
-  public IntArrayQueue() {
-    headIndex = 0;
-    tailIndex = -1;
-    size = 0;
-    data = new int[DEFAULT_INITIAL_CAPACITY];
-    wrapAroundMask = data.length - 1;
-  }
-
-  /** Add a new item to the queue. */
-  public void add(int value) {
-    if (size == data.length) {
-      doubleArraySize();
+    public IntArrayQueue() {
+        int[] iArr = new int[16];
+        this.data = iArr;
+        this.wrapAroundMask = iArr.length - 1;
     }
 
-    tailIndex = (tailIndex + 1) & wrapAroundMask;
-    data[tailIndex] = value;
-    size++;
-  }
-
-  /**
-   * Remove an item from the queue.
-   *
-   * @throws NoSuchElementException if the queue is empty.
-   */
-  public int remove() {
-    if (size == 0) {
-      throw new NoSuchElementException();
+    private void doubleArraySize() {
+        int[] iArr = this.data;
+        int length = iArr.length << 1;
+        if (length < 0) {
+            throw new IllegalStateException();
+        }
+        int[] iArr2 = new int[length];
+        int length2 = iArr.length;
+        int i10 = this.headIndex;
+        int i11 = length2 - i10;
+        System.arraycopy(iArr, i10, iArr2, 0, i11);
+        System.arraycopy(this.data, 0, iArr2, i11, i10);
+        this.headIndex = 0;
+        this.tailIndex = this.size - 1;
+        this.data = iArr2;
+        this.wrapAroundMask = iArr2.length - 1;
     }
 
-    int value = data[headIndex];
-    headIndex = (headIndex + 1) & wrapAroundMask;
-    size--;
-
-    return value;
-  }
-
-  /** Returns the number of items in the queue. */
-  public int size() {
-    return size;
-  }
-
-  /** Returns whether the queue is empty. */
-  public boolean isEmpty() {
-    return size == 0;
-  }
-
-  /** Clears the queue. */
-  public void clear() {
-    headIndex = 0;
-    tailIndex = -1;
-    size = 0;
-  }
-
-  /** Returns the length of the backing array. */
-  public int capacity() {
-    return data.length;
-  }
-
-  private void doubleArraySize() {
-    int newCapacity = data.length << 1;
-    if (newCapacity < 0) {
-      throw new IllegalStateException();
+    public void add(int i10) {
+        if (this.size == this.data.length) {
+            doubleArraySize();
+        }
+        int i11 = (this.tailIndex + 1) & this.wrapAroundMask;
+        this.tailIndex = i11;
+        this.data[i11] = i10;
+        this.size++;
     }
 
-    int[] newData = new int[newCapacity];
-    int itemsToRight = data.length - headIndex;
-    int itemsToLeft = headIndex;
-    System.arraycopy(data, headIndex, newData, 0, itemsToRight);
-    System.arraycopy(data, 0, newData, itemsToRight, itemsToLeft);
+    public int capacity() {
+        return this.data.length;
+    }
 
-    headIndex = 0;
-    tailIndex = size - 1;
-    data = newData;
-    wrapAroundMask = data.length - 1;
-  }
+    public void clear() {
+        this.headIndex = 0;
+        this.tailIndex = -1;
+        this.size = 0;
+    }
+
+    public boolean isEmpty() {
+        return this.size == 0;
+    }
+
+    public int remove() {
+        int i10 = this.size;
+        if (i10 == 0) {
+            throw new NoSuchElementException();
+        }
+        int[] iArr = this.data;
+        int i11 = this.headIndex;
+        int i12 = iArr[i11];
+        this.headIndex = (i11 + 1) & this.wrapAroundMask;
+        this.size = i10 - 1;
+        return i12;
+    }
+
+    public int size() {
+        return this.size;
+    }
 }

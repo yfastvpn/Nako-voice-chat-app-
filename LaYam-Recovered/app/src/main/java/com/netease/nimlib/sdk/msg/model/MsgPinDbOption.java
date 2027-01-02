@@ -1,33 +1,33 @@
 package com.netease.nimlib.sdk.msg.model;
 
-import com.netease.nimlib.session.MsgPinOptionImpl;
-
+import com.netease.nimlib.session.o;
 import java.io.Serializable;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class MsgPinDbOption implements Serializable {
-    private final String uuid;
-    private final String sessionId;
     private final MsgPinOption pinOption;
+    private final String sessionId;
+    private final String uuid;
 
-    public MsgPinDbOption(String uuid, String sessionId, String account, String ext, long createTime, long updateTime) {
-        this(uuid, sessionId, new MsgPinOptionImpl(account, ext, createTime, updateTime));
-    }
-
-    public MsgPinDbOption(String uuid, String sessionId, MsgPinOption pinOption) {
-        this.uuid = uuid;
-        this.sessionId = sessionId;
-        this.pinOption = pinOption;
-    }
-
-    public String getUuid() {
-        return uuid;
-    }
-
-    public String getSessionId() {
-        return sessionId;
+    public MsgPinDbOption(String str, String str2, String str3, String str4, long j10, long j11) {
+        this(str, str2, new o(str3, str4, j10, j11));
     }
 
     public MsgPinOption getPinOption() {
-        return pinOption;
+        return this.pinOption;
+    }
+
+    public String getSessionId() {
+        return this.sessionId;
+    }
+
+    public String getUuid() {
+        return this.uuid;
+    }
+
+    public MsgPinDbOption(String str, String str2, MsgPinOption msgPinOption) {
+        this.uuid = str;
+        this.sessionId = str2;
+        this.pinOption = msgPinOption;
     }
 }

@@ -1,389 +1,180 @@
 package com.netease.nimlib.sdk.msg.params;
 
-
 import com.netease.nimlib.sdk.msg.attachment.MsgAttachment;
 import com.netease.nimlib.sdk.msg.config.NIMMessageAntispamConfig;
 import com.netease.nimlib.sdk.msg.config.NIMMessagePushConfig;
 import com.netease.nimlib.sdk.msg.config.NIMMessageRouteConfig;
 
-/**
- * 修改消息参数类
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class NIMModifyMessageParams {
-	/** 消息子类型 */
-	private Integer subType;
+    private NIMMessageAntispamConfig antispamConfig;
+    private MsgAttachment attachment;
+    private boolean clientAntispamEnabled = false;
+    private String clientAntispamReplace = "";
+    private NIMMessagePushConfig pushConfig;
+    private NIMMessageRouteConfig routeConfig;
+    private String serverExtension;
+    private Integer subType;
+    private String text;
 
-	/** 消息内容 */
-	private String text;
+    public static final class NIMModifyMessageParamsBuilder {
+        private NIMMessageAntispamConfig antispamConfig;
+        private MsgAttachment attachment;
+        private boolean clientAntispamEnabled;
+        private String clientAntispamReplace;
+        private NIMMessagePushConfig pushConfig;
+        private NIMMessageRouteConfig routeConfig;
+        private String serverExtension;
+        private Integer subType;
+        private String text;
 
-	/** 消息附属附件，根据消息类型继承实现 */
-	private MsgAttachment attachment;
+        private NIMModifyMessageParamsBuilder() {
+        }
 
-	/** 消息服务端扩展，请使用
-	 * Json 字符串 */
-	private String serverExtension;
+        public static NIMModifyMessageParamsBuilder builder() {
+            return new NIMModifyMessageParamsBuilder();
+        }
 
-	/** 反垃圾相关配置 */
-	private NIMMessageAntispamConfig antispamConfig;
+        public NIMModifyMessageParams build() {
+            NIMModifyMessageParams nIMModifyMessageParams = new NIMModifyMessageParams();
+            nIMModifyMessageParams.setSubType(this.subType);
+            nIMModifyMessageParams.setText(this.text);
+            nIMModifyMessageParams.setAttachment(this.attachment);
+            nIMModifyMessageParams.setServerExtension(this.serverExtension);
+            nIMModifyMessageParams.setAntispamConfig(this.antispamConfig);
+            nIMModifyMessageParams.setRouteConfig(this.routeConfig);
+            nIMModifyMessageParams.setPushConfig(this.pushConfig);
+            nIMModifyMessageParams.setClientAntispamEnabled(this.clientAntispamEnabled);
+            nIMModifyMessageParams.setClientAntispamReplace(this.clientAntispamReplace);
+            return nIMModifyMessageParams;
+        }
 
-	/** 路由抄送相关配置 */
-	private NIMMessageRouteConfig routeConfig;
+        public NIMModifyMessageParamsBuilder withAntispamConfig(NIMMessageAntispamConfig nIMMessageAntispamConfig) {
+            this.antispamConfig = nIMMessageAntispamConfig;
+            return this;
+        }
 
-	/** 推送相关配置 */
-	private NIMMessagePushConfig pushConfig;
+        public NIMModifyMessageParamsBuilder withAttachment(MsgAttachment msgAttachment) {
+            this.attachment = msgAttachment;
+            return this;
+        }
 
-	/**
-	 * 是否启用本地反垃圾
-	 * 只针对文本消息生效
-	 * 发送消息时候，如果改字段为true，文本消息则走本地反垃圾检测，检测后返回NIMClientAntispamOperateType，
-	 * 返回0，直接发送该消息
-	 * 返回1，发送替换后的文本消息
-	 * 返回2，消息发送失败， 返回本地错误码
-	 * 返回3，消息正常发送，由服务端拦截
-	 */
-	private boolean clientAntispamEnabled = false;
+        public NIMModifyMessageParamsBuilder withClientAntispamEnabled(boolean z10) {
+            this.clientAntispamEnabled = z10;
+            return this;
+        }
 
-	/**
-	 * 反垃圾命中后替换的文本
-	 */
-	private String clientAntispamReplace = "";
+        public NIMModifyMessageParamsBuilder withClientAntispamReplace(String str) {
+            this.clientAntispamReplace = str;
+            return this;
+        }
 
-	/**
-	 * 获取消息子类型
-	 * @return 消息子类型
-	 */
-	public Integer getSubType() {
-		return this.subType;
-	}
+        public NIMModifyMessageParamsBuilder withPushConfig(NIMMessagePushConfig nIMMessagePushConfig) {
+            this.pushConfig = nIMMessagePushConfig;
+            return this;
+        }
 
-	/**
-	 * 设置消息子类型
-	 * @param subType 消息子类型
-	 */
-	public void setSubType(Integer subType) {
-		this.subType = subType;
-	}
+        public NIMModifyMessageParamsBuilder withRouteConfig(NIMMessageRouteConfig nIMMessageRouteConfig) {
+            this.routeConfig = nIMMessageRouteConfig;
+            return this;
+        }
 
-	/**
-	 * 获取消息内容
-	 * @return 消息内容
-	 */
-	public String getText() {
-		return this.text;
-	}
+        public NIMModifyMessageParamsBuilder withServerExtension(String str) {
+            this.serverExtension = str;
+            return this;
+        }
 
-	/**
-	 * 设置消息内容
-	 * @param text 消息内容
-	 */
-	public void setText(String text) {
-		this.text = text;
-	}
+        public NIMModifyMessageParamsBuilder withSubType(int i10) {
+            this.subType = Integer.valueOf(i10);
+            return this;
+        }
 
-	/**
-	 * 获取消息附属附件
-	 * @return 消息附属附件
-	 */
-	public MsgAttachment getAttachment() {
-		return this.attachment;
-	}
+        public NIMModifyMessageParamsBuilder withText(String str) {
+            this.text = str;
+            return this;
+        }
+    }
 
-	/**
-	 * 设置消息附属附件
-	 * @param attachment 消息附属附件
-	 */
-	public void setAttachment(MsgAttachment attachment) {
-		this.attachment = attachment;
-	}
+    public NIMMessageAntispamConfig getAntispamConfig() {
+        NIMMessageAntispamConfig nIMMessageAntispamConfig = this.antispamConfig;
+        return nIMMessageAntispamConfig == null ? NIMMessageAntispamConfig.NIMMessageAntispamConfigBuilder.builder().build() : nIMMessageAntispamConfig;
+    }
 
-	/**
-	 * 获取消息服务端扩展
-	 * @return 消息服务端扩展
-	 */
-	public String getServerExtension() {
-		return this.serverExtension;
-	}
+    public MsgAttachment getAttachment() {
+        return this.attachment;
+    }
 
-	/**
-	 * 设置消息服务端扩展
-	 * @param serverExtension 消息服务端扩展
-	 */
-	public void setServerExtension(String serverExtension) {
-		this.serverExtension = serverExtension;
-	}
+    public String getClientAntispamReplace() {
+        return this.clientAntispamReplace;
+    }
 
-	/**
-	 * 获取反垃圾相关配置
-	 * @return 反垃圾相关配置
-	 */
-	public NIMMessageAntispamConfig getAntispamConfig() {
-		if (this.antispamConfig == null) {
-			return NIMMessageAntispamConfig.NIMMessageAntispamConfigBuilder.builder().build();
-		} else {
-			return this.antispamConfig;
-		}
-	}
+    public NIMMessagePushConfig getPushConfig() {
+        NIMMessagePushConfig nIMMessagePushConfig = this.pushConfig;
+        return nIMMessagePushConfig == null ? NIMMessagePushConfig.NIMMessagePushConfigBuilder.builder().build() : nIMMessagePushConfig;
+    }
 
-	/**
-	 * 设置反垃圾相关配置
-	 * @param antispamConfig 反垃圾相关配置
-	 */
-	public void setAntispamConfig(NIMMessageAntispamConfig antispamConfig) {
-		this.antispamConfig = antispamConfig;
-	}
+    public NIMMessageRouteConfig getRouteConfig() {
+        NIMMessageRouteConfig nIMMessageRouteConfig = this.routeConfig;
+        return nIMMessageRouteConfig == null ? NIMMessageRouteConfig.NIMMessageRouteConfigBuilder.builder().build() : nIMMessageRouteConfig;
+    }
 
-	/**
-	 * 获取路由抄送相关配置
-	 * @return 路由抄送相关配置
-	 */
-	public NIMMessageRouteConfig getRouteConfig() {
-		if (this.routeConfig == null) {
-			return NIMMessageRouteConfig.NIMMessageRouteConfigBuilder.builder().build();
-		} else {
-			return this.routeConfig;
-		}
-	}
+    public String getServerExtension() {
+        return this.serverExtension;
+    }
 
-	/**
-	 * 设置路由抄送相关配置
-	 * @param routeConfig 路由抄送相关配置
-	 */
-	public void setRouteConfig(NIMMessageRouteConfig routeConfig) {
-		this.routeConfig = routeConfig;
-	}
+    public Integer getSubType() {
+        return this.subType;
+    }
 
-	/**
-	 * 获取推送相关配置
-	 * @return 推送相关配置
-	 */
-	public NIMMessagePushConfig getPushConfig() {
-		if (this.pushConfig == null) {
-			return NIMMessagePushConfig.NIMMessagePushConfigBuilder.builder().build();
-		} else {
-			return this.pushConfig;
-		}
-	}
+    public String getText() {
+        return this.text;
+    }
 
+    public boolean isClientAntispamEnabled() {
+        return this.clientAntispamEnabled;
+    }
 
-	/**
-	 * 设置推送相关配置
-	 * @param pushConfig 推送相关配置
-	 */
-	public void setPushConfig(NIMMessagePushConfig pushConfig) {
-		this.pushConfig = pushConfig;
-	}
+    public boolean isValid() {
+        Integer num = this.subType;
+        if (num == null || num.intValue() >= 0) {
+            return (this.subType == null && this.text == null && this.attachment == null && this.serverExtension == null) ? false : true;
+        }
+        return false;
+    }
 
-	/**
-	 * 获取是否启用本地反垃圾
-	 * @return 是否启用本地反垃圾
-	 */
-	public boolean isClientAntispamEnabled() {
-		return this.clientAntispamEnabled;
-	}
+    public void setAntispamConfig(NIMMessageAntispamConfig nIMMessageAntispamConfig) {
+        this.antispamConfig = nIMMessageAntispamConfig;
+    }
 
-	/**
-	 * 设置是否启用本地反垃圾
-	 * @param clientAntispamEnabled 是否启用本地反垃圾
-	 */
-	public void setClientAntispamEnabled(boolean clientAntispamEnabled) {
-		this.clientAntispamEnabled = clientAntispamEnabled;
-	}
+    public void setAttachment(MsgAttachment msgAttachment) {
+        this.attachment = msgAttachment;
+    }
 
-	/**
-	 * 获取反垃圾命中后替换的文本
-	 * @return 反垃圾命中后替换的文本
-	 */
-	public String getClientAntispamReplace() {
-		return this.clientAntispamReplace;
-	}
+    public void setClientAntispamEnabled(boolean z10) {
+        this.clientAntispamEnabled = z10;
+    }
 
-	/**
-	 * 设置反垃圾命中后替换的文本
-	 * @param clientAntispamReplace 反垃圾命中后替换的文本
-	 */
-	public void setClientAntispamReplace(String clientAntispamReplace) {
-		this.clientAntispamReplace = clientAntispamReplace;
-	}
+    public void setClientAntispamReplace(String str) {
+        this.clientAntispamReplace = str;
+    }
 
-	@SuppressWarnings("java:S1126")
-	public boolean isValid(){
-		if(subType != null && subType < 0){
-			return false;
-		}
-		if(subType != null){
-			return true;
-		}
-		if(text != null){
-			return true;
-		}
-		if(attachment != null){
-			return true;
-		}
-		if(serverExtension != null){
-			return true;
-		}
-		return false;
-	}
+    public void setPushConfig(NIMMessagePushConfig nIMMessagePushConfig) {
+        this.pushConfig = nIMMessagePushConfig;
+    }
 
-	/**
-	 * NIMModifyMessageParams 构造器
-	 */
-	public static final class NIMModifyMessageParamsBuilder {
+    public void setRouteConfig(NIMMessageRouteConfig nIMMessageRouteConfig) {
+        this.routeConfig = nIMMessageRouteConfig;
+    }
 
-		/** 消息子类型 */
-		private Integer subType;
+    public void setServerExtension(String str) {
+        this.serverExtension = str;
+    }
 
-		/** 消息内容 */
-		private String text;
+    public void setSubType(Integer num) {
+        this.subType = num;
+    }
 
-		/** 消息附属附件，根据消息类型继承实现 */
-		private MsgAttachment attachment;
-
-		/** 消息服务端扩展，必须是Json 字符串 */
-		private String serverExtension;
-
-		/** 反垃圾相关配置 */
-		private NIMMessageAntispamConfig antispamConfig;
-
-		/** 路由抄送相关配置 */
-		private NIMMessageRouteConfig routeConfig;
-
-		/** 推送相关配置 */
-		private NIMMessagePushConfig pushConfig;
-
-		/**
-		 * 是否启用本地反垃圾
-		 * 只针对文本消息生效
-		 * 发送消息时候，如果改字段为true，文本消息则走本地反垃圾检测，检测后返回NIMClientAntispamOperateType，
-		 * 返回0，直接发送该消息
-		 * 返回1，发送替换后的文本消息
-		 * 返回2，消息发送失败， 返回本地错误码
-		 * 返回3，消息正常发送，由服务端拦截
-		 */
-		private boolean clientAntispamEnabled;
-
-		/**
-		 * 反垃圾命中后替换的文本
-		 */
-		private String clientAntispamReplace;
-
-		private NIMModifyMessageParamsBuilder() {
-		}
-
-		/**
-		 * NIMModifyMessageParams 构造器
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public static NIMModifyMessageParamsBuilder builder() {
-			return new NIMModifyMessageParamsBuilder();
-		}
-
-		/**
-		 * 设置消息子类型
-		 * @param subType 消息子类型
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withSubType(int subType) {
-			this.subType = subType;
-			return this;
-		}
-
-		/**
-		 * 设置消息内容
-		 * @param text 消息内容
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withText(String text) {
-			this.text = text;
-			return this;
-		}
-
-		/**
-		 * 设置消息附属附件
-		 * @param attachment 消息附属附件
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withAttachment(MsgAttachment attachment) {
-			this.attachment = attachment;
-			return this;
-		}
-
-		/**
-		 * 设置消息服务端扩展
-		 * @param serverExtension 消息服务端扩展
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withServerExtension(String serverExtension) {
-			this.serverExtension = serverExtension;
-			return this;
-		}
-
-		/**
-		 * 设置反垃圾相关配置
-		 * @param antispamConfig 反垃圾相关配置
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withAntispamConfig(NIMMessageAntispamConfig antispamConfig) {
-			this.antispamConfig = antispamConfig;
-			return this;
-		}
-
-		/**
-		 * 设置路由抄送相关配置
-		 * @param routeConfig 路由抄送相关配置
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withRouteConfig(NIMMessageRouteConfig routeConfig) {
-			this.routeConfig = routeConfig;
-			return this;
-		}
-
-		/**
-		 * 设置推送相关配置
-		 * @param pushConfig 推送相关配置
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withPushConfig(NIMMessagePushConfig pushConfig) {
-			this.pushConfig = pushConfig;
-			return this;
-		}
-
-		/**
-		 * 设置是否启用本地反垃圾
-		 * @param clientAntispamEnabled 是否启用本地反垃圾
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withClientAntispamEnabled(boolean clientAntispamEnabled) {
-			this.clientAntispamEnabled = clientAntispamEnabled;
-			return this;
-		}
-
-		/**
-		 * 设置反垃圾命中后替换的文本
-		 * @param clientAntispamReplace 反垃圾命中后替换的文本
-		 * @return NIMModifyMessageParamsBuilder
-		 */
-		public NIMModifyMessageParamsBuilder withClientAntispamReplace(String clientAntispamReplace) {
-			this.clientAntispamReplace = clientAntispamReplace;
-			return this;
-		}
-
-		/**
-		 * 构建 NIMModifyMessageParams 对象
-		 * @return NIMModifyMessageParams
-		 */
-		public NIMModifyMessageParams build() {
-			NIMModifyMessageParams params = new NIMModifyMessageParams();
-			params.setSubType(subType);
-			params.setText(text);
-			params.setAttachment(attachment);
-			params.setServerExtension(serverExtension);
-			params.setAntispamConfig(antispamConfig);
-			params.setRouteConfig(routeConfig);
-			params.setPushConfig(pushConfig);
-			params.setClientAntispamEnabled(clientAntispamEnabled);
-			params.setClientAntispamReplace(clientAntispamReplace);
-			return params;
-		}
-	}
+    public void setText(String str) {
+        this.text = str;
+    }
 }

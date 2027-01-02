@@ -1,35 +1,26 @@
 package com.netease.nimlib.sdk.msg.model;
 
-/**
- * 查询方向
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum SearchOrderEnum {
-	/**
-	 * 时间上从新往旧查，降序
-	 */
-	DESC(0),
+    DESC(0),
+    ASC(1);
 
-	/**
-	 * 时间上从旧往新查，升序
-	 */
-	ASC(1);
+    private int value;
 
-	private int value;
+    SearchOrderEnum(int i10) {
+        this.value = i10;
+    }
 
-	SearchOrderEnum(int value) {
-		this.value = value;
-	}
+    public static SearchOrderEnum typeOfValue(int i10) {
+        for (SearchOrderEnum searchOrderEnum : values()) {
+            if (searchOrderEnum.getValue() == i10) {
+                return searchOrderEnum;
+            }
+        }
+        return null;
+    }
 
-	public int getValue() {
-		return value;
-	}
-
-	public static SearchOrderEnum typeOfValue(int value) {
-		for (SearchOrderEnum e : values()) {
-			if (e.getValue() == value) {
-				return e;
-			}
-		}
-		return null;
-	}
+    public int getValue() {
+        return this.value;
+    }
 }

@@ -1,126 +1,104 @@
-/*
- * Copyright (C) 2019 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.metadata.flac;
-
-import static com.google.android.exoplayer2.util.Util.castNonNull;
 
 import android.os.Parcel;
 import android.os.Parcelable;
 import androidx.annotation.Nullable;
+import com.google.android.exoplayer2.Format;
 import com.google.android.exoplayer2.MediaMetadata;
 import com.google.android.exoplayer2.metadata.Metadata;
+import com.google.android.exoplayer2.metadata.a;
+import com.google.android.exoplayer2.util.Util;
+import com.huawei.hms.framework.common.ContainerUtils;
 
-/**
- * @deprecated Use {@link com.google.android.exoplayer2.metadata.vorbis.VorbisComment} instead.
- */
+/* JADX INFO: loaded from: classes2.dex */
 @Deprecated
 public class VorbisComment implements Metadata.Entry {
-
-  /** The key. */
-  public final String key;
-
-  /** The value. */
-  public final String value;
-
-  /**
-   * @param key The key.
-   * @param value The value.
-   */
-  public VorbisComment(String key, String value) {
-    this.key = key;
-    this.value = value;
-  }
-
-  protected VorbisComment(Parcel in) {
-    this.key = castNonNull(in.readString());
-    this.value = castNonNull(in.readString());
-  }
-
-  @Override
-  public void populateMediaMetadata(MediaMetadata.Builder builder) {
-    switch (key) {
-      case "TITLE":
-        builder.setTitle(value);
-        break;
-      case "ARTIST":
-        builder.setArtist(value);
-        break;
-      case "ALBUM":
-        builder.setAlbumTitle(value);
-        break;
-      case "ALBUMARTIST":
-        builder.setAlbumArtist(value);
-        break;
-      case "DESCRIPTION":
-        builder.setDescription(value);
-        break;
-      default:
-        break;
-    }
-  }
-
-  @Override
-  public String toString() {
-    return "VC: " + key + "=" + value;
-  }
-
-  @Override
-  public boolean equals(@Nullable Object obj) {
-    if (this == obj) {
-      return true;
-    }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
-    }
-    VorbisComment other = (VorbisComment) obj;
-    return key.equals(other.key) && value.equals(other.value);
-  }
-
-  @Override
-  public int hashCode() {
-    int result = 17;
-    result = 31 * result + key.hashCode();
-    result = 31 * result + value.hashCode();
-    return result;
-  }
-
-  // Parcelable implementation.
-
-  @Override
-  public void writeToParcel(Parcel dest, int flags) {
-    dest.writeString(key);
-    dest.writeString(value);
-  }
-
-  @Override
-  public int describeContents() {
-    return 0;
-  }
-
-  public static final Parcelable.Creator<VorbisComment> CREATOR =
-      new Parcelable.Creator<VorbisComment>() {
-
-        @Override
-        public VorbisComment createFromParcel(Parcel in) {
-          return new VorbisComment(in);
+    public static final Parcelable.Creator<VorbisComment> CREATOR = new Parcelable.Creator<VorbisComment>() { // from class: com.google.android.exoplayer2.metadata.flac.VorbisComment.1
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public VorbisComment createFromParcel(Parcel parcel) {
+            return new VorbisComment(parcel);
         }
 
-        @Override
-        public VorbisComment[] newArray(int size) {
-          return new VorbisComment[size];
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public VorbisComment[] newArray(int i10) {
+            return new VorbisComment[i10];
         }
-      };
+    };
+    public final String key;
+    public final String value;
+
+    public VorbisComment(String str, String str2) {
+        this.key = str;
+        this.value = str2;
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        VorbisComment vorbisComment = (VorbisComment) obj;
+        return this.key.equals(vorbisComment.key) && this.value.equals(vorbisComment.value);
+    }
+
+    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
+    public /* synthetic */ byte[] getWrappedMetadataBytes() {
+        return a.a(this);
+    }
+
+    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
+    public /* synthetic */ Format getWrappedMetadataFormat() {
+        return a.b(this);
+    }
+
+    public int hashCode() {
+        return ((527 + this.key.hashCode()) * 31) + this.value.hashCode();
+    }
+
+    @Override // com.google.android.exoplayer2.metadata.Metadata.Entry
+    public void populateMediaMetadata(MediaMetadata.Builder builder) {
+        String str = this.key;
+        str.hashCode();
+        switch (str) {
+            case "ALBUM":
+                builder.setAlbumTitle(this.value);
+                break;
+            case "TITLE":
+                builder.setTitle(this.value);
+                break;
+            case "DESCRIPTION":
+                builder.setDescription(this.value);
+                break;
+            case "ALBUMARTIST":
+                builder.setAlbumArtist(this.value);
+                break;
+            case "ARTIST":
+                builder.setArtist(this.value);
+                break;
+        }
+    }
+
+    public String toString() {
+        return "VC: " + this.key + ContainerUtils.KEY_VALUE_DELIMITER + this.value;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i10) {
+        parcel.writeString(this.key);
+        parcel.writeString(this.value);
+    }
+
+    public VorbisComment(Parcel parcel) {
+        this.key = (String) Util.castNonNull(parcel.readString());
+        this.value = (String) Util.castNonNull(parcel.readString());
+    }
 }

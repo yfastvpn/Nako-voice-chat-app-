@@ -1,568 +1,502 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.util;
 
 import androidx.annotation.Nullable;
-import com.google.common.base.Charsets;
 import java.nio.ByteBuffer;
 import java.nio.charset.Charset;
 import java.util.Arrays;
+import okio.Utf8;
 
-/**
- * Wraps a byte array, providing a set of methods for parsing data from it. Numerical values are
- * parsed with the assumption that their constituent bytes are in big endian order.
- */
+/* JADX INFO: loaded from: classes.dex */
 public final class ParsableByteArray {
+    private byte[] data;
+    private int limit;
+    private int position;
 
-  private byte[] data;
-  private int position;
-  // TODO(internal b/147657250): Enforce this limit on all read methods.
-  private int limit;
-
-  /** Creates a new instance that initially has no backing data. */
-  public ParsableByteArray() {
-    data = Util.EMPTY_BYTE_ARRAY;
-  }
-
-  /**
-   * Creates a new instance with {@code limit} bytes and sets the limit.
-   *
-   * @param limit The limit to set.
-   */
-  public ParsableByteArray(int limit) {
-    this.data = new byte[limit];
-    this.limit = limit;
-  }
-
-  /**
-   * Creates a new instance wrapping {@code data}, and sets the limit to {@code data.length}.
-   *
-   * @param data The array to wrap.
-   */
-  public ParsableByteArray(byte[] data) {
-    this.data = data;
-    limit = data.length;
-  }
-
-  /**
-   * Creates a new instance that wraps an existing array.
-   *
-   * @param data The data to wrap.
-   * @param limit The limit to set.
-   */
-  public ParsableByteArray(byte[] data, int limit) {
-    this.data = data;
-    this.limit = limit;
-  }
-
-  /**
-   * Resets the position to zero and the limit to the specified value. This might replace or wipe
-   * the {@link #getData() underlying array}, potentially invalidating any local references.
-   *
-   * @param limit The limit to set.
-   */
-  public void reset(int limit) {
-    reset(capacity() < limit ? new byte[limit] : data, limit);
-  }
-
-  /**
-   * Updates the instance to wrap {@code data}, and resets the position to zero and the limit to
-   * {@code data.length}.
-   *
-   * @param data The array to wrap.
-   */
-  public void reset(byte[] data) {
-    reset(data, data.length);
-  }
-
-  /**
-   * Updates the instance to wrap {@code data}, and resets the position to zero.
-   *
-   * @param data The array to wrap.
-   * @param limit The limit to set.
-   */
-  public void reset(byte[] data, int limit) {
-    this.data = data;
-    this.limit = limit;
-    position = 0;
-  }
-
-  /**
-   * Ensures the backing array is at least {@code requiredCapacity} long.
-   *
-   * <p>{@link #getPosition() position}, {@link #limit() limit}, and all data in the underlying
-   * array (including that beyond {@link #limit()}) are preserved.
-   *
-   * <p>This might replace or wipe the {@link #getData() underlying array}, potentially invalidating
-   * any local references.
-   */
-  public void ensureCapacity(int requiredCapacity) {
-    if (requiredCapacity > capacity()) {
-      data = Arrays.copyOf(data, requiredCapacity);
+    public ParsableByteArray() {
+        this.data = Util.EMPTY_BYTE_ARRAY;
     }
-  }
 
-  /** Returns the number of bytes yet to be read. */
-  public int bytesLeft() {
-    return limit - position;
-  }
-
-  /** Returns the limit. */
-  public int limit() {
-    return limit;
-  }
-
-  /**
-   * Sets the limit.
-   *
-   * @param limit The limit to set.
-   */
-  public void setLimit(int limit) {
-    Assertions.checkArgument(limit >= 0 && limit <= data.length);
-    this.limit = limit;
-  }
-
-  /** Returns the current offset in the array, in bytes. */
-  public int getPosition() {
-    return position;
-  }
-
-  /**
-   * Sets the reading offset in the array.
-   *
-   * @param position Byte offset in the array from which to read.
-   * @throws IllegalArgumentException Thrown if the new position is neither in nor at the end of the
-   *     array.
-   */
-  public void setPosition(int position) {
-    // It is fine for position to be at the end of the array.
-    Assertions.checkArgument(position >= 0 && position <= limit);
-    this.position = position;
-  }
-
-  /**
-   * Returns the underlying array.
-   *
-   * <p>Changes to this array are reflected in the results of the {@code read...()} methods.
-   *
-   * <p>This reference must be assumed to become invalid when {@link #reset} or {@link
-   * #ensureCapacity} are called (because the array might get reallocated).
-   */
-  public byte[] getData() {
-    return data;
-  }
-
-  /** Returns the capacity of the array, which may be larger than the limit. */
-  public int capacity() {
-    return data.length;
-  }
-
-  /**
-   * Moves the reading offset by {@code bytes}.
-   *
-   * @param bytes The number of bytes to skip.
-   * @throws IllegalArgumentException Thrown if the new position is neither in nor at the end of the
-   *     array.
-   */
-  public void skipBytes(int bytes) {
-    setPosition(position + bytes);
-  }
-
-  /**
-   * Reads the next {@code length} bytes into {@code bitArray}, and resets the position of {@code
-   * bitArray} to zero.
-   *
-   * @param bitArray The {@link ParsableBitArray} into which the bytes should be read.
-   * @param length The number of bytes to write.
-   */
-  public void readBytes(ParsableBitArray bitArray, int length) {
-    readBytes(bitArray.data, 0, length);
-    bitArray.setPosition(0);
-  }
-
-  /**
-   * Reads the next {@code length} bytes into {@code buffer} at {@code offset}.
-   *
-   * @see System#arraycopy(Object, int, Object, int, int)
-   * @param buffer The array into which the read data should be written.
-   * @param offset The offset in {@code buffer} at which the read data should be written.
-   * @param length The number of bytes to read.
-   */
-  public void readBytes(byte[] buffer, int offset, int length) {
-    System.arraycopy(data, position, buffer, offset, length);
-    position += length;
-  }
-
-  /**
-   * Reads the next {@code length} bytes into {@code buffer}.
-   *
-   * @see ByteBuffer#put(byte[], int, int)
-   * @param buffer The {@link ByteBuffer} into which the read data should be written.
-   * @param length The number of bytes to read.
-   */
-  public void readBytes(ByteBuffer buffer, int length) {
-    buffer.put(data, position, length);
-    position += length;
-  }
-
-  /** Peeks at the next byte as an unsigned value. */
-  public int peekUnsignedByte() {
-    return (data[position] & 0xFF);
-  }
-
-  /** Peeks at the next char. */
-  public char peekChar() {
-    return (char) ((data[position] & 0xFF) << 8 | (data[position + 1] & 0xFF));
-  }
-
-  /** Reads the next byte as an unsigned value. */
-  public int readUnsignedByte() {
-    return (data[position++] & 0xFF);
-  }
-
-  /** Reads the next two bytes as an unsigned value. */
-  public int readUnsignedShort() {
-    return (data[position++] & 0xFF) << 8 | (data[position++] & 0xFF);
-  }
-
-  /** Reads the next two bytes as an unsigned value. */
-  public int readLittleEndianUnsignedShort() {
-    return (data[position++] & 0xFF) | (data[position++] & 0xFF) << 8;
-  }
-
-  /** Reads the next two bytes as a signed value. */
-  public short readShort() {
-    return (short) ((data[position++] & 0xFF) << 8 | (data[position++] & 0xFF));
-  }
-
-  /** Reads the next two bytes as a signed value. */
-  public short readLittleEndianShort() {
-    return (short) ((data[position++] & 0xFF) | (data[position++] & 0xFF) << 8);
-  }
-
-  /** Reads the next three bytes as an unsigned value. */
-  public int readUnsignedInt24() {
-    return (data[position++] & 0xFF) << 16
-        | (data[position++] & 0xFF) << 8
-        | (data[position++] & 0xFF);
-  }
-
-  /** Reads the next three bytes as a signed value. */
-  public int readInt24() {
-    return ((data[position++] & 0xFF) << 24) >> 8
-        | (data[position++] & 0xFF) << 8
-        | (data[position++] & 0xFF);
-  }
-
-  /** Reads the next three bytes as a signed value in little endian order. */
-  public int readLittleEndianInt24() {
-    return (data[position++] & 0xFF)
-        | (data[position++] & 0xFF) << 8
-        | (data[position++] & 0xFF) << 16;
-  }
-
-  /** Reads the next three bytes as an unsigned value in little endian order. */
-  public int readLittleEndianUnsignedInt24() {
-    return (data[position++] & 0xFF)
-        | (data[position++] & 0xFF) << 8
-        | (data[position++] & 0xFF) << 16;
-  }
-
-  /** Reads the next four bytes as an unsigned value. */
-  public long readUnsignedInt() {
-    return (data[position++] & 0xFFL) << 24
-        | (data[position++] & 0xFFL) << 16
-        | (data[position++] & 0xFFL) << 8
-        | (data[position++] & 0xFFL);
-  }
-
-  /** Reads the next four bytes as an unsigned value in little endian order. */
-  public long readLittleEndianUnsignedInt() {
-    return (data[position++] & 0xFFL)
-        | (data[position++] & 0xFFL) << 8
-        | (data[position++] & 0xFFL) << 16
-        | (data[position++] & 0xFFL) << 24;
-  }
-
-  /** Reads the next four bytes as a signed value */
-  public int readInt() {
-    return (data[position++] & 0xFF) << 24
-        | (data[position++] & 0xFF) << 16
-        | (data[position++] & 0xFF) << 8
-        | (data[position++] & 0xFF);
-  }
-
-  /** Reads the next four bytes as a signed value in little endian order. */
-  public int readLittleEndianInt() {
-    return (data[position++] & 0xFF)
-        | (data[position++] & 0xFF) << 8
-        | (data[position++] & 0xFF) << 16
-        | (data[position++] & 0xFF) << 24;
-  }
-
-  /** Reads the next eight bytes as a signed value. */
-  public long readLong() {
-    return (data[position++] & 0xFFL) << 56
-        | (data[position++] & 0xFFL) << 48
-        | (data[position++] & 0xFFL) << 40
-        | (data[position++] & 0xFFL) << 32
-        | (data[position++] & 0xFFL) << 24
-        | (data[position++] & 0xFFL) << 16
-        | (data[position++] & 0xFFL) << 8
-        | (data[position++] & 0xFFL);
-  }
-
-  /** Reads the next eight bytes as a signed value in little endian order. */
-  public long readLittleEndianLong() {
-    return (data[position++] & 0xFFL)
-        | (data[position++] & 0xFFL) << 8
-        | (data[position++] & 0xFFL) << 16
-        | (data[position++] & 0xFFL) << 24
-        | (data[position++] & 0xFFL) << 32
-        | (data[position++] & 0xFFL) << 40
-        | (data[position++] & 0xFFL) << 48
-        | (data[position++] & 0xFFL) << 56;
-  }
-
-  /** Reads the next four bytes, returning the integer portion of the fixed point 16.16 integer. */
-  public int readUnsignedFixedPoint1616() {
-    int result = (data[position++] & 0xFF) << 8 | (data[position++] & 0xFF);
-    position += 2; // Skip the non-integer portion.
-    return result;
-  }
-
-  /**
-   * Reads a Synchsafe integer.
-   *
-   * <p>Synchsafe integers keep the highest bit of every byte zeroed. A 32 bit synchsafe integer can
-   * store 28 bits of information.
-   *
-   * @return The parsed value.
-   */
-  public int readSynchSafeInt() {
-    int b1 = readUnsignedByte();
-    int b2 = readUnsignedByte();
-    int b3 = readUnsignedByte();
-    int b4 = readUnsignedByte();
-    return (b1 << 21) | (b2 << 14) | (b3 << 7) | b4;
-  }
-
-  /**
-   * Reads the next four bytes as an unsigned integer into an integer, if the top bit is a zero.
-   *
-   * @throws IllegalStateException Thrown if the top bit of the input data is set.
-   */
-  public int readUnsignedIntToInt() {
-    int result = readInt();
-    if (result < 0) {
-      throw new IllegalStateException("Top bit not zero: " + result);
+    public int bytesLeft() {
+        return this.limit - this.position;
     }
-    return result;
-  }
 
-  /**
-   * Reads the next four bytes as a little endian unsigned integer into an integer, if the top bit
-   * is a zero.
-   *
-   * @throws IllegalStateException Thrown if the top bit of the input data is set.
-   */
-  public int readLittleEndianUnsignedIntToInt() {
-    int result = readLittleEndianInt();
-    if (result < 0) {
-      throw new IllegalStateException("Top bit not zero: " + result);
+    public int capacity() {
+        return this.data.length;
     }
-    return result;
-  }
 
-  /**
-   * Reads the next eight bytes as an unsigned long into a long, if the top bit is a zero.
-   *
-   * @throws IllegalStateException Thrown if the top bit of the input data is set.
-   */
-  public long readUnsignedLongToLong() {
-    long result = readLong();
-    if (result < 0) {
-      throw new IllegalStateException("Top bit not zero: " + result);
-    }
-    return result;
-  }
-
-  /** Reads the next four bytes as a 32-bit floating point value. */
-  public float readFloat() {
-    return Float.intBitsToFloat(readInt());
-  }
-
-  /** Reads the next eight bytes as a 64-bit floating point value. */
-  public double readDouble() {
-    return Double.longBitsToDouble(readLong());
-  }
-
-  /**
-   * Reads the next {@code length} bytes as UTF-8 characters.
-   *
-   * @param length The number of bytes to read.
-   * @return The string encoded by the bytes.
-   */
-  public String readString(int length) {
-    return readString(length, Charsets.UTF_8);
-  }
-
-  /**
-   * Reads the next {@code length} bytes as characters in the specified {@link Charset}.
-   *
-   * @param length The number of bytes to read.
-   * @param charset The character set of the encoded characters.
-   * @return The string encoded by the bytes in the specified character set.
-   */
-  public String readString(int length, Charset charset) {
-    String result = new String(data, position, length, charset);
-    position += length;
-    return result;
-  }
-
-  /**
-   * Reads the next {@code length} bytes as UTF-8 characters. A terminating NUL byte is discarded,
-   * if present.
-   *
-   * @param length The number of bytes to read.
-   * @return The string, not including any terminating NUL byte.
-   */
-  public String readNullTerminatedString(int length) {
-    if (length == 0) {
-      return "";
-    }
-    int stringLength = length;
-    int lastIndex = position + length - 1;
-    if (lastIndex < limit && data[lastIndex] == 0) {
-      stringLength--;
-    }
-    String result = Util.fromUtf8Bytes(data, position, stringLength);
-    position += length;
-    return result;
-  }
-
-  /**
-   * Reads up to the next NUL byte (or the limit) as UTF-8 characters.
-   *
-   * @return The string not including any terminating NUL byte, or null if the end of the data has
-   *     already been reached.
-   */
-  @Nullable
-  public String readNullTerminatedString() {
-    return readDelimiterTerminatedString('\0');
-  }
-
-  /**
-   * Reads up to the next delimiter byte (or the limit) as UTF-8 characters.
-   *
-   * @return The string not including any terminating delimiter byte, or null if the end of the data
-   *     has already been reached.
-   */
-  @Nullable
-  public String readDelimiterTerminatedString(char delimiter) {
-    if (bytesLeft() == 0) {
-      return null;
-    }
-    int stringLimit = position;
-    while (stringLimit < limit && data[stringLimit] != delimiter) {
-      stringLimit++;
-    }
-    String string = Util.fromUtf8Bytes(data, position, stringLimit - position);
-    position = stringLimit;
-    if (position < limit) {
-      position++;
-    }
-    return string;
-  }
-
-  /**
-   * Reads a line of text.
-   *
-   * <p>A line is considered to be terminated by any one of a carriage return ('\r'), a line feed
-   * ('\n'), or a carriage return followed immediately by a line feed ('\r\n'). The UTF-8 charset is
-   * used. This method discards leading UTF-8 byte order marks, if present.
-   *
-   * @return The line not including any line-termination characters, or null if the end of the data
-   *     has already been reached.
-   */
-  @Nullable
-  public String readLine() {
-    if (bytesLeft() == 0) {
-      return null;
-    }
-    int lineLimit = position;
-    while (lineLimit < limit && !Util.isLinebreak(data[lineLimit])) {
-      lineLimit++;
-    }
-    if (lineLimit - position >= 3
-        && data[position] == (byte) 0xEF
-        && data[position + 1] == (byte) 0xBB
-        && data[position + 2] == (byte) 0xBF) {
-      // There's a UTF-8 byte order mark at the start of the line. Discard it.
-      position += 3;
-    }
-    String line = Util.fromUtf8Bytes(data, position, lineLimit - position);
-    position = lineLimit;
-    if (position == limit) {
-      return line;
-    }
-    if (data[position] == '\r') {
-      position++;
-      if (position == limit) {
-        return line;
-      }
-    }
-    if (data[position] == '\n') {
-      position++;
-    }
-    return line;
-  }
-
-  /**
-   * Reads a long value encoded by UTF-8 encoding
-   *
-   * @throws NumberFormatException if there is a problem with decoding
-   * @return Decoded long value
-   */
-  public long readUtf8EncodedLong() {
-    int length = 0;
-    long value = data[position];
-    // find the high most 0 bit
-    for (int j = 7; j >= 0; j--) {
-      if ((value & (1 << j)) == 0) {
-        if (j < 6) {
-          value &= (1 << j) - 1;
-          length = 7 - j;
-        } else if (j == 7) {
-          length = 1;
+    public void ensureCapacity(int i10) {
+        if (i10 > capacity()) {
+            this.data = Arrays.copyOf(this.data, i10);
         }
-        break;
-      }
     }
-    if (length == 0) {
-      throw new NumberFormatException("Invalid UTF-8 sequence first byte: " + value);
+
+    public byte[] getData() {
+        return this.data;
     }
-    for (int i = 1; i < length; i++) {
-      int x = data[position + i];
-      if ((x & 0xC0) != 0x80) { // if the high most 0 bit not 7th
-        throw new NumberFormatException("Invalid UTF-8 sequence continuation byte: " + value);
-      }
-      value = (value << 6) | (x & 0x3F);
+
+    public int getPosition() {
+        return this.position;
     }
-    position += length;
-    return value;
-  }
+
+    public int limit() {
+        return this.limit;
+    }
+
+    public char peekChar() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        return (char) ((bArr[i10 + 1] & 255) | ((bArr[i10] & 255) << 8));
+    }
+
+    public int peekUnsignedByte() {
+        return this.data[this.position] & 255;
+    }
+
+    public void readBytes(ParsableBitArray parsableBitArray, int i10) {
+        readBytes(parsableBitArray.data, 0, i10);
+        parsableBitArray.setPosition(0);
+    }
+
+    @Nullable
+    public String readDelimiterTerminatedString(char c10) {
+        if (bytesLeft() == 0) {
+            return null;
+        }
+        int i10 = this.position;
+        while (i10 < this.limit && this.data[i10] != c10) {
+            i10++;
+        }
+        byte[] bArr = this.data;
+        int i11 = this.position;
+        String strFromUtf8Bytes = Util.fromUtf8Bytes(bArr, i11, i10 - i11);
+        this.position = i10;
+        if (i10 < this.limit) {
+            this.position = i10 + 1;
+        }
+        return strFromUtf8Bytes;
+    }
+
+    public double readDouble() {
+        return Double.longBitsToDouble(readLong());
+    }
+
+    public float readFloat() {
+        return Float.intBitsToFloat(readInt());
+    }
+
+    public int readInt() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = (bArr[i10] & 255) << 24;
+        int i13 = i10 + 2;
+        this.position = i13;
+        int i14 = ((bArr[i11] & 255) << 16) | i12;
+        int i15 = i10 + 3;
+        this.position = i15;
+        int i16 = i14 | ((bArr[i13] & 255) << 8);
+        this.position = i10 + 4;
+        return (bArr[i15] & 255) | i16;
+    }
+
+    public int readInt24() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = ((bArr[i10] & 255) << 24) >> 8;
+        int i13 = i10 + 2;
+        this.position = i13;
+        int i14 = ((bArr[i11] & 255) << 8) | i12;
+        this.position = i10 + 3;
+        return (bArr[i13] & 255) | i14;
+    }
+
+    @Nullable
+    public String readLine() {
+        if (bytesLeft() == 0) {
+            return null;
+        }
+        int i10 = this.position;
+        while (i10 < this.limit && !Util.isLinebreak(this.data[i10])) {
+            i10++;
+        }
+        int i11 = this.position;
+        if (i10 - i11 >= 3) {
+            byte[] bArr = this.data;
+            if (bArr[i11] == -17 && bArr[i11 + 1] == -69 && bArr[i11 + 2] == -65) {
+                this.position = i11 + 3;
+            }
+        }
+        byte[] bArr2 = this.data;
+        int i12 = this.position;
+        String strFromUtf8Bytes = Util.fromUtf8Bytes(bArr2, i12, i10 - i12);
+        this.position = i10;
+        int i13 = this.limit;
+        if (i10 == i13) {
+            return strFromUtf8Bytes;
+        }
+        byte[] bArr3 = this.data;
+        if (bArr3[i10] == 13) {
+            int i14 = i10 + 1;
+            this.position = i14;
+            if (i14 == i13) {
+                return strFromUtf8Bytes;
+            }
+        }
+        int i15 = this.position;
+        if (bArr3[i15] == 10) {
+            this.position = i15 + 1;
+        }
+        return strFromUtf8Bytes;
+    }
+
+    public int readLittleEndianInt() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = bArr[i10] & 255;
+        int i13 = i10 + 2;
+        this.position = i13;
+        int i14 = ((bArr[i11] & 255) << 8) | i12;
+        int i15 = i10 + 3;
+        this.position = i15;
+        int i16 = i14 | ((bArr[i13] & 255) << 16);
+        this.position = i10 + 4;
+        return ((bArr[i15] & 255) << 24) | i16;
+    }
+
+    public int readLittleEndianInt24() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = bArr[i10] & 255;
+        int i13 = i10 + 2;
+        this.position = i13;
+        int i14 = ((bArr[i11] & 255) << 8) | i12;
+        this.position = i10 + 3;
+        return ((bArr[i13] & 255) << 16) | i14;
+    }
+
+    public long readLittleEndianLong() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        long j10 = ((long) bArr[i10]) & 255;
+        int i12 = i10 + 2;
+        this.position = i12;
+        long j11 = j10 | ((((long) bArr[i11]) & 255) << 8);
+        int i13 = i10 + 3;
+        this.position = i13;
+        long j12 = j11 | ((((long) bArr[i12]) & 255) << 16);
+        int i14 = i10 + 4;
+        this.position = i14;
+        long j13 = j12 | ((((long) bArr[i13]) & 255) << 24);
+        int i15 = i10 + 5;
+        this.position = i15;
+        long j14 = j13 | ((((long) bArr[i14]) & 255) << 32);
+        int i16 = i10 + 6;
+        this.position = i16;
+        long j15 = j14 | ((((long) bArr[i15]) & 255) << 40);
+        int i17 = i10 + 7;
+        this.position = i17;
+        long j16 = j15 | ((((long) bArr[i16]) & 255) << 48);
+        this.position = i10 + 8;
+        return ((((long) bArr[i17]) & 255) << 56) | j16;
+    }
+
+    public short readLittleEndianShort() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = bArr[i10] & 255;
+        this.position = i10 + 2;
+        return (short) (((bArr[i11] & 255) << 8) | i12);
+    }
+
+    public long readLittleEndianUnsignedInt() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        long j10 = ((long) bArr[i10]) & 255;
+        int i12 = i10 + 2;
+        this.position = i12;
+        long j11 = j10 | ((((long) bArr[i11]) & 255) << 8);
+        int i13 = i10 + 3;
+        this.position = i13;
+        long j12 = j11 | ((((long) bArr[i12]) & 255) << 16);
+        this.position = i10 + 4;
+        return ((((long) bArr[i13]) & 255) << 24) | j12;
+    }
+
+    public int readLittleEndianUnsignedInt24() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = bArr[i10] & 255;
+        int i13 = i10 + 2;
+        this.position = i13;
+        int i14 = ((bArr[i11] & 255) << 8) | i12;
+        this.position = i10 + 3;
+        return ((bArr[i13] & 255) << 16) | i14;
+    }
+
+    public int readLittleEndianUnsignedIntToInt() {
+        int littleEndianInt = readLittleEndianInt();
+        if (littleEndianInt >= 0) {
+            return littleEndianInt;
+        }
+        throw new IllegalStateException("Top bit not zero: " + littleEndianInt);
+    }
+
+    public int readLittleEndianUnsignedShort() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = bArr[i10] & 255;
+        this.position = i10 + 2;
+        return ((bArr[i11] & 255) << 8) | i12;
+    }
+
+    public long readLong() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        long j10 = (((long) bArr[i10]) & 255) << 56;
+        int i12 = i10 + 2;
+        this.position = i12;
+        long j11 = j10 | ((((long) bArr[i11]) & 255) << 48);
+        int i13 = i10 + 3;
+        this.position = i13;
+        long j12 = j11 | ((((long) bArr[i12]) & 255) << 40);
+        int i14 = i10 + 4;
+        this.position = i14;
+        long j13 = j12 | ((((long) bArr[i13]) & 255) << 32);
+        int i15 = i10 + 5;
+        this.position = i15;
+        long j14 = j13 | ((((long) bArr[i14]) & 255) << 24);
+        int i16 = i10 + 6;
+        this.position = i16;
+        long j15 = j14 | ((((long) bArr[i15]) & 255) << 16);
+        int i17 = i10 + 7;
+        this.position = i17;
+        long j16 = j15 | ((((long) bArr[i16]) & 255) << 8);
+        this.position = i10 + 8;
+        return (((long) bArr[i17]) & 255) | j16;
+    }
+
+    public String readNullTerminatedString(int i10) {
+        if (i10 == 0) {
+            return "";
+        }
+        int i11 = this.position;
+        int i12 = (i11 + i10) - 1;
+        String strFromUtf8Bytes = Util.fromUtf8Bytes(this.data, i11, (i12 >= this.limit || this.data[i12] != 0) ? i10 : i10 - 1);
+        this.position += i10;
+        return strFromUtf8Bytes;
+    }
+
+    public short readShort() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = (bArr[i10] & 255) << 8;
+        this.position = i10 + 2;
+        return (short) ((bArr[i11] & 255) | i12);
+    }
+
+    public String readString(int i10) {
+        return readString(i10, com.google.common.base.d.f19461c);
+    }
+
+    public int readSynchSafeInt() {
+        return (readUnsignedByte() << 21) | (readUnsignedByte() << 14) | (readUnsignedByte() << 7) | readUnsignedByte();
+    }
+
+    public int readUnsignedByte() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        this.position = i10 + 1;
+        return bArr[i10] & 255;
+    }
+
+    public int readUnsignedFixedPoint1616() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = (bArr[i10] & 255) << 8;
+        this.position = i10 + 2;
+        int i13 = (bArr[i11] & 255) | i12;
+        this.position = i10 + 4;
+        return i13;
+    }
+
+    public long readUnsignedInt() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        long j10 = (((long) bArr[i10]) & 255) << 24;
+        int i12 = i10 + 2;
+        this.position = i12;
+        long j11 = j10 | ((((long) bArr[i11]) & 255) << 16);
+        int i13 = i10 + 3;
+        this.position = i13;
+        long j12 = j11 | ((((long) bArr[i12]) & 255) << 8);
+        this.position = i10 + 4;
+        return (((long) bArr[i13]) & 255) | j12;
+    }
+
+    public int readUnsignedInt24() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = (bArr[i10] & 255) << 16;
+        int i13 = i10 + 2;
+        this.position = i13;
+        int i14 = ((bArr[i11] & 255) << 8) | i12;
+        this.position = i10 + 3;
+        return (bArr[i13] & 255) | i14;
+    }
+
+    public int readUnsignedIntToInt() {
+        int i10 = readInt();
+        if (i10 >= 0) {
+            return i10;
+        }
+        throw new IllegalStateException("Top bit not zero: " + i10);
+    }
+
+    public long readUnsignedLongToLong() {
+        long j10 = readLong();
+        if (j10 >= 0) {
+            return j10;
+        }
+        throw new IllegalStateException("Top bit not zero: " + j10);
+    }
+
+    public int readUnsignedShort() {
+        byte[] bArr = this.data;
+        int i10 = this.position;
+        int i11 = i10 + 1;
+        this.position = i11;
+        int i12 = (bArr[i10] & 255) << 8;
+        this.position = i10 + 2;
+        return (bArr[i11] & 255) | i12;
+    }
+
+    public long readUtf8EncodedLong() {
+        int i10;
+        int i11;
+        long j10 = this.data[this.position];
+        int i12 = 7;
+        while (true) {
+            if (i12 >= 0) {
+                int i13 = 1 << i12;
+                if ((((long) i13) & j10) == 0) {
+                    if (i12 < 6) {
+                        j10 &= (long) (i13 - 1);
+                        i11 = 7 - i12;
+                        break;
+                    }
+                    if (i12 == 7) {
+                        i11 = 1;
+                        break;
+                    }
+                } else {
+                    i12--;
+                }
+            }
+            i11 = 0;
+            break;
+        }
+        if (i11 == 0) {
+            throw new NumberFormatException("Invalid UTF-8 sequence first byte: " + j10);
+        }
+        for (i10 = 1; i10 < i11; i10++) {
+            byte b10 = this.data[this.position + i10];
+            if ((b10 & 192) != 128) {
+                throw new NumberFormatException("Invalid UTF-8 sequence continuation byte: " + j10);
+            }
+            j10 = (j10 << 6) | ((long) (b10 & Utf8.REPLACEMENT_BYTE));
+        }
+        this.position += i11;
+        return j10;
+    }
+
+    public void reset(int i10) {
+        reset(capacity() < i10 ? new byte[i10] : this.data, i10);
+    }
+
+    public void setLimit(int i10) {
+        Assertions.checkArgument(i10 >= 0 && i10 <= this.data.length);
+        this.limit = i10;
+    }
+
+    public void setPosition(int i10) {
+        Assertions.checkArgument(i10 >= 0 && i10 <= this.limit);
+        this.position = i10;
+    }
+
+    public void skipBytes(int i10) {
+        setPosition(this.position + i10);
+    }
+
+    public String readString(int i10, Charset charset) {
+        String str = new String(this.data, this.position, i10, charset);
+        this.position += i10;
+        return str;
+    }
+
+    public void reset(byte[] bArr) {
+        reset(bArr, bArr.length);
+    }
+
+    public ParsableByteArray(int i10) {
+        this.data = new byte[i10];
+        this.limit = i10;
+    }
+
+    public void readBytes(byte[] bArr, int i10, int i11) {
+        System.arraycopy(this.data, this.position, bArr, i10, i11);
+        this.position += i11;
+    }
+
+    public void reset(byte[] bArr, int i10) {
+        this.data = bArr;
+        this.limit = i10;
+        this.position = 0;
+    }
+
+    public void readBytes(ByteBuffer byteBuffer, int i10) {
+        byteBuffer.put(this.data, this.position, i10);
+        this.position += i10;
+    }
+
+    public ParsableByteArray(byte[] bArr) {
+        this.data = bArr;
+        this.limit = bArr.length;
+    }
+
+    @Nullable
+    public String readNullTerminatedString() {
+        return readDelimiterTerminatedString((char) 0);
+    }
+
+    public ParsableByteArray(byte[] bArr, int i10) {
+        this.data = bArr;
+        this.limit = i10;
+    }
 }

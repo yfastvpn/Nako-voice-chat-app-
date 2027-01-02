@@ -1,140 +1,74 @@
-/*
- * Copyright (C) 2021 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.trackselection;
 
-import static com.google.android.exoplayer2.util.Assertions.checkNotNull;
-import static java.util.Collections.max;
-import static java.util.Collections.min;
-
 import android.os.Bundle;
-import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.Bundleable;
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.source.TrackGroup;
+import com.google.android.exoplayer2.util.Assertions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Ints;
-import java.lang.annotation.Documented;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 
-/**
- * A track selection override, consisting of a {@link TrackGroup} and the indices of the tracks
- * within the group that should be selected.
- *
- * <p>A track selection override is applied during playback if the media being played contains a
- * {@link TrackGroup} equal to the one in the override. If a {@link TrackSelectionParameters}
- * contains only one override of a given track type that applies to the media, this override will be
- * used to control the track selection for that type. If multiple overrides of a given track type
- * apply then the player will apply only one of them.
- *
- * <p>If {@link #trackIndices} is empty then the override specifies that no tracks should be
- * selected. Adding an empty override to a {@link TrackSelectionParameters} is similar to {@link
- * TrackSelectionParameters.Builder#setTrackTypeDisabled disabling a track type}, except that an
- * empty override will only be applied if the media being played contains a {@link TrackGroup} equal
- * to the one in the override. Conversely, disabling a track type will prevent selection of tracks
- * of that type for all media.
- */
+/* JADX INFO: loaded from: classes2.dex */
 public final class TrackSelectionOverride implements Bundleable {
+    public static final Bundleable.Creator<TrackSelectionOverride> CREATOR = new Bundleable.Creator() { // from class: com.google.android.exoplayer2.trackselection.x
+        @Override // com.google.android.exoplayer2.Bundleable.Creator
+        public final Bundleable fromBundle(Bundle bundle) {
+            return TrackSelectionOverride.lambda$static$0(bundle);
+        }
+    };
+    private static final int FIELD_TRACKS = 1;
+    private static final int FIELD_TRACK_GROUP = 0;
+    public final TrackGroup mediaTrackGroup;
+    public final ImmutableList<Integer> trackIndices;
 
-  /** The media {@link TrackGroup} whose {@link #trackIndices} are forced to be selected. */
-  public final TrackGroup mediaTrackGroup;
-  /** The indices of tracks in a {@link TrackGroup} to be selected. */
-  public final ImmutableList<Integer> trackIndices;
-
-  @Documented
-  @Retention(RetentionPolicy.SOURCE)
-  @IntDef({
-    FIELD_TRACK_GROUP,
-    FIELD_TRACKS,
-  })
-  private @interface FieldNumber {}
-
-  private static final int FIELD_TRACK_GROUP = 0;
-  private static final int FIELD_TRACKS = 1;
-
-  /**
-   * Constructs an instance to force {@code trackIndex} in {@code trackGroup} to be selected.
-   *
-   * @param mediaTrackGroup The media {@link TrackGroup} for which to override the track selection.
-   * @param trackIndex The index of the track in the {@link TrackGroup} to select.
-   */
-  public TrackSelectionOverride(TrackGroup mediaTrackGroup, int trackIndex) {
-    this(mediaTrackGroup, ImmutableList.of(trackIndex));
-  }
-
-  /**
-   * Constructs an instance to force {@code trackIndices} in {@code trackGroup} to be selected.
-   *
-   * @param mediaTrackGroup The media {@link TrackGroup} for which to override the track selection.
-   * @param trackIndices The indices of the tracks in the {@link TrackGroup} to select.
-   */
-  public TrackSelectionOverride(TrackGroup mediaTrackGroup, List<Integer> trackIndices) {
-    if (!trackIndices.isEmpty()) {
-      if (min(trackIndices) < 0 || max(trackIndices) >= mediaTrackGroup.length) {
-        throw new IndexOutOfBoundsException();
-      }
+    public TrackSelectionOverride(TrackGroup trackGroup, int i10) {
+        this(trackGroup, ImmutableList.of(Integer.valueOf(i10)));
     }
-    this.mediaTrackGroup = mediaTrackGroup;
-    this.trackIndices = ImmutableList.copyOf(trackIndices);
-  }
 
-  /** Returns the {@link C.TrackType} of the overridden track group. */
-  public @C.TrackType int getType() {
-    return mediaTrackGroup.type;
-  }
-
-  @Override
-  public boolean equals(@Nullable Object obj) {
-    if (this == obj) {
-      return true;
+    private static String keyForField(int i10) {
+        return Integer.toString(i10, 36);
     }
-    if (obj == null || getClass() != obj.getClass()) {
-      return false;
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static /* synthetic */ TrackSelectionOverride lambda$static$0(Bundle bundle) {
+        return new TrackSelectionOverride((TrackGroup) TrackGroup.CREATOR.fromBundle((Bundle) Assertions.checkNotNull(bundle.getBundle(keyForField(0)))), (List<Integer>) Ints.c((int[]) Assertions.checkNotNull(bundle.getIntArray(keyForField(1)))));
     }
-    TrackSelectionOverride that = (TrackSelectionOverride) obj;
-    return mediaTrackGroup.equals(that.mediaTrackGroup) && trackIndices.equals(that.trackIndices);
-  }
 
-  @Override
-  public int hashCode() {
-    return mediaTrackGroup.hashCode() + 31 * trackIndices.hashCode();
-  }
+    public boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || TrackSelectionOverride.class != obj.getClass()) {
+            return false;
+        }
+        TrackSelectionOverride trackSelectionOverride = (TrackSelectionOverride) obj;
+        return this.mediaTrackGroup.equals(trackSelectionOverride.mediaTrackGroup) && this.trackIndices.equals(trackSelectionOverride.trackIndices);
+    }
 
-  // Bundleable implementation
+    public int getType() {
+        return this.mediaTrackGroup.type;
+    }
 
-  @Override
-  public Bundle toBundle() {
-    Bundle bundle = new Bundle();
-    bundle.putBundle(keyForField(FIELD_TRACK_GROUP), mediaTrackGroup.toBundle());
-    bundle.putIntArray(keyForField(FIELD_TRACKS), Ints.toArray(trackIndices));
-    return bundle;
-  }
+    public int hashCode() {
+        return this.mediaTrackGroup.hashCode() + (this.trackIndices.hashCode() * 31);
+    }
 
-  /** Object that can restore {@code TrackSelectionOverride} from a {@link Bundle}. */
-  public static final Creator<TrackSelectionOverride> CREATOR =
-      bundle -> {
-        Bundle trackGroupBundle = checkNotNull(bundle.getBundle(keyForField(FIELD_TRACK_GROUP)));
-        TrackGroup mediaTrackGroup = TrackGroup.CREATOR.fromBundle(trackGroupBundle);
-        int[] tracks = checkNotNull(bundle.getIntArray(keyForField(FIELD_TRACKS)));
-        return new TrackSelectionOverride(mediaTrackGroup, Ints.asList(tracks));
-      };
+    @Override // com.google.android.exoplayer2.Bundleable
+    public Bundle toBundle() {
+        Bundle bundle = new Bundle();
+        bundle.putBundle(keyForField(0), this.mediaTrackGroup.toBundle());
+        bundle.putIntArray(keyForField(1), Ints.k(this.trackIndices));
+        return bundle;
+    }
 
-  private static String keyForField(@FieldNumber int field) {
-    return Integer.toString(field, Character.MAX_RADIX);
-  }
+    public TrackSelectionOverride(TrackGroup trackGroup, List<Integer> list) {
+        if (!list.isEmpty() && (((Integer) Collections.min(list)).intValue() < 0 || ((Integer) Collections.max(list)).intValue() >= trackGroup.length)) {
+            throw new IndexOutOfBoundsException();
+        }
+        this.mediaTrackGroup = trackGroup;
+        this.trackIndices = ImmutableList.copyOf((Collection) list);
+    }
 }

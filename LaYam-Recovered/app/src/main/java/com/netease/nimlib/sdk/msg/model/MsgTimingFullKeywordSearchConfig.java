@@ -4,204 +4,100 @@ import androidx.annotation.Nullable;
 import com.netease.nimlib.sdk.msg.constant.MsgTypeEnum;
 import java.util.List;
 
+/* JADX INFO: loaded from: classes4.dex */
 public class MsgTimingFullKeywordSearchConfig {
-    /** 关键词 */
-    private final String keyword;
-
-    /** 起始时间 */
     private final long fromTime;
-
-    /** 终止时间 */
+    private final String keyword;
+    private List<Integer> msgSubtypeList;
+    private List<MsgTypeEnum> msgTypeList;
+    private List<String> p2pList;
+    private List<String> senderList;
+    private List<String> teamList;
     private final long toTime;
-
-    /** 最大查询的消息数量,默认20 */
     private int msgLimit = 20;
-
-    /** 消息排序规则，默认按时间倒序*/
     private SearchOrderEnum order = SearchOrderEnum.DESC;
 
-    /** P2P范围，要查询的会话范围是此参数与{@link MsgTimingFullKeywordSearchConfig#teamList} 的并集，最大20个 */
-    private List<String> p2pList;
-
-    /** 群范围，如果只查询指定群中的消息，则输入这些群的ID，最大20个 */
-    private List<String> teamList;
-
-    /** 发送方列表，最大20个 */
-    private List<String> senderList;
-
-    /** 消息类型列表 */
-    private List<MsgTypeEnum> msgTypeList;
-
-    /** 消息子类型列表，最大20个 */
-    private List<Integer> msgSubtypeList;
-
-    /**
-     *
-     * @param keyword 关键字
-     * @param fromTime 起始时间
-     * @param toTime 结束时间
-     */
-    public MsgTimingFullKeywordSearchConfig(String keyword, long fromTime, long toTime) {
-        this.keyword = keyword;
-        this.fromTime = fromTime;
-        this.toTime = toTime;
+    public MsgTimingFullKeywordSearchConfig(String str, long j10, long j11) {
+        this.keyword = str;
+        this.fromTime = j10;
+        this.toTime = j11;
     }
 
-    /**
-     * 获取关键字
-     * @return
-     */
+    public long getFromTime() {
+        return this.fromTime;
+    }
+
     @Nullable
     public String getKeyword() {
-        return keyword;
+        return this.keyword;
     }
 
-    /**
-     * 获取起始时间
-     * @return
-     */
-    public long getFromTime() {
-        return fromTime;
-    }
-
-    /**
-     * 获取结束时间
-     * @return
-     */
-    public long getToTime() {
-        return toTime;
-    }
-
-    /**
-     * 获取最大查询的消息数量
-     * @return
-     */
     public int getMsgLimit() {
-        return msgLimit;
+        return this.msgLimit;
     }
 
-    /**
-     * 设置最大查询的消息数量
-     * @param msgLimit
-     */
-    public void setMsgLimit(int msgLimit) {
-        this.msgLimit = msgLimit;
-    }
-
-    /**
-     * 获取消息排序规则
-     * @return
-     */
-    public SearchOrderEnum getOrder() {
-        return order;
-    }
-
-    /**
-     * 设置消息排序规则
-     * @param order
-     */
-    public void setOrder(SearchOrderEnum order) {
-        this.order = order;
-    }
-
-    /**
-     * 获取P2P 会话ID列表
-     * @return
-     */
-    @Nullable
-    public List<String> getP2pList() {
-        return p2pList;
-    }
-
-    /**
-     * 设置P2P 会话ID列表
-     * @param p2pList
-     */
-    public void setP2pList(@Nullable List<String> p2pList) {
-        this.p2pList = p2pList;
-    }
-
-    /**
-     * 获取群会话ID列表
-     * @return
-     */
-    @Nullable
-    public List<String> getTeamList() {
-        return teamList;
-    }
-
-    /**
-     * 设置群会话ID列表
-     * @param teamList
-     */
-    public void setTeamList(@Nullable List<String> teamList) {
-        this.teamList = teamList;
-    }
-
-    /**
-     * 获取发送者账户列表
-     * @return
-     */
-    @Nullable
-    public List<String> getSenderList() {
-        return senderList;
-    }
-
-    /**
-     * 设置发送者账户列表
-     * @param senderList
-     */
-    public void setSenderList(@Nullable List<String> senderList) {
-        this.senderList = senderList;
-    }
-
-    /**
-     * 获取消息类型列表
-     * @return
-     */
-    @Nullable
-    public List<MsgTypeEnum> getMsgTypeList() {
-        return msgTypeList;
-    }
-
-    /**
-     * 设置消息类型列表
-     * @param msgTypeList
-     */
-    public void setMsgTypeList(@Nullable List<MsgTypeEnum> msgTypeList) {
-        this.msgTypeList = msgTypeList;
-    }
-
-    /**
-     * 获取消息子类型列表
-     * @return
-     */
     @Nullable
     public List<Integer> getMsgSubtypeList() {
-        return msgSubtypeList;
+        return this.msgSubtypeList;
     }
 
-    /**
-     * 设置消息子类型列表
-     * @param msgSubtypeList
-     */
-    public void setMsgSubtypeList(@Nullable List<Integer> msgSubtypeList) {
-        this.msgSubtypeList = msgSubtypeList;
+    @Nullable
+    public List<MsgTypeEnum> getMsgTypeList() {
+        return this.msgTypeList;
     }
 
-    @Override
+    public SearchOrderEnum getOrder() {
+        return this.order;
+    }
+
+    @Nullable
+    public List<String> getP2pList() {
+        return this.p2pList;
+    }
+
+    @Nullable
+    public List<String> getSenderList() {
+        return this.senderList;
+    }
+
+    @Nullable
+    public List<String> getTeamList() {
+        return this.teamList;
+    }
+
+    public long getToTime() {
+        return this.toTime;
+    }
+
+    public void setMsgLimit(int i10) {
+        this.msgLimit = i10;
+    }
+
+    public void setMsgSubtypeList(@Nullable List<Integer> list) {
+        this.msgSubtypeList = list;
+    }
+
+    public void setMsgTypeList(@Nullable List<MsgTypeEnum> list) {
+        this.msgTypeList = list;
+    }
+
+    public void setOrder(SearchOrderEnum searchOrderEnum) {
+        this.order = searchOrderEnum;
+    }
+
+    public void setP2pList(@Nullable List<String> list) {
+        this.p2pList = list;
+    }
+
+    public void setSenderList(@Nullable List<String> list) {
+        this.senderList = list;
+    }
+
+    public void setTeamList(@Nullable List<String> list) {
+        this.teamList = list;
+    }
+
     public String toString() {
-        return "MsgFullKeywordSearchConfig{" +
-                "keyword='" + keyword + '\'' +
-                ", fromTime=" + fromTime +
-                ", toTime=" + toTime +
-                ", msgLimit=" + msgLimit +
-                ", order=" + order +
-                ", p2pList=" + p2pList +
-                ", teamList=" + teamList +
-                ", senderList=" + senderList +
-                ", msgTypeList=" + msgTypeList +
-                ", msgSubtypeList=" + msgSubtypeList +
-                '}';
+        return "MsgFullKeywordSearchConfig{keyword='" + this.keyword + "', fromTime=" + this.fromTime + ", toTime=" + this.toTime + ", msgLimit=" + this.msgLimit + ", order=" + this.order + ", p2pList=" + this.p2pList + ", teamList=" + this.teamList + ", senderList=" + this.senderList + ", msgTypeList=" + this.msgTypeList + ", msgSubtypeList=" + this.msgSubtypeList + '}';
     }
 }

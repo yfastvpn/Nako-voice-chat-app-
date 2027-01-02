@@ -1,57 +1,53 @@
-/*
- * Copyright (C) 2017 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.upstream;
 
 import android.net.Uri;
 import androidx.annotation.Nullable;
 import java.io.IOException;
+import java.util.Map;
 
-/** A DataSource which provides no data. {@link #open(DataSpec)} throws {@link IOException}. */
+/* JADX INFO: loaded from: classes2.dex */
 public final class PlaceholderDataSource implements DataSource {
+    public static final PlaceholderDataSource INSTANCE = new PlaceholderDataSource();
+    public static final DataSource.Factory FACTORY = new DataSource.Factory() { // from class: com.google.android.exoplayer2.upstream.k
+        @Override // com.google.android.exoplayer2.upstream.DataSource.Factory
+        public final DataSource createDataSource() {
+            return PlaceholderDataSource.a();
+        }
+    };
 
-  public static final PlaceholderDataSource INSTANCE = new PlaceholderDataSource();
+    private PlaceholderDataSource() {
+    }
 
-  /** A factory that produces {@link PlaceholderDataSource}. */
-  public static final Factory FACTORY = PlaceholderDataSource::new;
+    public static /* synthetic */ PlaceholderDataSource a() {
+        return new PlaceholderDataSource();
+    }
 
-  private PlaceholderDataSource() {}
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public void addTransferListener(TransferListener transferListener) {
+    }
 
-  @Override
-  public void addTransferListener(TransferListener transferListener) {
-    // Do nothing.
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public void close() {
+    }
 
-  @Override
-  public long open(DataSpec dataSpec) throws IOException {
-    throw new IOException("PlaceholderDataSource cannot be opened");
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public /* synthetic */ Map getResponseHeaders() {
+        return c.a(this);
+    }
 
-  @Override
-  public int read(byte[] buffer, int offset, int length) {
-    throw new UnsupportedOperationException();
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    @Nullable
+    public Uri getUri() {
+        return null;
+    }
 
-  @Override
-  @Nullable
-  public Uri getUri() {
-    return null;
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataSource
+    public long open(DataSpec dataSpec) throws IOException {
+        throw new IOException("PlaceholderDataSource cannot be opened");
+    }
 
-  @Override
-  public void close() {
-    // do nothing.
-  }
+    @Override // com.google.android.exoplayer2.upstream.DataReader
+    public int read(byte[] bArr, int i10, int i11) {
+        throw new UnsupportedOperationException();
+    }
 }

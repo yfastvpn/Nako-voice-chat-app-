@@ -1,143 +1,108 @@
-/*
- * Copyright (C) 2019 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.audio;
 
 import androidx.annotation.CallSuper;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/**
- * Base class for audio processors that keep an output buffer and an internal buffer that is reused
- * whenever input is queued. Subclasses should override {@link #onConfigure(AudioFormat)} to return
- * the output audio format for the processor if it's active.
- */
+/* JADX INFO: loaded from: classes2.dex */
 public abstract class BaseAudioProcessor implements AudioProcessor {
+    private ByteBuffer buffer;
+    protected AudioProcessor.AudioFormat inputAudioFormat;
+    private boolean inputEnded;
+    protected AudioProcessor.AudioFormat outputAudioFormat;
+    private ByteBuffer outputBuffer;
+    private AudioProcessor.AudioFormat pendingInputAudioFormat;
+    private AudioProcessor.AudioFormat pendingOutputAudioFormat;
 
-  /** The current input audio format. */
-  protected AudioFormat inputAudioFormat;
-  /** The current output audio format. */
-  protected AudioFormat outputAudioFormat;
-
-  private AudioFormat pendingInputAudioFormat;
-  private AudioFormat pendingOutputAudioFormat;
-  private ByteBuffer buffer;
-  private ByteBuffer outputBuffer;
-  private boolean inputEnded;
-
-  public BaseAudioProcessor() {
-    buffer = EMPTY_BUFFER;
-    outputBuffer = EMPTY_BUFFER;
-    pendingInputAudioFormat = AudioFormat.NOT_SET;
-    pendingOutputAudioFormat = AudioFormat.NOT_SET;
-    inputAudioFormat = AudioFormat.NOT_SET;
-    outputAudioFormat = AudioFormat.NOT_SET;
-  }
-
-  @Override
-  public final AudioFormat configure(AudioFormat inputAudioFormat)
-      throws UnhandledAudioFormatException {
-    pendingInputAudioFormat = inputAudioFormat;
-    pendingOutputAudioFormat = onConfigure(inputAudioFormat);
-    return isActive() ? pendingOutputAudioFormat : AudioFormat.NOT_SET;
-  }
-
-  @Override
-  public boolean isActive() {
-    return pendingOutputAudioFormat != AudioFormat.NOT_SET;
-  }
-
-  @Override
-  public final void queueEndOfStream() {
-    inputEnded = true;
-    onQueueEndOfStream();
-  }
-
-  @CallSuper
-  @Override
-  public ByteBuffer getOutput() {
-    ByteBuffer outputBuffer = this.outputBuffer;
-    this.outputBuffer = EMPTY_BUFFER;
-    return outputBuffer;
-  }
-
-  @CallSuper
-  @SuppressWarnings("ReferenceEquality")
-  @Override
-  public boolean isEnded() {
-    return inputEnded && outputBuffer == EMPTY_BUFFER;
-  }
-
-  @Override
-  public final void flush() {
-    outputBuffer = EMPTY_BUFFER;
-    inputEnded = false;
-    inputAudioFormat = pendingInputAudioFormat;
-    outputAudioFormat = pendingOutputAudioFormat;
-    onFlush();
-  }
-
-  @Override
-  public final void reset() {
-    flush();
-    buffer = EMPTY_BUFFER;
-    pendingInputAudioFormat = AudioFormat.NOT_SET;
-    pendingOutputAudioFormat = AudioFormat.NOT_SET;
-    inputAudioFormat = AudioFormat.NOT_SET;
-    outputAudioFormat = AudioFormat.NOT_SET;
-    onReset();
-  }
-
-  /**
-   * Replaces the current output buffer with a buffer of at least {@code count} bytes and returns
-   * it. Callers should write to the returned buffer then {@link ByteBuffer#flip()} it so it can be
-   * read via {@link #getOutput()}.
-   */
-  protected final ByteBuffer replaceOutputBuffer(int count) {
-    if (buffer.capacity() < count) {
-      buffer = ByteBuffer.allocateDirect(count).order(ByteOrder.nativeOrder());
-    } else {
-      buffer.clear();
+    public BaseAudioProcessor() {
+        ByteBuffer byteBuffer = AudioProcessor.EMPTY_BUFFER;
+        this.buffer = byteBuffer;
+        this.outputBuffer = byteBuffer;
+        AudioProcessor.AudioFormat audioFormat = AudioProcessor.AudioFormat.NOT_SET;
+        this.pendingInputAudioFormat = audioFormat;
+        this.pendingOutputAudioFormat = audioFormat;
+        this.inputAudioFormat = audioFormat;
+        this.outputAudioFormat = audioFormat;
     }
-    outputBuffer = buffer;
-    return buffer;
-  }
 
-  /** Returns whether the current output buffer has any data remaining. */
-  protected final boolean hasPendingOutput() {
-    return outputBuffer.hasRemaining();
-  }
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    public final AudioProcessor.AudioFormat configure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
+        this.pendingInputAudioFormat = audioFormat;
+        this.pendingOutputAudioFormat = onConfigure(audioFormat);
+        return isActive() ? this.pendingOutputAudioFormat : AudioProcessor.AudioFormat.NOT_SET;
+    }
 
-  /** Called when the processor is configured for a new input format. */
-  protected AudioFormat onConfigure(AudioFormat inputAudioFormat)
-      throws UnhandledAudioFormatException {
-    return AudioFormat.NOT_SET;
-  }
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    public final void flush() {
+        this.outputBuffer = AudioProcessor.EMPTY_BUFFER;
+        this.inputEnded = false;
+        this.inputAudioFormat = this.pendingInputAudioFormat;
+        this.outputAudioFormat = this.pendingOutputAudioFormat;
+        onFlush();
+    }
 
-  /** Called when the end-of-stream is queued to the processor. */
-  protected void onQueueEndOfStream() {
-    // Do nothing.
-  }
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    @CallSuper
+    public ByteBuffer getOutput() {
+        ByteBuffer byteBuffer = this.outputBuffer;
+        this.outputBuffer = AudioProcessor.EMPTY_BUFFER;
+        return byteBuffer;
+    }
 
-  /** Called when the processor is flushed, directly or as part of resetting. */
-  protected void onFlush() {
-    // Do nothing.
-  }
+    public final boolean hasPendingOutput() {
+        return this.outputBuffer.hasRemaining();
+    }
 
-  /** Called when the processor is reset. */
-  protected void onReset() {
-    // Do nothing.
-  }
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    public boolean isActive() {
+        return this.pendingOutputAudioFormat != AudioProcessor.AudioFormat.NOT_SET;
+    }
+
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    @CallSuper
+    public boolean isEnded() {
+        return this.inputEnded && this.outputBuffer == AudioProcessor.EMPTY_BUFFER;
+    }
+
+    public AudioProcessor.AudioFormat onConfigure(AudioProcessor.AudioFormat audioFormat) throws AudioProcessor.UnhandledAudioFormatException {
+        return AudioProcessor.AudioFormat.NOT_SET;
+    }
+
+    public void onFlush() {
+    }
+
+    public void onQueueEndOfStream() {
+    }
+
+    public void onReset() {
+    }
+
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    public final void queueEndOfStream() {
+        this.inputEnded = true;
+        onQueueEndOfStream();
+    }
+
+    public final ByteBuffer replaceOutputBuffer(int i10) {
+        if (this.buffer.capacity() < i10) {
+            this.buffer = ByteBuffer.allocateDirect(i10).order(ByteOrder.nativeOrder());
+        } else {
+            this.buffer.clear();
+        }
+        ByteBuffer byteBuffer = this.buffer;
+        this.outputBuffer = byteBuffer;
+        return byteBuffer;
+    }
+
+    @Override // com.google.android.exoplayer2.audio.AudioProcessor
+    public final void reset() {
+        flush();
+        this.buffer = AudioProcessor.EMPTY_BUFFER;
+        AudioProcessor.AudioFormat audioFormat = AudioProcessor.AudioFormat.NOT_SET;
+        this.pendingInputAudioFormat = audioFormat;
+        this.pendingOutputAudioFormat = audioFormat;
+        this.inputAudioFormat = audioFormat;
+        this.outputAudioFormat = audioFormat;
+        onReset();
+    }
 }

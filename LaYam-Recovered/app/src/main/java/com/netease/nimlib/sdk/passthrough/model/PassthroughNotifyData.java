@@ -1,56 +1,36 @@
 package com.netease.nimlib.sdk.passthrough.model;
 
-import com.netease.nimlib.biz.constant.IPassThroughService;
-import com.netease.nimlib.push.packet.marshal.Property;
-
+import com.netease.nimlib.push.packet.b.c;
 import java.io.Serializable;
 
-/**
- * Created by hzsunyj on 2019-12-23.
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class PassthroughNotifyData implements Serializable {
-
-    /**
-     * 发送方accid
-     */
-    private String fromAccid;
-
-    /**
-     * 透传内容
-     */
     private String body;
-
-    /**
-     * 发送时间时间戳
-     */
+    private String fromAccid;
     private long time;
 
-    public PassthroughNotifyData(String fromAccid, String body, long time) {
-        this.fromAccid = fromAccid;
-        this.body = body;
-        this.time = time;
+    public PassthroughNotifyData(String str, String str2, long j10) {
+        this.fromAccid = str;
+        this.body = str2;
+        this.time = j10;
     }
 
-
-    public String getFromAccid() {
-        return fromAccid;
+    public static PassthroughNotifyData fromProperty(c cVar) {
+        if (cVar == null) {
+            return null;
+        }
+        return new PassthroughNotifyData(cVar.c(1), cVar.c(2), cVar.e(3));
     }
 
     public String getBody() {
-        return body;
+        return this.body;
+    }
+
+    public String getFromAccid() {
+        return this.fromAccid;
     }
 
     public long getTime() {
-        return time;
-    }
-
-    public static PassthroughNotifyData fromProperty(Property property) {
-        if (property == null) {
-            return null;
-        }
-        String fromAccid = property.get(IPassThroughService.PassThroughMsgTag.fromAccid);
-        String body = property.get(IPassThroughService.PassThroughMsgTag.body);
-        long time = property.getLong(IPassThroughService.PassThroughMsgTag.time);
-        return new PassthroughNotifyData(fromAccid, body, time);
+        return this.time;
     }
 }

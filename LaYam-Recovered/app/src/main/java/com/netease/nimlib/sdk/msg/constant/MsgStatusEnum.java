@@ -1,58 +1,30 @@
 package com.netease.nimlib.sdk.msg.constant;
 
-/**
- * 消息本身发送/接收状态，附件状态见{@link AttachStatusEnum}
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum MsgStatusEnum {
-    /**
-     * 草稿
-     */
-	draft(-1),
-
-    /**
-     * 正在发送中
-     */
-	sending(0),
-
-    /**
-     * 发送成功
-     */
+    draft(-1),
+    sending(0),
     success(1),
-
-    /**
-     * 发送失败
-     */
     fail(2),
-
-    /**
-     * 消息已读
-     * 发送消息时表示对方已看过该消息
-     * 接收消息时表示自己已读过，一般仅用于音频消息
-     */
     read(3),
+    unread(4);
 
-    /**
-     * 未读状态
-     */
-	unread(4),
-	;
-	
-	private int value;
+    private int value;
 
-	MsgStatusEnum(int value){
-		this.value = value;
-	}
+    MsgStatusEnum(int i10) {
+        this.value = i10;
+    }
 
-    public static MsgStatusEnum statusOfValue(int status) {
-        for (MsgStatusEnum e : values()) {
-            if (e.getValue() == status) {
-                return e;
+    public static MsgStatusEnum statusOfValue(int i10) {
+        for (MsgStatusEnum msgStatusEnum : values()) {
+            if (msgStatusEnum.getValue() == i10) {
+                return msgStatusEnum;
             }
         }
         return sending;
     }
 
-	public int getValue(){
-		return value;
-	}
+    public int getValue() {
+        return this.value;
+    }
 }

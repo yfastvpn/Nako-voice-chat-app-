@@ -1,259 +1,164 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor.mkv;
 
-import static java.lang.annotation.ElementType.TYPE_USE;
-
-import androidx.annotation.IntDef;
-import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.ParserException;
 import com.google.android.exoplayer2.extractor.ExtractorInput;
 import com.google.android.exoplayer2.util.Assertions;
-import java.io.EOFException;
 import java.io.IOException;
-import java.lang.annotation.Documented;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
 import java.util.ArrayDeque;
-import org.checkerframework.checker.nullness.qual.MonotonicNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
 
-/** Default implementation of {@link EbmlReader}. */
-/* package */ final class DefaultEbmlReader implements EbmlReader {
+/* JADX INFO: loaded from: classes2.dex */
+final class DefaultEbmlReader implements EbmlReader {
+    private static final int ELEMENT_STATE_READ_CONTENT = 2;
+    private static final int ELEMENT_STATE_READ_CONTENT_SIZE = 1;
+    private static final int ELEMENT_STATE_READ_ID = 0;
+    private static final int MAX_ID_BYTES = 4;
+    private static final int MAX_INTEGER_ELEMENT_SIZE_BYTES = 8;
+    private static final int MAX_LENGTH_BYTES = 8;
+    private static final int VALID_FLOAT32_ELEMENT_SIZE_BYTES = 4;
+    private static final int VALID_FLOAT64_ELEMENT_SIZE_BYTES = 8;
+    private long elementContentSize;
+    private int elementId;
+    private int elementState;
+    private EbmlProcessor processor;
+    private final byte[] scratch = new byte[8];
+    private final ArrayDeque<MasterElement> masterElementsStack = new ArrayDeque<>();
+    private final VarintReader varintReader = new VarintReader();
 
-  @Documented
-  @Retention(RetentionPolicy.SOURCE)
-  @Target(TYPE_USE)
-  @IntDef({ELEMENT_STATE_READ_ID, ELEMENT_STATE_READ_CONTENT_SIZE, ELEMENT_STATE_READ_CONTENT})
-  private @interface ElementState {}
+    public static final class MasterElement {
+        private final long elementEndPosition;
+        private final int elementId;
 
-  private static final int ELEMENT_STATE_READ_ID = 0;
-  private static final int ELEMENT_STATE_READ_CONTENT_SIZE = 1;
-  private static final int ELEMENT_STATE_READ_CONTENT = 2;
-
-  private static final int MAX_ID_BYTES = 4;
-  private static final int MAX_LENGTH_BYTES = 8;
-
-  private static final int MAX_INTEGER_ELEMENT_SIZE_BYTES = 8;
-  private static final int VALID_FLOAT32_ELEMENT_SIZE_BYTES = 4;
-  private static final int VALID_FLOAT64_ELEMENT_SIZE_BYTES = 8;
-
-  private final byte[] scratch;
-  private final ArrayDeque<MasterElement> masterElementsStack;
-  private final VarintReader varintReader;
-
-  private @MonotonicNonNull EbmlProcessor processor;
-  private @ElementState int elementState;
-  private int elementId;
-  private long elementContentSize;
-
-  public DefaultEbmlReader() {
-    scratch = new byte[8];
-    masterElementsStack = new ArrayDeque<>();
-    varintReader = new VarintReader();
-  }
-
-  @Override
-  public void init(EbmlProcessor processor) {
-    this.processor = processor;
-  }
-
-  @Override
-  public void reset() {
-    elementState = ELEMENT_STATE_READ_ID;
-    masterElementsStack.clear();
-    varintReader.reset();
-  }
-
-  @Override
-  public boolean read(ExtractorInput input) throws IOException {
-    Assertions.checkStateNotNull(processor);
-    while (true) {
-      MasterElement head = masterElementsStack.peek();
-      if (head != null && input.getPosition() >= head.elementEndPosition) {
-        processor.endMasterElement(masterElementsStack.pop().elementId);
-        return true;
-      }
-
-      if (elementState == ELEMENT_STATE_READ_ID) {
-        long result = varintReader.readUnsignedVarint(input, true, false, MAX_ID_BYTES);
-        if (result == C.RESULT_MAX_LENGTH_EXCEEDED) {
-          result = maybeResyncToNextLevel1Element(input);
+        private MasterElement(int i10, long j10) {
+            this.elementId = i10;
+            this.elementEndPosition = j10;
         }
-        if (result == C.RESULT_END_OF_INPUT) {
-          return false;
+    }
+
+    @RequiresNonNull({"processor"})
+    private long maybeResyncToNextLevel1Element(ExtractorInput extractorInput) throws IOException {
+        extractorInput.resetPeekPosition();
+        while (true) {
+            extractorInput.peekFully(this.scratch, 0, 4);
+            int unsignedVarintLength = VarintReader.parseUnsignedVarintLength(this.scratch[0]);
+            if (unsignedVarintLength != -1 && unsignedVarintLength <= 4) {
+                int iAssembleVarint = (int) VarintReader.assembleVarint(this.scratch, unsignedVarintLength, false);
+                if (this.processor.isLevel1Element(iAssembleVarint)) {
+                    extractorInput.skipFully(unsignedVarintLength);
+                    return iAssembleVarint;
+                }
+            }
+            extractorInput.skipFully(1);
         }
-        // Element IDs are at most 4 bytes, so we can cast to integers.
-        elementId = (int) result;
-        elementState = ELEMENT_STATE_READ_CONTENT_SIZE;
-      }
-
-      if (elementState == ELEMENT_STATE_READ_CONTENT_SIZE) {
-        elementContentSize = varintReader.readUnsignedVarint(input, false, true, MAX_LENGTH_BYTES);
-        elementState = ELEMENT_STATE_READ_CONTENT;
-      }
-
-      @EbmlProcessor.ElementType int type = processor.getElementType(elementId);
-      switch (type) {
-        case EbmlProcessor.ELEMENT_TYPE_MASTER:
-          long elementContentPosition = input.getPosition();
-          long elementEndPosition = elementContentPosition + elementContentSize;
-          masterElementsStack.push(new MasterElement(elementId, elementEndPosition));
-          processor.startMasterElement(elementId, elementContentPosition, elementContentSize);
-          elementState = ELEMENT_STATE_READ_ID;
-          return true;
-        case EbmlProcessor.ELEMENT_TYPE_UNSIGNED_INT:
-          if (elementContentSize > MAX_INTEGER_ELEMENT_SIZE_BYTES) {
-            throw ParserException.createForMalformedContainer(
-                "Invalid integer size: " + elementContentSize, /* cause= */ null);
-          }
-          processor.integerElement(elementId, readInteger(input, (int) elementContentSize));
-          elementState = ELEMENT_STATE_READ_ID;
-          return true;
-        case EbmlProcessor.ELEMENT_TYPE_FLOAT:
-          if (elementContentSize != VALID_FLOAT32_ELEMENT_SIZE_BYTES
-              && elementContentSize != VALID_FLOAT64_ELEMENT_SIZE_BYTES) {
-            throw ParserException.createForMalformedContainer(
-                "Invalid float size: " + elementContentSize, /* cause= */ null);
-          }
-          processor.floatElement(elementId, readFloat(input, (int) elementContentSize));
-          elementState = ELEMENT_STATE_READ_ID;
-          return true;
-        case EbmlProcessor.ELEMENT_TYPE_STRING:
-          if (elementContentSize > Integer.MAX_VALUE) {
-            throw ParserException.createForMalformedContainer(
-                "String element size: " + elementContentSize, /* cause= */ null);
-          }
-          processor.stringElement(elementId, readString(input, (int) elementContentSize));
-          elementState = ELEMENT_STATE_READ_ID;
-          return true;
-        case EbmlProcessor.ELEMENT_TYPE_BINARY:
-          processor.binaryElement(elementId, (int) elementContentSize, input);
-          elementState = ELEMENT_STATE_READ_ID;
-          return true;
-        case EbmlProcessor.ELEMENT_TYPE_UNKNOWN:
-          input.skipFully((int) elementContentSize);
-          elementState = ELEMENT_STATE_READ_ID;
-          break;
-        default:
-          throw ParserException.createForMalformedContainer(
-              "Invalid element type " + type, /* cause= */ null);
-      }
     }
-  }
 
-  /**
-   * Does a byte by byte search to try and find the next level 1 element. This method is called if
-   * some invalid data is encountered in the parser.
-   *
-   * @param input The {@link ExtractorInput} from which data has to be read.
-   * @return id of the next level 1 element that has been found.
-   * @throws EOFException If the end of input was encountered when searching for the next level 1
-   *     element.
-   * @throws IOException If an error occurs reading from the input.
-   */
-  @RequiresNonNull("processor")
-  private long maybeResyncToNextLevel1Element(ExtractorInput input) throws IOException {
-    input.resetPeekPosition();
-    while (true) {
-      input.peekFully(scratch, 0, MAX_ID_BYTES);
-      int varintLength = VarintReader.parseUnsignedVarintLength(scratch[0]);
-      if (varintLength != C.LENGTH_UNSET && varintLength <= MAX_ID_BYTES) {
-        int potentialId = (int) VarintReader.assembleVarint(scratch, varintLength, false);
-        if (processor.isLevel1Element(potentialId)) {
-          input.skipFully(varintLength);
-          return potentialId;
+    private double readFloat(ExtractorInput extractorInput, int i10) throws IOException {
+        long integer = readInteger(extractorInput, i10);
+        return i10 == 4 ? Float.intBitsToFloat((int) integer) : Double.longBitsToDouble(integer);
+    }
+
+    private long readInteger(ExtractorInput extractorInput, int i10) throws IOException {
+        extractorInput.readFully(this.scratch, 0, i10);
+        long j10 = 0;
+        for (int i11 = 0; i11 < i10; i11++) {
+            j10 = (j10 << 8) | ((long) (this.scratch[i11] & 255));
         }
-      }
-      input.skipFully(1);
+        return j10;
     }
-  }
 
-  /**
-   * Reads and returns an integer of length {@code byteLength} from the {@link ExtractorInput}.
-   *
-   * @param input The {@link ExtractorInput} from which to read.
-   * @param byteLength The length of the integer being read.
-   * @return The read integer value.
-   * @throws IOException If an error occurs reading from the input.
-   */
-  private long readInteger(ExtractorInput input, int byteLength) throws IOException {
-    input.readFully(scratch, 0, byteLength);
-    long value = 0;
-    for (int i = 0; i < byteLength; i++) {
-      value = (value << 8) | (scratch[i] & 0xFF);
+    private static String readString(ExtractorInput extractorInput, int i10) throws IOException {
+        if (i10 == 0) {
+            return "";
+        }
+        byte[] bArr = new byte[i10];
+        extractorInput.readFully(bArr, 0, i10);
+        while (i10 > 0 && bArr[i10 - 1] == 0) {
+            i10--;
+        }
+        return new String(bArr, 0, i10);
     }
-    return value;
-  }
 
-  /**
-   * Reads and returns a float of length {@code byteLength} from the {@link ExtractorInput}.
-   *
-   * @param input The {@link ExtractorInput} from which to read.
-   * @param byteLength The length of the float being read.
-   * @return The read float value.
-   * @throws IOException If an error occurs reading from the input.
-   */
-  private double readFloat(ExtractorInput input, int byteLength) throws IOException {
-    long integerValue = readInteger(input, byteLength);
-    double floatValue;
-    if (byteLength == VALID_FLOAT32_ELEMENT_SIZE_BYTES) {
-      floatValue = Float.intBitsToFloat((int) integerValue);
-    } else {
-      floatValue = Double.longBitsToDouble(integerValue);
+    @Override // com.google.android.exoplayer2.extractor.mkv.EbmlReader
+    public void init(EbmlProcessor ebmlProcessor) {
+        this.processor = ebmlProcessor;
     }
-    return floatValue;
-  }
 
-  /**
-   * Reads a string of length {@code byteLength} from the {@link ExtractorInput}. Zero padding is
-   * removed, so the returned string may be shorter than {@code byteLength}.
-   *
-   * @param input The {@link ExtractorInput} from which to read.
-   * @param byteLength The length of the string being read, including zero padding.
-   * @return The read string value.
-   * @throws IOException If an error occurs reading from the input.
-   */
-  private static String readString(ExtractorInput input, int byteLength) throws IOException {
-    if (byteLength == 0) {
-      return "";
+    @Override // com.google.android.exoplayer2.extractor.mkv.EbmlReader
+    public boolean read(ExtractorInput extractorInput) throws IOException {
+        Assertions.checkStateNotNull(this.processor);
+        while (true) {
+            MasterElement masterElementPeek = this.masterElementsStack.peek();
+            if (masterElementPeek != null && extractorInput.getPosition() >= masterElementPeek.elementEndPosition) {
+                this.processor.endMasterElement(this.masterElementsStack.pop().elementId);
+                return true;
+            }
+            if (this.elementState == 0) {
+                long unsignedVarint = this.varintReader.readUnsignedVarint(extractorInput, true, false, 4);
+                if (unsignedVarint == -2) {
+                    unsignedVarint = maybeResyncToNextLevel1Element(extractorInput);
+                }
+                if (unsignedVarint == -1) {
+                    return false;
+                }
+                this.elementId = (int) unsignedVarint;
+                this.elementState = 1;
+            }
+            if (this.elementState == 1) {
+                this.elementContentSize = this.varintReader.readUnsignedVarint(extractorInput, false, true, 8);
+                this.elementState = 2;
+            }
+            int elementType = this.processor.getElementType(this.elementId);
+            if (elementType != 0) {
+                if (elementType == 1) {
+                    long position = extractorInput.getPosition();
+                    this.masterElementsStack.push(new MasterElement(this.elementId, this.elementContentSize + position));
+                    this.processor.startMasterElement(this.elementId, position, this.elementContentSize);
+                    this.elementState = 0;
+                    return true;
+                }
+                if (elementType == 2) {
+                    long j10 = this.elementContentSize;
+                    if (j10 <= 8) {
+                        this.processor.integerElement(this.elementId, readInteger(extractorInput, (int) j10));
+                        this.elementState = 0;
+                        return true;
+                    }
+                    throw ParserException.createForMalformedContainer("Invalid integer size: " + this.elementContentSize, null);
+                }
+                if (elementType == 3) {
+                    long j11 = this.elementContentSize;
+                    if (j11 <= 2147483647L) {
+                        this.processor.stringElement(this.elementId, readString(extractorInput, (int) j11));
+                        this.elementState = 0;
+                        return true;
+                    }
+                    throw ParserException.createForMalformedContainer("String element size: " + this.elementContentSize, null);
+                }
+                if (elementType == 4) {
+                    this.processor.binaryElement(this.elementId, (int) this.elementContentSize, extractorInput);
+                    this.elementState = 0;
+                    return true;
+                }
+                if (elementType != 5) {
+                    throw ParserException.createForMalformedContainer("Invalid element type " + elementType, null);
+                }
+                long j12 = this.elementContentSize;
+                if (j12 == 4 || j12 == 8) {
+                    this.processor.floatElement(this.elementId, readFloat(extractorInput, (int) j12));
+                    this.elementState = 0;
+                    return true;
+                }
+                throw ParserException.createForMalformedContainer("Invalid float size: " + this.elementContentSize, null);
+            }
+            extractorInput.skipFully((int) this.elementContentSize);
+            this.elementState = 0;
+        }
     }
-    byte[] stringBytes = new byte[byteLength];
-    input.readFully(stringBytes, 0, byteLength);
-    // Remove zero padding.
-    int trimmedLength = byteLength;
-    while (trimmedLength > 0 && stringBytes[trimmedLength - 1] == 0) {
-      trimmedLength--;
+
+    @Override // com.google.android.exoplayer2.extractor.mkv.EbmlReader
+    public void reset() {
+        this.elementState = 0;
+        this.masterElementsStack.clear();
+        this.varintReader.reset();
     }
-    return new String(stringBytes, 0, trimmedLength);
-  }
-
-  /**
-   * Used in {@link #masterElementsStack} to track when the current master element ends, so that
-   * {@link EbmlProcessor#endMasterElement(int)} can be called.
-   */
-  private static final class MasterElement {
-
-    private final int elementId;
-    private final long elementEndPosition;
-
-    private MasterElement(int elementId, long elementEndPosition) {
-      this.elementId = elementId;
-      this.elementEndPosition = elementEndPosition;
-    }
-  }
 }

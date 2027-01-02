@@ -1,97 +1,78 @@
 package com.netease.nimlib.sdk.msg.model;
 
 import android.text.TextUtils;
-
-import com.netease.nimlib.biz.constant.ITalkExtensionService;
-import com.netease.nimlib.log.NimLog;
-import com.netease.nimlib.push.packet.marshal.Property;
+import com.netease.nimlib.push.packet.b.c;
 import com.netease.nimlib.sdk.msg.constant.SessionTypeEnum;
-
+import java.io.Serializable;
+import java.util.ArrayList;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.Serializable;
-import java.util.ArrayList;
-
-/**
- * @author chenjili
- * @date 2020/4/2
- * @see ITalkExtensionService.QuickCommentResponseTag
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class QuickCommentOptionWrapper implements Serializable {
     private static final String TAG = "QuickCommentOptionWrapper";
     private MessageKey key;
-    private ArrayList<QuickCommentOption> quickCommentList;
     private boolean modify;
+    private ArrayList<QuickCommentOption> quickCommentList;
     private long time;
 
-    public QuickCommentOptionWrapper(MessageKey key, ArrayList<QuickCommentOption> quickCommentList, boolean modify, long time) {
-        this.key = key;
-        this.modify = modify;
-        this.time = time;
-        this.quickCommentList = quickCommentList;
+    public QuickCommentOptionWrapper(MessageKey messageKey, ArrayList<QuickCommentOption> arrayList, boolean z10, long j10) {
+        this.key = messageKey;
+        this.modify = z10;
+        this.time = j10;
+        this.quickCommentList = arrayList;
     }
 
-    public static QuickCommentOptionWrapper fromProperty(Property property) {
-        MessageKey key = getMessageKey(property);
-        boolean modify = property.getInteger(ITalkExtensionService.QuickCommentResponseTag.modify) == 1;
-        long time = property.getLong(ITalkExtensionService.QuickCommentResponseTag.timestamp);
-        ArrayList<QuickCommentOption> quickCommentList = getCommentListFromJsonStr(property.get(ITalkExtensionService.QuickCommentResponseTag.detail));
-        return new QuickCommentOptionWrapper(key, quickCommentList, modify, time);
+    public static QuickCommentOptionWrapper fromProperty(c cVar) {
+        return new QuickCommentOptionWrapper(getMessageKey(cVar), getCommentListFromJsonStr(cVar.c(7)), cVar.d(8) == 1, cVar.e(100));
     }
 
-    private static ArrayList<QuickCommentOption> getCommentListFromJsonStr(String jsonStr) {
-        if (TextUtils.isEmpty(jsonStr)) {
+    private static ArrayList<QuickCommentOption> getCommentListFromJsonStr(String str) {
+        int i10;
+        if (TextUtils.isEmpty(str)) {
             return new ArrayList<>(0);
         }
-        int i = 0;
         try {
-            final JSONArray array = new JSONArray(jsonStr);
-            final int len = array.length();
-            ArrayList<QuickCommentOption> result = new ArrayList<>(len);
-            for (i = 0; i < len; ++i) {
-                JSONObject obj = (JSONObject) array.get(i);
-                QuickCommentOption option = QuickCommentOption.fromJson(obj);
-                result.add(option);
+            JSONArray jSONArray = new JSONArray(str);
+            int length = jSONArray.length();
+            ArrayList<QuickCommentOption> arrayList = new ArrayList<>(length);
+            i10 = 0;
+            while (i10 < length) {
+                try {
+                    arrayList.add(QuickCommentOption.fromJson((JSONObject) jSONArray.get(i10)));
+                    i10++;
+                } catch (JSONException e10) {
+                    e = e10;
+                    e.printStackTrace();
+                    com.netease.nimlib.log.c.b.a.d(TAG, "parse json string err when " + i10);
+                    return new ArrayList<>(0);
+                }
             }
-            return result;
-        } catch (JSONException e) {
-            e.printStackTrace();
-            NimLog.i(TAG, "parse json string err when " + i);
-            return new ArrayList<>(0);
+            return arrayList;
+        } catch (JSONException e11) {
+            e = e11;
+            i10 = 0;
         }
     }
 
-    /**
-     * 从Property中获取MessageKey
-     *
-     * @param property {@link ITalkExtensionService.QuickCommentResponseTag}
-     * @return MessageKey
-     */
-    private static MessageKey getMessageKey(Property property) {
-        SessionTypeEnum sessionType = SessionTypeEnum.typeOfValue(property.getInteger(ITalkExtensionService.QuickCommentResponseTag.toType));
-        String fromAccount = property.get(ITalkExtensionService.QuickCommentResponseTag.fromAccount);
-        String toAccount = property.get(ITalkExtensionService.QuickCommentResponseTag.toAccount);
-        long time = property.getLong(ITalkExtensionService.QuickCommentResponseTag.time);
-        long serverId = property.getLong(ITalkExtensionService.QuickCommentResponseTag.msgid_server);
-        String uuid = property.get(ITalkExtensionService.QuickCommentResponseTag.msgid_client);
-        return new MessageKey(sessionType, fromAccount, toAccount, time, serverId, uuid);
+    private static MessageKey getMessageKey(c cVar) {
+        return new MessageKey(SessionTypeEnum.typeOfValue(cVar.d(1)), cVar.c(2), cVar.c(3), cVar.e(4), cVar.e(5), cVar.c(6));
     }
 
     public MessageKey getKey() {
-        return key;
+        return this.key;
     }
 
     public ArrayList<QuickCommentOption> getQuickCommentList() {
-        return quickCommentList;
-    }
-
-    public boolean isModify() {
-        return modify;
+        return this.quickCommentList;
     }
 
     public long getTime() {
-        return time;
+        return this.time;
+    }
+
+    public boolean isModify() {
+        return this.modify;
     }
 }

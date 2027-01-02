@@ -1,240 +1,198 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.video.spherical;
 
-import static java.lang.annotation.ElementType.TYPE_USE;
-
-import androidx.annotation.IntDef;
-import com.google.android.exoplayer2.C;
-import com.google.android.exoplayer2.C.StereoMode;
 import com.google.android.exoplayer2.util.Assertions;
 import java.lang.annotation.Documented;
+import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/** The projection mesh used with 360/VR videos. */
-/* package */ final class Projection {
+/* JADX INFO: loaded from: classes.dex */
+final class Projection {
+    public static final int DRAW_MODE_TRIANGLES = 0;
+    public static final int DRAW_MODE_TRIANGLES_FAN = 2;
+    public static final int DRAW_MODE_TRIANGLES_STRIP = 1;
+    public static final int POSITION_COORDS_PER_VERTEX = 3;
+    public static final int TEXTURE_COORDS_PER_VERTEX = 2;
+    public final Mesh leftMesh;
+    public final Mesh rightMesh;
+    public final boolean singleMesh;
+    public final int stereoMode;
 
-  /** Enforces allowed (sub) mesh draw modes. */
-  @Documented
-  @Retention(RetentionPolicy.SOURCE)
-  @Target(TYPE_USE)
-  @IntDef({DRAW_MODE_TRIANGLES, DRAW_MODE_TRIANGLES_STRIP, DRAW_MODE_TRIANGLES_FAN})
-  public @interface DrawMode {}
-  /** Triangle draw mode. */
-  public static final int DRAW_MODE_TRIANGLES = 0;
-  /** Triangle strip draw mode. */
-  public static final int DRAW_MODE_TRIANGLES_STRIP = 1;
-  /** Triangle fan draw mode. */
-  public static final int DRAW_MODE_TRIANGLES_FAN = 2;
+    @Target({ElementType.TYPE_USE})
+    @Documented
+    @Retention(RetentionPolicy.SOURCE)
+    public @interface DrawMode {
+    }
 
-  /** Number of position coordinates per vertex. */
-  public static final int TEXTURE_COORDS_PER_VERTEX = 2;
-  /** Number of texture coordinates per vertex. */
-  public static final int POSITION_COORDS_PER_VERTEX = 3;
+    public static final class Mesh {
+        private final SubMesh[] subMeshes;
 
-  /**
-   * Generates a complete sphere equirectangular projection.
-   *
-   * @param stereoMode A {@link C.StereoMode} value.
-   */
-  public static Projection createEquirectangular(@C.StereoMode int stereoMode) {
-    return createEquirectangular(
-        /* radius= */ 50, // Should be large enough that there are no stereo artifacts.
-        /* latitudes= */ 36, // Should be large enough to prevent videos looking wavy.
-        /* longitudes= */ 72, // Should be large enough to prevent videos looking wavy.
-        /* verticalFovDegrees= */ 180,
-        /* horizontalFovDegrees= */ 360,
-        stereoMode);
-  }
-
-  /**
-   * Generates an equirectangular projection.
-   *
-   * @param radius Size of the sphere. Must be &gt; 0.
-   * @param latitudes Number of rows that make up the sphere. Must be &gt;= 1.
-   * @param longitudes Number of columns that make up the sphere. Must be &gt;= 1.
-   * @param verticalFovDegrees Total latitudinal degrees that are covered by the sphere. Must be in
-   *     (0, 180].
-   * @param horizontalFovDegrees Total longitudinal degrees that are covered by the sphere.Must be
-   *     in (0, 360].
-   * @param stereoMode A {@link C.StereoMode} value.
-   * @return an equirectangular projection.
-   */
-  public static Projection createEquirectangular(
-      float radius,
-      int latitudes,
-      int longitudes,
-      float verticalFovDegrees,
-      float horizontalFovDegrees,
-      @C.StereoMode int stereoMode) {
-    Assertions.checkArgument(radius > 0);
-    Assertions.checkArgument(latitudes >= 1);
-    Assertions.checkArgument(longitudes >= 1);
-    Assertions.checkArgument(verticalFovDegrees > 0 && verticalFovDegrees <= 180);
-    Assertions.checkArgument(horizontalFovDegrees > 0 && horizontalFovDegrees <= 360);
-
-    // Compute angular size in radians of each UV quad.
-    float verticalFovRads = (float) Math.toRadians(verticalFovDegrees);
-    float horizontalFovRads = (float) Math.toRadians(horizontalFovDegrees);
-    float quadHeightRads = verticalFovRads / latitudes;
-    float quadWidthRads = horizontalFovRads / longitudes;
-
-    // Each latitude strip has 2 * (longitudes quads + extra edge) vertices + 2 degenerate vertices.
-    int vertexCount = (2 * (longitudes + 1) + 2) * latitudes;
-    // Buffer to return.
-    float[] vertexData = new float[vertexCount * POSITION_COORDS_PER_VERTEX];
-    float[] textureData = new float[vertexCount * TEXTURE_COORDS_PER_VERTEX];
-
-    // Generate the data for the sphere which is a set of triangle strips representing each
-    // latitude band.
-    int vOffset = 0; // Offset into the vertexData array.
-    int tOffset = 0; // Offset into the textureData array.
-    // (i, j) represents a quad in the equirectangular sphere.
-    for (int j = 0; j < latitudes; ++j) { // For each horizontal triangle strip.
-      // Each latitude band lies between the two phi values. Each vertical edge on a band lies on
-      // a theta value.
-      float phiLow = quadHeightRads * j - verticalFovRads / 2;
-      float phiHigh = quadHeightRads * (j + 1) - verticalFovRads / 2;
-
-      for (int i = 0; i < longitudes + 1; ++i) { // For each vertical edge in the band.
-        for (int k = 0; k < 2; ++k) { // For low and high points on an edge.
-          // For each point, determine its position in polar coordinates.
-          float phi = k == 0 ? phiLow : phiHigh;
-          float theta = quadWidthRads * i + (float) Math.PI - horizontalFovRads / 2;
-
-          // Set vertex position data as Cartesian coordinates.
-          vertexData[vOffset++] = -(float) (radius * Math.sin(theta) * Math.cos(phi));
-          vertexData[vOffset++] = (float) (radius * Math.sin(phi));
-          vertexData[vOffset++] = (float) (radius * Math.cos(theta) * Math.cos(phi));
-
-          textureData[tOffset++] = i * quadWidthRads / horizontalFovRads;
-          textureData[tOffset++] = (j + k) * quadHeightRads / verticalFovRads;
-
-          // Break up the triangle strip with degenerate vertices by copying first and last points.
-          if ((i == 0 && k == 0) || (i == longitudes && k == 1)) {
-            System.arraycopy(
-                vertexData,
-                vOffset - POSITION_COORDS_PER_VERTEX,
-                vertexData,
-                vOffset,
-                POSITION_COORDS_PER_VERTEX);
-            vOffset += POSITION_COORDS_PER_VERTEX;
-            System.arraycopy(
-                textureData,
-                tOffset - TEXTURE_COORDS_PER_VERTEX,
-                textureData,
-                tOffset,
-                TEXTURE_COORDS_PER_VERTEX);
-            tOffset += TEXTURE_COORDS_PER_VERTEX;
-          }
+        public Mesh(SubMesh... subMeshArr) {
+            this.subMeshes = subMeshArr;
         }
-        // Move on to the next vertical edge in the triangle strip.
-      }
-      // Move on to the next triangle strip.
-    }
-    SubMesh subMesh =
-        new SubMesh(SubMesh.VIDEO_TEXTURE_ID, vertexData, textureData, DRAW_MODE_TRIANGLES_STRIP);
-    return new Projection(new Mesh(subMesh), stereoMode);
-  }
 
-  /** The Mesh corresponding to the left eye. */
-  public final Mesh leftMesh;
-  /**
-   * The Mesh corresponding to the right eye. If {@code singleMesh} is true then this mesh is
-   * identical to {@link #leftMesh}.
-   */
-  public final Mesh rightMesh;
-  /** The stereo mode. */
-  public final @StereoMode int stereoMode;
-  /** Whether the left and right mesh are identical. */
-  public final boolean singleMesh;
+        public SubMesh getSubMesh(int i10) {
+            return this.subMeshes[i10];
+        }
 
-  /**
-   * Creates a Projection with single mesh.
-   *
-   * @param mesh the Mesh for both eyes.
-   * @param stereoMode A {@link StereoMode} value.
-   */
-  public Projection(Mesh mesh, int stereoMode) {
-    this(mesh, mesh, stereoMode);
-  }
-
-  /**
-   * Creates a Projection with dual mesh. Use {@link #Projection(Mesh, int)} if there is single mesh
-   * for both eyes.
-   *
-   * @param leftMesh the Mesh corresponding to the left eye.
-   * @param rightMesh the Mesh corresponding to the right eye.
-   * @param stereoMode A {@link C.StereoMode} value.
-   */
-  public Projection(Mesh leftMesh, Mesh rightMesh, int stereoMode) {
-    this.leftMesh = leftMesh;
-    this.rightMesh = rightMesh;
-    this.stereoMode = stereoMode;
-    this.singleMesh = leftMesh == rightMesh;
-  }
-
-  /** The sub mesh associated with the {@link Mesh}. */
-  public static final class SubMesh {
-    /** Texture ID for video frames. */
-    public static final int VIDEO_TEXTURE_ID = 0;
-
-    /** Texture ID. */
-    public final int textureId;
-    /** The drawing mode. One of {@link DrawMode}. */
-    public final @DrawMode int mode;
-    /** The SubMesh vertices. */
-    public final float[] vertices;
-    /** The SubMesh texture coordinates. */
-    public final float[] textureCoords;
-
-    public SubMesh(int textureId, float[] vertices, float[] textureCoords, @DrawMode int mode) {
-      this.textureId = textureId;
-      Assertions.checkArgument(
-          vertices.length * (long) TEXTURE_COORDS_PER_VERTEX
-              == textureCoords.length * (long) POSITION_COORDS_PER_VERTEX);
-      this.vertices = vertices;
-      this.textureCoords = textureCoords;
-      this.mode = mode;
+        public int getSubMeshCount() {
+            return this.subMeshes.length;
+        }
     }
 
-    /** Returns the SubMesh vertex count. */
-    public int getVertexCount() {
-      return vertices.length / POSITION_COORDS_PER_VERTEX;
-    }
-  }
+    public static final class SubMesh {
+        public static final int VIDEO_TEXTURE_ID = 0;
+        public final int mode;
+        public final float[] textureCoords;
+        public final int textureId;
+        public final float[] vertices;
 
-  /** A Mesh associated with the projection scene. */
-  public static final class Mesh {
-    private final SubMesh[] subMeshes;
+        public SubMesh(int i10, float[] fArr, float[] fArr2, int i11) {
+            this.textureId = i10;
+            Assertions.checkArgument(((long) fArr.length) * 2 == ((long) fArr2.length) * 3);
+            this.vertices = fArr;
+            this.textureCoords = fArr2;
+            this.mode = i11;
+        }
 
-    public Mesh(SubMesh... subMeshes) {
-      this.subMeshes = subMeshes;
+        public int getVertexCount() {
+            return this.vertices.length / 3;
+        }
     }
 
-    /** Returns the number of sub meshes. */
-    public int getSubMeshCount() {
-      return subMeshes.length;
+    public Projection(Mesh mesh, int i10) {
+        this(mesh, mesh, i10);
     }
 
-    /** Returns the SubMesh for the given index. */
-    public SubMesh getSubMesh(int index) {
-      return subMeshes[index];
+    public static Projection createEquirectangular(int i10) {
+        return createEquirectangular(50.0f, 36, 72, 180.0f, 360.0f, i10);
     }
-  }
+
+    public Projection(Mesh mesh, Mesh mesh2, int i10) {
+        this.leftMesh = mesh;
+        this.rightMesh = mesh2;
+        this.stereoMode = i10;
+        this.singleMesh = mesh == mesh2;
+    }
+
+    public static Projection createEquirectangular(float f10, int i10, int i11, float f11, float f12, int i12) {
+        float f13;
+        float f14;
+        int i13;
+        int i14;
+        float[] fArr;
+        int i15 = i10;
+        int i16 = 1;
+        Assertions.checkArgument(f10 > 0.0f);
+        Assertions.checkArgument(i15 >= 1);
+        Assertions.checkArgument(i11 >= 1);
+        Assertions.checkArgument(f11 > 0.0f && f11 <= 180.0f);
+        Assertions.checkArgument(f12 > 0.0f && f12 <= 360.0f);
+        float radians = (float) Math.toRadians(f11);
+        float radians2 = (float) Math.toRadians(f12);
+        float f15 = radians / i15;
+        float f16 = radians2 / i11;
+        int i17 = i11 + 1;
+        int i18 = ((i17 * 2) + 2) * i15;
+        float[] fArr2 = new float[i18 * 3];
+        float[] fArr3 = new float[i18 * 2];
+        int i19 = 0;
+        int i20 = 0;
+        int i21 = 0;
+        while (i19 < i15) {
+            float f17 = radians / 2.0f;
+            float f18 = (i19 * f15) - f17;
+            int i22 = i19 + 1;
+            float f19 = (i22 * f15) - f17;
+            int i23 = 0;
+            while (i23 < i17) {
+                int i24 = i22;
+                float f20 = f18;
+                int i25 = i21;
+                int i26 = 0;
+                int i27 = 2;
+                while (i26 < i27) {
+                    if (i26 == 0) {
+                        f13 = f20;
+                        f14 = f19;
+                    } else {
+                        f13 = f19;
+                        f14 = f13;
+                    }
+                    float f21 = i23 * f16;
+                    float f22 = f16;
+                    float f23 = radians;
+                    double d10 = f10;
+                    int i28 = i23;
+                    float f24 = f15;
+                    double d11 = (f21 + 3.1415927f) - (radians2 / 2.0f);
+                    double d12 = f13;
+                    int i29 = i17;
+                    float[] fArr4 = fArr3;
+                    fArr2[i20] = -((float) (Math.sin(d11) * d10 * Math.cos(d12)));
+                    float f25 = radians2;
+                    int i30 = i26;
+                    fArr2[i20 + 1] = (float) (d10 * Math.sin(d12));
+                    int i31 = i20 + 3;
+                    fArr2[i20 + 2] = (float) (d10 * Math.cos(d11) * Math.cos(d12));
+                    fArr4[i25] = f21 / f25;
+                    int i32 = i25 + 2;
+                    fArr4[i25 + 1] = ((i19 + i30) * f24) / f23;
+                    if (i28 == 0 && i30 == 0) {
+                        i14 = i30;
+                        i13 = i28;
+                    } else {
+                        i13 = i28;
+                        i14 = i30;
+                        if (i13 != i11 || i14 != 1) {
+                            fArr = fArr4;
+                            i27 = 2;
+                            i20 = i31;
+                            i25 = i32;
+                        }
+                        i26 = i14 + 1;
+                        fArr3 = fArr;
+                        radians2 = f25;
+                        f19 = f14;
+                        f16 = f22;
+                        f15 = f24;
+                        i17 = i29;
+                        i23 = i13;
+                        radians = f23;
+                    }
+                    System.arraycopy(fArr2, i20, fArr2, i31, 3);
+                    i20 += 6;
+                    fArr = fArr4;
+                    i27 = 2;
+                    System.arraycopy(fArr, i25, fArr, i32, 2);
+                    i25 += 4;
+                    i26 = i14 + 1;
+                    fArr3 = fArr;
+                    radians2 = f25;
+                    f19 = f14;
+                    f16 = f22;
+                    f15 = f24;
+                    i17 = i29;
+                    i23 = i13;
+                    radians = f23;
+                }
+                i23++;
+                i22 = i24;
+                f18 = f20;
+                i21 = i25;
+                radians2 = radians2;
+                f16 = f16;
+                radians = radians;
+                i17 = i17;
+            }
+            i15 = i10;
+            i19 = i22;
+            i16 = 1;
+        }
+        int i33 = i16;
+        SubMesh[] subMeshArr = new SubMesh[i33];
+        subMeshArr[0] = new SubMesh(0, fArr2, fArr3, i33);
+        return new Projection(new Mesh(subMeshArr), i12);
+    }
 }

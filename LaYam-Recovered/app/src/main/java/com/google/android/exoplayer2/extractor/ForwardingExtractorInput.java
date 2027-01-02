@@ -1,110 +1,92 @@
-/*
- * Copyright 2020 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor;
 
 import java.io.IOException;
 
-/** An overridable {@link ExtractorInput} implementation forwarding all methods to another input. */
+/* JADX INFO: loaded from: classes2.dex */
 public class ForwardingExtractorInput implements ExtractorInput {
+    private final ExtractorInput input;
 
-  private final ExtractorInput input;
+    public ForwardingExtractorInput(ExtractorInput extractorInput) {
+        this.input = extractorInput;
+    }
 
-  public ForwardingExtractorInput(ExtractorInput input) {
-    this.input = input;
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public boolean advancePeekPosition(int i10, boolean z10) throws IOException {
+        return this.input.advancePeekPosition(i10, z10);
+    }
 
-  @Override
-  public int read(byte[] buffer, int offset, int length) throws IOException {
-    return input.read(buffer, offset, length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public long getLength() {
+        return this.input.getLength();
+    }
 
-  @Override
-  public boolean readFully(byte[] target, int offset, int length, boolean allowEndOfInput)
-      throws IOException {
-    return input.readFully(target, offset, length, allowEndOfInput);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public long getPeekPosition() {
+        return this.input.getPeekPosition();
+    }
 
-  @Override
-  public void readFully(byte[] target, int offset, int length) throws IOException {
-    input.readFully(target, offset, length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public long getPosition() {
+        return this.input.getPosition();
+    }
 
-  @Override
-  public int skip(int length) throws IOException {
-    return input.skip(length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public int peek(byte[] bArr, int i10, int i11) throws IOException {
+        return this.input.peek(bArr, i10, i11);
+    }
 
-  @Override
-  public boolean skipFully(int length, boolean allowEndOfInput) throws IOException {
-    return input.skipFully(length, allowEndOfInput);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public boolean peekFully(byte[] bArr, int i10, int i11, boolean z10) throws IOException {
+        return this.input.peekFully(bArr, i10, i11, z10);
+    }
 
-  @Override
-  public void skipFully(int length) throws IOException {
-    input.skipFully(length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput, com.google.android.exoplayer2.upstream.DataReader
+    public int read(byte[] bArr, int i10, int i11) throws IOException {
+        return this.input.read(bArr, i10, i11);
+    }
 
-  @Override
-  public int peek(byte[] target, int offset, int length) throws IOException {
-    return input.peek(target, offset, length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public boolean readFully(byte[] bArr, int i10, int i11, boolean z10) throws IOException {
+        return this.input.readFully(bArr, i10, i11, z10);
+    }
 
-  @Override
-  public boolean peekFully(byte[] target, int offset, int length, boolean allowEndOfInput)
-      throws IOException {
-    return input.peekFully(target, offset, length, allowEndOfInput);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public void resetPeekPosition() {
+        this.input.resetPeekPosition();
+    }
 
-  @Override
-  public void peekFully(byte[] target, int offset, int length) throws IOException {
-    input.peekFully(target, offset, length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public <E extends Throwable> void setRetryPosition(long j10, E e10) throws Throwable {
+        this.input.setRetryPosition(j10, e10);
+    }
 
-  @Override
-  public boolean advancePeekPosition(int length, boolean allowEndOfInput) throws IOException {
-    return input.advancePeekPosition(length, allowEndOfInput);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public int skip(int i10) throws IOException {
+        return this.input.skip(i10);
+    }
 
-  @Override
-  public void advancePeekPosition(int length) throws IOException {
-    input.advancePeekPosition(length);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public boolean skipFully(int i10, boolean z10) throws IOException {
+        return this.input.skipFully(i10, z10);
+    }
 
-  @Override
-  public void resetPeekPosition() {
-    input.resetPeekPosition();
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public void advancePeekPosition(int i10) throws IOException {
+        this.input.advancePeekPosition(i10);
+    }
 
-  @Override
-  public long getPeekPosition() {
-    return input.getPeekPosition();
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public void peekFully(byte[] bArr, int i10, int i11) throws IOException {
+        this.input.peekFully(bArr, i10, i11);
+    }
 
-  @Override
-  public long getPosition() {
-    return input.getPosition();
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public void readFully(byte[] bArr, int i10, int i11) throws IOException {
+        this.input.readFully(bArr, i10, i11);
+    }
 
-  @Override
-  public long getLength() {
-    return input.getLength();
-  }
-
-  @Override
-  public <E extends Throwable> void setRetryPosition(long position, E e) throws E {
-    input.setRetryPosition(position, e);
-  }
+    @Override // com.google.android.exoplayer2.extractor.ExtractorInput
+    public void skipFully(int i10) throws IOException {
+        this.input.skipFully(i10);
+    }
 }

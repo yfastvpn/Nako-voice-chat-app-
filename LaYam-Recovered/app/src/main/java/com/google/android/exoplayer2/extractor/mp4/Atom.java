@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor.mp4;
 
 import androidx.annotation.Nullable;
@@ -21,562 +6,234 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-@SuppressWarnings("ConstantField")
-/* package */ abstract class Atom {
-
-  /** Size of an atom header, in bytes. */
-  public static final int HEADER_SIZE = 8;
-
-  /** Size of a full atom header, in bytes. */
-  public static final int FULL_HEADER_SIZE = 12;
-
-  /** Size of a long atom header, in bytes. */
-  public static final int LONG_HEADER_SIZE = 16;
-
-  /** Value for the size field in an atom that defines its size in the largesize field. */
-  public static final int DEFINES_LARGE_SIZE = 1;
-
-  /** Value for the size field in an atom that extends to the end of the file. */
-  public static final int EXTENDS_TO_END_SIZE = 0;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ftyp = 0x66747970;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_avc1 = 0x61766331;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_avc3 = 0x61766333;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_avcC = 0x61766343;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_hvc1 = 0x68766331;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_hev1 = 0x68657631;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_hvcC = 0x68766343;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_vp08 = 0x76703038;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_vp09 = 0x76703039;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_vpcC = 0x76706343;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_av01 = 0x61763031;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_av1C = 0x61763143;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_colr = 0x636f6c72;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dvav = 0x64766176;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dva1 = 0x64766131;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dvhe = 0x64766865;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dvh1 = 0x64766831;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dvcC = 0x64766343;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dvvC = 0x64767643;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_s263 = 0x73323633;
-
-  public static final int TYPE_H263 = 0x48323633;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_d263 = 0x64323633;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mdat = 0x6d646174;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mp4a = 0x6d703461;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE__mp2 = 0x2e6d7032;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE__mp3 = 0x2e6d7033;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mha1 = 0x6d686131;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mhm1 = 0x6d686d31;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mhaC = 0x6d686143;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_wave = 0x77617665;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_lpcm = 0x6c70636d;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sowt = 0x736f7774;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ac_3 = 0x61632d33;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dac3 = 0x64616333;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ec_3 = 0x65632d33;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dec3 = 0x64656333;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ac_4 = 0x61632d34;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dac4 = 0x64616334;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mlpa = 0x6d6c7061;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dmlp = 0x646d6c70;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dtsc = 0x64747363;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dtsh = 0x64747368;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dtsl = 0x6474736c;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dtse = 0x64747365;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dtsx = 0x64747378;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ddts = 0x64647473;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_tfdt = 0x74666474;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_tfhd = 0x74666864;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_trex = 0x74726578;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_trun = 0x7472756e;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sidx = 0x73696478;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_moov = 0x6d6f6f76;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mpvd = 0x6d707664;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mvhd = 0x6d766864;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_trak = 0x7472616b;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mdia = 0x6d646961;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_minf = 0x6d696e66;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stbl = 0x7374626c;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_esds = 0x65736473;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_moof = 0x6d6f6f66;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_traf = 0x74726166;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mvex = 0x6d766578;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mehd = 0x6d656864;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_tkhd = 0x746b6864;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_edts = 0x65647473;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_elst = 0x656c7374;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mdhd = 0x6d646864;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_hdlr = 0x68646c72;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stsd = 0x73747364;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_pssh = 0x70737368;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sinf = 0x73696e66;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_schm = 0x7363686d;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_schi = 0x73636869;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_tenc = 0x74656e63;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_encv = 0x656e6376;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_enca = 0x656e6361;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_frma = 0x66726d61;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_saiz = 0x7361697a;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_saio = 0x7361696f;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sbgp = 0x73626770;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sgpd = 0x73677064;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_uuid = 0x75756964;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_senc = 0x73656e63;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_pasp = 0x70617370;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_TTML = 0x54544d4c;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_m1v_ = 0x6d317620;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mp4v = 0x6d703476;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stts = 0x73747473;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stss = 0x73747373;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ctts = 0x63747473;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stsc = 0x73747363;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stsz = 0x7374737a;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stz2 = 0x73747a32;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stco = 0x7374636f;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_co64 = 0x636f3634;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_tx3g = 0x74783367;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_wvtt = 0x77767474;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_stpp = 0x73747070;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_c608 = 0x63363038;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_samr = 0x73616d72;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sawb = 0x73617762;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_udta = 0x75647461;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_meta = 0x6d657461;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_smta = 0x736d7461;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_saut = 0x73617574;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_keys = 0x6b657973;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ilst = 0x696c7374;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mean = 0x6d65616e;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_name = 0x6e616d65;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_data = 0x64617461;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_emsg = 0x656d7367;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_st3d = 0x73743364;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_sv3d = 0x73763364;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_proj = 0x70726f6a;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_camm = 0x63616d6d;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mett = 0x6d657474;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_alac = 0x616c6163;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_alaw = 0x616c6177;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_ulaw = 0x756c6177;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_Opus = 0x4f707573;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dOps = 0x644f7073;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_fLaC = 0x664c6143;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_dfLa = 0x64664c61;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_twos = 0x74776f73;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_clli = 0x636c6c69;
-
-  @SuppressWarnings("ConstantCaseForConstants")
-  public static final int TYPE_mdcv = 0x6d646376;
-
-  public final int type;
-
-  public Atom(int type) {
-    this.type = type;
-  }
-
-  @Override
-  public String toString() {
-    return getAtomTypeString(type);
-  }
-
-  /** An MP4 atom that is a leaf. */
-  /* package */ static final class LeafAtom extends Atom {
-
-    /** The atom data. */
-    public final ParsableByteArray data;
-
-    /**
-     * @param type The type of the atom.
-     * @param data The atom data.
-     */
-    public LeafAtom(int type, ParsableByteArray data) {
-      super(type);
-      this.data = data;
-    }
-  }
-
-  /** An MP4 atom that has child atoms. */
-  /* package */ static final class ContainerAtom extends Atom {
-
-    public final long endPosition;
-    public final List<LeafAtom> leafChildren;
-    public final List<ContainerAtom> containerChildren;
-
-    /**
-     * @param type The type of the atom.
-     * @param endPosition The position of the first byte after the end of the atom.
-     */
-    public ContainerAtom(int type, long endPosition) {
-      super(type);
-      this.endPosition = endPosition;
-      leafChildren = new ArrayList<>();
-      containerChildren = new ArrayList<>();
-    }
-
-    /**
-     * Adds a child leaf to this container.
-     *
-     * @param atom The child to add.
-     */
-    public void add(LeafAtom atom) {
-      leafChildren.add(atom);
-    }
-
-    /**
-     * Adds a child container to this container.
-     *
-     * @param atom The child to add.
-     */
-    public void add(ContainerAtom atom) {
-      containerChildren.add(atom);
-    }
-
-    /**
-     * Returns the child leaf of the given type.
-     *
-     * <p>If no child exists with the given type then null is returned. If multiple children exist
-     * with the given type then the first one to have been added is returned.
-     *
-     * @param type The leaf type.
-     * @return The child leaf of the given type, or null if no such child exists.
-     */
-    @Nullable
-    public LeafAtom getLeafAtomOfType(int type) {
-      int childrenSize = leafChildren.size();
-      for (int i = 0; i < childrenSize; i++) {
-        LeafAtom atom = leafChildren.get(i);
-        if (atom.type == type) {
-          return atom;
+/* JADX INFO: loaded from: classes2.dex */
+abstract class Atom {
+    public static final int DEFINES_LARGE_SIZE = 1;
+    public static final int EXTENDS_TO_END_SIZE = 0;
+    public static final int FULL_HEADER_SIZE = 12;
+    public static final int HEADER_SIZE = 8;
+    public static final int LONG_HEADER_SIZE = 16;
+    public static final int TYPE_H263 = 1211250227;
+    public static final int TYPE_Opus = 1332770163;
+    public static final int TYPE_TTML = 1414810956;
+    public static final int TYPE__mp2 = 778924082;
+    public static final int TYPE__mp3 = 778924083;
+    public static final int TYPE_ac_3 = 1633889587;
+    public static final int TYPE_ac_4 = 1633889588;
+    public static final int TYPE_alac = 1634492771;
+    public static final int TYPE_alaw = 1634492791;
+    public static final int TYPE_av01 = 1635135537;
+    public static final int TYPE_av1C = 1635135811;
+    public static final int TYPE_avc1 = 1635148593;
+    public static final int TYPE_avc3 = 1635148595;
+    public static final int TYPE_avcC = 1635148611;
+    public static final int TYPE_c608 = 1664495672;
+    public static final int TYPE_camm = 1667329389;
+    public static final int TYPE_clli = 1668050025;
+    public static final int TYPE_co64 = 1668232756;
+    public static final int TYPE_colr = 1668246642;
+    public static final int TYPE_ctts = 1668576371;
+    public static final int TYPE_d263 = 1681012275;
+    public static final int TYPE_dOps = 1682927731;
+    public static final int TYPE_dac3 = 1684103987;
+    public static final int TYPE_dac4 = 1684103988;
+    public static final int TYPE_data = 1684108385;
+    public static final int TYPE_ddts = 1684305011;
+    public static final int TYPE_dec3 = 1684366131;
+    public static final int TYPE_dfLa = 1684425825;
+    public static final int TYPE_dmlp = 1684892784;
+    public static final int TYPE_dtsc = 1685353315;
+    public static final int TYPE_dtse = 1685353317;
+    public static final int TYPE_dtsh = 1685353320;
+    public static final int TYPE_dtsl = 1685353324;
+    public static final int TYPE_dtsx = 1685353336;
+    public static final int TYPE_dva1 = 1685479729;
+    public static final int TYPE_dvav = 1685479798;
+    public static final int TYPE_dvcC = 1685480259;
+    public static final int TYPE_dvh1 = 1685481521;
+    public static final int TYPE_dvhe = 1685481573;
+    public static final int TYPE_dvvC = 1685485123;
+    public static final int TYPE_ec_3 = 1700998451;
+    public static final int TYPE_edts = 1701082227;
+    public static final int TYPE_elst = 1701606260;
+    public static final int TYPE_emsg = 1701671783;
+    public static final int TYPE_enca = 1701733217;
+    public static final int TYPE_encv = 1701733238;
+    public static final int TYPE_esds = 1702061171;
+    public static final int TYPE_fLaC = 1716281667;
+    public static final int TYPE_frma = 1718775137;
+    public static final int TYPE_ftyp = 1718909296;
+    public static final int TYPE_hdlr = 1751411826;
+    public static final int TYPE_hev1 = 1751479857;
+    public static final int TYPE_hvc1 = 1752589105;
+    public static final int TYPE_hvcC = 1752589123;
+    public static final int TYPE_ilst = 1768715124;
+    public static final int TYPE_keys = 1801812339;
+    public static final int TYPE_lpcm = 1819304813;
+    public static final int TYPE_m1v_ = 1831958048;
+    public static final int TYPE_mdat = 1835295092;
+    public static final int TYPE_mdcv = 1835295606;
+    public static final int TYPE_mdhd = 1835296868;
+    public static final int TYPE_mdia = 1835297121;
+    public static final int TYPE_mean = 1835360622;
+    public static final int TYPE_mehd = 1835362404;
+    public static final int TYPE_meta = 1835365473;
+    public static final int TYPE_mett = 1835365492;
+    public static final int TYPE_mha1 = 1835557169;
+    public static final int TYPE_mhaC = 1835557187;
+    public static final int TYPE_mhm1 = 1835560241;
+    public static final int TYPE_minf = 1835626086;
+    public static final int TYPE_mlpa = 1835823201;
+    public static final int TYPE_moof = 1836019558;
+    public static final int TYPE_moov = 1836019574;
+    public static final int TYPE_mp4a = 1836069985;
+    public static final int TYPE_mp4v = 1836070006;
+    public static final int TYPE_mpvd = 1836086884;
+    public static final int TYPE_mvex = 1836475768;
+    public static final int TYPE_mvhd = 1836476516;
+    public static final int TYPE_name = 1851878757;
+    public static final int TYPE_pasp = 1885434736;
+    public static final int TYPE_proj = 1886547818;
+    public static final int TYPE_pssh = 1886614376;
+    public static final int TYPE_s263 = 1932670515;
+    public static final int TYPE_saio = 1935763823;
+    public static final int TYPE_saiz = 1935763834;
+    public static final int TYPE_samr = 1935764850;
+    public static final int TYPE_saut = 1935766900;
+    public static final int TYPE_sawb = 1935767394;
+    public static final int TYPE_sbgp = 1935828848;
+    public static final int TYPE_schi = 1935894633;
+    public static final int TYPE_schm = 1935894637;
+    public static final int TYPE_senc = 1936027235;
+    public static final int TYPE_sgpd = 1936158820;
+    public static final int TYPE_sidx = 1936286840;
+    public static final int TYPE_sinf = 1936289382;
+    public static final int TYPE_smta = 1936553057;
+    public static final int TYPE_sowt = 1936684916;
+    public static final int TYPE_st3d = 1936995172;
+    public static final int TYPE_stbl = 1937007212;
+    public static final int TYPE_stco = 1937007471;
+    public static final int TYPE_stpp = 1937010800;
+    public static final int TYPE_stsc = 1937011555;
+    public static final int TYPE_stsd = 1937011556;
+    public static final int TYPE_stss = 1937011571;
+    public static final int TYPE_stsz = 1937011578;
+    public static final int TYPE_stts = 1937011827;
+    public static final int TYPE_stz2 = 1937013298;
+    public static final int TYPE_sv3d = 1937126244;
+    public static final int TYPE_tenc = 1952804451;
+    public static final int TYPE_tfdt = 1952867444;
+    public static final int TYPE_tfhd = 1952868452;
+    public static final int TYPE_tkhd = 1953196132;
+    public static final int TYPE_traf = 1953653094;
+    public static final int TYPE_trak = 1953653099;
+    public static final int TYPE_trex = 1953654136;
+    public static final int TYPE_trun = 1953658222;
+    public static final int TYPE_twos = 1953984371;
+    public static final int TYPE_tx3g = 1954034535;
+    public static final int TYPE_udta = 1969517665;
+    public static final int TYPE_ulaw = 1970037111;
+    public static final int TYPE_uuid = 1970628964;
+    public static final int TYPE_vp08 = 1987063864;
+    public static final int TYPE_vp09 = 1987063865;
+    public static final int TYPE_vpcC = 1987076931;
+    public static final int TYPE_wave = 2002876005;
+    public static final int TYPE_wvtt = 2004251764;
+    public final int type;
+
+    public static final class ContainerAtom extends Atom {
+        public final List<ContainerAtom> containerChildren;
+        public final long endPosition;
+        public final List<LeafAtom> leafChildren;
+
+        public ContainerAtom(int i10, long j10) {
+            super(i10);
+            this.endPosition = j10;
+            this.leafChildren = new ArrayList();
+            this.containerChildren = new ArrayList();
         }
-      }
-      return null;
+
+        public void add(LeafAtom leafAtom) {
+            this.leafChildren.add(leafAtom);
+        }
+
+        public int getChildAtomOfTypeCount(int i10) {
+            int size = this.leafChildren.size();
+            int i11 = 0;
+            for (int i12 = 0; i12 < size; i12++) {
+                if (this.leafChildren.get(i12).type == i10) {
+                    i11++;
+                }
+            }
+            int size2 = this.containerChildren.size();
+            for (int i13 = 0; i13 < size2; i13++) {
+                if (this.containerChildren.get(i13).type == i10) {
+                    i11++;
+                }
+            }
+            return i11;
+        }
+
+        @Nullable
+        public ContainerAtom getContainerAtomOfType(int i10) {
+            int size = this.containerChildren.size();
+            for (int i11 = 0; i11 < size; i11++) {
+                ContainerAtom containerAtom = this.containerChildren.get(i11);
+                if (containerAtom.type == i10) {
+                    return containerAtom;
+                }
+            }
+            return null;
+        }
+
+        @Nullable
+        public LeafAtom getLeafAtomOfType(int i10) {
+            int size = this.leafChildren.size();
+            for (int i11 = 0; i11 < size; i11++) {
+                LeafAtom leafAtom = this.leafChildren.get(i11);
+                if (leafAtom.type == i10) {
+                    return leafAtom;
+                }
+            }
+            return null;
+        }
+
+        @Override // com.google.android.exoplayer2.extractor.mp4.Atom
+        public String toString() {
+            return Atom.getAtomTypeString(this.type) + " leaves: " + Arrays.toString(this.leafChildren.toArray()) + " containers: " + Arrays.toString(this.containerChildren.toArray());
+        }
+
+        public void add(ContainerAtom containerAtom) {
+            this.containerChildren.add(containerAtom);
+        }
     }
 
-    /**
-     * Returns the child container of the given type.
-     *
-     * <p>If no child exists with the given type then null is returned. If multiple children exist
-     * with the given type then the first one to have been added is returned.
-     *
-     * @param type The container type.
-     * @return The child container of the given type, or null if no such child exists.
-     */
-    @Nullable
-    public ContainerAtom getContainerAtomOfType(int type) {
-      int childrenSize = containerChildren.size();
-      for (int i = 0; i < childrenSize; i++) {
-        ContainerAtom atom = containerChildren.get(i);
-        if (atom.type == type) {
-          return atom;
+    public static final class LeafAtom extends Atom {
+        public final ParsableByteArray data;
+
+        public LeafAtom(int i10, ParsableByteArray parsableByteArray) {
+            super(i10);
+            this.data = parsableByteArray;
         }
-      }
-      return null;
     }
 
-    /**
-     * Returns the total number of leaf/container children of this atom with the given type.
-     *
-     * @param type The type of child atoms to count.
-     * @return The total number of leaf/container children of this atom with the given type.
-     */
-    public int getChildAtomOfTypeCount(int type) {
-      int count = 0;
-      int size = leafChildren.size();
-      for (int i = 0; i < size; i++) {
-        LeafAtom atom = leafChildren.get(i);
-        if (atom.type == type) {
-          count++;
-        }
-      }
-      size = containerChildren.size();
-      for (int i = 0; i < size; i++) {
-        ContainerAtom atom = containerChildren.get(i);
-        if (atom.type == type) {
-          count++;
-        }
-      }
-      return count;
+    public Atom(int i10) {
+        this.type = i10;
     }
 
-    @Override
+    public static String getAtomTypeString(int i10) {
+        return "" + ((char) ((i10 >> 24) & 255)) + ((char) ((i10 >> 16) & 255)) + ((char) ((i10 >> 8) & 255)) + ((char) (i10 & 255));
+    }
+
+    public static int parseFullAtomFlags(int i10) {
+        return i10 & 16777215;
+    }
+
+    public static int parseFullAtomVersion(int i10) {
+        return (i10 >> 24) & 255;
+    }
+
     public String toString() {
-      return getAtomTypeString(type)
-          + " leaves: "
-          + Arrays.toString(leafChildren.toArray())
-          + " containers: "
-          + Arrays.toString(containerChildren.toArray());
+        return getAtomTypeString(this.type);
     }
-  }
-
-  /** Parses the version number out of the additional integer component of a full atom. */
-  public static int parseFullAtomVersion(int fullAtomInt) {
-    return 0x000000FF & (fullAtomInt >> 24);
-  }
-
-  /** Parses the atom flags out of the additional integer component of a full atom. */
-  public static int parseFullAtomFlags(int fullAtomInt) {
-    return 0x00FFFFFF & fullAtomInt;
-  }
-
-  /**
-   * Converts a numeric atom type to the corresponding four character string.
-   *
-   * @param type The numeric atom type.
-   * @return The corresponding four character string.
-   */
-  public static String getAtomTypeString(int type) {
-    return ""
-        + (char) ((type >> 24) & 0xFF)
-        + (char) ((type >> 16) & 0xFF)
-        + (char) ((type >> 8) & 0xFF)
-        + (char) (type & 0xFF);
-  }
 }

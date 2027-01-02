@@ -2,91 +2,40 @@ package com.netease.nimlib.sdk.ai.model;
 
 import java.io.Serializable;
 
-/**
- * NIMAIModelStreamCallChunk类
- * <p>
- * 代理请求响应的流式分片信息。
- * </p>
- *
- * @author jintao
- * @version 1.0
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class NIMAIModelStreamCallChunk implements Serializable {
-
-    /**
-     * 数字人流式回复分片文本
-     */
-    private String content;
-
-    /**
-     * 数字人流式回复当前分片时间
-     */
     private long chunkTime;
-
-    /**
-     * 类型，当前仅支持0表示文本
-     */
+    private String content;
+    private int index;
     private int type;
 
-    /**
-     * 分片序号，从0开始
-     */
-    private int index;
-
-
-    private NIMAIModelStreamCallChunk(){}
-
-    public NIMAIModelStreamCallChunk(String content, long chunkTime, int type, int index) {
-        this.content = content;
-        this.chunkTime = chunkTime;
-        this.type = type;
-        this.index = index;
+    private NIMAIModelStreamCallChunk() {
     }
 
-    /**
-     * 获取数字人流式回复分片文本。
-     *
-     * @return 分片文本内容
-     */
-    public String getContent() {
-        return content;
-    }
-
-    /**
-     * 获取数字人流式回复当前分片时间。
-     *
-     * @return 当前分片时间（毫秒）
-     */
     public long getChunkTime() {
-        return chunkTime;
+        return this.chunkTime;
     }
 
-    /**
-     * 获取类型，当前仅支持0表示文本。
-     *
-     * @return 类型值
-     */
-    public int getType() {
-        return type;
+    public String getContent() {
+        return this.content;
     }
 
-    /**
-     * 获取分片序号，从0开始。
-     *
-     * @return 分片序号
-     */
     public int getIndex() {
-        return index;
+        return this.index;
     }
 
-    @Override
+    public int getType() {
+        return this.type;
+    }
+
     public String toString() {
-        final StringBuilder sb = new StringBuilder("NIMAIModelStreamCallChunk{");
-        sb.append("content='").append(content).append('\'');
-        sb.append(", chunkTime=").append(chunkTime);
-        sb.append(", type=").append(type);
-        sb.append(", index=").append(index);
-        sb.append('}');
-        return sb.toString();
+        return "NIMAIModelStreamCallChunk{content='" + this.content + "', chunkTime=" + this.chunkTime + ", type=" + this.type + ", index=" + this.index + '}';
+    }
+
+    public NIMAIModelStreamCallChunk(String str, long j10, int i10, int i11) {
+        this.content = str;
+        this.chunkTime = j10;
+        this.type = i10;
+        this.index = i11;
     }
 }

@@ -1,84 +1,71 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.upstream.cache;
 
-import com.google.android.exoplayer2.C;
+import java.util.Comparator;
 import java.util.TreeSet;
 
-/** Evicts least recently used cache files first. */
+/* JADX INFO: loaded from: classes2.dex */
 public final class LeastRecentlyUsedCacheEvictor implements CacheEvictor {
+    private long currentSize;
+    private final TreeSet<CacheSpan> leastRecentlyUsed = new TreeSet<>(new Comparator() { // from class: com.google.android.exoplayer2.upstream.cache.d
+        @Override // java.util.Comparator
+        public final int compare(Object obj, Object obj2) {
+            return LeastRecentlyUsedCacheEvictor.compare((CacheSpan) obj, (CacheSpan) obj2);
+        }
+    });
+    private final long maxBytes;
 
-  private final long maxBytes;
-  private final TreeSet<CacheSpan> leastRecentlyUsed;
-
-  private long currentSize;
-
-  public LeastRecentlyUsedCacheEvictor(long maxBytes) {
-    this.maxBytes = maxBytes;
-    this.leastRecentlyUsed = new TreeSet<>(LeastRecentlyUsedCacheEvictor::compare);
-  }
-
-  @Override
-  public boolean requiresCacheSpanTouches() {
-    return true;
-  }
-
-  @Override
-  public void onCacheInitialized() {
-    // Do nothing.
-  }
-
-  @Override
-  public void onStartFile(Cache cache, String key, long position, long length) {
-    if (length != C.LENGTH_UNSET) {
-      evictCache(cache, length);
+    public LeastRecentlyUsedCacheEvictor(long j10) {
+        this.maxBytes = j10;
     }
-  }
 
-  @Override
-  public void onSpanAdded(Cache cache, CacheSpan span) {
-    leastRecentlyUsed.add(span);
-    currentSize += span.length;
-    evictCache(cache, 0);
-  }
-
-  @Override
-  public void onSpanRemoved(Cache cache, CacheSpan span) {
-    leastRecentlyUsed.remove(span);
-    currentSize -= span.length;
-  }
-
-  @Override
-  public void onSpanTouched(Cache cache, CacheSpan oldSpan, CacheSpan newSpan) {
-    onSpanRemoved(cache, oldSpan);
-    onSpanAdded(cache, newSpan);
-  }
-
-  private void evictCache(Cache cache, long requiredSpace) {
-    while (currentSize + requiredSpace > maxBytes && !leastRecentlyUsed.isEmpty()) {
-      cache.removeSpan(leastRecentlyUsed.first());
+    /* JADX INFO: Access modifiers changed from: private */
+    public static int compare(CacheSpan cacheSpan, CacheSpan cacheSpan2) {
+        long j10 = cacheSpan.lastTouchTimestamp;
+        long j11 = cacheSpan2.lastTouchTimestamp;
+        if (j10 - j11 == 0) {
+            return cacheSpan.compareTo(cacheSpan2);
+        }
+        return j10 < j11 ? -1 : 1;
     }
-  }
 
-  private static int compare(CacheSpan lhs, CacheSpan rhs) {
-    long lastTouchTimestampDelta = lhs.lastTouchTimestamp - rhs.lastTouchTimestamp;
-    if (lastTouchTimestampDelta == 0) {
-      // Use the standard compareTo method as a tie-break.
-      return lhs.compareTo(rhs);
+    private void evictCache(Cache cache, long j10) {
+        while (this.currentSize + j10 > this.maxBytes && !this.leastRecentlyUsed.isEmpty()) {
+            cache.removeSpan(this.leastRecentlyUsed.first());
+        }
     }
-    return lhs.lastTouchTimestamp < rhs.lastTouchTimestamp ? -1 : 1;
-  }
+
+    @Override // com.google.android.exoplayer2.upstream.cache.CacheEvictor
+    public void onCacheInitialized() {
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.cache.Cache.Listener
+    public void onSpanAdded(Cache cache, CacheSpan cacheSpan) {
+        this.leastRecentlyUsed.add(cacheSpan);
+        this.currentSize += cacheSpan.length;
+        evictCache(cache, 0L);
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.cache.Cache.Listener
+    public void onSpanRemoved(Cache cache, CacheSpan cacheSpan) {
+        this.leastRecentlyUsed.remove(cacheSpan);
+        this.currentSize -= cacheSpan.length;
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.cache.Cache.Listener
+    public void onSpanTouched(Cache cache, CacheSpan cacheSpan, CacheSpan cacheSpan2) {
+        onSpanRemoved(cache, cacheSpan);
+        onSpanAdded(cache, cacheSpan2);
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.cache.CacheEvictor
+    public void onStartFile(Cache cache, String str, long j10, long j11) {
+        if (j11 != -1) {
+            evictCache(cache, j11);
+        }
+    }
+
+    @Override // com.google.android.exoplayer2.upstream.cache.CacheEvictor
+    public boolean requiresCacheSpanTouches() {
+        return true;
+    }
 }

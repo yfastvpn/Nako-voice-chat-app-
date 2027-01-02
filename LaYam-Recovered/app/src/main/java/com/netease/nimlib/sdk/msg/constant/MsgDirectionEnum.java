@@ -1,35 +1,26 @@
-
 package com.netease.nimlib.sdk.msg.constant;
 
-/**
- * 消息方向枚举
- */
+/* JADX INFO: loaded from: classes4.dex */
 public enum MsgDirectionEnum {
-    /**
-     * 发出去的消息
-     */
     Out(0),
-    /**
-     * 接收到的消息
-     */
     In(1);
 
     private int value;
 
-    MsgDirectionEnum(int value) {
-        this.value = value;
+    MsgDirectionEnum(int i10) {
+        this.value = i10;
     }
 
-    public int getValue() {
-        return value;
-    }
-
-    public static MsgDirectionEnum directionOfValue(int value) {
-        for (MsgDirectionEnum direction : values()){
-            if (direction.getValue() == value) {
-                return direction;
+    public static MsgDirectionEnum directionOfValue(int i10) {
+        for (MsgDirectionEnum msgDirectionEnum : values()) {
+            if (msgDirectionEnum.getValue() == i10) {
+                return msgDirectionEnum;
             }
         }
         return Out;
+    }
+
+    public int getValue() {
+        return this.value;
     }
 }

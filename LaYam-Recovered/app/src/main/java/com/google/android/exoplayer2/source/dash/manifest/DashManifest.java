@@ -1,211 +1,126 @@
-/*
- * Copyright (C) 2016 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.source.dash.manifest;
 
 import android.net.Uri;
-import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.offline.FilterableManifest;
-import com.google.android.exoplayer2.offline.StreamKey;
-import com.google.android.exoplayer2.util.Util;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * Represents a DASH media presentation description (mpd), as defined by ISO/IEC 23009-1:2014
- * Section 5.3.1.2.
- */
-public class DashManifest implements FilterableManifest<DashManifest> {
+/* JADX INFO: loaded from: classes2.dex */
+public class DashManifest implements FilterableManifest {
+    public final long availabilityStartTimeMs;
+    public final long durationMs;
+    public final boolean dynamic;
+    public final Uri location;
+    public final long minBufferTimeMs;
+    public final long minUpdatePeriodMs;
+    private final List<Period> periods;
+    public final long publishTimeMs;
+    public final long suggestedPresentationDelayMs;
+    public final long timeShiftBufferDepthMs;
+    public final UtcTimingElement utcTiming;
 
-  /**
-   * The {@code availabilityStartTime} value in milliseconds since epoch, or {@link C#TIME_UNSET} if
-   * not present.
-   */
-  public final long availabilityStartTimeMs;
-
-  /**
-   * The duration of the presentation in milliseconds, or {@link C#TIME_UNSET} if not applicable.
-   */
-  public final long durationMs;
-
-  /** The {@code minBufferTime} value in milliseconds, or {@link C#TIME_UNSET} if not present. */
-  public final long minBufferTimeMs;
-
-  /** Whether the manifest has value "dynamic" for the {@code type} attribute. */
-  public final boolean dynamic;
-
-  /**
-   * The {@code minimumUpdatePeriod} value in milliseconds, or {@link C#TIME_UNSET} if not
-   * applicable.
-   */
-  public final long minUpdatePeriodMs;
-
-  /**
-   * The {@code timeShiftBufferDepth} value in milliseconds, or {@link C#TIME_UNSET} if not present.
-   */
-  public final long timeShiftBufferDepthMs;
-
-  /**
-   * The {@code suggestedPresentationDelay} value in milliseconds, or {@link C#TIME_UNSET} if not
-   * present.
-   */
-  public final long suggestedPresentationDelayMs;
-
-  /**
-   * The {@code publishTime} value in milliseconds since epoch, or {@link C#TIME_UNSET} if not
-   * present.
-   */
-  public final long publishTimeMs;
-
-  /**
-   * The {@link UtcTimingElement}, or null if not present. Defined in DVB A168:7/2016, Section
-   * 4.7.2.
-   */
-  @Nullable public final UtcTimingElement utcTiming;
-
-  /** The {@link ServiceDescriptionElement}, or null if not present. */
-  @Nullable public final ServiceDescriptionElement serviceDescription;
-
-  /** The location of this manifest, or null if not present. */
-  @Nullable public final Uri location;
-
-  /** The {@link ProgramInformation}, or null if not present. */
-  @Nullable public final ProgramInformation programInformation;
-
-  private final List<Period> periods;
-
-  public DashManifest(
-      long availabilityStartTimeMs,
-      long durationMs,
-      long minBufferTimeMs,
-      boolean dynamic,
-      long minUpdatePeriodMs,
-      long timeShiftBufferDepthMs,
-      long suggestedPresentationDelayMs,
-      long publishTimeMs,
-      @Nullable ProgramInformation programInformation,
-      @Nullable UtcTimingElement utcTiming,
-      @Nullable ServiceDescriptionElement serviceDescription,
-      @Nullable Uri location,
-      List<Period> periods) {
-    this.availabilityStartTimeMs = availabilityStartTimeMs;
-    this.durationMs = durationMs;
-    this.minBufferTimeMs = minBufferTimeMs;
-    this.dynamic = dynamic;
-    this.minUpdatePeriodMs = minUpdatePeriodMs;
-    this.timeShiftBufferDepthMs = timeShiftBufferDepthMs;
-    this.suggestedPresentationDelayMs = suggestedPresentationDelayMs;
-    this.publishTimeMs = publishTimeMs;
-    this.programInformation = programInformation;
-    this.utcTiming = utcTiming;
-    this.location = location;
-    this.serviceDescription = serviceDescription;
-    this.periods = periods == null ? Collections.emptyList() : periods;
-  }
-
-  public final int getPeriodCount() {
-    return periods.size();
-  }
-
-  public final Period getPeriod(int index) {
-    return periods.get(index);
-  }
-
-  public final long getPeriodDurationMs(int index) {
-    return index == periods.size() - 1
-        ? (durationMs == C.TIME_UNSET ? C.TIME_UNSET : (durationMs - periods.get(index).startMs))
-        : (periods.get(index + 1).startMs - periods.get(index).startMs);
-  }
-
-  public final long getPeriodDurationUs(int index) {
-    return Util.msToUs(getPeriodDurationMs(index));
-  }
-
-  @Override
-  public final DashManifest copy(List<StreamKey> streamKeys) {
-    LinkedList<StreamKey> keys = new LinkedList<>(streamKeys);
-    Collections.sort(keys);
-    keys.add(new StreamKey(-1, -1, -1)); // Add a stopper key to the end
-
-    ArrayList<Period> copyPeriods = new ArrayList<>();
-    long shiftMs = 0;
-    for (int periodIndex = 0; periodIndex < getPeriodCount(); periodIndex++) {
-      if (keys.peek().periodIndex != periodIndex) {
-        // No representations selected in this period.
-        long periodDurationMs = getPeriodDurationMs(periodIndex);
-        if (periodDurationMs != C.TIME_UNSET) {
-          shiftMs += periodDurationMs;
-        }
-      } else {
-        Period period = getPeriod(periodIndex);
-        ArrayList<AdaptationSet> copyAdaptationSets =
-            copyAdaptationSets(period.adaptationSets, keys);
-        Period copiedPeriod =
-            new Period(
-                period.id, period.startMs - shiftMs, copyAdaptationSets, period.eventStreams);
-        copyPeriods.add(copiedPeriod);
-      }
+    public DashManifest(long j10, long j11, long j12, boolean z10, long j13, long j14, long j15, long j16, UtcTimingElement utcTimingElement, Uri uri, List<Period> list) {
+        this.availabilityStartTimeMs = j10;
+        this.durationMs = j11;
+        this.minBufferTimeMs = j12;
+        this.dynamic = z10;
+        this.minUpdatePeriodMs = j13;
+        this.timeShiftBufferDepthMs = j14;
+        this.suggestedPresentationDelayMs = j15;
+        this.publishTimeMs = j16;
+        this.utcTiming = utcTimingElement;
+        this.location = uri;
+        this.periods = list == null ? Collections.emptyList() : list;
     }
-    long newDuration = durationMs != C.TIME_UNSET ? durationMs - shiftMs : C.TIME_UNSET;
-    return new DashManifest(
-        availabilityStartTimeMs,
-        newDuration,
-        minBufferTimeMs,
-        dynamic,
-        minUpdatePeriodMs,
-        timeShiftBufferDepthMs,
-        suggestedPresentationDelayMs,
-        publishTimeMs,
-        programInformation,
-        utcTiming,
-        serviceDescription,
-        location,
-        copyPeriods);
-  }
 
-  private static ArrayList<AdaptationSet> copyAdaptationSets(
-      List<AdaptationSet> adaptationSets, LinkedList<StreamKey> keys) {
-    StreamKey key = keys.poll();
-    int periodIndex = key.periodIndex;
-    ArrayList<AdaptationSet> copyAdaptationSets = new ArrayList<>();
-    do {
-      int adaptationSetIndex = key.groupIndex;
-      AdaptationSet adaptationSet = adaptationSets.get(adaptationSetIndex);
+    private static ArrayList<AdaptationSet> copyAdaptationSets(List<AdaptationSet> list, LinkedList<RepresentationKey> linkedList) {
+        RepresentationKey representationKeyPoll = linkedList.poll();
+        int i10 = representationKeyPoll.periodIndex;
+        ArrayList<AdaptationSet> arrayList = new ArrayList<>();
+        do {
+            int i11 = representationKeyPoll.adaptationSetIndex;
+            AdaptationSet adaptationSet = list.get(i11);
+            List<Representation> list2 = adaptationSet.representations;
+            ArrayList arrayList2 = new ArrayList();
+            do {
+                arrayList2.add(list2.get(representationKeyPoll.representationIndex));
+                representationKeyPoll = linkedList.poll();
+                if (representationKeyPoll.periodIndex != i10) {
+                    break;
+                }
+            } while (representationKeyPoll.adaptationSetIndex == i11);
+            arrayList.add(new AdaptationSet(adaptationSet.f16869id, adaptationSet.type, arrayList2, adaptationSet.accessibilityDescriptors, adaptationSet.supplementalProperties));
+        } while (representationKeyPoll.periodIndex == i10);
+        linkedList.addFirst(representationKeyPoll);
+        return arrayList;
+    }
 
-      List<Representation> representations = adaptationSet.representations;
-      ArrayList<Representation> copyRepresentations = new ArrayList<>();
-      do {
-        Representation representation = representations.get(key.streamIndex);
-        copyRepresentations.add(representation);
-        key = keys.poll();
-      } while (key.periodIndex == periodIndex && key.groupIndex == adaptationSetIndex);
+    @Override // com.google.android.exoplayer2.offline.FilterableManifest
+    public /* bridge */ /* synthetic */ Object copy(List list) {
+        return copy((List<RepresentationKey>) list);
+    }
 
-      copyAdaptationSets.add(
-          new AdaptationSet(
-              adaptationSet.id,
-              adaptationSet.type,
-              copyRepresentations,
-              adaptationSet.accessibilityDescriptors,
-              adaptationSet.essentialProperties,
-              adaptationSet.supplementalProperties));
-    } while (key.periodIndex == periodIndex);
-    // Add back the last key which doesn't belong to the period being processed
-    keys.addFirst(key);
-    return copyAdaptationSets;
-  }
+    public final Period getPeriod(int i10) {
+        return this.periods.get(i10);
+    }
+
+    public final int getPeriodCount() {
+        return this.periods.size();
+    }
+
+    public final long getPeriodDurationMs(int i10) {
+        long j10;
+        long j11;
+        if (i10 == this.periods.size() - 1) {
+            j10 = this.durationMs;
+            if (j10 == C.TIME_UNSET) {
+                return C.TIME_UNSET;
+            }
+            j11 = this.periods.get(i10).startMs;
+        } else {
+            j10 = this.periods.get(i10 + 1).startMs;
+            j11 = this.periods.get(i10).startMs;
+        }
+        return j10 - j11;
+    }
+
+    public final long getPeriodDurationUs(int i10) {
+        return C.msToUs(getPeriodDurationMs(i10));
+    }
+
+    @Override // com.google.android.exoplayer2.offline.FilterableManifest
+    public final DashManifest copy(List<RepresentationKey> list) {
+        long j10;
+        LinkedList linkedList = new LinkedList(list);
+        Collections.sort(linkedList);
+        linkedList.add(new RepresentationKey(-1, -1, -1));
+        ArrayList arrayList = new ArrayList();
+        long j11 = 0;
+        int i10 = 0;
+        while (true) {
+            int periodCount = getPeriodCount();
+            j10 = C.TIME_UNSET;
+            if (i10 >= periodCount) {
+                break;
+            }
+            if (((RepresentationKey) linkedList.peek()).periodIndex != i10) {
+                long periodDurationMs = getPeriodDurationMs(i10);
+                if (periodDurationMs != C.TIME_UNSET) {
+                    j11 += periodDurationMs;
+                }
+            } else {
+                Period period = getPeriod(i10);
+                arrayList.add(new Period(period.f16871id, period.startMs - j11, copyAdaptationSets(period.adaptationSets, linkedList), period.eventStreams));
+            }
+            i10++;
+        }
+        long j12 = this.durationMs;
+        if (j12 != C.TIME_UNSET) {
+            j10 = j12 - j11;
+        }
+        return new DashManifest(this.availabilityStartTimeMs, j10, this.minBufferTimeMs, this.dynamic, this.minUpdatePeriodMs, this.timeShiftBufferDepthMs, this.suggestedPresentationDelayMs, this.publishTimeMs, this.utcTiming, this.location, arrayList);
+    }
 }

@@ -1,13 +1,6 @@
 package com.youth.banner.listener;
 
+/* JADX INFO: loaded from: classes4.dex */
 public interface OnBannerListener<T> {
-
-    /**
-     * 点击事件
-     *
-     * @param data     数据实体
-     * @param position 当前位置
-     */
-    void OnBannerClick(T data, int position);
-
+    void OnBannerClick(T t10, int i10);
 }

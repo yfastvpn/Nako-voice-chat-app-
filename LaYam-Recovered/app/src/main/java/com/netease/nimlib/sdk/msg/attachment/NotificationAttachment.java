@@ -1,39 +1,27 @@
 package com.netease.nimlib.sdk.msg.attachment;
 
 import com.netease.nimlib.sdk.msg.constant.NotificationType;
-
 import org.json.JSONObject;
 
-/**
- * 通知消息附件实体。
- */
+/* JADX INFO: loaded from: classes4.dex */
 public abstract class NotificationAttachment implements MsgAttachment {
-
     private NotificationType type;
 
-    /**
-     * 获取通知类型
-     */
+    public final void fromJson(String str) {
+    }
+
     public NotificationType getType() {
-        return type;
+        return this.type;
     }
 
-    /**
-     * 设置通知类型
-     * @param type
-     */
-    public void setType(NotificationType type) {
-        this.type = type;
+    public abstract void parse(JSONObject jSONObject);
+
+    public void setType(NotificationType notificationType) {
+        this.type = notificationType;
     }
 
-    @Override
-    public String toJson(boolean send) {
+    @Override // com.netease.nimlib.sdk.msg.attachment.MsgAttachment
+    public String toJson(boolean z10) {
         return null;
     }
-
-    final public void fromJson(String json) {
-
-    }
-
-    public abstract void parse(JSONObject json);
 }

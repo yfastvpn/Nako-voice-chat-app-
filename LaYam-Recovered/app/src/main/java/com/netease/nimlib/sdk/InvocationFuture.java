@@ -1,8 +1,6 @@
 package com.netease.nimlib.sdk;
 
-/**
- * 调用跟踪
- */
+/* JADX INFO: loaded from: classes4.dex */
 public interface InvocationFuture<T> {
-    void setCallback(RequestCallback<T> callback);
+    void setCallback(RequestCallback<T> requestCallback);
 }

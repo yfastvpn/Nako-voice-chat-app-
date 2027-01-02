@@ -1,56 +1,39 @@
-/*
- * Copyright 2022 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor.avi;
 
 import com.google.android.exoplayer2.util.ParsableByteArray;
 
-/** Wrapper around the AVIMAINHEADER structure */
-/* package */ final class AviMainHeaderChunk implements AviChunk {
+/* JADX INFO: loaded from: classes2.dex */
+final class AviMainHeaderChunk implements AviChunk {
+    private static final int AVIF_HAS_INDEX = 16;
+    public final int flags;
+    public final int frameDurationUs;
+    public final int streams;
+    public final int totalFrames;
 
-  private static final int AVIF_HAS_INDEX = 0x10;
+    private AviMainHeaderChunk(int i10, int i11, int i12, int i13) {
+        this.frameDurationUs = i10;
+        this.flags = i11;
+        this.totalFrames = i12;
+        this.streams = i13;
+    }
 
-  public static AviMainHeaderChunk parseFrom(ParsableByteArray body) {
-    int microSecPerFrame = body.readLittleEndianInt();
-    body.skipBytes(8); // Skip dwMaxBytesPerSec (4 bytes), dwPaddingGranularity (4 bytes).
-    int flags = body.readLittleEndianInt();
-    int totalFrames = body.readLittleEndianInt();
-    body.skipBytes(4); // dwInitialFrames (4 bytes).
-    int streams = body.readLittleEndianInt();
-    body.skipBytes(12); // dwSuggestedBufferSize (4 bytes), dwWidth (4 bytes), dwHeight (4 bytes).
-    return new AviMainHeaderChunk(microSecPerFrame, flags, totalFrames, streams);
-  }
+    public static AviMainHeaderChunk parseFrom(ParsableByteArray parsableByteArray) {
+        int littleEndianInt = parsableByteArray.readLittleEndianInt();
+        parsableByteArray.skipBytes(8);
+        int littleEndianInt2 = parsableByteArray.readLittleEndianInt();
+        int littleEndianInt3 = parsableByteArray.readLittleEndianInt();
+        parsableByteArray.skipBytes(4);
+        int littleEndianInt4 = parsableByteArray.readLittleEndianInt();
+        parsableByteArray.skipBytes(12);
+        return new AviMainHeaderChunk(littleEndianInt, littleEndianInt2, littleEndianInt3, littleEndianInt4);
+    }
 
-  public final int frameDurationUs;
-  public final int flags;
-  public final int totalFrames;
-  public final int streams;
+    @Override // com.google.android.exoplayer2.extractor.avi.AviChunk
+    public int getType() {
+        return AviExtractor.FOURCC_avih;
+    }
 
-  private AviMainHeaderChunk(int frameDurationUs, int flags, int totalFrames, int streams) {
-    this.frameDurationUs = frameDurationUs;
-    this.flags = flags;
-    this.totalFrames = totalFrames;
-    this.streams = streams;
-  }
-
-  @Override
-  public int getType() {
-    return AviExtractor.FOURCC_avih;
-  }
-
-  public boolean hasIndex() {
-    return (flags & AVIF_HAS_INDEX) == AVIF_HAS_INDEX;
-  }
+    public boolean hasIndex() {
+        return (this.flags & 16) == 16;
+    }
 }

@@ -2,112 +2,85 @@ package com.netease.nimlib.sdk.msg.model;
 
 import android.os.Parcel;
 import android.os.Parcelable;
-
 import androidx.annotation.Nullable;
-
+import java.io.Serializable;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.Serializable;
+/* JADX INFO: loaded from: classes4.dex */
+public class CaptureDeviceInfoConfig implements Parcelable, Serializable {
+    public static final Parcelable.Creator<CaptureDeviceInfoConfig> CREATOR = new Parcelable.Creator<CaptureDeviceInfoConfig>() { // from class: com.netease.nimlib.sdk.msg.model.CaptureDeviceInfoConfig.1
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public CaptureDeviceInfoConfig createFromParcel(Parcel parcel) {
+            return new CaptureDeviceInfoConfig(parcel);
+        }
 
-/**
- * 获取设备信息的配置
- *
- * @author chenjili
- * @date 20210622
- */
-public class CaptureDeviceInfoConfig implements Serializable, Parcelable {
-    public static final String KEY_CAPTURE_MODEL = "KEY_CAPTURE_MODEL";
-    public static final String KEY_CAPTURE_MANUFACTURER = "KEY_CAPTURE_MANUFACTURER";
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public CaptureDeviceInfoConfig[] newArray(int i10) {
+            return new CaptureDeviceInfoConfig[i10];
+        }
+    };
     public static final String KEY_CAPTURE_BRAND = "KEY_CAPTURE_BRAND";
-
-    private final boolean captureModel;
-    private final boolean captureManufacturer;
+    public static final String KEY_CAPTURE_MANUFACTURER = "KEY_CAPTURE_MANUFACTURER";
+    public static final String KEY_CAPTURE_MODEL = "KEY_CAPTURE_MODEL";
     private final boolean captureBrand;
+    private final boolean captureManufacturer;
+    private final boolean captureModel;
 
-    public CaptureDeviceInfoConfig(boolean captureModel, boolean captureManufacturer, boolean captureBrand) {
-        this.captureModel = captureModel;
-        this.captureManufacturer = captureManufacturer;
-        this.captureBrand = captureBrand;
+    public CaptureDeviceInfoConfig(boolean z10, boolean z11, boolean z12) {
+        this.captureModel = z10;
+        this.captureManufacturer = z11;
+        this.captureBrand = z12;
     }
 
-    /**
-     * 是否获取产品型号
-     *
-     * @return true：获取；false：不获取。
-     */
-    public boolean isCaptureModel() {
-        return captureModel;
+    public static CaptureDeviceInfoConfig fromJson(@Nullable JSONObject jSONObject) {
+        if (jSONObject == null) {
+            return null;
+        }
+        return new CaptureDeviceInfoConfig(jSONObject.optBoolean(KEY_CAPTURE_MODEL, false), jSONObject.optBoolean(KEY_CAPTURE_MANUFACTURER, false), jSONObject.optBoolean(KEY_CAPTURE_BRAND, false));
     }
 
-    /**
-     * 是否获取制造商信息。
-     *
-     * @return true：获取；false：不获取。
-     */
-    public boolean isCaptureManufacturer() {
-        return captureManufacturer;
-    }
-
-    /**
-     * 是否获取品牌信息。
-     *
-     * @return true：获取；false：不获取。
-     */
-    public boolean isCaptureBrand() {
-        return captureBrand;
-    }
-
-    public CaptureDeviceInfoConfig(Parcel in) {
-        captureModel = in.readInt() > 0;
-        captureManufacturer = in.readInt() > 0;
-        captureBrand = in.readInt() > 0;
-    }
-
-    @Override
+    @Override // android.os.Parcelable
     public int describeContents() {
         return 0;
     }
 
-    @Override
-    public void writeToParcel(Parcel dest, int flags) {
-        dest.writeInt(captureModel ? 1 : 0);
-        dest.writeInt(captureManufacturer ? 1 : 0);
-        dest.writeInt(captureBrand ? 1 : 0);
+    public boolean isCaptureBrand() {
+        return this.captureBrand;
     }
 
-    public static final Creator<CaptureDeviceInfoConfig> CREATOR = new Creator<CaptureDeviceInfoConfig>() {
-        @Override
-        public CaptureDeviceInfoConfig createFromParcel(Parcel in) {
-            return new CaptureDeviceInfoConfig(in);
-        }
+    public boolean isCaptureManufacturer() {
+        return this.captureManufacturer;
+    }
 
-        @Override
-        public CaptureDeviceInfoConfig[] newArray(int size) {
-            return new CaptureDeviceInfoConfig[size];
-        }
-    };
+    public boolean isCaptureModel() {
+        return this.captureModel;
+    }
 
     public JSONObject toJson() {
-        JSONObject object = new JSONObject();
+        JSONObject jSONObject = new JSONObject();
         try {
-            object.putOpt(KEY_CAPTURE_MODEL, captureModel);
-            object.putOpt(KEY_CAPTURE_MANUFACTURER, captureManufacturer);
-            object.putOpt(KEY_CAPTURE_BRAND, captureBrand);
-        } catch (JSONException e) {
-            e.printStackTrace();
+            jSONObject.putOpt(KEY_CAPTURE_MODEL, Boolean.valueOf(this.captureModel));
+            jSONObject.putOpt(KEY_CAPTURE_MANUFACTURER, Boolean.valueOf(this.captureManufacturer));
+            jSONObject.putOpt(KEY_CAPTURE_BRAND, Boolean.valueOf(this.captureBrand));
+        } catch (JSONException e10) {
+            e10.printStackTrace();
         }
-        return object;
+        return jSONObject;
     }
 
-    public static CaptureDeviceInfoConfig fromJson(@Nullable JSONObject object) {
-        if (object == null) {
-            return null;
-        }
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i10) {
+        parcel.writeInt(this.captureModel ? 1 : 0);
+        parcel.writeInt(this.captureManufacturer ? 1 : 0);
+        parcel.writeInt(this.captureBrand ? 1 : 0);
+    }
 
-        final boolean captureModel = object.optBoolean(KEY_CAPTURE_MODEL, false);
-        final boolean captureManufacturer = object.optBoolean(KEY_CAPTURE_MANUFACTURER, false);
-        final boolean captureBrand = object.optBoolean(KEY_CAPTURE_BRAND, false);
-        return new CaptureDeviceInfoConfig(captureModel, captureManufacturer, captureBrand);
+    public CaptureDeviceInfoConfig(Parcel parcel) {
+        this.captureModel = parcel.readInt() > 0;
+        this.captureManufacturer = parcel.readInt() > 0;
+        this.captureBrand = parcel.readInt() > 0;
     }
 }

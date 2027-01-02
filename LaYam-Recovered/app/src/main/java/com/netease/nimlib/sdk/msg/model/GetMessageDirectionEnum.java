@@ -1,34 +1,26 @@
 package com.netease.nimlib.sdk.msg.model;
 
-
+/* JADX INFO: loaded from: classes4.dex */
 public enum GetMessageDirectionEnum {
-    /**
-     * 从时间戳大到时间戳小
-     */
     FORWARD(0),
-
-    /**
-     * 从时间戳小到时间戳大
-     */
-    BACKWARD(1),
-    ;
+    BACKWARD(1);
 
     private int value;
 
-    GetMessageDirectionEnum(int value) {
-        this.value = value;
+    GetMessageDirectionEnum(int i10) {
+        this.value = i10;
     }
 
-    public int getValue() {
-        return value;
-    }
-
-    public static GetMessageDirectionEnum typeOfValue(int value) {
-        for (GetMessageDirectionEnum e : values()) {
-            if (e.getValue() == value) {
-                return e;
+    public static GetMessageDirectionEnum typeOfValue(int i10) {
+        for (GetMessageDirectionEnum getMessageDirectionEnum : values()) {
+            if (getMessageDirectionEnum.getValue() == i10) {
+                return getMessageDirectionEnum;
             }
         }
         return FORWARD;
+    }
+
+    public int getValue() {
+        return this.value;
     }
 }

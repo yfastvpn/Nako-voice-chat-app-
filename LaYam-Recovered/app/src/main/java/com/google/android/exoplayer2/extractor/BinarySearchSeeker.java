@@ -1,542 +1,263 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.extractor;
 
-import static java.lang.annotation.ElementType.TYPE_USE;
-
-import androidx.annotation.IntDef;
 import androidx.annotation.Nullable;
 import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.util.Assertions;
 import com.google.android.exoplayer2.util.Util;
 import java.io.IOException;
-import java.lang.annotation.Documented;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
 
-/**
- * A seeker that supports seeking within a stream by searching for the target frame using binary
- * search.
- *
- * <p>This seeker operates on a stream that contains multiple frames (or samples). Each frame is
- * associated with some kind of timestamps, such as stream time, or frame indices. Given a target
- * seek time, the seeker will find the corresponding target timestamp, and perform a search
- * operation within the stream to identify the target frame and return the byte position in the
- * stream of the target frame.
- */
+/* JADX INFO: loaded from: classes2.dex */
 public abstract class BinarySearchSeeker {
+    private static final long MAX_SKIP_BYTES = 262144;
+    private final int minimumSearchRange;
+    protected final BinarySearchSeekMap seekMap;
 
-  /** A seeker that looks for a given timestamp from an input. */
-  protected interface TimestampSeeker {
+    @Nullable
+    protected SeekOperationParams seekOperationParams;
+    protected final TimestampSeeker timestampSeeker;
 
-    /**
-     * Searches a limited window of the provided input for a target timestamp. The size of the
-     * window is implementation specific, but should be small enough such that it's reasonable for
-     * multiple such reads to occur during a seek operation.
-     *
-     * @param input The {@link ExtractorInput} from which data should be peeked.
-     * @param targetTimestamp The target timestamp.
-     * @return A {@link TimestampSearchResult} that describes the result of the search.
-     * @throws IOException If an error occurred reading from the input.
-     */
-    TimestampSearchResult searchForTimestamp(ExtractorInput input, long targetTimestamp)
-        throws IOException;
+    public static class BinarySearchSeekMap implements SeekMap {
+        private final long approxBytesPerFrame;
+        private final long ceilingBytePosition;
+        private final long ceilingTimePosition;
+        private final long durationUs;
+        private final long floorBytePosition;
+        private final long floorTimePosition;
+        private final SeekTimestampConverter seekTimestampConverter;
 
-    /** Called when a seek operation finishes. */
-    default void onSeekFinished() {}
-  }
+        public BinarySearchSeekMap(SeekTimestampConverter seekTimestampConverter, long j10, long j11, long j12, long j13, long j14, long j15) {
+            this.seekTimestampConverter = seekTimestampConverter;
+            this.durationUs = j10;
+            this.floorTimePosition = j11;
+            this.ceilingTimePosition = j12;
+            this.floorBytePosition = j13;
+            this.ceilingBytePosition = j14;
+            this.approxBytesPerFrame = j15;
+        }
 
-  /**
-   * A {@link SeekTimestampConverter} implementation that returns the seek time itself as the
-   * timestamp for a seek time position.
-   */
-  public static final class DefaultSeekTimestampConverter implements SeekTimestampConverter {
+        @Override // com.google.android.exoplayer2.extractor.SeekMap
+        public long getDurationUs() {
+            return this.durationUs;
+        }
 
-    @Override
-    public long timeUsToTargetTime(long timeUs) {
-      return timeUs;
-    }
-  }
+        @Override // com.google.android.exoplayer2.extractor.SeekMap
+        public SeekMap.SeekPoints getSeekPoints(long j10) {
+            return new SeekMap.SeekPoints(new SeekPoint(j10, SeekOperationParams.calculateNextSearchBytePosition(this.seekTimestampConverter.timeUsToTargetTime(j10), this.floorTimePosition, this.ceilingTimePosition, this.floorBytePosition, this.ceilingBytePosition, this.approxBytesPerFrame)));
+        }
 
-  /**
-   * A converter that converts seek time in stream time into target timestamp for the {@link
-   * BinarySearchSeeker}.
-   */
-  protected interface SeekTimestampConverter {
-    /**
-     * Converts a seek time in microseconds into target timestamp for the {@link
-     * BinarySearchSeeker}.
-     */
-    long timeUsToTargetTime(long timeUs);
-  }
+        @Override // com.google.android.exoplayer2.extractor.SeekMap
+        public boolean isSeekable() {
+            return true;
+        }
 
-  /**
-   * When seeking within the source, if the offset is smaller than or equal to this value, the seek
-   * operation will be performed using a skip operation. Otherwise, the source will be reloaded at
-   * the new seek position.
-   */
-  private static final long MAX_SKIP_BYTES = 256 * 1024;
-
-  protected final BinarySearchSeekMap seekMap;
-  protected final TimestampSeeker timestampSeeker;
-  @Nullable protected SeekOperationParams seekOperationParams;
-
-  private final int minimumSearchRange;
-
-  /**
-   * Constructs an instance.
-   *
-   * @param seekTimestampConverter The {@link SeekTimestampConverter} that converts seek time in
-   *     stream time into target timestamp.
-   * @param timestampSeeker A {@link TimestampSeeker} that will be used to search for timestamps
-   *     within the stream.
-   * @param durationUs The duration of the stream in microseconds.
-   * @param floorTimePosition The minimum timestamp value (inclusive) in the stream.
-   * @param ceilingTimePosition The minimum timestamp value (exclusive) in the stream.
-   * @param floorBytePosition The starting position of the frame with minimum timestamp value
-   *     (inclusive) in the stream.
-   * @param ceilingBytePosition The position after the frame with maximum timestamp value in the
-   *     stream.
-   * @param approxBytesPerFrame Approximated bytes per frame.
-   * @param minimumSearchRange The minimum byte range that this binary seeker will operate on. If
-   *     the remaining search range is smaller than this value, the search will stop, and the seeker
-   *     will return the position at the floor of the range as the result.
-   */
-  @SuppressWarnings("initialization")
-  protected BinarySearchSeeker(
-      SeekTimestampConverter seekTimestampConverter,
-      TimestampSeeker timestampSeeker,
-      long durationUs,
-      long floorTimePosition,
-      long ceilingTimePosition,
-      long floorBytePosition,
-      long ceilingBytePosition,
-      long approxBytesPerFrame,
-      int minimumSearchRange) {
-    this.timestampSeeker = timestampSeeker;
-    this.minimumSearchRange = minimumSearchRange;
-    this.seekMap =
-        new BinarySearchSeekMap(
-            seekTimestampConverter,
-            durationUs,
-            floorTimePosition,
-            ceilingTimePosition,
-            floorBytePosition,
-            ceilingBytePosition,
-            approxBytesPerFrame);
-  }
-
-  /** Returns the seek map for the stream. */
-  public final SeekMap getSeekMap() {
-    return seekMap;
-  }
-
-  /**
-   * Sets the target time in microseconds within the stream to seek to.
-   *
-   * @param timeUs The target time in microseconds within the stream.
-   */
-  public final void setSeekTargetUs(long timeUs) {
-    if (seekOperationParams != null && seekOperationParams.getSeekTimeUs() == timeUs) {
-      return;
-    }
-    seekOperationParams = createSeekParamsForTargetTimeUs(timeUs);
-  }
-
-  /** Returns whether the last operation set by {@link #setSeekTargetUs(long)} is still pending. */
-  public final boolean isSeeking() {
-    return seekOperationParams != null;
-  }
-
-  /**
-   * Continues to handle the pending seek operation. Returns one of the {@code RESULT_} values from
-   * {@link Extractor}.
-   *
-   * @param input The {@link ExtractorInput} from which data should be read.
-   * @param seekPositionHolder If {@link Extractor#RESULT_SEEK} is returned, this holder is updated
-   *     to hold the position of the required seek.
-   * @return One of the {@code RESULT_} values defined in {@link Extractor}.
-   * @throws IOException If an error occurred reading from the input.
-   */
-  public int handlePendingSeek(ExtractorInput input, PositionHolder seekPositionHolder)
-      throws IOException {
-    while (true) {
-      SeekOperationParams seekOperationParams =
-          Assertions.checkStateNotNull(this.seekOperationParams);
-      long floorPosition = seekOperationParams.getFloorBytePosition();
-      long ceilingPosition = seekOperationParams.getCeilingBytePosition();
-      long searchPosition = seekOperationParams.getNextSearchBytePosition();
-
-      if (ceilingPosition - floorPosition <= minimumSearchRange) {
-        // The seeking range is too small, so we can just continue from the floor position.
-        markSeekOperationFinished(/* foundTargetFrame= */ false, floorPosition);
-        return seekToPosition(input, floorPosition, seekPositionHolder);
-      }
-      if (!skipInputUntilPosition(input, searchPosition)) {
-        return seekToPosition(input, searchPosition, seekPositionHolder);
-      }
-
-      input.resetPeekPosition();
-      TimestampSearchResult timestampSearchResult =
-          timestampSeeker.searchForTimestamp(input, seekOperationParams.getTargetTimePosition());
-
-      switch (timestampSearchResult.type) {
-        case TimestampSearchResult.TYPE_POSITION_OVERESTIMATED:
-          seekOperationParams.updateSeekCeiling(
-              timestampSearchResult.timestampToUpdate, timestampSearchResult.bytePositionToUpdate);
-          break;
-        case TimestampSearchResult.TYPE_POSITION_UNDERESTIMATED:
-          seekOperationParams.updateSeekFloor(
-              timestampSearchResult.timestampToUpdate, timestampSearchResult.bytePositionToUpdate);
-          break;
-        case TimestampSearchResult.TYPE_TARGET_TIMESTAMP_FOUND:
-          skipInputUntilPosition(input, timestampSearchResult.bytePositionToUpdate);
-          markSeekOperationFinished(
-              /* foundTargetFrame= */ true, timestampSearchResult.bytePositionToUpdate);
-          return seekToPosition(
-              input, timestampSearchResult.bytePositionToUpdate, seekPositionHolder);
-        case TimestampSearchResult.TYPE_NO_TIMESTAMP:
-          // We can't find any timestamp in the search range from the search position.
-          // Give up, and just continue reading from the last search position in this case.
-          markSeekOperationFinished(/* foundTargetFrame= */ false, searchPosition);
-          return seekToPosition(input, searchPosition, seekPositionHolder);
-        default:
-          throw new IllegalStateException("Invalid case");
-      }
-    }
-  }
-
-  protected SeekOperationParams createSeekParamsForTargetTimeUs(long timeUs) {
-    return new SeekOperationParams(
-        timeUs,
-        seekMap.timeUsToTargetTime(timeUs),
-        seekMap.floorTimePosition,
-        seekMap.ceilingTimePosition,
-        seekMap.floorBytePosition,
-        seekMap.ceilingBytePosition,
-        seekMap.approxBytesPerFrame);
-  }
-
-  protected final void markSeekOperationFinished(boolean foundTargetFrame, long resultPosition) {
-    seekOperationParams = null;
-    timestampSeeker.onSeekFinished();
-    onSeekOperationFinished(foundTargetFrame, resultPosition);
-  }
-
-  protected void onSeekOperationFinished(boolean foundTargetFrame, long resultPosition) {
-    // Do nothing.
-  }
-
-  protected final boolean skipInputUntilPosition(ExtractorInput input, long position)
-      throws IOException {
-    long bytesToSkip = position - input.getPosition();
-    if (bytesToSkip >= 0 && bytesToSkip <= MAX_SKIP_BYTES) {
-      input.skipFully((int) bytesToSkip);
-      return true;
-    }
-    return false;
-  }
-
-  protected final int seekToPosition(
-      ExtractorInput input, long position, PositionHolder seekPositionHolder) {
-    if (position == input.getPosition()) {
-      return Extractor.RESULT_CONTINUE;
-    } else {
-      seekPositionHolder.position = position;
-      return Extractor.RESULT_SEEK;
-    }
-  }
-
-  /**
-   * Contains parameters for a pending seek operation by {@link BinarySearchSeeker}.
-   *
-   * <p>This class holds parameters for a binary-search for the {@code targetTimePosition} in the
-   * range [floorPosition, ceilingPosition).
-   */
-  protected static class SeekOperationParams {
-    private final long seekTimeUs;
-    private final long targetTimePosition;
-    private final long approxBytesPerFrame;
-
-    private long floorTimePosition;
-    private long ceilingTimePosition;
-    private long floorBytePosition;
-    private long ceilingBytePosition;
-    private long nextSearchBytePosition;
-
-    /**
-     * Returns the next position in the stream to search for target frame, given [floorBytePosition,
-     * ceilingBytePosition), with corresponding [floorTimePosition, ceilingTimePosition).
-     */
-    protected static long calculateNextSearchBytePosition(
-        long targetTimePosition,
-        long floorTimePosition,
-        long ceilingTimePosition,
-        long floorBytePosition,
-        long ceilingBytePosition,
-        long approxBytesPerFrame) {
-      if (floorBytePosition + 1 >= ceilingBytePosition
-          || floorTimePosition + 1 >= ceilingTimePosition) {
-        return floorBytePosition;
-      }
-      long seekTimeDuration = targetTimePosition - floorTimePosition;
-      float estimatedBytesPerTimeUnit =
-          (float) (ceilingBytePosition - floorBytePosition)
-              / (ceilingTimePosition - floorTimePosition);
-      // It's better to under-estimate rather than over-estimate, because the extractor
-      // input can skip forward easily, but cannot rewind easily (it may require a new connection
-      // to be made).
-      // Therefore, we should reduce the estimated position by some amount, so it will converge to
-      // the correct frame earlier.
-      long bytesToSkip = (long) (seekTimeDuration * estimatedBytesPerTimeUnit);
-      long confidenceInterval = bytesToSkip / 20;
-      long estimatedFramePosition = floorBytePosition + bytesToSkip - approxBytesPerFrame;
-      long estimatedPosition = estimatedFramePosition - confidenceInterval;
-      return Util.constrainValue(estimatedPosition, floorBytePosition, ceilingBytePosition - 1);
+        public long timeUsToTargetTime(long j10) {
+            return this.seekTimestampConverter.timeUsToTargetTime(j10);
+        }
     }
 
-    protected SeekOperationParams(
-        long seekTimeUs,
-        long targetTimePosition,
-        long floorTimePosition,
-        long ceilingTimePosition,
-        long floorBytePosition,
-        long ceilingBytePosition,
-        long approxBytesPerFrame) {
-      this.seekTimeUs = seekTimeUs;
-      this.targetTimePosition = targetTimePosition;
-      this.floorTimePosition = floorTimePosition;
-      this.ceilingTimePosition = ceilingTimePosition;
-      this.floorBytePosition = floorBytePosition;
-      this.ceilingBytePosition = ceilingBytePosition;
-      this.approxBytesPerFrame = approxBytesPerFrame;
-      this.nextSearchBytePosition =
-          calculateNextSearchBytePosition(
-              targetTimePosition,
-              floorTimePosition,
-              ceilingTimePosition,
-              floorBytePosition,
-              ceilingBytePosition,
-              approxBytesPerFrame);
+    public static final class DefaultSeekTimestampConverter implements SeekTimestampConverter {
+        @Override // com.google.android.exoplayer2.extractor.BinarySearchSeeker.SeekTimestampConverter
+        public long timeUsToTargetTime(long j10) {
+            return j10;
+        }
     }
 
-    /**
-     * Returns the floor byte position of the range [floorPosition, ceilingPosition) for this seek
-     * operation.
-     */
-    private long getFloorBytePosition() {
-      return floorBytePosition;
+    public static class SeekOperationParams {
+        private final long approxBytesPerFrame;
+        private long ceilingBytePosition;
+        private long ceilingTimePosition;
+        private long floorBytePosition;
+        private long floorTimePosition;
+        private long nextSearchBytePosition;
+        private final long seekTimeUs;
+        private final long targetTimePosition;
+
+        public SeekOperationParams(long j10, long j11, long j12, long j13, long j14, long j15, long j16) {
+            this.seekTimeUs = j10;
+            this.targetTimePosition = j11;
+            this.floorTimePosition = j12;
+            this.ceilingTimePosition = j13;
+            this.floorBytePosition = j14;
+            this.ceilingBytePosition = j15;
+            this.approxBytesPerFrame = j16;
+            this.nextSearchBytePosition = calculateNextSearchBytePosition(j11, j12, j13, j14, j15, j16);
+        }
+
+        public static long calculateNextSearchBytePosition(long j10, long j11, long j12, long j13, long j14, long j15) {
+            if (j13 + 1 >= j14 || j11 + 1 >= j12) {
+                return j13;
+            }
+            long j16 = (long) ((j10 - j11) * ((j14 - j13) / (j12 - j11)));
+            return Util.constrainValue(((j16 + j13) - j15) - (j16 / 20), j13, j14 - 1);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public long getCeilingBytePosition() {
+            return this.ceilingBytePosition;
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public long getFloorBytePosition() {
+            return this.floorBytePosition;
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public long getNextSearchBytePosition() {
+            return this.nextSearchBytePosition;
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public long getSeekTimeUs() {
+            return this.seekTimeUs;
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public long getTargetTimePosition() {
+            return this.targetTimePosition;
+        }
+
+        private void updateNextSearchBytePosition() {
+            this.nextSearchBytePosition = calculateNextSearchBytePosition(this.targetTimePosition, this.floorTimePosition, this.ceilingTimePosition, this.floorBytePosition, this.ceilingBytePosition, this.approxBytesPerFrame);
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public void updateSeekCeiling(long j10, long j11) {
+            this.ceilingTimePosition = j10;
+            this.ceilingBytePosition = j11;
+            updateNextSearchBytePosition();
+        }
+
+        /* JADX INFO: Access modifiers changed from: private */
+        public void updateSeekFloor(long j10, long j11) {
+            this.floorTimePosition = j10;
+            this.floorBytePosition = j11;
+            updateNextSearchBytePosition();
+        }
     }
 
-    /**
-     * Returns the ceiling byte position of the range [floorPosition, ceilingPosition) for this seek
-     * operation.
-     */
-    private long getCeilingBytePosition() {
-      return ceilingBytePosition;
+    public interface SeekTimestampConverter {
+        long timeUsToTargetTime(long j10);
     }
 
-    /** Returns the target timestamp as translated from the seek time. */
-    private long getTargetTimePosition() {
-      return targetTimePosition;
+    public static final class TimestampSearchResult {
+        public static final TimestampSearchResult NO_TIMESTAMP_IN_RANGE_RESULT = new TimestampSearchResult(-3, C.TIME_UNSET, -1);
+        public static final int TYPE_NO_TIMESTAMP = -3;
+        public static final int TYPE_POSITION_OVERESTIMATED = -1;
+        public static final int TYPE_POSITION_UNDERESTIMATED = -2;
+        public static final int TYPE_TARGET_TIMESTAMP_FOUND = 0;
+        private final long bytePositionToUpdate;
+        private final long timestampToUpdate;
+        private final int type;
+
+        private TimestampSearchResult(int i10, long j10, long j11) {
+            this.type = i10;
+            this.timestampToUpdate = j10;
+            this.bytePositionToUpdate = j11;
+        }
+
+        public static TimestampSearchResult overestimatedResult(long j10, long j11) {
+            return new TimestampSearchResult(-1, j10, j11);
+        }
+
+        public static TimestampSearchResult targetFoundResult(long j10) {
+            return new TimestampSearchResult(0, C.TIME_UNSET, j10);
+        }
+
+        public static TimestampSearchResult underestimatedResult(long j10, long j11) {
+            return new TimestampSearchResult(-2, j10, j11);
+        }
     }
 
-    /** Returns the target seek time in microseconds. */
-    private long getSeekTimeUs() {
-      return seekTimeUs;
+    public interface TimestampSeeker {
+        void onSeekFinished();
+
+        TimestampSearchResult searchForTimestamp(ExtractorInput extractorInput, long j10) throws IOException;
     }
 
-    /** Updates the floor constraints (inclusive) of the seek operation. */
-    private void updateSeekFloor(long floorTimePosition, long floorBytePosition) {
-      this.floorTimePosition = floorTimePosition;
-      this.floorBytePosition = floorBytePosition;
-      updateNextSearchBytePosition();
+    public BinarySearchSeeker(SeekTimestampConverter seekTimestampConverter, TimestampSeeker timestampSeeker, long j10, long j11, long j12, long j13, long j14, long j15, int i10) {
+        this.timestampSeeker = timestampSeeker;
+        this.minimumSearchRange = i10;
+        this.seekMap = new BinarySearchSeekMap(seekTimestampConverter, j10, j11, j12, j13, j14, j15);
     }
 
-    /** Updates the ceiling constraints (exclusive) of the seek operation. */
-    private void updateSeekCeiling(long ceilingTimePosition, long ceilingBytePosition) {
-      this.ceilingTimePosition = ceilingTimePosition;
-      this.ceilingBytePosition = ceilingBytePosition;
-      updateNextSearchBytePosition();
+    public SeekOperationParams createSeekParamsForTargetTimeUs(long j10) {
+        return new SeekOperationParams(j10, this.seekMap.timeUsToTargetTime(j10), this.seekMap.floorTimePosition, this.seekMap.ceilingTimePosition, this.seekMap.floorBytePosition, this.seekMap.ceilingBytePosition, this.seekMap.approxBytesPerFrame);
     }
 
-    /** Returns the next position in the stream to search. */
-    private long getNextSearchBytePosition() {
-      return nextSearchBytePosition;
+    public final SeekMap getSeekMap() {
+        return this.seekMap;
     }
 
-    private void updateNextSearchBytePosition() {
-      this.nextSearchBytePosition =
-          calculateNextSearchBytePosition(
-              targetTimePosition,
-              floorTimePosition,
-              ceilingTimePosition,
-              floorBytePosition,
-              ceilingBytePosition,
-              approxBytesPerFrame);
-    }
-  }
-
-  /**
-   * Represents possible search results for {@link
-   * TimestampSeeker#searchForTimestamp(ExtractorInput, long)}.
-   */
-  public static final class TimestampSearchResult {
-
-    /** The search found a timestamp that it deems close enough to the given target. */
-    public static final int TYPE_TARGET_TIMESTAMP_FOUND = 0;
-    /** The search found only timestamps larger than the target timestamp. */
-    public static final int TYPE_POSITION_OVERESTIMATED = -1;
-    /** The search found only timestamps smaller than the target timestamp. */
-    public static final int TYPE_POSITION_UNDERESTIMATED = -2;
-    /** The search didn't find any timestamps. */
-    public static final int TYPE_NO_TIMESTAMP = -3;
-
-    @Documented
-    @Retention(RetentionPolicy.SOURCE)
-    @Target(TYPE_USE)
-    @IntDef({
-      TYPE_TARGET_TIMESTAMP_FOUND,
-      TYPE_POSITION_OVERESTIMATED,
-      TYPE_POSITION_UNDERESTIMATED,
-      TYPE_NO_TIMESTAMP
-    })
-    @interface Type {}
-
-    public static final TimestampSearchResult NO_TIMESTAMP_IN_RANGE_RESULT =
-        new TimestampSearchResult(TYPE_NO_TIMESTAMP, C.TIME_UNSET, C.POSITION_UNSET);
-
-    /** The type of the result. */
-    private final @Type int type;
-
-    /**
-     * When {@link #type} is {@link #TYPE_POSITION_OVERESTIMATED}, the {@link
-     * SeekOperationParams#ceilingTimePosition} should be updated with this value. When {@link
-     * #type} is {@link #TYPE_POSITION_UNDERESTIMATED}, the {@link
-     * SeekOperationParams#floorTimePosition} should be updated with this value.
-     */
-    private final long timestampToUpdate;
-    /**
-     * When {@link #type} is {@link #TYPE_POSITION_OVERESTIMATED}, the {@link
-     * SeekOperationParams#ceilingBytePosition} should be updated with this value. When {@link
-     * #type} is {@link #TYPE_POSITION_UNDERESTIMATED}, the {@link
-     * SeekOperationParams#floorBytePosition} should be updated with this value.
-     */
-    private final long bytePositionToUpdate;
-
-    private TimestampSearchResult(
-        @Type int type, long timestampToUpdate, long bytePositionToUpdate) {
-      this.type = type;
-      this.timestampToUpdate = timestampToUpdate;
-      this.bytePositionToUpdate = bytePositionToUpdate;
+    public int handlePendingSeek(ExtractorInput extractorInput, PositionHolder positionHolder) throws IOException {
+        while (true) {
+            SeekOperationParams seekOperationParams = (SeekOperationParams) Assertions.checkStateNotNull(this.seekOperationParams);
+            long floorBytePosition = seekOperationParams.getFloorBytePosition();
+            long ceilingBytePosition = seekOperationParams.getCeilingBytePosition();
+            long nextSearchBytePosition = seekOperationParams.getNextSearchBytePosition();
+            if (ceilingBytePosition - floorBytePosition <= this.minimumSearchRange) {
+                markSeekOperationFinished(false, floorBytePosition);
+                return seekToPosition(extractorInput, floorBytePosition, positionHolder);
+            }
+            if (!skipInputUntilPosition(extractorInput, nextSearchBytePosition)) {
+                return seekToPosition(extractorInput, nextSearchBytePosition, positionHolder);
+            }
+            extractorInput.resetPeekPosition();
+            TimestampSearchResult timestampSearchResultSearchForTimestamp = this.timestampSeeker.searchForTimestamp(extractorInput, seekOperationParams.getTargetTimePosition());
+            int i10 = timestampSearchResultSearchForTimestamp.type;
+            if (i10 == -3) {
+                markSeekOperationFinished(false, nextSearchBytePosition);
+                return seekToPosition(extractorInput, nextSearchBytePosition, positionHolder);
+            }
+            if (i10 == -2) {
+                seekOperationParams.updateSeekFloor(timestampSearchResultSearchForTimestamp.timestampToUpdate, timestampSearchResultSearchForTimestamp.bytePositionToUpdate);
+            } else {
+                if (i10 != -1) {
+                    if (i10 != 0) {
+                        throw new IllegalStateException("Invalid case");
+                    }
+                    skipInputUntilPosition(extractorInput, timestampSearchResultSearchForTimestamp.bytePositionToUpdate);
+                    markSeekOperationFinished(true, timestampSearchResultSearchForTimestamp.bytePositionToUpdate);
+                    return seekToPosition(extractorInput, timestampSearchResultSearchForTimestamp.bytePositionToUpdate, positionHolder);
+                }
+                seekOperationParams.updateSeekCeiling(timestampSearchResultSearchForTimestamp.timestampToUpdate, timestampSearchResultSearchForTimestamp.bytePositionToUpdate);
+            }
+        }
     }
 
-    /**
-     * Returns a result to signal that the current position in the input stream overestimates the
-     * true position of the target frame, and the {@link BinarySearchSeeker} should modify its
-     * {@link SeekOperationParams}'s ceiling timestamp and byte position using the given values.
-     */
-    public static TimestampSearchResult overestimatedResult(
-        long newCeilingTimestamp, long newCeilingBytePosition) {
-      return new TimestampSearchResult(
-          TYPE_POSITION_OVERESTIMATED, newCeilingTimestamp, newCeilingBytePosition);
+    public final boolean isSeeking() {
+        return this.seekOperationParams != null;
     }
 
-    /**
-     * Returns a result to signal that the current position in the input stream underestimates the
-     * true position of the target frame, and the {@link BinarySearchSeeker} should modify its
-     * {@link SeekOperationParams}'s floor timestamp and byte position using the given values.
-     */
-    public static TimestampSearchResult underestimatedResult(
-        long newFloorTimestamp, long newCeilingBytePosition) {
-      return new TimestampSearchResult(
-          TYPE_POSITION_UNDERESTIMATED, newFloorTimestamp, newCeilingBytePosition);
+    public final void markSeekOperationFinished(boolean z10, long j10) {
+        this.seekOperationParams = null;
+        this.timestampSeeker.onSeekFinished();
+        onSeekOperationFinished(z10, j10);
     }
 
-    /**
-     * Returns a result to signal that the target timestamp has been found at {@code
-     * resultBytePosition}, and the seek operation can stop.
-     */
-    public static TimestampSearchResult targetFoundResult(long resultBytePosition) {
-      return new TimestampSearchResult(
-          TYPE_TARGET_TIMESTAMP_FOUND, C.TIME_UNSET, resultBytePosition);
-    }
-  }
-
-  /**
-   * A {@link SeekMap} implementation that returns the estimated byte location from {@link
-   * SeekOperationParams#calculateNextSearchBytePosition(long, long, long, long, long, long)} for
-   * each {@link #getSeekPoints(long)} query.
-   */
-  public static class BinarySearchSeekMap implements SeekMap {
-    private final SeekTimestampConverter seekTimestampConverter;
-    private final long durationUs;
-    private final long floorTimePosition;
-    private final long ceilingTimePosition;
-    private final long floorBytePosition;
-    private final long ceilingBytePosition;
-    private final long approxBytesPerFrame;
-
-    /** Constructs a new instance of this seek map. */
-    public BinarySearchSeekMap(
-        SeekTimestampConverter seekTimestampConverter,
-        long durationUs,
-        long floorTimePosition,
-        long ceilingTimePosition,
-        long floorBytePosition,
-        long ceilingBytePosition,
-        long approxBytesPerFrame) {
-      this.seekTimestampConverter = seekTimestampConverter;
-      this.durationUs = durationUs;
-      this.floorTimePosition = floorTimePosition;
-      this.ceilingTimePosition = ceilingTimePosition;
-      this.floorBytePosition = floorBytePosition;
-      this.ceilingBytePosition = ceilingBytePosition;
-      this.approxBytesPerFrame = approxBytesPerFrame;
+    public void onSeekOperationFinished(boolean z10, long j10) {
     }
 
-    @Override
-    public boolean isSeekable() {
-      return true;
+    public final int seekToPosition(ExtractorInput extractorInput, long j10, PositionHolder positionHolder) {
+        if (j10 == extractorInput.getPosition()) {
+            return 0;
+        }
+        positionHolder.position = j10;
+        return 1;
     }
 
-    @Override
-    public SeekPoints getSeekPoints(long timeUs) {
-      long nextSearchPosition =
-          SeekOperationParams.calculateNextSearchBytePosition(
-              /* targetTimePosition= */ seekTimestampConverter.timeUsToTargetTime(timeUs),
-              /* floorTimePosition= */ floorTimePosition,
-              /* ceilingTimePosition= */ ceilingTimePosition,
-              /* floorBytePosition= */ floorBytePosition,
-              /* ceilingBytePosition= */ ceilingBytePosition,
-              /* approxBytesPerFrame= */ approxBytesPerFrame);
-      return new SeekPoints(new SeekPoint(timeUs, nextSearchPosition));
+    public final void setSeekTargetUs(long j10) {
+        SeekOperationParams seekOperationParams = this.seekOperationParams;
+        if (seekOperationParams == null || seekOperationParams.getSeekTimeUs() != j10) {
+            this.seekOperationParams = createSeekParamsForTargetTimeUs(j10);
+        }
     }
 
-    @Override
-    public long getDurationUs() {
-      return durationUs;
+    public final boolean skipInputUntilPosition(ExtractorInput extractorInput, long j10) throws IOException {
+        long position = j10 - extractorInput.getPosition();
+        if (position < 0 || position > 262144) {
+            return false;
+        }
+        extractorInput.skipFully((int) position);
+        return true;
     }
-
-    /**
-     * @see SeekTimestampConverter#timeUsToTargetTime(long)
-     */
-    public long timeUsToTargetTime(long timeUs) {
-      return seekTimestampConverter.timeUsToTargetTime(timeUs);
-    }
-  }
 }

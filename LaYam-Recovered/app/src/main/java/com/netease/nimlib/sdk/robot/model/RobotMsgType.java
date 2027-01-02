@@ -1,20 +1,8 @@
 package com.netease.nimlib.sdk.robot.model;
 
-/**
- * 机器人消息类型
- */
-
+/* JADX INFO: loaded from: classes4.dex */
 public interface RobotMsgType {
-    /**
-     * 欢迎消息
-     */
-    String WELCOME = "00";
-    /**
-     * 文本消息
-     */
-    String TEXT = "01";
-    /**
-     * 模块跳转
-     */
-    String LINK = "03";
+    public static final String LINK = "03";
+    public static final String TEXT = "01";
+    public static final String WELCOME = "00";
 }

@@ -1,30 +1,14 @@
 package com.netease.nimlib.sdk.media.util;
 
+import com.netease.share.media.b;
 
-/**
- * aac音频解码工具类
- */
+/* JADX INFO: loaded from: classes4.dex */
 public class MediaUtil {
-
-
-    /**
-     * Only for Aac file
-     *
-     * @param infile
-     * @return -1 error
-     */
-    public static int getAacSampleRate(String infile) {
-        return com.netease.share.media.MediaUtil.getADTSSampleRateHz(infile);
+    public static int getAacSampleRate(String str) {
+        return b.b(str);
     }
 
-
-
-    /**
-     * 判断音频文件是否为ADTS格式
-     * @param filePath
-     * @return
-     */
-    public static boolean isADTSFile(String filePath) {
-        return com.netease.share.media.MediaUtil.isADTSFile(filePath);
+    public static boolean isADTSFile(String str) {
+        return b.a(str);
     }
 }

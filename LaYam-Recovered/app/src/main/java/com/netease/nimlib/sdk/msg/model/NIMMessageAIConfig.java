@@ -6,172 +6,78 @@ import com.netease.nimlib.sdk.msg.enums.NIMMessageAIStreamStatus;
 import java.io.Serializable;
 import java.util.List;
 
-/**
- * 用于配置消息 AI 的参数类
- */
-public class NIMMessageAIConfig implements Serializable{
-	/** 数字人的 accountId，发送/响应 都存在 */
-	private String accountId;
+/* JADX INFO: loaded from: classes4.dex */
+public class NIMMessageAIConfig implements Serializable {
+    private String accountId;
+    private List<NIMAIRAGInfo> aiRAGs;
+    private NIMMessageAIStatus aiStatus;
+    private NIMMessageAIStreamChunk aiStreamLastChunk;
+    private boolean aiStream = false;
+    private NIMMessageAIStreamStatus aiStreamStatus = NIMMessageAIStreamStatus.NIM_MESSAGE_AI_STREAM_STATUS_NONE;
 
-	/** 该 AI 消息的询问和应答标识 0 表示普通消息, 1 表示是一个艾特数字人的消息, 2 表示是数字人响应艾特的消息，响应回参 */
-	private NIMMessageAIStatus aiStatus;
+    public NIMMessageAIConfig copy() {
+        NIMMessageAIConfig nIMMessageAIConfig = new NIMMessageAIConfig();
+        nIMMessageAIConfig.accountId = this.accountId;
+        nIMMessageAIConfig.aiStatus = this.aiStatus;
+        nIMMessageAIConfig.aiRAGs = this.aiRAGs;
+        nIMMessageAIConfig.aiStream = this.aiStream;
+        nIMMessageAIConfig.aiStreamStatus = this.aiStreamStatus;
+        nIMMessageAIConfig.aiStreamLastChunk = this.aiStreamLastChunk;
+        return nIMMessageAIConfig;
+    }
 
-	/**
-	 * 数字人回复内容引用资源列表
-	 * 可为null
-	 */
-	private List<NIMAIRAGInfo> aiRAGs;
+    public List<NIMAIRAGInfo> getAIRAGs() {
+        return this.aiRAGs;
+    }
 
-	/**
-	 * 是否是流式响应，默认值为false
-	 */
-	private boolean aiStream = false;
+    public NIMMessageAIStatus getAIStatus() {
+        return this.aiStatus;
+    }
 
-	/**
-	 * 数字人流式消息状态
-	 */
-	private NIMMessageAIStreamStatus aiStreamStatus = NIMMessageAIStreamStatus.NIM_MESSAGE_AI_STREAM_STATUS_NONE;
+    public NIMMessageAIStreamChunk getAIStreamLastChunk() {
+        return this.aiStreamLastChunk;
+    }
 
-	/**
-	 * 数字人流式消息最近一个分片
-	 * 可为null
-	 * 注意：流式过程中的消息text是将接收到的分片组装好之后
-	 */
-	private NIMMessageAIStreamChunk aiStreamLastChunk;
+    public NIMMessageAIStreamStatus getAIStreamStatus() {
+        return this.aiStreamStatus;
+    }
 
+    public String getAccountId() {
+        return this.accountId;
+    }
 
+    public boolean isAIStream() {
+        return this.aiStream;
+    }
 
-	/**
-	 * 获取数字人的 accountId
-	 * @return 数字人的 accountId
-	 */
-	public String getAccountId() {
-		return accountId;
-	}
+    public void setAIRAGs(List<NIMAIRAGInfo> list) {
+        this.aiRAGs = list;
+    }
 
-	/**
-	 * 设置数字人的 accountId
-	 * @param accountId 数字人的 accountId
-	 */
-	public void setAccountId(String accountId) {
-		this.accountId = accountId;
-	}
+    public void setAIStatus(NIMMessageAIStatus nIMMessageAIStatus) {
+        this.aiStatus = nIMMessageAIStatus;
+    }
 
-	/**
-	 * 获取该 AI 消息的询问和应答标识
-	 * @return 该 AI 消息的询问和应答标识
-	 */
-	public NIMMessageAIStatus getAIStatus() {
-		return aiStatus;
-	}
+    public void setAIStream(boolean z10) {
+        this.aiStream = z10;
+    }
 
-	/**
-	 * 设置该 AI 消息的询问和应答标识
-	 * @param aiStatus 该 AI 消息的询问和应答标识
-	 */
-	public void setAIStatus(NIMMessageAIStatus aiStatus) {
-		this.aiStatus = aiStatus;
-	}
+    public void setAIStreamLastChunk(NIMMessageAIStreamChunk nIMMessageAIStreamChunk) {
+        this.aiStreamLastChunk = nIMMessageAIStreamChunk;
+    }
 
-	/**
-	 * 获取数字人回复内容引用资源列表
-	 *
-	 * @return 引用资源列表
-	 */
-	public List<NIMAIRAGInfo> getAIRAGs() {
-		return aiRAGs;
-	}
+    public void setAIStreamStatus(NIMMessageAIStreamStatus nIMMessageAIStreamStatus) {
+        this.aiStreamStatus = nIMMessageAIStreamStatus;
+        if (nIMMessageAIStreamStatus == null) {
+            this.aiStreamStatus = NIMMessageAIStreamStatus.NIM_MESSAGE_AI_STREAM_STATUS_NONE;
+        }
+    }
 
-	/**
-	 * 设置数字人回复内容引用资源列表
-	 *
-	 * @param aiRAGs 引用资源列表
-	 */
-	public void setAIRAGs(List<NIMAIRAGInfo> aiRAGs) {
-		this.aiRAGs = aiRAGs;
-	}
+    public void setAccountId(String str) {
+        this.accountId = str;
+    }
 
-	/**
-	 * 判断是否为流式响应
-	 *
-	 * @return 如果是流式响应则返回true，否则返回false
-	 */
-	public boolean isAIStream() {
-		return aiStream;
-	}
-
-	/**
-	 * 设置是否为流式响应
-	 *
-	 * @param aiStream 是否为流式响应
-	 */
-	public void setAIStream(boolean aiStream) {
-		this.aiStream = aiStream;
-	}
-
-	/**
-	 * 获取数字人流式消息状态
-	 *
-	 * @return 流式消息状态
-	 */
-	public NIMMessageAIStreamStatus getAIStreamStatus() {
-		return aiStreamStatus;
-	}
-
-	/**
-	 * 设置数字人流式消息状态
-	 *
-	 * @param aiStreamStatus 流式消息状态
-	 */
-	public void setAIStreamStatus(NIMMessageAIStreamStatus aiStreamStatus) {
-		this.aiStreamStatus = aiStreamStatus;
-		if(this.aiStreamStatus == null){
-			this.aiStreamStatus = NIMMessageAIStreamStatus.NIM_MESSAGE_AI_STREAM_STATUS_NONE;
-		}
-	}
-
-	/**
-	 * 获取数字人流式消息最近一个分片
-	 *
-	 * @return 流式消息最近一个分片
-	 */
-	public NIMMessageAIStreamChunk getAIStreamLastChunk() {
-		return aiStreamLastChunk;
-	}
-
-	/**
-	 * 设置数字人流式消息最近一个分片
-	 *
-	 * @param aiStreamLastChunk 流式消息最近一个分片
-	 */
-	public void setAIStreamLastChunk(NIMMessageAIStreamChunk aiStreamLastChunk) {
-		this.aiStreamLastChunk = aiStreamLastChunk;
-	}
-
-	@Override
-	public String toString() {
-		return "NIMMessageAIConfig{" +
-				"accountId='" + accountId + '\'' +
-				", aiStatus=" + aiStatus +
-				", aiRAGs=" + aiRAGs +
-				", aiStream=" + aiStream +
-				", aiStreamStatus=" + aiStreamStatus +
-				", aiStreamLastChunk=" + aiStreamLastChunk +
-				'}';
-	}
-
-	/**
-	 * 浅拷贝
-	 * @return 拷贝后的对象
-	 */
-	public NIMMessageAIConfig copy() {
-		NIMMessageAIConfig copy = new NIMMessageAIConfig();
-		copy.accountId = accountId;
-		copy.aiStatus = aiStatus;
-		copy.aiRAGs = aiRAGs;
-		copy.aiStream = aiStream;
-		copy.aiStreamStatus = aiStreamStatus;
-		copy.aiStreamLastChunk = aiStreamLastChunk;
-		return copy;
-	}
+    public String toString() {
+        return "NIMMessageAIConfig{accountId='" + this.accountId + "', aiStatus=" + this.aiStatus + ", aiRAGs=" + this.aiRAGs + ", aiStream=" + this.aiStream + ", aiStreamStatus=" + this.aiStreamStatus + ", aiStreamLastChunk=" + this.aiStreamLastChunk + '}';
+    }
 }

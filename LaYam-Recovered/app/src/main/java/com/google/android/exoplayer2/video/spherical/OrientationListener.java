@@ -1,18 +1,3 @@
-/*
- * Copyright (C) 2018 The Android Open Source Project
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
 package com.google.android.exoplayer2.video.spherical;
 
 import android.hardware.Sensor;
@@ -21,105 +6,87 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.opengl.Matrix;
 import android.view.Display;
-import android.view.Surface;
 import androidx.annotation.BinderThread;
+import com.google.android.exoplayer2.extractor.ts.TsExtractor;
 
-/**
- * Listens for orientation sensor events, converts event data to rotation matrix and roll value, and
- * notifies its own listeners.
- */
-/* package */ final class OrientationListener implements SensorEventListener {
-  /** A listener for orientation changes. */
-  public interface Listener {
-    /**
-     * Called on device orientation change.
-     *
-     * @param deviceOrientationMatrix A 4x4 matrix defining device orientation.
-     * @param deviceRoll Device roll value, in radians. The range of values is -&pi;/2 to &pi;/2.
-     */
-    void onOrientationChange(float[] deviceOrientationMatrix, float deviceRoll);
-  }
+/* JADX INFO: loaded from: classes.dex */
+final class OrientationListener implements SensorEventListener {
+    private final Display display;
+    private final Listener[] listeners;
+    private boolean recenterMatrixComputed;
+    private final float[] deviceOrientationMatrix4x4 = new float[16];
+    private final float[] tempMatrix4x4 = new float[16];
+    private final float[] recenterMatrix4x4 = new float[16];
+    private final float[] angles = new float[3];
 
-  private final float[] deviceOrientationMatrix4x4 = new float[16];
-  private final float[] tempMatrix4x4 = new float[16];
-  private final float[] recenterMatrix4x4 = new float[16];
-  private final float[] angles = new float[3];
-  private final Display display;
-  private final Listener[] listeners;
-  private boolean recenterMatrixComputed;
-
-  public OrientationListener(Display display, Listener... listeners) {
-    this.display = display;
-    this.listeners = listeners;
-  }
-
-  @Override
-  @BinderThread
-  public void onSensorChanged(SensorEvent event) {
-    SensorManager.getRotationMatrixFromVector(deviceOrientationMatrix4x4, event.values);
-    rotateAroundZ(deviceOrientationMatrix4x4, display.getRotation());
-    float roll = extractRoll(deviceOrientationMatrix4x4);
-    // Rotation vector sensor assumes Y is parallel to the ground.
-    rotateYtoSky(deviceOrientationMatrix4x4);
-    recenter(deviceOrientationMatrix4x4);
-    notifyListeners(deviceOrientationMatrix4x4, roll);
-  }
-
-  @Override
-  public void onAccuracyChanged(Sensor sensor, int accuracy) {
-    // Do nothing.
-  }
-
-  private void notifyListeners(float[] deviceOrientationMatrix, float roll) {
-    for (Listener listener : listeners) {
-      listener.onOrientationChange(deviceOrientationMatrix, roll);
+    public interface Listener {
+        void onOrientationChange(float[] fArr, float f10);
     }
-  }
 
-  private void recenter(float[] matrix) {
-    if (!recenterMatrixComputed) {
-      FrameRotationQueue.computeRecenterMatrix(recenterMatrix4x4, matrix);
-      recenterMatrixComputed = true;
+    public OrientationListener(Display display, Listener... listenerArr) {
+        this.display = display;
+        this.listeners = listenerArr;
     }
-    System.arraycopy(matrix, 0, tempMatrix4x4, 0, tempMatrix4x4.length);
-    Matrix.multiplyMM(matrix, 0, tempMatrix4x4, 0, recenterMatrix4x4, 0);
-  }
 
-  private float extractRoll(float[] matrix) {
-    // Remapping is required since we need the calculated roll of the phone to be independent of the
-    // phone's pitch & yaw.
-    SensorManager.remapCoordinateSystem(
-        matrix, SensorManager.AXIS_X, SensorManager.AXIS_MINUS_Z, tempMatrix4x4);
-    SensorManager.getOrientation(tempMatrix4x4, angles);
-    return angles[2];
-  }
-
-  private void rotateAroundZ(float[] matrix, int rotation) {
-    int xAxis;
-    int yAxis;
-    switch (rotation) {
-      case Surface.ROTATION_270:
-        xAxis = SensorManager.AXIS_MINUS_Y;
-        yAxis = SensorManager.AXIS_X;
-        break;
-      case Surface.ROTATION_180:
-        xAxis = SensorManager.AXIS_MINUS_X;
-        yAxis = SensorManager.AXIS_MINUS_Y;
-        break;
-      case Surface.ROTATION_90:
-        xAxis = SensorManager.AXIS_Y;
-        yAxis = SensorManager.AXIS_MINUS_X;
-        break;
-      case Surface.ROTATION_0:
-        return;
-      default:
-        throw new IllegalStateException();
+    private float extractRoll(float[] fArr) {
+        SensorManager.remapCoordinateSystem(fArr, 1, 131, this.tempMatrix4x4);
+        SensorManager.getOrientation(this.tempMatrix4x4, this.angles);
+        return this.angles[2];
     }
-    System.arraycopy(matrix, 0, tempMatrix4x4, 0, tempMatrix4x4.length);
-    SensorManager.remapCoordinateSystem(tempMatrix4x4, xAxis, yAxis, matrix);
-  }
 
-  private static void rotateYtoSky(float[] matrix) {
-    Matrix.rotateM(matrix, 0, 90, 1, 0, 0);
-  }
+    private void notifyListeners(float[] fArr, float f10) {
+        for (Listener listener : this.listeners) {
+            listener.onOrientationChange(fArr, f10);
+        }
+    }
+
+    private void recenter(float[] fArr) {
+        if (!this.recenterMatrixComputed) {
+            FrameRotationQueue.computeRecenterMatrix(this.recenterMatrix4x4, fArr);
+            this.recenterMatrixComputed = true;
+        }
+        float[] fArr2 = this.tempMatrix4x4;
+        System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
+        Matrix.multiplyMM(fArr, 0, this.tempMatrix4x4, 0, this.recenterMatrix4x4, 0);
+    }
+
+    private void rotateAroundZ(float[] fArr, int i10) {
+        if (i10 != 0) {
+            int i11 = TsExtractor.TS_STREAM_TYPE_AC3;
+            int i12 = 1;
+            if (i10 == 1) {
+                i12 = 129;
+                i11 = 2;
+            } else if (i10 == 2) {
+                i12 = 130;
+            } else {
+                if (i10 != 3) {
+                    throw new IllegalStateException();
+                }
+                i11 = 130;
+            }
+            float[] fArr2 = this.tempMatrix4x4;
+            System.arraycopy(fArr, 0, fArr2, 0, fArr2.length);
+            SensorManager.remapCoordinateSystem(this.tempMatrix4x4, i11, i12, fArr);
+        }
+    }
+
+    private static void rotateYtoSky(float[] fArr) {
+        Matrix.rotateM(fArr, 0, 90.0f, 1.0f, 0.0f, 0.0f);
+    }
+
+    @Override // android.hardware.SensorEventListener
+    public void onAccuracyChanged(Sensor sensor, int i10) {
+    }
+
+    @Override // android.hardware.SensorEventListener
+    @BinderThread
+    public void onSensorChanged(SensorEvent sensorEvent) {
+        SensorManager.getRotationMatrixFromVector(this.deviceOrientationMatrix4x4, sensorEvent.values);
+        rotateAroundZ(this.deviceOrientationMatrix4x4, this.display.getRotation());
+        float fExtractRoll = extractRoll(this.deviceOrientationMatrix4x4);
+        rotateYtoSky(this.deviceOrientationMatrix4x4);
+        recenter(this.deviceOrientationMatrix4x4);
+        notifyListeners(this.deviceOrientationMatrix4x4, fExtractRoll);
+    }
 }
