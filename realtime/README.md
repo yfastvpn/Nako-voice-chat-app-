@@ -60,8 +60,9 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Staging D1 room/member/invite/session/publication schema exists.
 - [x] Worker routes for room authorization, SFU session creation, publish/subscribe, renegotiation, and cleanup exist.
 - [x] Replaced the LiveKit Android dependency with a native WebRTC Android dependency.
-- [x] Added a native Cloudflare SFU API client, WebRTC publisher/subscriber engine, signed-in token bridge, and standalone voice/video room Activity.
+- [x] Added a native Cloudflare SFU API client, WebRTC publisher/subscriber engine, signed-in token bridge, short-lived realtime token exchange, and standalone voice/video room Activity.
 - [x] Registered a `nako://realtime?room_id=...` deep link for joining rooms.
+- [x] Added invite-based voice/video calls; invited call participants receive speaker permission automatically.
 - [x] Provisioned a dedicated Cloudflare Realtime SFU app and stored its App Secret in the staging Worker.
 - [x] Updated the staging Worker so invited voice/video call participants join with speaker permission.
 - [x] Kept Agora code and configuration untouched.
