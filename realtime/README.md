@@ -71,7 +71,9 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Implement Android WebRTC engine and authenticated API client.
 - [ ] Integrate the new standalone activity into the original home/room navigation; the recovered original activities are decompiled/obfuscated and their editable source was not found.
 - [x] Configure the SFU App Secret in the staging Worker (health endpoint should now pass the secret check; external health request still needs verification).
-- [ ] Build APK and test voice room, voice call, video call, mute/unmute, camera, speaker routing, reconnect, and leave/rejoin on two physical devices.
+- [x] `:app:compileDebugKotlin` completed successfully, including the new Cloudflare SFU Kotlin client, token provider, and room Activity.
+- [ ] Full `:app:assembleDebug` remains blocked at `:app:compileDebugJavaWithJavac` by pre-existing invalid JADX-decompiled Java files across the recovered app and vendor SDK sources (including Agora). No Agora files were edited to bypass these failures.
+- [ ] Recover the original Gradle project and exact vendor AAR/JAR dependency set before producing the integrated APK; then test voice room, voice call, video call, mute/unmute, camera, speaker routing, reconnect, and leave/rejoin on two physical devices.
 
 ## Important security and deployment boundary
 
