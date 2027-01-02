@@ -17,7 +17,12 @@ for aar in "$DEPS_DIR"/*.aar; do
   fi
 done
 
-ANDROID_JAR="$(find "$DEPS_DIR" -maxdepth 1 -type f -name 'android-4.1.1.4.jar' -print -quit)"
+PLATFORM_ZIP="$RUNNER_TEMP/platform-35_r02.zip"
+curl -fL --retry 3 https://dl.google.com/android/repository/platform-35_r02.zip -o "$PLATFORM_ZIP"
+echo "0bb560a90a7a2cbd0dd8348224d518b638fe7949  $PLATFORM_ZIP" | sha1sum -c -
+mkdir -p "$RUNNER_TEMP/android-platform-35"
+unzip -q "$PLATFORM_ZIP" -d "$RUNNER_TEMP/android-platform-35"
+ANDROID_JAR="$(find "$RUNNER_TEMP/android-platform-35" -type f -name 'android.jar' -print -quit)"
 JSON_JAR="$(find "$DEPS_DIR" -maxdepth 1 -type f -name 'json-*.jar' -print -quit)"
 test -n "$ANDROID_JAR"
 test -n "$JSON_JAR"
