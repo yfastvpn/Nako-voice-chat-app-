@@ -1,0 +1,27 @@
+{
+  "environment": "staging",
+  "voiceRooms": {
+    "primaryProvider": "cloudflare-realtime-sfu",
+    "backupProvider": "agora",
+    "agoraMode": "testing-only",
+    "automaticAgoraFallback": false
+  },
+  "directVoiceCalls": {
+    "primaryProvider": "cloudflare-realtime-sfu",
+    "backupProvider": "agora",
+    "agoraMode": "testing-only",
+    "automaticAgoraFallback": false
+  },
+  "videoCalls": {
+    "primaryProvider": "cloudflare-realtime-sfu",
+    "backupProvider": "agora",
+    "agoraMode": "testing-only",
+    "automaticAgoraFallback": false
+  },
+  "cloudflare": {
+    "sfuAppName": "nako-chat-staging",
+    "sfuAppId": "dfec32979d9decf726065c079e180f5d",
+    "connectionApiBaseUrl": "https://rtc.live.cloudflare.com/v1",
+    "credentialsLocation": "cloudflare-worker-secrets-only"
+  }
+}
