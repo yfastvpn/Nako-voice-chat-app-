@@ -97,53 +97,102 @@ jobs:
           test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/NakoRealtimeAuthToken.class
           test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/NakoRealtimeTokenProvider.class
 
-      - name: Export the exact Gradle compile classpath
+      - name: Export Gradle compile and runtime classpaths
         run: |
           set -euo pipefail
           cat > /tmp/export-classpath.init.gradle <<'EOF'
           allprojects {
             afterEvaluate {
               if (project.path == ':app') {
-                tasks.register('writeDebugCompileClasspath') {
+                tasks.register('writeDebugDependencyClasspaths') {
                   doLast {
-                    def files = configurations.getByName('debugCompileClasspath').files
-                    file("$rootDir/build/debug-compile-classpath.txt").text =
-                      files.collect { it.absolutePath }.join(System.lineSeparator())
+                    ['debugCompileClasspath', 'debugRuntimeClasspath'].each { name ->
+                      def files = configurations.getByName(name).files
+                      file("$rootDir/build/${name}.txt").text =
+                        files.collect { it.absolutePath }.join(System.lineSeparator())
+                    }
                   }
                 }
               }
             }
           }
           EOF
-          gradle --no-daemon -I /tmp/export-classpath.init.gradle :app:writeDebugCompileClasspath
-          test -s build/debug-compile-classpath.txt
+          gradle --no-daemon -I /tmp/export-classpath.init.gradle :app:writeDebugDependencyClasspaths
+          test -s build/debugCompileClasspath.txt
+          test -s build/debugRuntimeClasspath.txt
 
-      - name: Convert only new Kotlin bytecode into an additional DEX
+      - name: Build DEX overlay with missing runtime classes and WebRTC native libraries
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p /tmp/dex-classpath /tmp/nako-overlay-dex output
+          mkdir -p /tmp/dex-classpath /tmp/runtime-inputs /tmp/nako-overlay-dex /tmp/nako-runtime-native/arm64-v8a output
           python3 - <<'PY'
           from pathlib import Path
-          import subprocess
-          src=Path("build/debug-compile-classpath.txt")
-          out=Path("/tmp/dex-classpath")
-          entries=[]
-          for i,line in enumerate(src.read_text().splitlines()):
-              p=Path(line)
+          import zipfile
+          original_root=Path("original-recovery/decoded/com.bofu.chat.layam")
+          original=set()
+          for smali in original_root.glob("smali*/**/*.smali"):
+              for line in smali.read_text(errors="ignore").splitlines():
+                  line=line.strip()
+                  if line.startswith(".class "):
+                      descriptor=line.split()[-1]
+                      if descriptor.startswith("L") and descriptor.endswith(";"):
+                          original.add(descriptor)
+          if not original:
+              raise SystemExit("Could not inventory original DEX classes; refusing unsafe overlay")
+          Path("build/original-dex-classes.txt").write_text("\n".join(sorted(original)))
+          compile_entries=[]
+          for i,item in enumerate(Path("build/debugCompileClasspath.txt").read_text().splitlines()):
+              p=Path(item)
               if not p.exists(): continue
-              if p.suffix == ".jar":
-                  entries.append(str(p))
-              elif p.suffix == ".aar":
-                  target=out/f"aar-{i}"
-                  target.mkdir(parents=True,exist_ok=True)
-                  subprocess.run(["unzip","-q","-o",str(p),"-d",str(target)],check=True)
-                  classes=target/"classes.jar"
-                  if classes.exists(): entries.append(str(classes))
-                  libs=target/"libs"
-                  if libs.exists(): entries.extend(str(x) for x in libs.glob("*.jar"))
-          Path("/tmp/dex-classpath/list.txt").write_text("\n".join(entries))
-          print(f"Resolved {len(entries)} JAR classpath entries for D8")
+              if p.suffix.lower()==".jar":
+                  compile_entries.append(str(p))
+              elif p.suffix.lower()==".aar":
+                  with zipfile.ZipFile(p) as aar:
+                      for name in aar.namelist():
+                          if name=="classes.jar" or (name.startswith("libs/") and name.endswith(".jar")):
+                              out=Path("/tmp/dex-classpath")/f"{i}-{Path(name).name}"
+                              out.write_bytes(aar.read(name)); compile_entries.append(str(out))
+          Path("/tmp/dex-classpath/list.txt").write_text("\n".join(compile_entries))
+          runtime_jars=[]
+          native=Path("/tmp/nako-runtime-native/arm64-v8a")
+          for i,item in enumerate(Path("build/debugRuntimeClasspath.txt").read_text().splitlines()):
+              p=Path(item)
+              if not p.exists(): continue
+              if p.suffix.lower()==".jar":
+                  runtime_jars.append(p)
+              elif p.suffix.lower()==".aar":
+                  with zipfile.ZipFile(p) as aar:
+                      for name in aar.namelist():
+                          if name=="classes.jar" or (name.startswith("libs/") and name.endswith(".jar")):
+                              out=Path("/tmp/runtime-inputs")/f"{i}-{Path(name).name}"
+                              out.write_bytes(aar.read(name)); runtime_jars.append(out)
+                          if name.startswith("jni/arm64-v8a/") and name.endswith(".so"):
+                              out=native/Path(name).name
+                              data=aar.read(name)
+                              if out.exists() and out.read_bytes()!=data:
+                                  raise SystemExit(f"Conflicting AAR native library {out.name}")
+                              out.write_bytes(data)
+          missing=Path("/tmp/runtime-inputs/missing-runtime-classes.jar")
+          added=set()
+          with zipfile.ZipFile(missing,"w",compression=zipfile.ZIP_DEFLATED) as dest:
+              for jar in runtime_jars:
+                  with zipfile.ZipFile(jar) as src:
+                      for name in src.namelist():
+                          if not name.endswith(".class") or name=="module-info.class" or name.startswith("META-INF/versions/"):
+                              continue
+                          descriptor="L"+name[:-6]+";"
+                          if descriptor in original or descriptor in added: continue
+                          dest.writestr(name,src.read(name)); added.add(descriptor)
+          if not added:
+              raise SystemExit("Runtime classpath yielded no missing classes; WebRTC runtime cannot be verified")
+          Path("output/RUNTIME-DEPENDENCY-REPORT.txt").write_text(
+              f"Original DEX classes preserved: {len(original)}\n"
+              f"Runtime JAR/AAR archives inspected: {len(runtime_jars)}\n"
+              f"Additional runtime classes to DEX: {len(added)}\n"
+              f"arm64 runtime native libraries extracted: {len(list(native.glob('*.so')))}\n"
+              "Only class descriptors absent from the original APK DEX were included.\n")
+          print(f"Original DEX classes={len(original)}; missing runtime classes={len(added)}; arm64 .so={len(list(native.glob('*.so')))}")
           PY
           BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
           D8="$BT/d8"
@@ -155,11 +204,12 @@ jobs:
             [ -f "$jar" ] && D8_ARGS+=(--classpath "$jar")
           done < /tmp/dex-classpath/list.txt
           jar --create --file /tmp/nako-kotlin-overlay.jar -C app/build/tmp/kotlin-classes/debug .
-          "$D8" "${D8_ARGS[@]}" /tmp/nako-kotlin-overlay.jar
+          "$D8" "${D8_ARGS[@]}" /tmp/nako-kotlin-overlay.jar /tmp/runtime-inputs/missing-runtime-classes.jar
           test -s /tmp/nako-overlay-dex/classes.dex
-          sha256sum /tmp/nako-overlay-dex/classes.dex | tee output/OVERLAY-DEX-SHA256.txt
+          sha256sum /tmp/nako-overlay-dex/classes*.dex | tee output/OVERLAY-DEX-SHA256.txt
           strings /tmp/nako-overlay-dex/classes.dex | grep -F 'CloudflareSfuMediaClient'
           strings /tmp/nako-overlay-dex/classes.dex | grep -F 'NakoRealtimeRoomActivity'
+          strings /tmp/nako-overlay-dex/classes.dex | grep -F 'org/webrtc/PeerConnectionFactory'
 
       - name: Rebuild original APK resources and original DEX with Apktool AAPT2
         shell: bash
@@ -206,13 +256,26 @@ jobs:
                   identical+=1
               else:
                   conflicts+=1
+          runtime=Path("/tmp/nako-runtime-native/arm64-v8a")
+          runtime_added=runtime_conflicts=0
+          for f in runtime.glob("*.so"):
+              target=libdst/f.name
+              if not target.exists():
+                  shutil.copy2(f,target); runtime_added+=1
+              elif hashlib.sha256(f.read_bytes()).digest()==hashlib.sha256(target.read_bytes()).digest():
+                  identical+=1
+              else:
+                  runtime_conflicts+=1
+          if runtime_conflicts:
+              raise SystemExit(f"Conflicting WebRTC/runtime native libraries: {runtime_conflicts}")
           Path("output/SPLIT-MERGE-REPORT.txt").write_text(
               f"New density/resource/native files added: {added}\n"
+              f"New WebRTC runtime native files added: {runtime_added}\n"
               f"Byte-identical files: {identical}\n"
               f"Conflicting existing originals preserved: {conflicts}\n"
               f"Drawable/resource filename-variant conflicts skipped: {variant_skips}\n"
               "ABI coverage is limited to the recovered arm64-v8a split.\n")
-          print(f"Split merge: added={added}, identical={identical}, conflicts_preserved={conflicts}, resource_variant_skips={variant_skips}")
+          print(f"Split merge: added={added}, runtime_native_added={runtime_added}, identical={identical}, conflicts_preserved={conflicts}, resource_variant_skips={variant_skips}")
           PY
           python3 - <<'PY'
           from pathlib import Path
@@ -236,13 +299,7 @@ jobs:
               ET.SubElement(intent,"category",{A+"name":"android.intent.category.DEFAULT"})
               ET.SubElement(intent,"category",{A+"name":"android.intent.category.BROWSABLE"})
               ET.SubElement(intent,"data",{A+"scheme":"nako",A+"host":"realtime"})
-          alias_name="com.bofu.chat.layam.NakoRealtimeLauncher"
-          if not any(x.get(A+"name")==alias_name for x in app.findall("activity-alias")):
-              alias=ET.SubElement(app,"activity-alias",{A+"name":alias_name,A+"targetActivity":activity_name,A+"label":"Nako Voice Room",A+"icon":"@mipmap/logo",A+"enabled":"true",A+"exported":"true"})
-              intent=ET.SubElement(alias,"intent-filter")
-              ET.SubElement(intent,"action",{A+"name":"android.intent.action.MAIN"})
-              ET.SubElement(intent,"category",{A+"name":"android.intent.category.LAUNCHER"})
-          tree.write(manifest,encoding="utf-8",xml_declaration=True)
+          # Keep original LaYam launcher only; the Nako room is available through its nako://realtime deep link.\n          tree.write(manifest,encoding="utf-8",xml_declaration=True)
           print("Patched only Nako room activity, launcher alias, and missing media/network permissions.")
           PY
           java -jar /tmp/apktool.jar b --use-aapt2 "$DECODED" -o /tmp/layam-cloudflare-unsigned.apk
