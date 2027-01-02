@@ -80,6 +80,10 @@ public final class NakoFirebaseAuth {
         });
     }
 
+    public static void signInGoogleIdToken(Context context, String idToken, Callback callback) {
+        signInProvider(context, "google.com", "id_token", idToken, callback);
+    }
+
     /** Facebook access token obtained by the original Facebook button. */
     public static void signInFacebookAccessToken(Context context, String accessToken) {
         signInProvider(context, "facebook.com", "access_token", accessToken, new Callback() {
@@ -90,6 +94,11 @@ public final class NakoFirebaseAuth {
                 Log.e(TAG, "Firebase Facebook sign-in failed.", error);
             }
         });
+    }
+
+    public static void signInFacebookAccessToken(
+            Context context, String accessToken, Callback callback) {
+        signInProvider(context, "facebook.com", "access_token", accessToken, callback);
     }
 
     private static void signInProvider(Context context, String providerId,
