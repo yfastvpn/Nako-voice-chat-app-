@@ -1,0 +1,5 @@
+androidx/startup/AppInitializer.class
+androidx/startup/InitializationProvider.class
+androidx/startup/Initializer.class
+androidx/startup/StartupException.class
+androidx/startup/StartupLogger.class

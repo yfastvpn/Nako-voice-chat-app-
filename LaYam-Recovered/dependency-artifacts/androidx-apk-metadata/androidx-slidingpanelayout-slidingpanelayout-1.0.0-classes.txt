@@ -1,0 +1,9 @@
+androidx/slidingpanelayout/widget/SlidingPaneLayout$AccessibilityDelegate.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$DisableLayerRunnable.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$DragHelperCallback.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$LayoutParams.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$PanelSlideListener.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$SavedState$1.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$SavedState.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout$SimplePanelSlideListener.class
+androidx/slidingpanelayout/widget/SlidingPaneLayout.class

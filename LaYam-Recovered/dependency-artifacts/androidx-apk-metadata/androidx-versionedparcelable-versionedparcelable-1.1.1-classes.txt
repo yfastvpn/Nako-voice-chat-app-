@@ -1,0 +1,15 @@
+androidx/versionedparcelable/CustomVersionedParcelable.class
+androidx/versionedparcelable/NonParcelField.class
+androidx/versionedparcelable/ParcelField.class
+androidx/versionedparcelable/ParcelImpl$1.class
+androidx/versionedparcelable/ParcelImpl.class
+androidx/versionedparcelable/ParcelUtils.class
+androidx/versionedparcelable/VersionedParcel$1.class
+androidx/versionedparcelable/VersionedParcel$ParcelException.class
+androidx/versionedparcelable/VersionedParcel.class
+androidx/versionedparcelable/VersionedParcelParcel.class
+androidx/versionedparcelable/VersionedParcelStream$1.class
+androidx/versionedparcelable/VersionedParcelStream$FieldBuffer.class
+androidx/versionedparcelable/VersionedParcelStream.class
+androidx/versionedparcelable/VersionedParcelable.class
+androidx/versionedparcelable/VersionedParcelize.class

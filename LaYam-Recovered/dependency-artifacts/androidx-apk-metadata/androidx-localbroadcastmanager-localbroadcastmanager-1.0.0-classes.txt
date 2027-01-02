@@ -1,0 +1,4 @@
+androidx/localbroadcastmanager/content/LocalBroadcastManager$1.class
+androidx/localbroadcastmanager/content/LocalBroadcastManager$BroadcastRecord.class
+androidx/localbroadcastmanager/content/LocalBroadcastManager$ReceiverRecord.class
+androidx/localbroadcastmanager/content/LocalBroadcastManager.class

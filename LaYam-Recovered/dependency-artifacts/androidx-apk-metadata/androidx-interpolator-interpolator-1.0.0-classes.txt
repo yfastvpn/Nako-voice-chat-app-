@@ -1,0 +1,4 @@
+androidx/interpolator/view/animation/FastOutLinearInInterpolator.class
+androidx/interpolator/view/animation/FastOutSlowInInterpolator.class
+androidx/interpolator/view/animation/LinearOutSlowInInterpolator.class
+androidx/interpolator/view/animation/LookupTableInterpolator.class

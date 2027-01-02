@@ -1,0 +1,3 @@
+androidx/lifecycle/ViewModelProviders$DefaultFactory.class
+androidx/lifecycle/ViewModelProviders.class
+androidx/lifecycle/ViewModelStores.class

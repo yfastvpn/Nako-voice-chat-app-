@@ -1,0 +1,13 @@
+androidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback$1.class
+androidx/vectordrawable/graphics/drawable/Animatable2Compat$AnimationCallback.class
+androidx/vectordrawable/graphics/drawable/Animatable2Compat.class
+androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat$1.class
+androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat$2.class
+androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat$AnimatedVectorDrawableCompatState.class
+androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat$AnimatedVectorDrawableDelegateState.class
+androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat.class
+androidx/vectordrawable/graphics/drawable/AnimationUtilsCompat.class
+androidx/vectordrawable/graphics/drawable/AnimatorInflaterCompat$PathDataEvaluator.class
+androidx/vectordrawable/graphics/drawable/AnimatorInflaterCompat.class
+androidx/vectordrawable/graphics/drawable/ArgbEvaluator.class
+androidx/vectordrawable/graphics/drawable/PathInterpolatorCompat.class

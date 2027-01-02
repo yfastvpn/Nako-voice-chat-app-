@@ -1,0 +1,11 @@
+androidx/sqlite/db/SimpleSQLiteQuery.class
+androidx/sqlite/db/SupportSQLiteDatabase.class
+androidx/sqlite/db/SupportSQLiteOpenHelper$Callback.class
+androidx/sqlite/db/SupportSQLiteOpenHelper$Configuration$Builder.class
+androidx/sqlite/db/SupportSQLiteOpenHelper$Configuration.class
+androidx/sqlite/db/SupportSQLiteOpenHelper$Factory.class
+androidx/sqlite/db/SupportSQLiteOpenHelper.class
+androidx/sqlite/db/SupportSQLiteProgram.class
+androidx/sqlite/db/SupportSQLiteQuery.class
+androidx/sqlite/db/SupportSQLiteQueryBuilder.class
+androidx/sqlite/db/SupportSQLiteStatement.class

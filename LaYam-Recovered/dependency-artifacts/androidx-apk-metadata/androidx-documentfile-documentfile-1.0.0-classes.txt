@@ -1,0 +1,5 @@
+androidx/documentfile/provider/DocumentFile.class
+androidx/documentfile/provider/DocumentsContractApi19.class
+androidx/documentfile/provider/RawDocumentFile.class
+androidx/documentfile/provider/SingleDocumentFile.class
+androidx/documentfile/provider/TreeDocumentFile.class

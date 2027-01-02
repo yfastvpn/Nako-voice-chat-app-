@@ -1,0 +1,16 @@
+androidx/customview/view/AbsSavedState$1.class
+androidx/customview/view/AbsSavedState$2.class
+androidx/customview/view/AbsSavedState.class
+androidx/customview/widget/ExploreByTouchHelper$1.class
+androidx/customview/widget/ExploreByTouchHelper$2.class
+androidx/customview/widget/ExploreByTouchHelper$MyNodeProvider.class
+androidx/customview/widget/ExploreByTouchHelper.class
+androidx/customview/widget/FocusStrategy$BoundsAdapter.class
+androidx/customview/widget/FocusStrategy$CollectionAdapter.class
+androidx/customview/widget/FocusStrategy$SequentialComparator.class
+androidx/customview/widget/FocusStrategy.class
+androidx/customview/widget/Openable.class
+androidx/customview/widget/ViewDragHelper$1.class
+androidx/customview/widget/ViewDragHelper$2.class
+androidx/customview/widget/ViewDragHelper$Callback.class
+androidx/customview/widget/ViewDragHelper.class

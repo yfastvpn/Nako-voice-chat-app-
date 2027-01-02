@@ -1,0 +1,17 @@
+androidx/emoji2/viewsintegration/EmojiEditTextHelper$HelperInternal.class
+androidx/emoji2/viewsintegration/EmojiEditTextHelper$HelperInternal19.class
+androidx/emoji2/viewsintegration/EmojiEditTextHelper.class
+androidx/emoji2/viewsintegration/EmojiEditableFactory.class
+androidx/emoji2/viewsintegration/EmojiInputConnection$EmojiCompatDeleteHelper.class
+androidx/emoji2/viewsintegration/EmojiInputConnection.class
+androidx/emoji2/viewsintegration/EmojiInputFilter$InitCallbackImpl.class
+androidx/emoji2/viewsintegration/EmojiInputFilter.class
+androidx/emoji2/viewsintegration/EmojiKeyListener$EmojiCompatHandleKeyDownHelper.class
+androidx/emoji2/viewsintegration/EmojiKeyListener.class
+androidx/emoji2/viewsintegration/EmojiTextViewHelper$HelperInternal.class
+androidx/emoji2/viewsintegration/EmojiTextViewHelper$HelperInternal19.class
+androidx/emoji2/viewsintegration/EmojiTextViewHelper$SkippingHelper19.class
+androidx/emoji2/viewsintegration/EmojiTextViewHelper.class
+androidx/emoji2/viewsintegration/EmojiTextWatcher$InitCallbackImpl.class
+androidx/emoji2/viewsintegration/EmojiTextWatcher.class
+androidx/emoji2/viewsintegration/EmojiTransformationMethod.class

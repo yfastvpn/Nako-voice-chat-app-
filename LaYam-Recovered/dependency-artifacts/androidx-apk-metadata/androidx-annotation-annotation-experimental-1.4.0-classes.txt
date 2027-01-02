@@ -1,0 +1,6 @@
+androidx/annotation/OptIn.class
+androidx/annotation/RequiresOptIn$Level.class
+androidx/annotation/RequiresOptIn.class
+androidx/annotation/experimental/Experimental$Level.class
+androidx/annotation/experimental/Experimental.class
+androidx/annotation/experimental/UseExperimental.class

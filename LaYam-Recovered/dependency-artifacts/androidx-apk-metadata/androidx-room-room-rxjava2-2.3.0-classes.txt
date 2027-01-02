@@ -1,0 +1,11 @@
+androidx/room/EmptyResultSetException.class
+androidx/room/RxRoom$1$1.class
+androidx/room/RxRoom$1$2.class
+androidx/room/RxRoom$1.class
+androidx/room/RxRoom$2.class
+androidx/room/RxRoom$3$1.class
+androidx/room/RxRoom$3$2.class
+androidx/room/RxRoom$3.class
+androidx/room/RxRoom$4.class
+androidx/room/RxRoom$5.class
+androidx/room/RxRoom.class

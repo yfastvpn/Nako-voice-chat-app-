@@ -1,0 +1,14 @@
+androidx/coordinatorlayout/widget/CoordinatorLayout$1.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$AttachedBehavior.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$Behavior.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$DefaultBehavior.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$DispatchChangeEvent.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$HierarchyChangeListener.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$LayoutParams.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$OnPreDrawListener.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$SavedState$1.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$SavedState.class
+androidx/coordinatorlayout/widget/CoordinatorLayout$ViewElevationComparator.class
+androidx/coordinatorlayout/widget/CoordinatorLayout.class
+androidx/coordinatorlayout/widget/DirectedAcyclicGraph.class
+androidx/coordinatorlayout/widget/ViewGroupUtils.class

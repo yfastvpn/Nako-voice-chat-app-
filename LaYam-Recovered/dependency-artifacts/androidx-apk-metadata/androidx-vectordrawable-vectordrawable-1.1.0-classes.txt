@@ -1,0 +1,12 @@
+androidx/vectordrawable/graphics/drawable/AndroidResources.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCommon.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$1.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VClipPath.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VFullPath.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VGroup.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VObject.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VPath.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VPathRenderer.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VectorDrawableCompatState.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat$VectorDrawableDelegateState.class
+androidx/vectordrawable/graphics/drawable/VectorDrawableCompat.class

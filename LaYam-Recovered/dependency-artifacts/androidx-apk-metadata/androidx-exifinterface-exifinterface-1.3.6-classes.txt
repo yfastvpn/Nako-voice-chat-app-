@@ -1,0 +1,13 @@
+androidx/exifinterface/media/ExifInterface$1.class
+androidx/exifinterface/media/ExifInterface$ByteOrderedDataInputStream.class
+androidx/exifinterface/media/ExifInterface$ByteOrderedDataOutputStream.class
+androidx/exifinterface/media/ExifInterface$ExifAttribute.class
+androidx/exifinterface/media/ExifInterface$ExifStreamType.class
+androidx/exifinterface/media/ExifInterface$ExifTag.class
+androidx/exifinterface/media/ExifInterface$IfdType.class
+androidx/exifinterface/media/ExifInterface$Rational.class
+androidx/exifinterface/media/ExifInterface$SeekableByteOrderedDataInputStream.class
+androidx/exifinterface/media/ExifInterface.class
+androidx/exifinterface/media/ExifInterfaceUtils$Api21Impl.class
+androidx/exifinterface/media/ExifInterfaceUtils$Api23Impl.class
+androidx/exifinterface/media/ExifInterfaceUtils.class

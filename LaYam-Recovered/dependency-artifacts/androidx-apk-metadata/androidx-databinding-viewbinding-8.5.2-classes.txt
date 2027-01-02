@@ -1,0 +1,2 @@
+androidx/viewbinding/ViewBinding.class
+androidx/viewbinding/ViewBindings.class

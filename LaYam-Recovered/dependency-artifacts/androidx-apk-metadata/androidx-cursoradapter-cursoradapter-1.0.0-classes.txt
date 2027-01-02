@@ -1,0 +1,9 @@
+androidx/cursoradapter/widget/CursorAdapter$ChangeObserver.class
+androidx/cursoradapter/widget/CursorAdapter$MyDataSetObserver.class
+androidx/cursoradapter/widget/CursorAdapter.class
+androidx/cursoradapter/widget/CursorFilter$CursorFilterClient.class
+androidx/cursoradapter/widget/CursorFilter.class
+androidx/cursoradapter/widget/ResourceCursorAdapter.class
+androidx/cursoradapter/widget/SimpleCursorAdapter$CursorToStringConverter.class
+androidx/cursoradapter/widget/SimpleCursorAdapter$ViewBinder.class
+androidx/cursoradapter/widget/SimpleCursorAdapter.class

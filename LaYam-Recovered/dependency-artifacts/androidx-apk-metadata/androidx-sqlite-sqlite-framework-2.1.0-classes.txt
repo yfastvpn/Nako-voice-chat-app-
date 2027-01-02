@@ -1,0 +1,9 @@
+androidx/sqlite/db/framework/FrameworkSQLiteDatabase$1.class
+androidx/sqlite/db/framework/FrameworkSQLiteDatabase$2.class
+androidx/sqlite/db/framework/FrameworkSQLiteDatabase.class
+androidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper$1.class
+androidx/sqlite/db/framework/FrameworkSQLiteOpenHelper$OpenHelper.class
+androidx/sqlite/db/framework/FrameworkSQLiteOpenHelper.class
+androidx/sqlite/db/framework/FrameworkSQLiteOpenHelperFactory.class
+androidx/sqlite/db/framework/FrameworkSQLiteProgram.class
+androidx/sqlite/db/framework/FrameworkSQLiteStatement.class

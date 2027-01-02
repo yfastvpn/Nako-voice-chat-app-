@@ -1,0 +1,6 @@
+androidx/legacy/app/ActionBarDrawerToggle$Delegate.class
+androidx/legacy/app/ActionBarDrawerToggle$DelegateProvider.class
+androidx/legacy/app/ActionBarDrawerToggle$SetIndicatorInfo.class
+androidx/legacy/app/ActionBarDrawerToggle$SlideDrawable.class
+androidx/legacy/app/ActionBarDrawerToggle.class
+androidx/legacy/widget/Space.class
