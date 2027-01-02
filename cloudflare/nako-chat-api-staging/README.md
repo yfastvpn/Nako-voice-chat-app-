@@ -26,7 +26,7 @@ The app reads the existing signed-in Nako access token from preference key `VPT_
 
 ## Health
 
-`GET /health` was live-checked on 2027-01-02 and returned HTTP 200: `status: "ok"`, `database: "ok"`, `sfuSecret: "configured"`, and `turn: "configured"`.
+`GET /health` was live-checked on 2027-01-02 and returned HTTP 200: `status: "ok"`, `database: "ok"`, `sfuSecret: "configured"`, and `turn: "ok"`. The health route actually requests short-lived Cloudflare TURN ICE credentials (60-second test TTL), so `turn: "ok"` verifies live credential issuance, not just secret presence.
 
 ## Safety
 
