@@ -1,3 +1,7 @@
+## Current status — 2027-01-02
+
+The 173 exact Firebase/DataTransport source files were extracted and hashed for recovery analysis, but the temporary import into app/src/main/java was reverted to the APK-decompilation baseline after the build exposed duplicate vendor classes. The exact source JARs remain preserved under dependency-artifacts/firebase-apk-metadata/ and dependency-artifacts/firebase-datatransport/. This report is a source inventory, not a claim that those sources remain in the app compile tree.
+
 # Exact Firebase and DataTransport source restoration
 
 - Sources were extracted only from official Google Maven source JARs for versions recorded in the recovered APK metadata.
