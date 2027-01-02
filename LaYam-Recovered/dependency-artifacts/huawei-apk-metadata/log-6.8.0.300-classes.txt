@@ -1,0 +1,9 @@
+com/huawei/hms/base/log/a.class
+com/huawei/hms/base/log/b.class
+com/huawei/hms/base/log/c.class
+com/huawei/hms/base/log/d.class
+com/huawei/hms/base/log/e.class
+com/huawei/hms/support/log/HMSDebugger.class
+com/huawei/hms/support/log/HMSExtLogger.class
+com/huawei/hms/support/log/HMSLog.class
+com/huawei/hms/support/log/LogLevel.class
