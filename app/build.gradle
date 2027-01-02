@@ -62,19 +62,13 @@ android {
 }
 
 /*
- * Vendor namespaces with exact recovered Maven coordinates are supplied by
- * their version-pinned SDK dependencies. Exclude the APK-decompiled copies
- * from both Java and Kotlin compilation to prevent duplicate vendor classes.
+ * The Android Kotlin plugin also discovers Kotlin files beneath Java source
+ * roots. Filter recovered SDK decompilation copies at the compile task itself;
+ * their exact version-pinned Maven artifacts provide the vendor bytecode.
  */
-kotlin {
-    sourceSets {
-        main {
-            kotlin {
-                srcDirs = ['../LaYam-Recovered/app/src/main/java']
-                exclude 'com/facebook/**', 'com/google/firebase/**'
-            }
-        }
-    }
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    exclude 'com/facebook/**'
+    exclude 'com/google/firebase/**'
 }
 
 dependencies {
