@@ -1,0 +1,10 @@
+com/google/android/exoplayer2/source/smoothstreaming/DefaultSsChunkSource.java
+com/google/android/exoplayer2/source/smoothstreaming/SsChunkSource.java
+com/google/android/exoplayer2/source/smoothstreaming/SsMediaPeriod.java
+com/google/android/exoplayer2/source/smoothstreaming/SsMediaSource.java
+com/google/android/exoplayer2/source/smoothstreaming/manifest/SsManifest.java
+com/google/android/exoplayer2/source/smoothstreaming/manifest/SsManifestParser.java
+com/google/android/exoplayer2/source/smoothstreaming/manifest/package-info.java
+com/google/android/exoplayer2/source/smoothstreaming/offline/SsDownloader.java
+com/google/android/exoplayer2/source/smoothstreaming/offline/package-info.java
+com/google/android/exoplayer2/source/smoothstreaming/package-info.java
