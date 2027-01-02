@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           ROOT="LaYam-Recovered"
-          mkdir -p "$ROOT/decompiled-vendor-sources/facebook" "$ROOT/decompiled-vendor-sources/firebase" "$ROOT/decompiled-vendor-sources/datatransport"
+          mkdir -p "$ROOT/decompiled-vendor-sources/facebook" "$ROOT/decompiled-vendor-sources/firebase" "$ROOT/decompiled-vendor-sources/datatransport" "$ROOT/decompiled-vendor-sources/google-play-services" "$ROOT/decompiled-vendor-sources/exoplayer" "$ROOT/decompiled-vendor-sources/billing" "$ROOT/decompiled-vendor-sources/huawei" "$ROOT/decompiled-vendor-sources/netease-nim"
           if [ -d "$ROOT/app/src/main/java/com/facebook" ]; then
             git mv "$ROOT/app/src/main/java/com/facebook" "$ROOT/decompiled-vendor-sources/facebook/com-facebook"
           fi
@@ -33,12 +33,36 @@ jobs:
             mkdir -p "$ROOT/decompiled-vendor-sources/datatransport/com/google/android"
             git mv "$ROOT/app/src/main/java/com/google/android/datatransport" "$ROOT/decompiled-vendor-sources/datatransport/com/google/android/datatransport"
           fi
+          if [ -d "$ROOT/app/src/main/java/com/google/android/gms" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/google-play-services/com/google/android"
+            git mv "$ROOT/app/src/main/java/com/google/android/gms" "$ROOT/decompiled-vendor-sources/google-play-services/com/google/android/gms"
+          fi
+          if [ -d "$ROOT/app/src/main/java/com/google/android/exoplayer2" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/exoplayer/com/google/android"
+            git mv "$ROOT/app/src/main/java/com/google/android/exoplayer2" "$ROOT/decompiled-vendor-sources/exoplayer/com/google/android/exoplayer2"
+          fi
+          if [ -d "$ROOT/app/src/main/java/com/android/billingclient" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/billing/com/android"
+            git mv "$ROOT/app/src/main/java/com/android/billingclient" "$ROOT/decompiled-vendor-sources/billing/com/android/billingclient"
+          fi
+          if [ -d "$ROOT/app/src/main/java/com/huawei" ]; then
+            git mv "$ROOT/app/src/main/java/com/huawei" "$ROOT/decompiled-vendor-sources/huawei/com-huawei"
+          fi
+          if [ -d "$ROOT/app/src/main/java/com/netease/nimlib" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/netease-nim/com/netease"
+            git mv "$ROOT/app/src/main/java/com/netease/nimlib" "$ROOT/decompiled-vendor-sources/netease-nim/com/netease/nimlib"
+          fi
           python3 - <<'PY'
           from pathlib import Path
           roots = [
               Path("LaYam-Recovered/decompiled-vendor-sources/facebook"),
               Path("LaYam-Recovered/decompiled-vendor-sources/firebase"),
               Path("LaYam-Recovered/decompiled-vendor-sources/datatransport"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/google-play-services"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/exoplayer"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/billing"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/huawei"),
+              Path("LaYam-Recovered/decompiled-vendor-sources/netease-nim"),
           ]
           lines = [
               "# Decompiled vendor source archive",
@@ -66,7 +90,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A LaYam-Recovered/app/src/main/java/com/facebook LaYam-Recovered/app/src/main/java/com/google/firebase LaYam-Recovered/app/src/main/java/com/google/android/datatransport LaYam-Recovered/decompiled-vendor-sources LaYam-Recovered/DECOMPILED-VENDOR-SOURCE-ARCHIVE-2027-01-02.md
+          git add -A LaYam-Recovered/app/src/main/java/com/facebook LaYam-Recovered/app/src/main/java/com/google/firebase LaYam-Recovered/app/src/main/java/com/google/android/datatransport LaYam-Recovered/app/src/main/java/com/google/android/gms LaYam-Recovered/app/src/main/java/com/google/android/exoplayer2 LaYam-Recovered/app/src/main/java/com/android/billingclient LaYam-Recovered/app/src/main/java/com/huawei LaYam-Recovered/app/src/main/java/com/netease/nimlib LaYam-Recovered/decompiled-vendor-sources LaYam-Recovered/DECOMPILED-VENDOR-SOURCE-ARCHIVE-2027-01-02.md
           if git diff --cached --quiet; then
             echo "Vendor source namespaces already separated."
             exit 0
