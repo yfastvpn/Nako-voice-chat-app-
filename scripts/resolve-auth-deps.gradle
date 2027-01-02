@@ -6,8 +6,6 @@ configurations {
     authDexDeps
 }
 dependencies {
-    // Required by the recovered FirebaseInitProvider and ComponentDiscoveryService.
-    authDexDeps 'com.google.firebase:firebase-common:20.1.1'
 }
 tasks.register('copyAuthDexDeps', Copy) {
     from configurations.authDexDeps
