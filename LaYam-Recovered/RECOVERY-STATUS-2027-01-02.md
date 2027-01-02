@@ -74,3 +74,12 @@ Verified gap:
 ## Explicit non-actions
 
 No production deployment, DNS change, database/server mutation, account deletion, purchase, Play Store/AppGallery publishing, or production wallet/payment operation was performed.
+
+
+## Android build attempt — 2027-01-02 (run 53259968590)
+
+- Commit tested: `27113abe9b85d304567d9d039b3a55cadff3ba5f` on `feature/nako-cloudflare-realtime-primary`.
+- Gradle setup, resource filename normalization, duplicate nine-patch resolution, and import inspection passed. `assembleDebug` failed during Java compilation.
+- No GitHub Actions artifacts were produced; no APK is available from this run.
+- Compiler output confirms additional decompiler failures in `u1/b.java` (enum reconstruction), `com/netease/nim/uikit/common/util/string/MD5.java`, `com/google/common/collect/m0.java` (nested enum reconstruction), `com/airbnb/lottie/h0.java` (interface field initializers), `a9/g.java`, `zb/a.java`, `androidx/core/widget/AutoSizeableTextView.java`, `androidx/exifinterface/media/ExifInterface.java`, and `androidx/constraintlayout/core/widgets/ConstraintWidget.java`. Additional compiler diagnostics in the same run may identify further files.
+- These are not safe to resolve by broad package exclusions or guessed substitutions. Recover the corresponding original Smali/source or verify exact replacement artifacts and class/package compatibility before changing build inputs.
