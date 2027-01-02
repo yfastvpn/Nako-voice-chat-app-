@@ -1,0 +1,8 @@
+com/facebook/applinks/AppLinkData$1.class
+com/facebook/applinks/AppLinkData$CompletionHandler.class
+com/facebook/applinks/AppLinkData.class
+com/facebook/applinks/AppLinks.class
+com/facebook/applinks/BuildConfig.class
+com/facebook/applinks/FacebookAppLinkResolver$1.class
+com/facebook/applinks/FacebookAppLinkResolver$2.class
+com/facebook/applinks/FacebookAppLinkResolver.class

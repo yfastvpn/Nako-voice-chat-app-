@@ -1,0 +1,8 @@
+com/facebook/messenger/BuildConfig.class
+com/facebook/messenger/Messenger.class
+com/facebook/messenger/MessengerThreadParams$Origin.class
+com/facebook/messenger/MessengerThreadParams.class
+com/facebook/messenger/MessengerUtils.class
+com/facebook/messenger/ShareToMessengerParams$Companion.class
+com/facebook/messenger/ShareToMessengerParams.class
+com/facebook/messenger/ShareToMessengerParamsBuilder.class
