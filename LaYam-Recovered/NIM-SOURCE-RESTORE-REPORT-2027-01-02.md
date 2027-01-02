@@ -1,3 +1,7 @@
+## Current status — 2027-01-02
+
+The 263 exact NIM public SDK source files were extracted and hashed for recovery analysis, but the temporary import into app/src/main/java was reverted to the APK-decompilation baseline after the build exposed duplicate vendor classes. The exact basesdk source JAR remains preserved under dependency-artifacts/netease-nim-9.21.0/. This report is a source inventory, not a claim that those sources remain in the app compile tree.
+
 # NIM 9.21.0 exact source restoration
 
 - Source files come from the official Maven-published NIM basesdk 9.21.0 source JAR.
