@@ -947,7 +947,7 @@
     iget-object v1, p0, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;->g:Ljava/lang/String;
     new-instance v2, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;
     invoke-direct {v2, p0}, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;-><init>(Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;)V
-    invoke-static {v0, v1, v2}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInEmailPassword(Ljava/lang/String;Ljava/lang/String;Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;)V
+    invoke-static {p0, v0, v1, v2}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInEmailPassword(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;)V
     return-void
 .end method
 
