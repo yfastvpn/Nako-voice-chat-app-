@@ -51,4 +51,5 @@ dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
     // Native WebRTC endpoint for Cloudflare Realtime SFU; Agora remains untouched.
     implementation 'io.github.webrtc-sdk:android:150.7871.10'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
 }
