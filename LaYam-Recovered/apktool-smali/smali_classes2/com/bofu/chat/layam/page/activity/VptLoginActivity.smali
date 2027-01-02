@@ -1042,51 +1042,15 @@
 .method private synthetic d1(Landroid/view/View;)V
     .locals 0
 
-    .line 1
     invoke-virtual {p0}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->S0()Z
 
-    .line 2
-    .line 3
-    .line 4
     move-result p1
 
-    .line 5
-    if-eqz p1, :cond_1
+    if-eqz p1, :facebook_login_done
 
-    .line 6
-    .line 7
-    invoke-virtual {p0, p0}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->a1(Landroid/content/Context;)Z
-
-    .line 8
-    .line 9
-    .line 10
-    move-result p1
-
-    .line 11
-    if-eqz p1, :cond_0
-
-    .line 12
-    .line 13
     invoke-direct {p0}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->m1()V
 
-    .line 14
-    .line 15
-    .line 16
-    goto :goto_0
-
-    .line 17
-    :cond_0
-    const-string p1, "Your phone does not have Facebook installed."
-
-    .line 18
-    .line 19
-    invoke-virtual {p0, p1}, Lcom/bofu/common/base/BaseActivity;->showToast(Ljava/lang/String;)V
-
-    .line 20
-    .line 21
-    .line 22
-    :cond_1
-    :goto_0
+    :facebook_login_done
     return-void
 .end method
 
@@ -7495,6 +7459,14 @@
 
     .line 5
     invoke-super/range {p0 .. p3}, Landroidx/fragment/app/FragmentActivity;->onActivityResult(IILandroid/content/Intent;)V
+
+    iget-object v3, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->k:Lcom/facebook/CallbackManager;
+
+    if-eqz v3, :facebook_dispatch_done
+
+    invoke-interface {v3, p1, p2, p3}, Lcom/facebook/CallbackManager;->onActivityResult(IILandroid/content/Intent;)Z
+
+    :facebook_dispatch_done
 
     .line 6
     .line 7
