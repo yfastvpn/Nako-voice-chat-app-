@@ -2,7 +2,7 @@
 .super Ljava/lang/Object;
 .source "SourceFile"
 
- .implements Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;
+.implements Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;
 .implements Ljava/lang/Runnable;
 
 .field private final activity:Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;
