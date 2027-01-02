@@ -32,3 +32,16 @@ The recovered Java tree contains 12,846 source files across 1,630 declared packa
 No new Gradle dependency was added. Do not select arbitrary latest versions: mismatched AndroidX, Firebase, Huawei HMS, SQLCipher, or Netease/Agora versions can cause duplicate classes, manifest conflicts, native ABI mismatches, or runtime failures. Obtain version evidence from original Gradle/build files, vendor SDK package metadata, or exact matching Maven artifact metadata before changing the scaffold.
 
 APK packaging remains intentionally disabled until the dependency set is verified.
+
+
+## Exact artifact recovery follow-up — 2027-01-02
+
+Clarification: the original source archive still contains no AAR/JAR files. However, exact-version artifacts have since been recovered from their official Maven repositories into this repository's `dependency-artifacts` area and verified against their POM coordinates, archive integrity, class contents, and SHA-256 fingerprints. This does not mean the original Gradle dependency graph or project build files have been recovered.
+
+Verified recovery manifests now cover:
+- NetEase NIM 9.21.0: `basesdk`, `fusionstorage`, `quic`, plus POM-declared Artemis 4.4.3.
+- Firebase/DataTransport APK-marked versions: Firebase Messaging 23.0.7, Firebase DataTransport 18.1.5, Firebase Common 20.1.1, Firebase Components 17.0.0, Transport API 3.0.0, Transport Backend CCT 3.1.8, and Transport Runtime 3.1.8.
+- Google Play Billing 8.0.0: exact POM/AAR metadata and class inventory verified; R8-obfuscated APK class names mean the class-name overlap is not a full binary-equivalence test.
+- SmartRefreshLayout 2.0.3: kernel, Material header, and Classics footer AARs verified by exact module class and SHA-256.
+
+The recovery workflows were made branch-safe and executed on `feature/nako-cloudflare-realtime-primary`; their commit steps found the already-recovered artifacts unchanged. No files were pushed to `main`. No recovered AAR was added to Gradle, and no application source, Agora configuration, signing configuration, or production service was changed. Remaining unresolved dependencies and the original Gradle project/wrapper/lockfiles still block a verified whole-app build.
