@@ -1,0 +1,2 @@
+com/google/firebase/encoders/json/JsonDataEncoderBuilder.java
+com/google/firebase/encoders/json/JsonValueObjectEncoderContext.java

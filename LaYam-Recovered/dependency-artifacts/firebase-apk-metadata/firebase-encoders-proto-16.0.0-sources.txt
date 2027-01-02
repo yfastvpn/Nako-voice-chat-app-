@@ -1,0 +1,6 @@
+com/google/firebase/encoders/proto/LengthCountingOutputStream.java
+com/google/firebase/encoders/proto/ProtoEnum.java
+com/google/firebase/encoders/proto/Protobuf.java
+com/google/firebase/encoders/proto/ProtobufDataEncoderContext.java
+com/google/firebase/encoders/proto/ProtobufEncoder.java
+com/google/firebase/encoders/proto/ProtobufValueEncoderContext.java

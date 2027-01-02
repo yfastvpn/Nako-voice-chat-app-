@@ -1,0 +1,12 @@
+com/google/firebase/encoders/DataEncoder.java
+com/google/firebase/encoders/Encoder.java
+com/google/firebase/encoders/EncodingException.java
+com/google/firebase/encoders/FieldDescriptor.java
+com/google/firebase/encoders/ObjectEncoder.java
+com/google/firebase/encoders/ObjectEncoderContext.java
+com/google/firebase/encoders/ValueEncoder.java
+com/google/firebase/encoders/ValueEncoderContext.java
+com/google/firebase/encoders/annotations/Encodable.java
+com/google/firebase/encoders/annotations/ExtraProperty.java
+com/google/firebase/encoders/config/Configurator.java
+com/google/firebase/encoders/config/EncoderConfig.java
