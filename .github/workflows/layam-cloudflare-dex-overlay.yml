@@ -7,7 +7,6 @@ on:
     paths:
       - '.github/workflows/layam-cloudflare-dex-overlay.yml'
       - 'LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/**'
-      - 'LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.kt'
       - 'LaYam-Recovered/app/src/main/res/**'
       - 'LaYam-Recovered/app/src/main/jniLibs/**'
       - 'app/build.gradle'
@@ -17,7 +16,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 jobs:
   overlay-test-build:
@@ -38,28 +36,45 @@ jobs:
         with:
           gradle-version: '8.13'
 
-      - name: Download verified original LaYam recovery
-        uses: actions/download-artifact@v4
-        with:
-          name: layam-1.7.6-decoded-source-recovery
-          repository: yfastvpn/Nako-voice-chat-app-
-          run-id: 53269400418
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          path: original-recovery
+      - name: Download and verify original 1.7.6 XAPK
+        run: |
+          set -euo pipefail
+          mkdir -p recovery/bundle original-recovery/apks original-recovery/decoded
+          curl -fL --retry 4 --retry-delay 3 --connect-timeout 30 \
+            -A "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36" \
+            "https://drive.usercontent.google.com/download?id=1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ&export=download&confirm=t" \
+            -o recovery/LaYam-1.7.6.xapk
+          echo "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546  recovery/LaYam-1.7.6.xapk" | sha256sum -c -
+          unzip -tq recovery/LaYam-1.7.6.xapk
+          unzip -q recovery/LaYam-1.7.6.xapk -d recovery/bundle
+          cp recovery/bundle/com.bofu.chat.layam.apk original-recovery/apks/
+          cp recovery/bundle/config.arm64_v8a.apk original-recovery/apks/
+          cp recovery/bundle/config.xxhdpi.apk original-recovery/apks/
+          test -s original-recovery/apks/com.bofu.chat.layam.apk
+          test -s original-recovery/apks/config.arm64_v8a.apk
+          test -s original-recovery/apks/config.xxhdpi.apk
 
-      - name: Install APK packaging tools
+      - name: Install APK packaging tools and decode original base
         run: |
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y zip unzip apksigner zipalign aapt
           curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
           java -jar /tmp/apktool.jar --version
+          java -jar /tmp/apktool.jar d -f original-recovery/apks/com.bofu.chat.layam.apk \
+            -o original-recovery/decoded/com.bofu.chat.layam
+          test -s original-recovery/decoded/com.bofu.chat.layam/apktool.yml
           test -d "$ANDROID_HOME/build-tools"
 
       - name: Compile only the five new Cloudflare Kotlin classes
         run: |
           set -euo pipefail
           gradle --no-daemon :app:compileDebugKotlin
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.class
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareSfuMediaClient.class
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareRealtimeApi.class
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/NakoRealtimeAuthToken.class
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/NakoRealtimeTokenProvider.class
 
       - name: Export the exact Gradle compile classpath
         run: |
@@ -81,9 +96,6 @@ jobs:
           EOF
           gradle --no-daemon -I /tmp/export-classpath.init.gradle :app:writeDebugCompileClasspath
           test -s build/debug-compile-classpath.txt
-          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.class
-          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareSfuMediaClient.class
-          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareRealtimeApi.class
 
       - name: Convert only new Kotlin bytecode into an additional DEX
         shell: bash
@@ -121,7 +133,7 @@ jobs:
           while IFS= read -r jar; do
             [ -f "$jar" ] && D8_ARGS+=(--classpath "$jar")
           done < /tmp/dex-classpath/list.txt
-          "$D8" "\${D8_ARGS[@]}" app/build/tmp/kotlin-classes/debug
+          "$D8" ${D8_ARGS[@]} app/build/tmp/kotlin-classes/debug
           test -s /tmp/nako-overlay-dex/classes.dex
           sha256sum /tmp/nako-overlay-dex/classes.dex | tee output/OVERLAY-DEX-SHA256.txt
           strings /tmp/nako-overlay-dex/classes.dex | grep -F 'CloudflareSfuMediaClient'
@@ -132,8 +144,6 @@ jobs:
         run: |
           set -euo pipefail
           DECODED="original-recovery/decoded/com.bofu.chat.layam"
-          test -s "$DECODED/apktool.yml"
-          test -d "$DECODED/smali"
           mkdir -p "$DECODED/res" "$DECODED/lib/arm64-v8a"
           python3 - <<'PY'
           from pathlib import Path
@@ -206,7 +216,7 @@ jobs:
           cp /tmp/layam-cloudflare-unsigned.apk /tmp/layam-cloudflare-with-overlay.apk
           python3 - <<'PY'
           from pathlib import Path
-          import zipfile, shutil
+          import zipfile
           apk=Path("/tmp/layam-cloudflare-with-overlay.apk")
           dexdir=Path("/tmp/nako-overlay-dex")
           with zipfile.ZipFile(apk) as z:
@@ -221,13 +231,13 @@ jobs:
           if not dex_files: raise SystemExit("D8 produced no DEX files")
           with zipfile.ZipFile(apk,"a",compression=zipfile.ZIP_DEFLATED) as z:
               for i,dex in enumerate(dex_files):
-                  name="classes.dex" if next_index+i==1 else f"classes{next_index+i}.dex"
+                  index=next_index+i
+                  name="classes.dex" if index==1 else f"classes{index}.dex"
                   z.write(dex,name)
                   print(f"Added {name} ({dex.stat().st_size} bytes)")
           PY
           unzip -tq /tmp/layam-cloudflare-with-overlay.apk
-          cp /tmp/layam-cloudflare-with-overlay.apk /tmp/layam-cloudflare-aligned.apk
-          zipalign -f 4 /tmp/layam-cloudflare-aligned.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
+          zipalign -f 4 /tmp/layam-cloudflare-with-overlay.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
           aapt dump badging output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk | tee output/APK-BADGING.txt
           grep -F "package: name='com.bofu.chat.layam' versionCode='119' versionName='1.7.6'" output/APK-BADGING.txt
           unzip -l output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk | grep -E 'classes[0-9]*\.dex|lib/arm64-v8a/'
