@@ -79,47 +79,23 @@ public abstract class a {
         if (inputStream == null || context == null) {
             return;
         }
-        String strB = b(context);
-        if (!new File(strB).exists()) {
-            a(strB);
+        String directory = b(context);
+        if (!new File(directory).exists()) {
+            a(directory);
         }
-        File file = new File(strB, "hmsrootcas.bks");
+        File file = new File(directory, "hmsrootcas.bks");
         if (file.exists()) {
             file.delete();
         }
-        ?? r10 = 0;
-        FileOutputStream fileOutputStream = null;
-        try {
-            try {
-                f.e("BksUtil", "write output stream ");
-                FileOutputStream fileOutputStream2 = new FileOutputStream(file);
-                r10 = 2048;
-                try {
-                    byte[] bArr = new byte[2048];
-                    while (true) {
-                        int i10 = inputStream.read(bArr, 0, 2048);
-                        if (i10 == -1) {
-                            break;
-                        } else {
-                            fileOutputStream2.write(bArr, 0, i10);
-                        }
-                    }
-                    e.c(fileOutputStream2);
-                } catch (IOException unused) {
-                    fileOutputStream = fileOutputStream2;
-                    f.d("BksUtil", " IOException");
-                    e.c(fileOutputStream);
-                    r10 = fileOutputStream;
-                } catch (Throwable th) {
-                    th = th;
-                    r10 = fileOutputStream2;
-                    e.c(r10);
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
+        f.e("BksUtil", "write output stream ");
+        try (FileOutputStream output = new FileOutputStream(file)) {
+            byte[] buffer = new byte[2048];
+            int count;
+            while ((count = inputStream.read(buffer, 0, buffer.length)) != -1) {
+                output.write(buffer, 0, count);
             }
-        } catch (IOException unused2) {
+        } catch (IOException error) {
+            f.d("BksUtil", " IOException");
         }
     }
 
