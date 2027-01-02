@@ -15,7 +15,7 @@ public class LiveDataUtils {
 
     /* JADX INFO: Add missing generic type declarations: [In] */
     /* JADX INFO: renamed from: androidx.work.impl.utils.LiveDataUtils$1, reason: invalid class name */
-    public class AnonymousClass1<In, Out> implements Observer<In> {
+    public static class AnonymousClass1<In, Out> implements Observer<In> {
         Out mCurrentOutput = null;
         final /* synthetic */ Object val$lock;
         final /* synthetic */ Function val$mappingMethod;
