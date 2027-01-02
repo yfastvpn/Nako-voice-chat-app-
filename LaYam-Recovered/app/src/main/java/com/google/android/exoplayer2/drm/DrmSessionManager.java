@@ -7,10 +7,6 @@ import com.google.android.exoplayer2.analytics.PlayerId;
 
 /* JADX INFO: loaded from: classes2.dex */
 public interface DrmSessionManager {
-    public static final DrmSessionManager DRM_UNSUPPORTED;
-
-    @Deprecated
-    public static final DrmSessionManager DUMMY;
 
     public interface DrmSessionReference {
         public static final DrmSessionReference EMPTY = new DrmSessionReference() { // from class: com.google.android.exoplayer2.drm.r
@@ -23,8 +19,7 @@ public interface DrmSessionManager {
         void release();
     }
 
-    static {
-        DrmSessionManager drmSessionManager = new DrmSessionManager() { // from class: com.google.android.exoplayer2.drm.DrmSessionManager.1
+    public static final DrmSessionManager DRM_UNSUPPORTED = new DrmSessionManager() { // from class: com.google.android.exoplayer2.drm.DrmSessionManager.1
             @Override // com.google.android.exoplayer2.drm.DrmSessionManager
             @Nullable
             public DrmSession acquireSession(@Nullable DrmSessionEventListener.EventDispatcher eventDispatcher, Format format) {
@@ -57,10 +52,11 @@ public interface DrmSessionManager {
             @Override // com.google.android.exoplayer2.drm.DrmSessionManager
             public void setPlayer(Looper looper, PlayerId playerId) {
             }
-        };
-        DRM_UNSUPPORTED = drmSessionManager;
-        DUMMY = drmSessionManager;
-    }
+        };;
+
+    @Deprecated
+    public static final DrmSessionManager DUMMY = DRM_UNSUPPORTED;
+
 
     @Nullable
     DrmSession acquireSession(@Nullable DrmSessionEventListener.EventDispatcher eventDispatcher, Format format);
