@@ -1236,48 +1236,18 @@
 .end method
 
 .method public J(Landroid/os/Bundle;)V
-    .locals 1
-
-    .line 1
+    .locals 2
     invoke-virtual {p0}, Landroid/app/Activity;->getIntent()Landroid/content/Intent;
-
-    .line 2
-    .line 3
-    .line 4
-    move-result-object p1
-
-    .line 5
-    const-string v0, "email"
-
-    .line 6
-    .line 7
-    invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
-
-    .line 8
-    .line 9
-    .line 10
-    move-result-object p1
-
-    .line 11
-    iput-object p1, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->f:Ljava/lang/String;
-
-    .line 12
-    .line 13
-    return-void
-    .line 14
-    .line 15
-    .line 16
-    .line 17
-    .line 18
-    .line 19
-    .line 20
-    .line 21
-    .line 22
-    const-string v0, "phone_country_code"
-    invoke-virtual {p1, v0}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v0
-    iput-object v0, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->n:Ljava/lang/String;
-
+    const-string v1, "email"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    iput-object v1, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->f:Ljava/lang/String;
+    const-string v1, "phone_country_code"
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->getStringExtra(Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v1
+    iput-object v1, p0, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->n:Ljava/lang/String;
+    return-void
 .end method
 
 .method public initView()V
