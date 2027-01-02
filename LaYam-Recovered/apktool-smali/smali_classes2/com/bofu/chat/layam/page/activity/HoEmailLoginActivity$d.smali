@@ -13,7 +13,7 @@
     return-void
 .end method
 
-.method public onSuccess(Lcom/google/firebase/auth/FirebaseUser;)V
+.method public onSuccess(Ljava/lang/String;Ljava/lang/String;)V
     .locals 1
     iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;->activity:Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;
     invoke-virtual {v0}, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;->t0Legacy()V
