@@ -1,4 +1,4 @@
-# Build validation rerun after exact vendor source restoration on 2027-01-02
+# Build validation rerun after vendor source-tree baseline rollback on 2027-01-02
 name: LaYam Android Build
 
 on:
