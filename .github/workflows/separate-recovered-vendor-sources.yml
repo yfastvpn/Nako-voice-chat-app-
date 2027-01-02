@@ -52,6 +52,10 @@ jobs:
             mkdir -p "$ROOT/decompiled-vendor-sources/netease-nim/com/netease"
             git mv "$ROOT/app/src/main/java/com/netease/nimlib" "$ROOT/decompiled-vendor-sources/netease-nim/com/netease/nimlib"
           fi
+          if [ -d "$ROOT/app/src/main/java/com/netease/yunxin/artemis" ]; then
+            mkdir -p "$ROOT/decompiled-vendor-sources/netease-nim/com/netease/yunxin"
+            git mv "$ROOT/app/src/main/java/com/netease/yunxin/artemis" "$ROOT/decompiled-vendor-sources/netease-nim/com/netease/yunxin/artemis"
+          fi
           python3 - <<'PY'
           from pathlib import Path
           roots = [
