@@ -61,15 +61,15 @@ The artifact recovery workflows were made branch-safe and executed only on featu
 
 ## Further exact source and artifact recovery — 2027-01-02
 
-### Exact public vendor source restoration
+### Exact vendor source archive recovery
 
-The following source files were restored from official/version-matched source JARs, replacing only decompiled files in the matching vendor package namespaces:
-- ExoPlayer 2.18.1: 764 source files restored from 10 official Google Maven source JARs. See `EXOPLAYER-SOURCE-RESTORE-REPORT-2027-01-02.md`.
-- Facebook 17.0.2, Daimajia 2.4, Youth Banner 2.1.0, JessYan AutoSize 1.2.1: 473 source files restored from 12 exact source JARs. See `PUBLIC-SDK-SOURCE-RESTORE-REPORT-2027-01-02.md`.
-- Firebase/DataTransport: 173 source files restored from official Google Maven source JARs. See `FIREBASE-SOURCE-RESTORE-REPORT-2027-01-02.md`.
-- NetEase NIM 9.21.0: 263 public SDK source files restored from the official basesdk source JAR, limited to `com/netease/nimlib/sdk/`. NIM UIKit/private implementation packages were not modified. See `NIM-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+The following exact-version vendor source JARs were recovered, integrity-checked, and inventoried:
+- ExoPlayer 2.18.1: 764 source files across 10 official Google Maven source JARs. See `EXOPLAYER-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+- Facebook 17.0.2, Daimajia 2.4, Youth Banner 2.1.0, JessYan AutoSize 1.2.1: 473 source files across 12 exact source JARs. See `PUBLIC-SDK-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+- Firebase/DataTransport: 173 source files from official Google Maven source JARs. See `FIREBASE-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+- NetEase NIM 9.21.0: 263 public SDK source files from the official basesdk source JAR, limited to `com/netease/nimlib/sdk/`. NIM UIKit/private implementation packages were not modified. See `NIM-SOURCE-RESTORE-REPORT-2027-01-02.md`.
 
-Total exact vendor source files restored in this phase: **1,673**. These are upstream/vendor source files pinned to the APK's version evidence, not newly authored replacements. No Agora source was touched.
+Total exact vendor source files available in the recovered source JARs: **1,673**. A temporary import into app/src/main/java was reverted after a build test exposed duplicate Kotlin/Java classes. The original APK-decompiled app source tree is now restored to its pre-import baseline; exact source JARs and inventories remain archived separately. No Agora source was touched.
 
 ### Additional exact artifact bundles
 
@@ -83,4 +83,4 @@ All recovery and source-restore workflows are restricted to `feature/nako-cloudf
 
 ### Current build limitation
 
-The most recent whole-app build attempts still fail at `:app:compileDebugJavaWithJavac` because additional JADX-generated Java files are syntactically invalid or incomplete (including app/obfuscated classes, Android framework stubs, Google Play Services, Billing, NIM private implementation, image picker, and Agora). Exact ExoPlayer, Firebase, public SDK and NIM public API sources have now been restored, but the build must be rerun against the latest branch after these source changes. Do not claim an APK exists until that build succeeds and install/runtime tests pass.
+A build attempt against the temporary source-import tree failed earlier at `:app:compileDebugKotlin` because exact vendor Kotlin sources were compiled alongside the same APK-decompiled classes, producing redeclarations and missing dependency references. Those temporary imports have now been reverted; exact source JARs remain archived. The whole-app build must be rerun against this clean baseline. After that, any remaining JADX-generated Java failures (including app/obfuscated classes, Android framework stubs, Google Play Services, Billing, NIM private implementation, image picker, and Agora) must be addressed without altering Agora. Do not claim an APK exists until the latest build succeeds and install/runtime tests pass.
