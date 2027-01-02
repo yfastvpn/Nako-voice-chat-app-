@@ -187,57 +187,7 @@
     .line 64
     .line 65
     .line 66
-    const-string v5, "Meta login account info token:"
 
-    .line 67
-    .line 68
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 69
-    .line 70
-    .line 71
-    invoke-virtual {p1}, Lcom/facebook/login/LoginResult;->getAccessToken()Lcom/facebook/AccessToken;
-
-    .line 72
-    .line 73
-    .line 74
-    move-result-object v5
-
-    .line 75
-    invoke-virtual {v5}, Lcom/facebook/AccessToken;->getToken()Ljava/lang/String;
-
-    .line 76
-    .line 77
-    .line 78
-    move-result-object v5
-
-    .line 79
-    invoke-virtual {v2, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    .line 80
-    .line 81
-    .line 82
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    .line 83
-    .line 84
-    .line 85
-    move-result-object v2
-
-    .line 86
-    new-array v5, v1, [Ljava/lang/Object;
-
-    .line 87
-    .line 88
-    aput-object v0, v5, v3
-
-    .line 89
-    .line 90
-    aput-object v2, v5, v4
-
-    .line 91
-    .line 92
-    invoke-static {v5}, Lcom/blankj/utilcode/util/t;->i([Ljava/lang/Object;)V
 
     .line 93
     .line 94
@@ -320,6 +270,12 @@
     .line 135
     .line 136
     move-result-object p1
+
+    invoke-virtual {p1}, Lcom/facebook/AccessToken;->getToken()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInFacebookAccessToken(Ljava/lang/String;)V
 
     .line 137
     iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$k;->a:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
