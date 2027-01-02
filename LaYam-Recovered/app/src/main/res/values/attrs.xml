@@ -3985,4 +3985,24 @@
     <attr name="zoomEnabled" format="boolean">
     </attr>
     <!-- Resource diagnostic rebuild marker; no runtime behavior change. -->
+    <attr name="layout_scrollFlags" format="flags">
+        <flag name="scroll" value="1" />
+        <flag name="exitUntilCollapsed" value="2" />
+        <flag name="enterAlways" value="4" />
+        <flag name="enterAlwaysCollapsed" value="8" />
+        <flag name="snap" value="16" />
+        <flag name="snapMargins" value="32" />
+    </attr>
+    <attr name="layout_collapseMode" format="enum">
+        <enum name="none" value="0" />
+        <enum name="pin" value="1" />
+        <enum name="parallax" value="2" />
+    </attr>
+    <attr name="showAsAction" format="flags">
+        <flag name="never" value="0" />
+        <flag name="ifRoom" value="1" />
+        <flag name="withText" value="2" />
+        <flag name="always" value="4" />
+        <flag name="collapseActionView" value="8" />
+    </attr>
 </resources>
