@@ -1,0 +1,253 @@
+name: LaYam Cloudflare Realtime DEX Overlay Test Build
+
+on:
+  push:
+    branches:
+      - feature/nako-cloudflare-realtime-primary
+    paths:
+      - '.github/workflows/layam-cloudflare-dex-overlay.yml'
+      - 'LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/**'
+      - 'LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.kt'
+      - 'LaYam-Recovered/app/src/main/res/**'
+      - 'LaYam-Recovered/app/src/main/jniLibs/**'
+      - 'app/build.gradle'
+      - 'build.gradle'
+      - 'settings.gradle'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  overlay-test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout selected Nako branch
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Download verified original LaYam recovery
+        uses: actions/download-artifact@v4
+        with:
+          name: layam-1.7.6-decoded-source-recovery
+          repository: yfastvpn/Nako-voice-chat-app-
+          run-id: 53269400418
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          path: original-recovery
+
+      - name: Install APK packaging tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y zip unzip apksigner zipalign aapt
+          curl -fL --retry 3 https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar -o /tmp/apktool.jar
+          java -jar /tmp/apktool.jar --version
+          test -d "$ANDROID_HOME/build-tools"
+
+      - name: Compile only the five new Cloudflare Kotlin classes
+        run: |
+          set -euo pipefail
+          gradle --no-daemon :app:compileDebugKotlin
+
+      - name: Export the exact Gradle compile classpath
+        run: |
+          set -euo pipefail
+          cat > /tmp/export-classpath.init.gradle <<'EOF'
+          allprojects {
+            afterEvaluate {
+              if (project.path == ':app') {
+                tasks.register('writeDebugCompileClasspath') {
+                  doLast {
+                    def files = configurations.getByName('debugCompileClasspath').files
+                    file("$rootDir/build/debug-compile-classpath.txt").text =
+                      files.collect { it.absolutePath }.join(System.lineSeparator())
+                  }
+                }
+              }
+            }
+          }
+          EOF
+          gradle --no-daemon -I /tmp/export-classpath.init.gradle :app:writeDebugCompileClasspath
+          test -s build/debug-compile-classpath.txt
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/page/activity/NakoRealtimeRoomActivity.class
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareSfuMediaClient.class
+          test -f app/build/tmp/kotlin-classes/debug/com/bofu/chat/layam/realtime/CloudflareRealtimeApi.class
+
+      - name: Convert only new Kotlin bytecode into an additional DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dex-classpath /tmp/nako-overlay-dex output
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          src=Path("build/debug-compile-classpath.txt")
+          out=Path("/tmp/dex-classpath")
+          entries=[]
+          for i,line in enumerate(src.read_text().splitlines()):
+              p=Path(line)
+              if not p.exists(): continue
+              if p.suffix == ".jar":
+                  entries.append(str(p))
+              elif p.suffix == ".aar":
+                  target=out/f"aar-{i}"
+                  target.mkdir(parents=True,exist_ok=True)
+                  subprocess.run(["unzip","-q","-o",str(p),"-d",str(target)],check=True)
+                  classes=target/"classes.jar"
+                  if classes.exists(): entries.append(str(classes))
+                  libs=target/"libs"
+                  if libs.exists(): entries.extend(str(x) for x in libs.glob("*.jar"))
+          Path("/tmp/dex-classpath/list.txt").write_text("\n".join(entries))
+          print(f"Resolved {len(entries)} JAR classpath entries for D8")
+          PY
+          BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          D8="$BT/d8"
+          ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar"
+          test -x "$D8"
+          test -f "$ANDROID_JAR"
+          D8_ARGS=(--min-api 23 --lib "$ANDROID_JAR" --output /tmp/nako-overlay-dex)
+          while IFS= read -r jar; do
+            [ -f "$jar" ] && D8_ARGS+=(--classpath "$jar")
+          done < /tmp/dex-classpath/list.txt
+          "$D8" "\${D8_ARGS[@]}" app/build/tmp/kotlin-classes/debug
+          test -s /tmp/nako-overlay-dex/classes.dex
+          sha256sum /tmp/nako-overlay-dex/classes.dex | tee output/OVERLAY-DEX-SHA256.txt
+          strings /tmp/nako-overlay-dex/classes.dex | grep -F 'CloudflareSfuMediaClient'
+          strings /tmp/nako-overlay-dex/classes.dex | grep -F 'NakoRealtimeRoomActivity'
+
+      - name: Rebuild original APK resources and original DEX with Apktool AAPT2
+        shell: bash
+        run: |
+          set -euo pipefail
+          DECODED="original-recovery/decoded/com.bofu.chat.layam"
+          test -s "$DECODED/apktool.yml"
+          test -d "$DECODED/smali"
+          mkdir -p "$DECODED/res" "$DECODED/lib/arm64-v8a"
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, shutil
+          src=Path("LaYam-Recovered/app/src/main/res")
+          dst=Path("original-recovery/decoded/com.bofu.chat.layam/res")
+          added=conflicts=identical=0
+          for f in src.rglob("*"):
+              if not f.is_file(): continue
+              target=dst/f.relative_to(src)
+              target.parent.mkdir(parents=True,exist_ok=True)
+              if not target.exists():
+                  shutil.copy2(f,target); added+=1
+              elif hashlib.sha256(f.read_bytes()).digest()==hashlib.sha256(target.read_bytes()).digest():
+                  identical+=1
+              else:
+                  conflicts+=1
+          libs=Path("LaYam-Recovered/app/src/main/jniLibs/arm64-v8a")
+          libdst=Path("original-recovery/decoded/com.bofu.chat.layam/lib/arm64-v8a")
+          for f in libs.glob("*"):
+              if not f.is_file(): continue
+              target=libdst/f.name
+              if not target.exists():
+                  shutil.copy2(f,target); added+=1
+              elif hashlib.sha256(f.read_bytes()).digest()==hashlib.sha256(target.read_bytes()).digest():
+                  identical+=1
+              else:
+                  conflicts+=1
+          Path("output/SPLIT-MERGE-REPORT.txt").write_text(
+              f"New density/resource/native files added: {added}\n"
+              f"Byte-identical files: {identical}\n"
+              f"Conflicting existing originals preserved: {conflicts}\n"
+              "ABI coverage is limited to the recovered arm64-v8a split.\n")
+          print(f"Split merge: added={added}, identical={identical}, conflicts_preserved={conflicts}")
+          PY
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          manifest=Path("original-recovery/decoded/com.bofu.chat.layam/AndroidManifest.xml")
+          android="http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android",android)
+          tree=ET.parse(manifest); root=tree.getroot()
+          A="{"+android+"}"
+          present={x.get(A+"name") for x in root.findall("uses-permission")}
+          for name in ["android.permission.CAMERA","android.permission.RECORD_AUDIO","android.permission.INTERNET","android.permission.ACCESS_NETWORK_STATE","android.permission.MODIFY_AUDIO_SETTINGS"]:
+              if name not in present:
+                  ET.SubElement(root,"uses-permission",{A+"name":name})
+          app=root.find("application")
+          if app is None: raise SystemExit("Original manifest has no application node")
+          activity_name="com.bofu.chat.layam.page.activity.NakoRealtimeRoomActivity"
+          if not any(x.get(A+"name")==activity_name for x in app.findall("activity")):
+              activity=ET.SubElement(app,"activity",{A+"name":activity_name,A+"exported":"true",A+"screenOrientation":"portrait"})
+              intent=ET.SubElement(activity,"intent-filter")
+              ET.SubElement(intent,"action",{A+"name":"android.intent.action.VIEW"})
+              ET.SubElement(intent,"category",{A+"name":"android.intent.category.DEFAULT"})
+              ET.SubElement(intent,"category",{A+"name":"android.intent.category.BROWSABLE"})
+              ET.SubElement(intent,"data",{A+"scheme":"nako",A+"host":"realtime"})
+          alias_name="com.bofu.chat.layam.NakoRealtimeLauncher"
+          if not any(x.get(A+"name")==alias_name for x in app.findall("activity-alias")):
+              alias=ET.SubElement(app,"activity-alias",{A+"name":alias_name,A+"targetActivity":activity_name,A+"label":"Nako Voice Room",A+"icon":"@mipmap/logo",A+"enabled":"true",A+"exported":"true"})
+              intent=ET.SubElement(alias,"intent-filter")
+              ET.SubElement(intent,"action",{A+"name":"android.intent.action.MAIN"})
+              ET.SubElement(intent,"category",{A+"name":"android.intent.category.LAUNCHER"})
+          tree.write(manifest,encoding="utf-8",xml_declaration=True)
+          print("Patched only Nako room activity, launcher alias, and missing media/network permissions.")
+          PY
+          java -jar /tmp/apktool.jar b --use-aapt2 "$DECODED" -o /tmp/layam-cloudflare-unsigned.apk
+          test -s /tmp/layam-cloudflare-unsigned.apk
+          unzip -tq /tmp/layam-cloudflare-unsigned.apk
+          cp /tmp/layam-cloudflare-unsigned.apk /tmp/layam-cloudflare-with-overlay.apk
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile, shutil
+          apk=Path("/tmp/layam-cloudflare-with-overlay.apk")
+          dexdir=Path("/tmp/nako-overlay-dex")
+          with zipfile.ZipFile(apk) as z:
+              names=z.namelist()
+          existing=[n for n in names if n.startswith("classes") and n.endswith(".dex")]
+          indices=[]
+          for n in existing:
+              if n=="classes.dex": indices.append(1)
+              elif n[7:-4].isdigit(): indices.append(int(n[7:-4]))
+          next_index=max(indices,default=0)+1
+          dex_files=sorted(dexdir.glob("classes*.dex"))
+          if not dex_files: raise SystemExit("D8 produced no DEX files")
+          with zipfile.ZipFile(apk,"a",compression=zipfile.ZIP_DEFLATED) as z:
+              for i,dex in enumerate(dex_files):
+                  name="classes.dex" if next_index+i==1 else f"classes{next_index+i}.dex"
+                  z.write(dex,name)
+                  print(f"Added {name} ({dex.stat().st_size} bytes)")
+          PY
+          unzip -tq /tmp/layam-cloudflare-with-overlay.apk
+          cp /tmp/layam-cloudflare-with-overlay.apk /tmp/layam-cloudflare-aligned.apk
+          zipalign -f 4 /tmp/layam-cloudflare-aligned.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
+          aapt dump badging output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk | tee output/APK-BADGING.txt
+          grep -F "package: name='com.bofu.chat.layam' versionCode='119' versionName='1.7.6'" output/APK-BADGING.txt
+          unzip -l output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk | grep -E 'classes[0-9]*\.dex|lib/arm64-v8a/'
+
+      - name: Sign test build with temporary CI debug key and validate
+        run: |
+          set -euo pipefail
+          keytool -genkeypair -v -keystore /tmp/layam-ci-debug.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LaYam CI Test,O=Local Test,C=US"
+          apksigner sign --ks /tmp/layam-ci-debug.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
+          apksigner verify --verbose --print-certs output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/SIGNATURE-VERIFICATION.txt
+          aapt dump badging output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/APK-BADGING-FINAL.txt
+          unzip -t output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk > output/ZIP-INTEGRITY.txt
+          sha256sum output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/APK-SHA256.txt
+          echo "CI debug signature only; not signed with the original developer key. Arm64-v8a native split was merged; physical-device installation and call testing remain required." > output/TEST-LIMITATIONS.txt
+
+      - name: Upload DEX overlay test build and validation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaYam-1.7.6-Cloudflare-Realtime-Dex-Overlay-Test
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
