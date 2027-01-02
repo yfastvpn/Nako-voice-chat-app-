@@ -190,11 +190,11 @@ jobs:
             exit 1
           fi
           MANIFEST_TREE="$("$ANDROID_BUILD_TOOLS/aapt" dump xmltree "$APK" AndroidManifest.xml)"
-grep -Fq "com.yfast.nako.firebaseinitprovider" <<< "$MANIFEST_TREE"
-if grep -Fq "com.google.firebase.firebaseinitprovider" <<< "$MANIFEST_TREE"; then
-  echo "Invalid FirebaseInitProvider placeholder authority remains in APK" >&2
-  exit 1
-fi
+          grep -Fq "com.yfast.nako.firebaseinitprovider" <<< "$MANIFEST_TREE"
+          if grep -Fq "com.google.firebase.firebaseinitprovider" <<< "$MANIFEST_TREE"; then
+            echo "Invalid FirebaseInitProvider placeholder authority remains in APK" >&2
+            exit 1
+          fi
 
       - name: Upload recovered debug APK
         if: success()
