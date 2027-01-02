@@ -73,7 +73,7 @@ class NakoRealtimeRoomActivity : Activity() {
         val content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         status = TextView(this).apply { text = "Nako Chat • Cloudflare Realtime"; textSize = 16f }
         roomInput = EditText(this).apply { hint = "Room ID to join" }
-        inviteInput = EditText(this).apply { hint = "Invite user ID (voice/video call)" }
+        inviteInput = EditText(this).apply { hint = "User ID to invite or manage speaker" }
         content.addView(status)
         content.addView(roomInput)
         content.addView(inviteInput)
@@ -92,6 +92,8 @@ class NakoRealtimeRoomActivity : Activity() {
             status.text = if (cameraOn) "Camera on" else "Camera off"
         })
         content.addView(actionButton("Switch Camera") { media?.switchCamera() })
+        content.addView(actionButton("Promote to Speaker") { changeSpeakerRole(true) })
+        content.addView(actionButton("Make Listener") { changeSpeakerRole(false) })
         content.addView(actionButton("Leave Room / End Call") { leaveRoom() })
         localVideo = SurfaceViewRenderer(this)
         remoteVideo = SurfaceViewRenderer(this)
@@ -164,6 +166,25 @@ class NakoRealtimeRoomActivity : Activity() {
                 }
             } catch (error: Exception) {
                 status.text = "Could not join room: ${error.message}"
+            }
+        }
+    }
+
+
+    private fun changeSpeakerRole(speaker: Boolean) {
+        val id = roomId ?: return
+        val targetUser = inviteInput.text.toString().trim()
+        if (targetUser.isBlank()) {
+            status.text = "Enter the participant's Nako user ID."
+            return
+        }
+        uiScope.launch {
+            try {
+                token = tokenProvider.issue(appAccessToken)
+                api.setSpeaker(token, id, targetUser, speaker)
+                status.text = if (speaker) "Participant promoted to speaker." else "Participant changed to listener."
+            } catch (error: Exception) {
+                status.text = "Could not change participant role: ${error.message}"
             }
         }
     }
