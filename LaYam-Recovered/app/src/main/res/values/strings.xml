@@ -231,7 +231,7 @@
     <string name="android_animations_lib_name">AndroidAnimations</string>
     <string name="androidx_startup">androidx.startup</string>
     <string name="app_error">App Error</string>
-    <string name="app_name">Nako chat</string>
+    <string name="app_name">Nako Chat</string>
     <string name="appbar_scrolling_view_behavior">com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior</string>
     <string name="application_has_been_submitted">Application has been submitted</string>
     <string name="application_record">Application Record</string>
