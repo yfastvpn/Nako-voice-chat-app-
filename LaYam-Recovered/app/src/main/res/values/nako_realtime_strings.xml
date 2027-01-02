@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nako_realtime_short_label">Realtime Room</string>
+    <string name="nako_realtime_long_label">Open Nako Realtime Room</string>
+</resources>
