@@ -64,9 +64,7 @@ class CloudflareSfuMediaClient(
         PeerConnectionFactory.initialize(
             PeerConnectionFactory.InitializationOptions.builder(appContext).createInitializationOptions()
         )
-        val audioModule = org.webrtc.JavaAudioDeviceModule.builder(appContext).createAudioDeviceModule()
         factory = PeerConnectionFactory.builder()
-            .setAudioDeviceModule(audioModule)
             .setVideoEncoderFactory(DefaultVideoEncoderFactory(egl.eglBaseContext, true, true))
             .setVideoDecoderFactory(DefaultVideoDecoderFactory(egl.eglBaseContext))
             .createPeerConnectionFactory()
