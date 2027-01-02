@@ -1,0 +1,110 @@
+name: Restore exact Firebase and DataTransport sources
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/restore-firebase-original-sources.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore official Firebase and DataTransport sources
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+
+          roots = ("com/google/firebase/", "com/google/android/datatransport/")
+          dirs = [
+              Path("LaYam-Recovered/dependency-artifacts/firebase-apk-metadata"),
+              Path("LaYam-Recovered/dependency-artifacts/firebase-datatransport"),
+          ]
+          jars = sorted({p for d in dirs for p in d.glob("*-sources.jar")})
+          if not jars:
+              raise SystemExit("No exact Firebase/DataTransport source JARs were recovered.")
+          source_root = Path("LaYam-Recovered/app/src/main/java")
+          staged = {}
+          for jar_path in jars:
+              with zipfile.ZipFile(jar_path) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt source JAR {jar_path}: {bad}")
+                  for member in archive.namelist():
+                      if not member.endswith((".java", ".kt")) or not member.startswith(roots):
+                          continue
+                      if member.rsplit("/", 1)[-1] in ("R.java", "BuildConfig.java", "Manifest.java"):
+                          continue
+                      if member.startswith("/") or ".." in Path(member).parts:
+                          raise SystemExit(f"Unsafe source path in {jar_path}: {member}")
+                      data = archive.read(member)
+                      digest = hashlib.sha256(data).hexdigest()
+                      previous = staged.get(member)
+                      if previous and previous[0] != digest:
+                          raise SystemExit(f"Conflicting exact source for {member}: {previous[1]} vs {jar_path.name}")
+                      staged[member] = (digest, jar_path.name, data)
+
+          restored, unchanged = [], []
+          for member, (digest, origin, data) in sorted(staged.items()):
+              target = source_root / member
+              target.parent.mkdir(parents=True, exist_ok=True)
+              old_digest = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+              if old_digest == digest:
+                  unchanged.append(member)
+                  continue
+              target.write_bytes(data)
+              restored.append((member, old_digest, digest, origin))
+
+          report = [
+              "# Exact Firebase and DataTransport source restoration",
+              "",
+              "- Sources were extracted only from official Google Maven source JARs for versions recorded in the recovered APK metadata.",
+              "- Replaced decompiler output only within com/google/firebase and com/google/android/datatransport.",
+              "- No Agora, app-owned, ExoPlayer, Facebook, Google Play Services, Huawei, NIM, or other vendor source was changed.",
+              "- No Gradle dependency declarations were changed.",
+              "",
+              f"- Source JARs inspected: {len(jars)}",
+              f"- Unique exact source files: {len(staged)}",
+              f"- Recovered/replaced files: {len(restored)}",
+              f"- Already byte-identical files: {len(unchanged)}",
+              "",
+              "| File | Previous SHA-256 | Recovered SHA-256 | Source JAR |",
+              "|---|---|---|---|",
+          ]
+          for member, old, new, origin in restored:
+              report.append(f"| {member} | {old or 'not-present'} | {new} | {origin} |")
+          report += [
+              "",
+              "- Generated R.java, BuildConfig.java, and Manifest.java files were not copied.",
+              "- Conflicting duplicate source paths cause the workflow to stop without committing.",
+              "- No APK was built by this source-restoration workflow.",
+          ]
+          Path("LaYam-Recovered/FIREBASE-SOURCE-RESTORE-REPORT-2027-01-02.md").write_text(chr(10).join(report) + chr(10), encoding="utf-8")
+          print(f"RESTORED {len(restored)} Firebase/DataTransport sources; unchanged={len(unchanged)}; total={len(staged)}")
+          PY
+
+      - name: Commit restored exact vendor sources
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/app/src/main/java/com/google/firebase LaYam-Recovered/app/src/main/java/com/google/android/datatransport LaYam-Recovered/FIREBASE-SOURCE-RESTORE-REPORT-2027-01-02.md
+          if git diff --cached --quiet; then
+            echo "No source changes."
+            exit 0
+          fi
+          git commit -m "Restore exact Firebase and DataTransport sources"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
