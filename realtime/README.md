@@ -92,3 +92,31 @@ Cloudflare officially documents that its TURN service can be used with a user's 
 - The current Cloudflare Realtime SFU staging Worker remains deployed and unchanged.
 - No LiveKit server URL, host, API key, or API secret was found in the Nako repository or the prior project setup. A LiveKit server deployment/token endpoint cannot be completed or tested without a reachable LiveKit server and server-side credentials.
 - Do not claim LiveKit is connected or calls are live until one of the two designs above is selected, configured, and tested on two devices.
+
+
+## LiveKit integration selected (2027-01-02)
+
+The selected app media architecture is **LiveKit Server + LiveKit Android SDK**. Cloudflare Workers/D1 remain the Nako control plane for authentication, room authorization, and short-lived LiveKit token issuance. Cloudflare Realtime SFU is a separate product and cannot be inserted as LiveKit's media SFU; the earlier Cloudflare SFU staging prototype is retained but is not the media route for the LiveKit client.
+
+### Implemented in this branch
+
+- Added `io.livekit:livekit-android:2.32.0` to the Android Gradle dependencies.
+- Added and deployed `nako-livekit-token-staging`, a Cloudflare Worker that verifies the existing Nako realtime bearer token and issues a 15-minute room-scoped LiveKit JWT.
+- Worker URL: `https://nako-livekit-token-staging.soverixnet.workers.dev`.
+- Worker is intentionally in degraded state until the dedicated LiveKit host and credentials are configured.
+- Existing Agora dependencies, SDK files, app integration and settings are untouched.
+
+### Required to make media actually connect
+
+1. Provision a dedicated Nako LiveKit Server host. Do not reuse the SYQA VPS or any Sharika resources.
+2. Configure a public DNS hostname and TLS for the LiveKit signaling endpoint.
+3. Set Cloudflare Worker variables/secrets on `nako-livekit-token-staging`: `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET`. The API secret must never enter Git or the APK.
+4. Add the Android LiveKit Room client to the existing voice-room/direct-call UI, preserving the original UI and Agora code untouched.
+5. Test room creation, publish/subscribe, audio routing, camera, reconnection, and two-device calls on Wi-Fi and mobile data.
+
+LiveKit requires a reachable signaling endpoint and a valid JWT signed by its API secret. Its self-hosted deployment also needs public networking, TLS, and UDP media ports. Cloudflare TURN is a relay, not an SFU; it can be evaluated as an additional ICE relay after the LiveKit host is working. Do not mark the integration live until end-to-end device tests pass.
+
+Official references:
+- LiveKit self-host deployment: https://docs.livekit.io/transport/self-hosting/deployment/
+- LiveKit access tokens: https://docs.livekit.io/frontends/reference/tokens-grants/
+- Cloudflare TURN with an external SFU: https://developers.cloudflare.com/realtime/turn/
