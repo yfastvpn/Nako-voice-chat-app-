@@ -77,6 +77,52 @@ jobs:
               mv "$base.9.png" "$base.png"
             fi
           done
+      - name: Normalize decompiled numeric Android style values
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          path = Path("LaYam-Recovered/app/src/main/res/values/styles.xml")
+          text = path.read_text()
+          mappings = {
+              "android:gravity": {
+                  "0x30": "top", "0x11": "center", "0x10": "center_vertical",
+                  "0x1": "center_horizontal", "0x51": "bottom|center_horizontal",
+                  "0x800013": "start|center_vertical", "0x3": "left"
+              },
+              "android:layout_gravity": {
+                  "0x10": "center_vertical", "0x11": "center",
+                  "0x1": "center_horizontal", "0x800013": "start|center_vertical",
+                  "0x800055": "end|bottom"
+              },
+              "android:layout_width": {"-1": "match_parent", "-2": "wrap_content"},
+              "android:layout_height": {"-1": "match_parent", "-2": "wrap_content"},
+              "android:textStyle": {"0x1": "bold", "0x0": "normal"},
+              "android:scaleType": {"3": "fitCenter", "1": "fitXY"},
+              "android:ellipsize": {"3": "end"},
+              "android:orientation": {"1": "vertical", "0": "horizontal"},
+              "android:windowSoftInputMode": {"0x20": "adjustPan"},
+              "android:textDirection": {"5": "locale"},
+              "android:textAlignment": {"5": "viewStart", "6": "viewEnd", "4": "center", "1": "gravity"},
+              "android:breakStrategy": {"0": "simple", "1": "high_quality"},
+              "android:hyphenationFrequency": {"0": "none"},
+              "android:datePickerMode": {"2": "calendar", "1": "spinner"},
+              "android:descendantFocusability": {"2": "blocksDescendants"},
+              "android:importantForAccessibility": {"2": "no"},
+              "android:typeface": {"1": "sans"},
+              "android:fadingEdge": {"0x0": "none"},
+              "android:overScrollMode": {"1": "ifContentScrolls"},
+              "android:inputType": {"0x2": "number"},
+              "android:screenOrientation": {"1": "portrait"}
+          }
+          for name, values in mappings.items():
+              for raw, symbolic in values.items():
+                  pattern = r'(<item name="' + re.escape(name) + r'">)\s*' + re.escape(raw) + r'\s*(</item>)'
+                  text = re.sub(pattern, lambda match: match.group(1) + symbolic + match.group(2), text)
+          path.write_text(text)
+          PY
       - name: Inspect recovered Java imports
         shell: bash
         run: |
