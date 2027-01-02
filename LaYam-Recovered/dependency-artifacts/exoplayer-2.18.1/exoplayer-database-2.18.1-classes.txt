@@ -1,0 +1,8 @@
+com/google/android/exoplayer2/database/BuildConfig.class
+com/google/android/exoplayer2/database/DatabaseIOException.class
+com/google/android/exoplayer2/database/DatabaseProvider.class
+com/google/android/exoplayer2/database/DefaultDatabaseProvider.class
+com/google/android/exoplayer2/database/ExoDatabaseProvider.class
+com/google/android/exoplayer2/database/StandaloneDatabaseProvider.class
+com/google/android/exoplayer2/database/VersionTable.class
+com/google/android/exoplayer2/database/package-info.class
