@@ -2095,12 +2095,7 @@
     </attr>
     <attr name="layout_behavior" format="string">
     </attr>
-    <attr name="layout_collapseMode">
-        <enum name="none" value="0" />
-        <enum name="pin" value="1" />
-        <enum name="parallax" value="2" />
-    </attr>
-    <attr name="layout_collapseParallaxMultiplier" format="float">
+<attr name="layout_collapseParallaxMultiplier" format="float">
     </attr>
     <attr name="layout_constrainedHeight" format="boolean">
     </attr>
@@ -2310,16 +2305,7 @@
         <enum name="none" value="0" />
         <enum name="compress" value="1" />
     </attr>
-    <attr name="layout_scrollFlags">
-        <flag name="noScroll" value="0x0" />
-        <flag name="scroll" value="0x1" />
-        <flag name="exitUntilCollapsed" value="0x2" />
-        <flag name="enterAlways" value="0x4" />
-        <flag name="enterAlwaysCollapsed" value="0x8" />
-        <flag name="snap" value="0x10" />
-        <flag name="snapMargins" value="0x20" />
-    </attr>
-    <attr name="layout_scrollInterpolator" format="reference">
+<attr name="layout_scrollInterpolator" format="reference">
     </attr>
     <attr name="layout_srlBackgroundColor" format="color">
     </attr>
@@ -3232,14 +3218,7 @@
         <enum name="outward" value="1" />
         <enum name="inward" value="2" />
     </attr>
-    <attr name="showAsAction">
-        <flag name="never" value="0" />
-        <flag name="ifRoom" value="1" />
-        <flag name="always" value="2" />
-        <flag name="withText" value="4" />
-        <flag name="collapseActionView" value="8" />
-    </attr>
-    <attr name="showCircle" format="boolean">
+<attr name="showCircle" format="boolean">
     </attr>
     <attr name="showCross" format="boolean">
     </attr>
