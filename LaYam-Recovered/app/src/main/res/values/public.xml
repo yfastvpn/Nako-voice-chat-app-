@@ -513,7 +513,6 @@
     <public type="attr" name="coordinatorLayoutStyle" id="0x7f040188" />
     <public type="attr" name="cornerFamily" id="0x7f040189" />
     <public type="attr" name="cornerFamilyBottomLeft" id="0x7f04018a" />
-    <public type="attr" name="cornerFamilyBottomRight" id="0x7f04018b" />
     <public type="attr" name="cornerRadius" id="0x7f04018e" />
     <public type="attr" name="cornerSize" id="0x7f04018f" />
     <public type="attr" name="cornerSizeBottomLeft" id="0x7f040190" />
@@ -611,7 +610,6 @@
     <public type="attr" name="endIconContentDescription" id="0x7f0401ec" />
     <public type="attr" name="endIconDrawable" id="0x7f0401ed" />
     <public type="attr" name="endIconTint" id="0x7f0401ef" />
-    <public type="attr" name="endIconTintMode" id="0x7f0401f0" />
     <public type="attr" name="enforceMaterialTheme" id="0x7f0401f1" />
     <public type="attr" name="enforceTextAppearance" id="0x7f0401f2" />
     <public type="attr" name="ensureMinTouchTargetSize" id="0x7f0401f3" />
@@ -1614,7 +1612,6 @@
     <public type="attr" name="switchTextAppearance" id="0x7f0405e3" />
     <public type="attr" name="tabBackground" id="0x7f0405e4" />
     <public type="attr" name="tabContentStart" id="0x7f0405e5" />
-    <public type="attr" name="tabGravity" id="0x7f0405e6" />
     <public type="attr" name="tabIconTint" id="0x7f0405e7" />
     <public type="attr" name="tabIconTintMode" id="0x7f0405e8" />
     <public type="attr" name="tabIndicator" id="0x7f0405e9" />
