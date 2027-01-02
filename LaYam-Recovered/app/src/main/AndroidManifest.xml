@@ -992,7 +992,7 @@
         <provider
             android:name="com.google.firebase.provider.FirebaseInitProvider"
             android:exported="false"
-            android:authorities="com.yfast.nako.firebaseinitprovider"
+            android:authorities="com.google.firebase.firebaseinitprovider"
             tools:replace="android:authorities"
             android:initOrder="100"
             android:directBootAware="true"/>
