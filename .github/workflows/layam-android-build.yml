@@ -121,6 +121,16 @@ jobs:
               for raw, symbolic in values.items():
                   pattern = r'(<item name="' + re.escape(name) + r'">)\s*' + re.escape(raw) + r'\s*(</item>)'
                   text = re.sub(pattern, lambda match: match.group(1) + symbolic + match.group(2), text)
+          recovered_drawables = {
+              "?unknown_ref: 7f08002b": "@drawable/abc_list_divider_mtrl_alpha",
+              "?unknown_ref: 7f080036": "@drawable/abc_menu_hardkey_panel_mtrl_mult",
+              "?unknown_ref: 7f080006": "@drawable/abc_ab_share_pack_mtrl_alpha",
+              "?unknown_ref: 7f080048": "@drawable/abc_switch_track_mtrl_alpha",
+              "?unknown_ref: 7f08001e": "@drawable/abc_ic_commit_search_api_mtrl_alpha",
+              "?unknown_ref: 7f08068a": "@drawable/abc_ic_clear_material"
+          }
+          for raw, drawable in recovered_drawables.items():
+              text = text.replace(raw, drawable)
           path.write_text(text)
           PY
       - name: Inspect recovered Java imports
