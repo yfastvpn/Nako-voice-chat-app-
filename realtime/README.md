@@ -6,7 +6,7 @@ Updated: 2027-01-02
 
 - **Cloudflare Realtime SFU is the only new media integration** for voice rooms, one-to-one voice calls, and video calls.
 - No separate VPS or self-hosted media server is required. Cloudflare operates the SFU.
-- Android uses native WebRTC PeerConnection APIs; it must not use the LiveKit SDK.
+- Android uses native WebRTC PeerConnection APIs directly against Cloudflare Realtime SFU.
 - Cloudflare Workers + D1 handle Nako authentication, room membership, authorization, session metadata, and track discovery.
 - Existing Agora SDK, native code, configuration, and app behavior are explicitly out of scope and remain untouched. No Agora fallback or migration is being implemented.
 
@@ -59,7 +59,7 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Nako auth token issuance/verification exists.
 - [x] Staging D1 room/member/invite/session/publication schema exists.
 - [x] Worker routes for room authorization, SFU session creation, publish/subscribe, renegotiation, and cleanup exist.
-- [x] Replaced the LiveKit Android dependency with a native WebRTC Android dependency.
+- [x] Added the native WebRTC Android dependency.
 - [x] Added a native Cloudflare SFU API client, WebRTC publisher/subscriber engine, signed-in token bridge, short-lived realtime token exchange, and standalone voice/video room Activity.
 - [x] Registered a `nako://realtime?room_id=...` deep link for joining rooms.
 - [x] Added a `Share Room Link` action so users can send the deep link through their phone's share sheet.
