@@ -1,0 +1,16 @@
+repositories {
+    google()
+    mavenCentral()
+}
+configurations {
+    authDexDeps
+}
+dependencies {
+    authDexDeps 'com.google.firebase:firebase-auth:24.1.0'
+    authDexDeps 'com.google.android.gms:play-services-auth:21.4.0'
+    authDexDeps 'androidx.annotation:annotation:1.9.1'
+}
+tasks.register('copyAuthDexDeps', Copy) {
+    from configurations.authDexDeps
+    into "\${buildDir}/auth-dex-deps"
+}
