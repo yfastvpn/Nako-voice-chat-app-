@@ -2495,13 +2495,6 @@
     </attr>
     <attr name="passwordToggleTint" format="color">
     </attr>
-    <attr name="passwordToggleTintMode" format="enum">
-        <enum name="src_over" value="3" />
-        <enum name="src_in" value="5" />
-        <enum name="src_atop" value="9" />
-        <enum name="multiply" value="14" />
-        <enum name="screen" value="15" />
-    </attr>
     <attr name="pathMotionArc" format="enum">
         <enum name="none" value="0" />
         <enum name="startVertical" value="1" />
