@@ -21,7 +21,7 @@ android {
     sourceSets {
         main {
             manifest.srcFile '../LaYam-Recovered/app/src/main/AndroidManifest.xml'
-            java.srcDirs = ['../LaYam-Recovered/app/src/main/java']
+            java.srcDirs = ['../LaYam-Recovered/app/src/main/java', 'src/compat/java']
             // Decompiled APK dumps can contain copies of Android framework API stubs.
             // Compile against the Android SDK instead; retain android/support generated
             // compatibility sources because app code may reference their Binder contracts.
