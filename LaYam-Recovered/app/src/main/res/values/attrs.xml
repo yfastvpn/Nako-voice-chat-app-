@@ -737,37 +737,6 @@
     </attr>
     <attr name="colorTertiaryContainer" format="color">
     </attr>
-    <attr name="com_facebook_auxiliary_view_position" format="enum">
-        <enum name="bottom" value="0" />
-        <enum name="inline" value="1" />
-        <enum name="top" value="2" />
-    </attr>
-    <attr name="com_facebook_confirm_logout" format="boolean">
-    </attr>
-    <attr name="com_facebook_foreground_color" format="color">
-    </attr>
-    <attr name="com_facebook_horizontal_alignment" format="enum">
-        <enum name="center" value="0" />
-        <enum name="left" value="1" />
-        <enum name="right" value="2" />
-    </attr>
-    <attr name="com_facebook_is_cropped" format="boolean">
-    </attr>
-    <attr name="com_facebook_login_button_radius" format="dimension">
-    </attr>
-    <attr name="com_facebook_login_button_transparency" format="integer">
-    </attr>
-    <attr name="com_facebook_login_text" format="string">
-    </attr>
-    <attr name="com_facebook_logout_text" format="string">
-    </attr>
-    <attr name="com_facebook_object_id" format="string">
-    </attr>
-    <attr name="com_facebook_style" format="enum">
-        <enum name="standard" value="0" />
-        <enum name="button" value="1" />
-        <enum name="box_count" value="2" />
-    </attr>
     <attr name="commitIcon" format="reference">
     </attr>
     <attr name="constraintSet" format="reference">
