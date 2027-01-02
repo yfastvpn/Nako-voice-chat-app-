@@ -5,8 +5,7 @@ Updated: 2027-01-02
 ## Provider decision
 
 - Primary provider for voice rooms, one-to-one voice calls, and video calls: **Cloudflare Realtime SFU**.
-- **Agora stays installed for testing/diagnostics only**. It is not the normal production route, and automatic fallback to Agora is disabled so a Cloudflare failure cannot silently create Agora charges.
-- No Agora paid plan or purchase is assumed.
+- **Agora is out of scope for this change.** Existing Agora SDK, native code, configuration, and behavior are left untouched. No new Agora integration, fallback, or paid plan is being configured.
 
 ## Dedicated Cloudflare staging resources
 
@@ -74,3 +73,22 @@ Cloudflare Realtime SFU and TURN share a monthly 1,000 GB free egress allowance;
 - [ ] Production cutover separately approved and completed.
 
 No production SFU, production API Worker, DNS, or existing Agora configuration was changed.
+
+
+## LiveKit compatibility boundary (verified 2027-01-02)
+
+Cloudflare Realtime SFU and LiveKit Server are two separate SFU implementations. A LiveKit Android Room client cannot connect directly to a Cloudflare Realtime SFU endpoint: LiveKit uses its own signaling/WebSocket protocol and room/token model, while Cloudflare Realtime SFU exposes its own Connection API and SDP/track lifecycle. They cannot be combined by simply pointing the LiveKit SDK at the Cloudflare SFU URL.
+
+There are two valid designs:
+
+1. **LiveKit media server + Cloudflare services:** run LiveKit Server on a VPS/host; use Cloudflare Workers + D1 for Nako authentication, room permissions and LiveKit access-token issuance; use Cloudflare DNS for the signaling hostname and Cloudflare Realtime TURN credentials as ICE relay servers where needed. Media connects to LiveKit directly (or via TURN), not through the Cloudflare SFU.
+2. **Cloudflare Realtime SFU:** keep the current Cloudflare SFU Connection API as the media plane and implement the Android client with native WebRTC PeerConnection/SDP/track handling. The LiveKit Android Room SDK is not used for this path.
+
+Cloudflare officially documents that its TURN service can be used with a user's own SFU, and distinguishes TURN relay from SFU forwarding. A TURN server does not replace an SFU.
+
+### Current state after the latest request
+
+- Existing Agora source and settings remain unchanged; the provider policy no longer declares Agora as an active backup or fallback.
+- The current Cloudflare Realtime SFU staging Worker remains deployed and unchanged.
+- No LiveKit server URL, host, API key, or API secret was found in the Nako repository or the prior project setup. A LiveKit server deployment/token endpoint cannot be completed or tested without a reachable LiveKit server and server-side credentials.
+- Do not claim LiveKit is connected or calls are live until one of the two designs above is selected, configured, and tested on two devices.
