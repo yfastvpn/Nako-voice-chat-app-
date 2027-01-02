@@ -91,57 +91,22 @@ public class MD5 {
     /* JADX WARN: Type inference failed for: r1v2, types: [java.io.BufferedInputStream] */
     /* JADX WARN: Type inference failed for: r1v9 */
     public static String getStreamMD5(Context context, Uri uri) throws Throwable {
-        BufferedInputStream bufferedInputStream;
-        byte[] bArr = new byte[4096];
-        String hex = null;
-        hex = null;
-        hex = null;
-        ?? r10 = 0;
+        byte[] buffer = new byte[4096];
         try {
+            MessageDigest digest = MessageDigest.getInstance("MD5");
+            android.os.ParcelFileDescriptor descriptor = context.getContentResolver().openFileDescriptor(uri, "r");
+            if (descriptor == null) return null;
+            BufferedInputStream input = new BufferedInputStream(new FileInputStream(descriptor.getFileDescriptor()));
             try {
-                try {
-                    MessageDigest messageDigest = MessageDigest.getInstance("MD5");
-                    bufferedInputStream = new BufferedInputStream(new FileInputStream(context.getContentResolver().openFileDescriptor(uri, "r").getFileDescriptor()));
-                    while (true) {
-                        try {
-                            int i10 = bufferedInputStream.read(bArr);
-                            if (i10 <= 0) {
-                                break;
-                            }
-                            messageDigest.update(bArr, 0, i10);
-                        } catch (Exception e10) {
-                            e = e10;
-                            e.printStackTrace();
-                            if (bufferedInputStream != null) {
-                                bufferedInputStream.close();
-                            }
-                            return hex;
-                        }
-                    }
-                    bufferedInputStream.close();
-                    hex = HexDump.toHex(messageDigest.digest());
-                    bufferedInputStream.close();
-                } catch (Exception e11) {
-                    e11.printStackTrace();
-                }
-            } catch (Exception e12) {
-                e = e12;
-                bufferedInputStream = null;
-            } catch (Throwable th) {
-                th = th;
-                if (r10 != 0) {
-                    try {
-                        r10.close();
-                    } catch (Exception e13) {
-                        e13.printStackTrace();
-                    }
-                }
-                throw th;
+                int count;
+                while ((count = input.read(buffer)) > 0) digest.update(buffer, 0, count);
+                return HexDump.toHex(digest.digest());
+            } finally {
+                try { input.close(); } catch (Exception closeError) { closeError.printStackTrace(); }
             }
-            return hex;
-        } catch (Throwable th2) {
-            th = th2;
-            r10 = uri;
+        } catch (Exception error) {
+            error.printStackTrace();
+            return null;
         }
     }
 }
