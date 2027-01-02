@@ -1,0 +1,12 @@
+com/facebook/internal/CollectionMapper.java
+com/facebook/internal/Mutable.java
+com/facebook/share/Share.kt
+com/facebook/share/ShareApi.java
+com/facebook/share/internal/GameRequestValidation.java
+com/facebook/share/internal/MessageDialogFeature.java
+com/facebook/share/internal/VideoUploader.java
+com/facebook/share/widget/GameRequestDialog.java
+com/facebook/share/widget/MessageDialog.java
+com/facebook/share/widget/SendButton.java
+com/facebook/share/widget/ShareButton.java
+com/facebook/share/widget/ShareButtonBase.java

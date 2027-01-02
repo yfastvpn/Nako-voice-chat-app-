@@ -1,0 +1,6 @@
+com/facebook/login/DeviceLoginManager.kt
+com/facebook/login/Login.kt
+com/facebook/login/widget/DeviceLoginButton.kt
+com/facebook/login/widget/LoginButton.kt
+com/facebook/login/widget/ProfilePictureView.kt
+com/facebook/login/widget/ToolTipPopup.kt
