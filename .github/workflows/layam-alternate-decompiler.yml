@@ -1,0 +1,128 @@
+name: LaYam alternate decompiler recovery check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - work/layam-android-preflight-2027-01-02
+    paths:
+      - '.github/workflows/layam-alternate-decompiler.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  redecompile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Download and verify original 1.7.6 XAPK
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          import re
+          import requests
+          from html import unescape
+          from pathlib import Path
+
+          file_id = "1Ag3bpCsRuM9xoJLOa2bCM1sHWDtf4bSZ"
+          session = requests.Session()
+          headers = {"User-Agent": "Mozilla/5.0"}
+          response = session.get(
+              "https://drive.google.com/uc",
+              params={"export": "download", "id": file_id},
+              headers=headers,
+              timeout=60,
+          )
+          response.raise_for_status()
+          if "text/html" in response.headers.get("Content-Type", ""):
+              html = response.text
+              match = re.search(r'<form[^>]+action="([^"]+)"', html, re.I)
+              fields = dict(re.findall(
+                  r'<input[^>]+name="([^"]+)"[^>]+value="([^"]*)"',
+                  html,
+                  re.I,
+              ))
+              if not match or fields.get("id") != file_id or not fields.get("uuid"):
+                  raise SystemExit("Google Drive confirmation form not found")
+              response = session.get(
+                  unescape(match.group(1)), params=fields,
+                  headers=headers, stream=True, timeout=300,
+              )
+          else:
+              response = session.get(
+                  "https://drive.google.com/uc",
+                  params={"export": "download", "id": file_id},
+                  headers=headers, stream=True, timeout=300,
+              )
+          response.raise_for_status()
+          target = Path("/tmp/layam-1.7.6.xapk")
+          digest = hashlib.sha256()
+          total = 0
+          with target.open("wb") as out:
+              for chunk in response.iter_content(1024 * 1024):
+                  if chunk:
+                      out.write(chunk)
+                      digest.update(chunk)
+                      total += len(chunk)
+          actual = digest.hexdigest()
+          expected = "f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546"
+          if actual != expected or target.read_bytes()[:2] != b"PK":
+              raise SystemExit(f"XAPK verification failed: bytes={total}, sha256={actual}")
+          print(f"Verified original XAPK: {total} bytes, SHA256 {actual}")
+          PY
+          unzip -p /tmp/layam-1.7.6.xapk com.bofu.chat.layam.apk > /tmp/layam-base.apk
+          echo "8e738f1e5c734406200f56be8268013f8aa61ef5d90bf79c723d7671f77ec5a7  /tmp/layam-base.apk" | sha256sum -c -
+
+      - name: Install JADX 1.5.7
+        run: |
+          curl -fL --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o /tmp/jadx.zip
+          mkdir -p /tmp/jadx
+          unzip -q /tmp/jadx.zip -d /tmp/jadx
+          chmod +x /tmp/jadx/bin/jadx
+          /tmp/jadx/bin/jadx --version
+
+      - name: Re-decompile original APK without overwriting recovered source
+        shell: bash
+        run: |
+          mkdir -p /tmp/jadx-out
+          set +e
+          /tmp/jadx/bin/jadx --show-bad-code --no-res -d /tmp/jadx-out /tmp/layam-base.apk 2>&1 | tee /tmp/jadx.log
+          echo "${PIPESTATUS[0]}" > /tmp/jadx-exit-code.txt
+          set -e
+          mkdir -p candidate
+          files=(
+            h4/b.java
+            td/f.java
+            o2/b.java
+            u1/b.java
+            io/agora/rtc2/internal/AudioRoutingController.java
+            io/agora/utils2/internal/CommonUtility.java
+            com/esafirm/imagepicker/features/j.java
+            com/android/billingclient/api/z0.java
+            com/netease/nim/uikit/common/util/string/MD5.java
+            com/netease/nimlib/net/c/a/g.java
+            com/netease/nimlib/push/net/lbs/g.java
+            com/google/common/collect/m0.java
+            com/google/android/gms/dynamite/DynamiteModule.java
+          )
+          for file in "${files[@]}"; do
+            if [ -f "/tmp/jadx-out/sources/$file" ]; then
+              mkdir -p "candidate/$(dirname "$file")"
+              cp "/tmp/jadx-out/sources/$file" "candidate/$file"
+            fi
+          done
+          find candidate -type f -print | sort
+          test "$(find candidate -type f | wc -l)" -gt 0
+          cp /tmp/jadx.log candidate/jadx.log
+          cp /tmp/jadx-exit-code.txt candidate/jadx-exit-code.txt
+
+      - name: Upload alternate decompiler candidates for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-jadx-1.5.7-candidates
+          path: candidate/
+          if-no-files-found: warn
+          retention-days: 7
