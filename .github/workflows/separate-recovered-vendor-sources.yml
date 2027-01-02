@@ -90,7 +90,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A LaYam-Recovered/app/src/main/java/com/facebook LaYam-Recovered/app/src/main/java/com/google/firebase LaYam-Recovered/app/src/main/java/com/google/android/datatransport LaYam-Recovered/app/src/main/java/com/google/android/gms LaYam-Recovered/app/src/main/java/com/google/android/exoplayer2 LaYam-Recovered/app/src/main/java/com/android/billingclient LaYam-Recovered/app/src/main/java/com/huawei LaYam-Recovered/app/src/main/java/com/netease/nimlib LaYam-Recovered/decompiled-vendor-sources LaYam-Recovered/DECOMPILED-VENDOR-SOURCE-ARCHIVE-2027-01-02.md
+          git add -A
           if git diff --cached --quiet; then
             echo "Vendor source namespaces already separated."
             exit 0
