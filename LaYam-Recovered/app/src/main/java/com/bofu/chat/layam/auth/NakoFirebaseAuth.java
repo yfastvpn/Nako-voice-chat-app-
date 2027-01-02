@@ -8,6 +8,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.FacebookAuthProvider;
@@ -156,14 +157,40 @@ public final class NakoFirebaseAuth {
     private static void deliver(
             @NonNull Task<AuthResult> task,
             @NonNull Callback callback) {
-        if (task.isSuccessful() && task.getResult() != null
-                && task.getResult().getUser() != null) {
-            callback.onSuccess(task.getResult().getUser());
-        } else {
+        if (!task.isSuccessful() || task.getResult() == null
+                || task.getResult().getUser() == null) {
             Exception error = task.getException();
             callback.onError(error != null
                     ? error
                     : new IllegalStateException("Authentication failed without an error detail."));
+            return;
         }
+
+        FirebaseUser user = task.getResult().getUser();
+        user.getIdToken(true).addOnCompleteListener(tokenTask -> {
+            if (!tokenTask.isSuccessful() || tokenTask.getResult() == null
+                    || tokenTask.getResult().getToken() == null) {
+                AUTH.signOut();
+                Exception error = tokenTask.getException();
+                callback.onError(error != null ? error
+                        : new IllegalStateException("Firebase identity token could not be obtained."));
+                return;
+            }
+            NakoPhoneAuthClient.claimFirebaseIdentity(
+                    FirebaseApp.getInstance().getApplicationContext(),
+                    tokenTask.getResult().getToken(),
+                    new NakoPhoneAuthClient.Callback() {
+                        @Override
+                        public void onSuccess(@NonNull org.json.JSONObject response) {
+                            callback.onSuccess(user);
+                        }
+
+                        @Override
+                        public void onError(@NonNull String message) {
+                            AUTH.signOut();
+                            callback.onError(new IllegalStateException(message));
+                        }
+                    });
+        });
     }
 }
