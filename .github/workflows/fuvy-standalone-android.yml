@@ -1,0 +1,40 @@
+name: Fuvy Standalone Android Build
+
+on:
+  push:
+    branches:
+      - feature/nako-cloudflare-realtime-primary
+    paths:
+      - 'Nako-Standalone/**'
+      - '.github/workflows/fuvy-standalone-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: Nako-Standalone
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build standalone Fuvy APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Verify package and minimum Android
+        run: |
+          $ANDROID_HOME/build-tools/36.0.0/aapt dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "package: name='com.yfast.fuvy'|sdkVersion:'23'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Fuvy-Standalone-Debug-APK
+          path: Nako-Standalone/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
