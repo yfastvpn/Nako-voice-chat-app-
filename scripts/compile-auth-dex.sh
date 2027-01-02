@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(pwd)"
-DEPS_DIR="$ROOT/build/auth-dex-deps"
+DEPS_DIR="$RUNNER_TEMP/nako-auth-deps/build/auth-dex-deps"
 HELPER_CLASSES="$ROOT/build/auth-helper-classes"
-mkdir -p "$DEPS_DIR" "$HELPER_CLASSES"
+mkdir -p "$DEPS_DIR" "$HELPER_CLASSES" "$RUNNER_TEMP/nako-auth-deps"
+printf "rootProject.name = 'nako-auth-deps'\\n" > "$RUNNER_TEMP/nako-auth-deps/settings.gradle"
 
-gradle -b scripts/resolve-auth-deps.gradle copyAuthDexDeps --no-daemon
+gradle -p "$RUNNER_TEMP/nako-auth-deps" -b "$ROOT/scripts/resolve-auth-deps.gradle" copyAuthDexDeps --no-daemon
 shopt -s nullglob
 for aar in "$DEPS_DIR"/*.aar; do
   base="$(basename "$aar" .aar)"
