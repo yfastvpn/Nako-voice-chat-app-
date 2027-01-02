@@ -172,17 +172,29 @@ jobs:
           import hashlib, shutil
           src=Path("LaYam-Recovered/app/src/main/res")
           dst=Path("original-recovery/decoded/com.bofu.chat.layam/res")
-          added=conflicts=identical=0
-          for f in src.rglob("*"):
+          added=conflicts=identical=variant_skips=0
+          def logical_resource_key(path):
+              # Android treats foo.png and foo.9.png as the same drawable resource name.
+              name=path.name
+              if name.endswith(".9.png"): name=name[:-5]
+              else: name=path.stem
+              return (str(path.parent),name)
+          existing_keys={logical_resource_key(p) for p in dst.rglob("*") if p.is_file()}
+          for f in sorted(src.rglob("*")):
               if not f.is_file(): continue
               target=dst/f.relative_to(src)
               target.parent.mkdir(parents=True,exist_ok=True)
-              if not target.exists():
-                  shutil.copy2(f,target); added+=1
-              elif hashlib.sha256(f.read_bytes()).digest()==hashlib.sha256(target.read_bytes()).digest():
-                  identical+=1
-              else:
-                  conflicts+=1
+              key=logical_resource_key(target)
+              if key in existing_keys:
+                  if target.exists() and hashlib.sha256(f.read_bytes()).digest()==hashlib.sha256(target.read_bytes()).digest():
+                      identical+=1
+                  else:
+                      conflicts+=1
+                      variant_skips+=1
+                  continue
+              shutil.copy2(f,target)
+              existing_keys.add(key)
+              added+=1
           libs=Path("LaYam-Recovered/app/src/main/jniLibs/arm64-v8a")
           libdst=Path("original-recovery/decoded/com.bofu.chat.layam/lib/arm64-v8a")
           for f in libs.glob("*"):
@@ -198,8 +210,9 @@ jobs:
               f"New density/resource/native files added: {added}\n"
               f"Byte-identical files: {identical}\n"
               f"Conflicting existing originals preserved: {conflicts}\n"
+              f"Drawable/resource filename-variant conflicts skipped: {variant_skips}\n"
               "ABI coverage is limited to the recovered arm64-v8a split.\n")
-          print(f"Split merge: added={added}, identical={identical}, conflicts_preserved={conflicts}")
+          print(f"Split merge: added={added}, identical={identical}, conflicts_preserved={conflicts}, resource_variant_skips={variant_skips}")
           PY
           python3 - <<'PY'
           from pathlib import Path
