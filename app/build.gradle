@@ -20,6 +20,7 @@ android {
         main {
             manifest.srcFile '../LaYam-Recovered/app/src/main/AndroidManifest.xml'
             java.srcDirs = ['../LaYam-Recovered/app/src/main/java']
+            kotlin.srcDirs = ['../LaYam-Recovered/app/src/main/java']
             res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
             assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
             jniLibs.srcDirs = ['../LaYam-Recovered/app/src/main/jniLibs']
