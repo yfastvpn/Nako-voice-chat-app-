@@ -56,6 +56,21 @@ android {
     }
 }
 
+/*
+ * The recovered Facebook SDK tree contains paired JADX Java and Kotlin
+ * implementations for some classes. Compile the original Java recovery when
+ * a same-directory Java counterpart exists, while retaining Kotlin-only SDK
+ * sources. This avoids duplicate JVM declarations without dropping features.
+ */
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    exclude { element ->
+        def source = element.file
+        if (!source.name.endsWith('.kt')) return false
+        def javaName = source.name.substring(0, source.name.length() - 3) + '.java'
+        new File(source.parentFile, javaName).isFile()
+    }
+}
+
 dependencies {
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation 'androidx.multidex:multidex:2.0.1'
