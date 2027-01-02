@@ -181,3 +181,5 @@ jobs:
 # Trigger build after remaining AppCompat and Google sign-in resource normalization.
 
 # Trigger build after Google sign-in and Messenger drawable mapping.
+
+# Trigger preflight after restoring declared AndroidX compile dependencies.
