@@ -4,6 +4,12 @@
     </attr>
     <attr name="SharedValueId" format="reference">
     </attr>
+    <attr name="actionBarSize" format="dimension" />
+    <attr name="buttonGravity" format="enum">
+        <enum name="left" value="0" />
+        <enum name="center_horizontal" value="1" />
+        <enum name="right" value="2" />
+    </attr>
     <attr name="actionBarDivider" format="reference">
     </attr>
     <attr name="actionBarItemBackground" format="reference">
