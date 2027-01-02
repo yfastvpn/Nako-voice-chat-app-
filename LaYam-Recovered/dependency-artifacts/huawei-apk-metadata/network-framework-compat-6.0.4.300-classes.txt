@@ -1,0 +1,16 @@
+com/huawei/hms/framework/common/ActivityManagerCompat.class
+com/huawei/hms/framework/common/ActivityUtil.class
+com/huawei/hms/framework/common/AssetsUtil$1.class
+com/huawei/hms/framework/common/AssetsUtil.class
+com/huawei/hms/framework/common/ContextCompat.class
+com/huawei/hms/framework/common/CreateFileUtil.class
+com/huawei/hms/framework/common/EmuiUtil.class
+com/huawei/hms/framework/common/NetworkUtil$1.class
+com/huawei/hms/framework/common/NetworkUtil$NetType.class
+com/huawei/hms/framework/common/NetworkUtil$SignalType.class
+com/huawei/hms/framework/common/NetworkUtil.class
+com/huawei/hms/framework/common/PackageManagerCompat.class
+com/huawei/hms/framework/common/PowerUtils$PowerMode.class
+com/huawei/hms/framework/common/PowerUtils.class
+com/huawei/hms/framework/common/SettingUtil.class
+com/huawei/hms/framework/network/frameworkcompat/BuildConfig.class
