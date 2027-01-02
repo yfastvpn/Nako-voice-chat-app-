@@ -1298,6 +1298,17 @@
     .line 23
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
+    # The same recovered registration screen is entered from the email page.
+    # Keep the layout unchanged while enabling email keyboard input in that case.
+    if-eqz v1, :registration_input_done
+    const-string v2, "@"
+    invoke-virtual {v1, v2}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    move-result v2
+    if-eqz v2, :registration_input_done
+    const/16 v2, 0x21
+    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setInputType(I)V
+    :registration_input_done
+
     .line 24
     .line 25
     .line 26
