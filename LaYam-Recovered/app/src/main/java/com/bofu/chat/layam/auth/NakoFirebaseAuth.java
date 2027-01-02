@@ -137,7 +137,7 @@ public final class NakoFirebaseAuth {
         IO.execute(() -> {
             try {
                 JSONObject result = post("accounts:sendOobCode", body);
-                NakoFirebaseAuth.notify(context, () -> callback.onSuccess("", result.optString("email", email)));
+                NakoFirebaseAuth.dispatchCallback(context, () -> callback.onSuccess("", result.optString("email", email)));
             } catch (Exception error) {
                 NakoFirebaseAuth.notify(context, () -> callback.onError(error));
             }
@@ -177,7 +177,7 @@ public final class NakoFirebaseAuth {
         });
     }
 
-    private static void notify(Context context, Runnable callback) {
+    private static void dispatchCallback(Context context, Runnable callback) {
         if (context instanceof Activity) {
             ((Activity) context).runOnUiThread(callback);
         } else {
