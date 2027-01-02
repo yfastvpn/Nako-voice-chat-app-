@@ -1,0 +1,10 @@
+com/google/android/gms/dynamite/descriptors/com/google/android/gms/measurement/dynamite/ModuleDescriptor.class
+com/google/android/gms/measurement/internal/AppMeasurementDynamiteService.class
+com/google/android/gms/measurement/internal/zzi.class
+com/google/android/gms/measurement/internal/zzj.class
+com/google/android/gms/measurement/internal/zzk.class
+com/google/android/gms/measurement/internal/zzl.class
+com/google/android/gms/measurement/internal/zzm.class
+com/google/android/gms/measurement/internal/zzn.class
+com/google/android/gms/measurement/internal/zzo.class
+com/google/android/gms/measurement/internal/zzp.class
