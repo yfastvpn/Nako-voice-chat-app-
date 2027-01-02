@@ -1,0 +1,3 @@
+com/google/firebase/messaging/ktx/BuildConfig.class
+com/google/firebase/messaging/ktx/FirebaseMessagingKtxRegistrar.class
+com/google/firebase/messaging/ktx/MessagingKt.class

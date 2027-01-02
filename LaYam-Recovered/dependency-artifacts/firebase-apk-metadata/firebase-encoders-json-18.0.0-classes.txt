@@ -1,0 +1,5 @@
+com/google/firebase/encoders/json/BuildConfig.class
+com/google/firebase/encoders/json/JsonDataEncoderBuilder$1.class
+com/google/firebase/encoders/json/JsonDataEncoderBuilder$TimestampEncoder.class
+com/google/firebase/encoders/json/JsonDataEncoderBuilder.class
+com/google/firebase/encoders/json/JsonValueObjectEncoderContext.class

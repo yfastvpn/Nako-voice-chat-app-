@@ -1,0 +1,4 @@
+com/google/firebase/analytics/connector/AnalyticsConnector$AnalyticsConnectorHandle.class
+com/google/firebase/analytics/connector/AnalyticsConnector$AnalyticsConnectorListener.class
+com/google/firebase/analytics/connector/AnalyticsConnector$ConditionalUserProperty.class
+com/google/firebase/analytics/connector/AnalyticsConnector.class

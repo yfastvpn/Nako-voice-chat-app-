@@ -1,0 +1,16 @@
+com/google/firebase/encoders/DataEncoder.class
+com/google/firebase/encoders/Encoder.class
+com/google/firebase/encoders/EncodingException.class
+com/google/firebase/encoders/FieldDescriptor$1.class
+com/google/firebase/encoders/FieldDescriptor$Builder.class
+com/google/firebase/encoders/FieldDescriptor.class
+com/google/firebase/encoders/ObjectEncoder.class
+com/google/firebase/encoders/ObjectEncoderContext.class
+com/google/firebase/encoders/ValueEncoder.class
+com/google/firebase/encoders/ValueEncoderContext.class
+com/google/firebase/encoders/annotations/Encodable$Field.class
+com/google/firebase/encoders/annotations/Encodable$Ignore.class
+com/google/firebase/encoders/annotations/Encodable.class
+com/google/firebase/encoders/annotations/ExtraProperty.class
+com/google/firebase/encoders/config/Configurator.class
+com/google/firebase/encoders/config/EncoderConfig.class

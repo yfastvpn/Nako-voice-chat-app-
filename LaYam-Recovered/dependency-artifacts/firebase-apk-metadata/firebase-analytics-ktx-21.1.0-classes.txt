@@ -1,0 +1,4 @@
+com/google/firebase/analytics/ktx/AnalyticsKt.class
+com/google/firebase/analytics/ktx/ConsentBuilder.class
+com/google/firebase/analytics/ktx/FirebaseAnalyticsKtxRegistrar.class
+com/google/firebase/analytics/ktx/ParametersBuilder.class

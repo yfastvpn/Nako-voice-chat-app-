@@ -1,0 +1,4 @@
+com/google/firebase/crashlytics/ktx/BuildConfig.class
+com/google/firebase/crashlytics/ktx/FirebaseCrashlyticsKt.class
+com/google/firebase/crashlytics/ktx/FirebaseCrashlyticsKtxRegistrar.class
+com/google/firebase/crashlytics/ktx/KeyValueBuilder.class

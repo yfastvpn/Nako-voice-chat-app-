@@ -1,0 +1,9 @@
+com/google/firebase/installations/AutoValue_InstallationTokenResult$1.class
+com/google/firebase/installations/AutoValue_InstallationTokenResult$Builder.class
+com/google/firebase/installations/AutoValue_InstallationTokenResult.class
+com/google/firebase/installations/FirebaseInstallationsApi.class
+com/google/firebase/installations/InstallationTokenResult$Builder.class
+com/google/firebase/installations/InstallationTokenResult.class
+com/google/firebase/installations/internal/FidListener.class
+com/google/firebase/installations/internal/FidListenerHandle.class
+com/google/firebase/installations/interop/BuildConfig.class

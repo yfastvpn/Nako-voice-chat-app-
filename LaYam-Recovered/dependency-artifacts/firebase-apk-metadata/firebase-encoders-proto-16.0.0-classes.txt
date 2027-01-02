@@ -1,0 +1,11 @@
+com/google/firebase/encoders/proto/AtProtobuf$ProtobufImpl.class
+com/google/firebase/encoders/proto/AtProtobuf.class
+com/google/firebase/encoders/proto/LengthCountingOutputStream.class
+com/google/firebase/encoders/proto/ProtoEnum.class
+com/google/firebase/encoders/proto/Protobuf$IntEncoding.class
+com/google/firebase/encoders/proto/Protobuf.class
+com/google/firebase/encoders/proto/ProtobufDataEncoderContext$1.class
+com/google/firebase/encoders/proto/ProtobufDataEncoderContext.class
+com/google/firebase/encoders/proto/ProtobufEncoder$Builder.class
+com/google/firebase/encoders/proto/ProtobufEncoder.class
+com/google/firebase/encoders/proto/ProtobufValueEncoderContext.class
