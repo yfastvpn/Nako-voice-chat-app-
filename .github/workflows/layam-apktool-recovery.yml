@@ -12,6 +12,9 @@ on:
       - 'cloudflare/**'
       - 'scripts/restore-ninepatch-source.py'
       - 'scripts/restore-library-attrs.py'
+      - 'scripts/compile-auth-dex.sh'
+      - 'scripts/merge-auth-dex.py'
+      - 'scripts/resolve-auth-deps.gradle'
       - 'LaYam-Recovered/app/src/main/res/**'
       - 'LaYam-Recovered/app/src/main/assets/**'
       - 'LaYam-Recovered/app/src/main/jniLibs/**'
@@ -47,7 +50,8 @@ jobs:
           unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$RUNNER_TEMP/android-build-tools"
           BT_DIR="$(dirname "$(find "$RUNNER_TEMP/android-build-tools" -type f -name apksigner -print -quit)")"
           test -n "$BT_DIR"
-          chmod +x "$BT_DIR/apksigner" "$BT_DIR/zipalign" "$BT_DIR/aapt"
+          chmod +x "$BT_DIR/apksigner" "$BT_DIR/zipalign" "$BT_DIR/aapt" "$BT_DIR/d8"
+          test -x "$BT_DIR/d8"
           echo "ANDROID_BUILD_TOOLS=$BT_DIR" >> "$GITHUB_ENV"
 
       - name: Install PNG processing dependency
@@ -119,6 +123,12 @@ jobs:
             --use-aapt2 \
             --no-crunch \
             -o build/layam-recovered-unsigned.apk
+
+      - name: Compile and merge Firebase and Cloudflare authentication DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash scripts/compile-auth-dex.sh
 
       - name: Align and sign recovered APK
         shell: bash
