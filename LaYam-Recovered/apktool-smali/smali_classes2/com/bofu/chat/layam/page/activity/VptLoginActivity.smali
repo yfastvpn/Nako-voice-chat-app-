@@ -7886,7 +7886,7 @@
 
     move-result-object v8
 
-    invoke-static {v8}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInGoogleIdToken(Ljava/lang/String;)V
+    invoke-static {p0, v8}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInGoogleIdToken(Landroid/content/Context;Ljava/lang/String;)V
 
     const/4 v8, 0x0
 
