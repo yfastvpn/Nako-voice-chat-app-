@@ -3,6 +3,7 @@ package com.bofu.chat.layam.page.activity
 import android.Manifest
 import android.app.Activity
 import android.content.pm.PackageManager
+import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.Button
@@ -81,6 +82,18 @@ class NakoRealtimeRoomActivity : Activity() {
         content.addView(actionButton("Start Voice Call") { createRoom("voice_call", "private") })
         content.addView(actionButton("Start Video Call") { createRoom("video_call", "private") })
         content.addView(actionButton("Join Room") { joinRoom(roomInput.text.toString().trim()) })
+        content.addView(actionButton("Share Room Link") {
+            val id = roomId ?: roomInput.text.toString().trim()
+            if (id.isBlank()) {
+                status.text = "Create or join a room before sharing its link."
+            } else {
+                val share = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, "Join my Nako Chat room: nako://realtime?room_id=$id")
+                }
+                startActivity(Intent.createChooser(share, "Share Nako room"))
+            }
+        })
         content.addView(actionButton("Mute / Unmute") {
             microphoneOn = !microphoneOn
             media?.setMicrophoneEnabled(microphoneOn)
