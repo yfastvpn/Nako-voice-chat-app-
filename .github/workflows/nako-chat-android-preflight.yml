@@ -53,54 +53,12 @@ jobs:
         run: |
           set -euo pipefail
           # APKTool can emit generated vector drawable filenames beginning with
-          # '        run: gradle --no-daemon :app:assembleDebug --stacktrace
-
-      - name: Verify APK output and package metadata
-        shell: bash
-        run: |
-          set -euo pipefail
-          APK="app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          echo "APK_SIZE=$(stat -c '%s' "$APK")"
-          sha256sum "$APK"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | head -n 5
-          jarsigner -verify -verbose -certs "$APK" >/tmp/signature-check.txt
-          grep -q "jar verified" /tmp/signature-check.txt
-          echo "APK_SIGNATURE=VERIFIED"
-
-      - name: Upload diagnostic APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: NakoChat-debug-preflight
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 7
-. Android resource filenames cannot contain '        run: gradle --no-daemon :app:assembleDebug --stacktrace
-
-      - name: Verify APK output and package metadata
-        shell: bash
-        run: |
-          set -euo pipefail
-          APK="app/build/outputs/apk/debug/app-debug.apk"
-          test -s "$APK"
-          echo "APK_SIZE=$(stat -c '%s' "$APK")"
-          sha256sum "$APK"
-          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | head -n 5
-          jarsigner -verify -verbose -certs "$APK" >/tmp/signature-check.txt
-          grep -q "jar verified" /tmp/signature-check.txt
-          echo "APK_SIGNATURE=VERIFIED"
-
-      - name: Upload diagnostic APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: NakoChat-debug-preflight
-          path: app/build/outputs/apk/debug/app-debug.apk
-          retention-days: 7
-; normalize only
+          # '$'. Android resource filenames cannot contain '$'; normalize only
           # these generated names in the CI workspace, preserving their XML.
           find LaYam-Recovered/app/src/main/res -type f -name '*$*' -print0 |
             while IFS= read -r -d '' file; do
               dir="$(dirname "$file")"
-              name="$(basename "$file" | sed 's/\$/_/g')"
+              name="$(basename "$file" | tr '$' '_')"
               target="$dir/$name"
               if [ -e "$target" ]; then
                 echo "Resource filename normalization collision: $target"
