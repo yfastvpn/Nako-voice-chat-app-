@@ -205,16 +205,20 @@ class CloudflareSfuMediaClient(
         for (index in 0 until iceServersJson.length()) {
             val item = iceServersJson.optJSONObject(index) ?: continue
             val urls = item.optJSONArray("urls")
-            if (urls != null) {
-                for (i in 0 until urls.length()) {
-                    val url = urls.optString(i)
-                    if (url.startsWith("stun:") || url.startsWith("turn:") || url.startsWith("turns:")) {
-                        iceServers += PeerConnection.IceServer.builder(url).createIceServer()
-                    }
-                }
+            val username = item.optString("username")
+            val password = item.optString("credential")
+            val urlValues = if (urls != null) {
+                (0 until urls.length()).map { urls.optString(it) }
             } else {
-                val url = item.optString("urls")
-                if (url.isNotBlank()) iceServers += PeerConnection.IceServer.builder(url).createIceServer()
+                listOf(item.optString("urls"))
+            }
+            for (url in urlValues) {
+                if (url.startsWith("stun:") || url.startsWith("turn:") || url.startsWith("turns:")) {
+                    val builder = PeerConnection.IceServer.builder(url)
+                    if (username.isNotBlank()) builder.setUsername(username)
+                    if (password.isNotBlank()) builder.setPassword(password)
+                    iceServers += builder.createIceServer()
+                }
             }
         }
         if (iceServers.isEmpty()) {
