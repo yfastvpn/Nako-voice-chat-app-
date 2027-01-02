@@ -63,10 +63,7 @@ public final class GateKeeper {
     public int hashCode() {
         int iHashCode = this.name.hashCode() * 31;
         boolean z10 = this.value;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode + r10;
     }
 
