@@ -30,10 +30,9 @@ public class NetworkState {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r0v0, types: [boolean, int] */
     public int hashCode() {
-        ?? r10 = this.mIsConnected;
-        int i10 = r10;
+        int i10 = this.mIsConnected ? 1 : 0;
         if (this.mIsValidated) {
-            i10 = r10 + 16;
+            i10 += 16;
         }
         int i11 = i10;
         if (this.mIsMetered) {
