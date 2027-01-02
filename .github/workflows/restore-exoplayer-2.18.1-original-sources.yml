@@ -1,0 +1,116 @@
+name: Restore exact ExoPlayer 2.18.1 vendor sources
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/restore-exoplayer-2.18.1-original-sources.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore official ExoPlayer sources over JADX output
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+
+          artifacts = Path("LaYam-Recovered/dependency-artifacts/exoplayer-2.18.1")
+          source_root = Path("LaYam-Recovered/app/src/main/java")
+          jars = sorted(artifacts.glob("*-2.18.1-sources.jar"))
+          if len(jars) != 10:
+              raise SystemExit(f"Expected 10 exact-version source JARs, found {len(jars)}")
+
+          restored = []
+          skipped = []
+          staged = {}
+          for jar_path in jars:
+              with zipfile.ZipFile(jar_path) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt source JAR {jar_path}: {bad}")
+                  for member in archive.namelist():
+                      if not member.endswith((".java", ".kt")):
+                          continue
+                      if not member.startswith("com/google/android/exoplayer2/"):
+                          continue
+                      if member.rsplit("/", 1)[-1] in ("R.java", "BuildConfig.java", "Manifest.java"):
+                          continue
+                      if member.startswith("/") or ".." in Path(member).parts:
+                          raise SystemExit(f"Unsafe source path in {jar_path}: {member}")
+                      data = archive.read(member)
+                      digest = hashlib.sha256(data).hexdigest()
+                      previous = staged.get(member)
+                      if previous and previous[0] != digest:
+                          raise SystemExit(f"Conflicting upstream sources for {member}: {previous[1]} vs {jar_path.name}")
+                      staged[member] = (digest, jar_path.name, data)
+
+          for member, (digest, origin, data) in sorted(staged.items()):
+              target = source_root / member
+              target.parent.mkdir(parents=True, exist_ok=True)
+              old_digest = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+              if old_digest == digest:
+                  skipped.append(member)
+                  continue
+              target.write_bytes(data)
+              restored.append((member, old_digest, digest, origin))
+
+          report = [
+              "# ExoPlayer 2.18.1 exact source restoration",
+              "",
+              "- Source files were extracted only from official Google Maven source JAR artifacts for version 2.18.1.",
+              "- APK bytecode/version evidence pins ExoPlayer 2.18.1; recovered smali confirms the ExoPlayer package families.",
+              "- Replaced decompiler output only inside app/src/main/java/com/google/android/exoplayer2/.",
+              "- No Agora, app-owned, Firebase, Google Play Services, Huawei, NIM, or other vendor source was modified.",
+              "- No Gradle dependency declarations were changed.",
+              "",
+              f"- Source JARs inspected: {len(jars)}",
+              f"- Unique exact vendor source files: {len(staged)}",
+              f"- Recovered/replaced files: {len(restored)}",
+              f"- Already byte-identical files: {len(skipped)}",
+              "",
+              "## Recovered file manifest",
+              "",
+              "| File | Previous SHA-256 | Recovered SHA-256 | Source JAR |",
+              "|---|---|---|---|",
+          ]
+          for member, old, new, origin in restored:
+              report.append(f"| {member} | {old or 'not-present'} | {new} | {origin} |")
+          report += [
+              "",
+              "## Safety boundary",
+              "",
+              "- Generated R.java, BuildConfig.java, and Manifest.java files were not copied.",
+              "- Conflicting duplicate upstream source paths cause the workflow to stop without committing.",
+              "- The original Gradle project and complete dependency graph remain unrecovered.",
+              "- No APK was built by this source-restoration workflow.",
+          ]
+          Path("LaYam-Recovered/EXOPLAYER-SOURCE-RESTORE-REPORT-2027-01-02.md").write_text(chr(10).join(report) + chr(10), encoding="utf-8")
+          print(f"RESTORED {len(restored)} exact ExoPlayer sources; unchanged={len(skipped)}; total={len(staged)}")
+          PY
+
+      - name: Commit restored exact vendor sources
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/app/src/main/java/com/google/android/exoplayer2 LaYam-Recovered/EXOPLAYER-SOURCE-RESTORE-REPORT-2027-01-02.md
+          if git diff --cached --quiet; then
+            echo "No source changes."
+            exit 0
+          fi
+          git commit -m "Restore exact ExoPlayer 2.18.1 vendor sources"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
