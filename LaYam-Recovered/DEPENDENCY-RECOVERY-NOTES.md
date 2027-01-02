@@ -43,5 +43,17 @@ Verified recovery manifests now cover:
 - Firebase/DataTransport APK-marked versions: Firebase Messaging 23.0.7, Firebase DataTransport 18.1.5, Firebase Common 20.1.1, Firebase Components 17.0.0, Transport API 3.0.0, Transport Backend CCT 3.1.8, and Transport Runtime 3.1.8.
 - Google Play Billing 8.0.0: exact POM/AAR metadata and class inventory verified; R8-obfuscated APK class names mean the class-name overlap is not a full binary-equivalence test.
 - SmartRefreshLayout 2.0.3: kernel, Material header, and Classics footer AARs verified by exact module class and SHA-256.
+- Firebase: all 19 APK-marked Firebase component versions are now covered across the Firebase/DataTransport and Firebase metadata artifact bundles; exact POM coordinates, published packaging, archive integrity and SHA-256 were checked. Two umbrella AARs (firebase-analytics and firebase-core) legitimately contain no classes and are recorded as metadata-only archives.
+- Google Play Services: 21 APK-marked components recovered from official Google Maven, including Auth, Base, Basement, FIDO, Location, Maps, Measurement, Tasks, Wallet and related modules; each artifact passed POM-coordinate and archive integrity checks.
+- Huawei/AGConnect: official Maven AAR/POM recovery workflow added for exact APK markers hatool 6.8.0.300, agconnect-core 1.7.2.300, and Network Kit components network-common, network-framework-compat, network-grs at 6.0.4.300; workflow result is pending at the time of this note update.
 
-The recovery workflows were made branch-safe and executed on `feature/nako-cloudflare-realtime-primary`; their commit steps found the already-recovered artifacts unchanged. No files were pushed to `main`. No recovered AAR was added to Gradle, and no application source, Agora configuration, signing configuration, or production service was changed. Remaining unresolved dependencies and the original Gradle project/wrapper/lockfiles still block a verified whole-app build.
+## Original build metadata and source archive boundary
+
+- The original APK META-INF/version-control-info.textproto records source revision bda862b8d0eebe35dcb17f432e521928bf236d41.
+- Original APK build metadata records Android Gradle Plugin 8.5.2. This does not identify the exact Gradle Wrapper distribution/version.
+- Recovered APK identity records minSdk 23, targetSdk 36, compileSdk 36, version 1.7.6 / versionCode 119.
+- The preserved source-archive variant's app/src/main contains only AndroidManifest.xml and res/; it has no Java/Kotlin source, Gradle files, Wrapper, dependency locks, or vendor AAR/JAR bundle.
+- Public source searches for the exact revision and package com.bofu.chat.layam did not locate a matching original repository. Prior Dropbox searches also found no matching original Gradle project/archive. No Google Drive connector/source was available in this session.
+- Therefore the exact original Gradle files and Wrapper remain unavailable; no replacement has been invented.
+
+The artifact recovery workflows were made branch-safe and executed only on feature/nako-cloudflare-realtime-primary; no files were pushed to main. No recovered AAR/JAR was added to Gradle, and no application source, Agora configuration, signing configuration, or production service was changed. Remaining unresolved vendor components (including the exact local HTProtect 5.6.7 AAR), incomplete decompiled Java source, and the missing original Gradle project/Wrapper/lockfiles still block a verified whole-app build.
