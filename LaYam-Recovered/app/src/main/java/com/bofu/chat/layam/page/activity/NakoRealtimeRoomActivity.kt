@@ -301,13 +301,17 @@ class NakoRealtimeRoomActivity : Activity() {
         }
     }
 
+    private fun releaseRenderers() {
+        if (::localVideo.isInitialized) localVideo.release()
+        if (::remoteVideo.isInitialized) remoteVideo.release()
+    }
+
     override fun onDestroy() {
         pollingJob?.cancel()
         uiScope.cancel()
+        releaseRenderers()
         media?.close()
         media = null
-        if (::localVideo.isInitialized) localVideo.release()
-        if (::remoteVideo.isInitialized) remoteVideo.release()
         super.onDestroy()
     }
 
