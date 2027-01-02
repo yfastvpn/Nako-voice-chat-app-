@@ -66,6 +66,27 @@ jobs:
           test -s original-recovery/decoded/com.bofu.chat.layam/apktool.yml
           test -d "$ANDROID_HOME/build-tools"
 
+      - name: Normalize decompiled resource filenames for Gradle
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path("LaYam-Recovered/app/src/main/res")
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and "$" in path.name:
+                  target=path.with_name(path.name.replace("$","_"))
+                  if target.exists(): raise SystemExit(f"Resource rename collision: {target}")
+                  path.rename(target)
+          PY
+          find LaYam-Recovered/app/src/main/res -type f -name '*.9.png' -print0 |
+            while IFS= read -r -d '' file; do
+              base="\${file%.9.png}"
+              if [ -f "\${base}.png" ]; then
+                if cmp -s "$file" "\${base}.png"; then rm "$file"; else echo "Conflicting nine-patch: $file"; exit 1; fi
+              fi
+            done
+
       - name: Compile only the five new Cloudflare Kotlin classes
         run: |
           set -euo pipefail
