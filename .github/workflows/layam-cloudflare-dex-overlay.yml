@@ -154,7 +154,8 @@ jobs:
           while IFS= read -r jar; do
             [ -f "$jar" ] && D8_ARGS+=(--classpath "$jar")
           done < /tmp/dex-classpath/list.txt
-          "$D8" ${D8_ARGS[@]} app/build/tmp/kotlin-classes/debug
+          jar --create --file /tmp/nako-kotlin-overlay.jar -C app/build/tmp/kotlin-classes/debug .
+          "$D8" "${D8_ARGS[@]}" /tmp/nako-kotlin-overlay.jar
           test -s /tmp/nako-overlay-dex/classes.dex
           sha256sum /tmp/nako-overlay-dex/classes.dex | tee output/OVERLAY-DEX-SHA256.txt
           strings /tmp/nako-overlay-dex/classes.dex | grep -F 'CloudflareSfuMediaClient'
