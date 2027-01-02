@@ -89,8 +89,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Use Apktool's legacy aapt backend for the recovered nine-patch PNGs.
           java -jar apktool.jar b build/layam-apktool-project \
-            --use-aapt2 \
             -o build/layam-recovered-unsigned.apk
 
       - name: Align and sign recovered APK
