@@ -27,6 +27,10 @@ android {
             // compatibility sources because app code may reference their Binder contracts.
             java.exclude 'com/facebook/**',
                          'com/google/firebase/**',
+                         // Use the byte-for-byte verified official Agora 4.5.2 AARs, not JADX copies.
+                         'io/agora/**',
+                         // Use the byte-for-byte verified official NIM 9.21.0 SDK AARs.
+                         'com/netease/nimlib/**',
                          'com/google/android/datatransport/**',
                          'android/app/**',
                          'android/graphics/**',
@@ -54,6 +58,17 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            // The recovered arm64 binaries are byte-identical to these verified AARs.
+            // Keep the original APK copies while allowing AARs to provide other ABIs.
+            pickFirsts += [
+                '**/libagora-fdkaac.so', '**/libagora-ffmpeg.so',
+                '**/libagora-rtc-sdk.so', '**/libagora-soundtouch.so',
+                '**/libagora_ai_echo_cancellation_extension.so',
+                '**/libagora_ai_noise_suppression_extension.so', '**/libaosl.so',
+                '**/libhigh_available_android.so', '**/libne_audio.so',
+                '**/libtraceroute.so', '**/libfusionstorage.so', '**/libquicclient-jni.so',
+                '**/libartemis.so'
+            ]
         }
         resources {
             excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
@@ -134,8 +149,6 @@ dependencies {
     compileOnly 'com.google.android.exoplayer:exoplayer-datasource:2.18.1'
     // Exact APK-marked Google Play Billing artifact.
     compileOnly 'com.android.billingclient:billing:8.0.0'
-    // Exact NetEase NIM 9.21.0; its official POM carries the exact transitive AARs.
-    compileOnly 'com.netease.nimlib:basesdk:9.21.0'
     // Exact Huawei HMS / AGConnect / Network Kit versions from APK metadata.
     compileOnly 'com.huawei.hms:availableupdate:6.8.0.300'
     compileOnly 'com.huawei.hms:base:6.8.0.300'
@@ -149,6 +162,16 @@ dependencies {
     compileOnly 'com.huawei.hms:network-common:6.0.4.300'
     compileOnly 'com.huawei.hms:network-framework-compat:6.0.4.300'
     compileOnly 'com.huawei.hms:network-grs:6.0.4.300'
+    // Exact Agora 4.5.2 artifacts: original arm64 native libraries were byte-compared.
+    implementation 'io.agora.rtc:full-rtc-basic:4.5.2'
+    implementation 'io.agora.rtc:ains:4.5.2'
+    implementation 'io.agora.rtc:aiaec:4.5.2'
+    implementation 'io.agora.infra:aosl:1.2.13.1'
+    // Exact NIM 9.21.0 + matching native modules verified against original APK.
+    implementation 'com.netease.nimlib:basesdk:9.21.0'
+    implementation 'com.netease.nimlib:fusionstorage:9.21.0'
+    implementation 'com.netease.nimlib:quic:9.21.0'
+    implementation 'com.netease.yunxin.artemis:Artemis:4.4.3'
     // Native WebRTC endpoint for Cloudflare Realtime SFU; Agora remains untouched.
     implementation 'io.github.webrtc-sdk:android:150.7871.10'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
