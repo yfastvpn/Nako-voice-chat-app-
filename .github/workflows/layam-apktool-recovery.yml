@@ -36,10 +36,10 @@ jobs:
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/android-build-tools"
           curl -fL --retry 3 \
-            https://dl.google.com/android/repository/build-tools_r36-linux.zip \
+            https://dl.google.com/android/repository/build-tools_r35_linux.zip \
             -o "$RUNNER_TEMP/build-tools.zip"
           unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$RUNNER_TEMP/android-build-tools"
-          BT_DIR="$(find "$RUNNER_TEMP/android-build-tools" -type f -name apksigner -printf '%h\\n' | head -n 1)"
+          BT_DIR="$(dirname "$(find "$RUNNER_TEMP/android-build-tools" -type f -name apksigner -print -quit)")"
           test -n "$BT_DIR"
           chmod +x "$BT_DIR/apksigner" "$BT_DIR/zipalign" "$BT_DIR/aapt"
           echo "ANDROID_BUILD_TOOLS=$BT_DIR" >> "$GITHUB_ENV"
@@ -78,11 +78,6 @@ jobs:
           # The rebuilt install package is Nako; all component class names in the
           # recovered manifest are fully-qualified LaYam classes and stay intact.
           sed -i 's/^  renameManifestPackage: null$/  renameManifestPackage: com.yfast.nako/' "$PROJECT/apktool.yml"
-          # Preserve the original compiled nine-patch bitmaps as ordinary PNGs;
-          # their embedded npTc chunks are retained as image data.
-          find "$PROJECT/res" -type f -name '*.9.png' -print0 | while IFS= read -r -d '' file; do
-            mv "$file" "${file%.9.png}.png"
-          done
           echo "Smali roots: $(find "$PROJECT" -maxdepth 1 -type d -name 'smali*' | wc -l)"
           echo "Smali classes: $(find "$PROJECT"/smali* -type f -name '*.smali' | wc -l)"
           echo "Resource files: $(find "$PROJECT/res" -type f | wc -l)"
