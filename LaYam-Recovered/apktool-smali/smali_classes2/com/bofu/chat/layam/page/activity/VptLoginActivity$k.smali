@@ -275,7 +275,8 @@
 
     move-result-object v0
 
-    invoke-static {v0}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInFacebookAccessToken(Ljava/lang/String;)V
+    iget-object v2, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$k;->a:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
+    invoke-static {v2, v0}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInFacebookAccessToken(Landroid/content/Context;Ljava/lang/String;)V
 
     .line 137
     iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$k;->a:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
