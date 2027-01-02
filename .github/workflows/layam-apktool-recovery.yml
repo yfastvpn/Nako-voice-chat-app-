@@ -94,7 +94,6 @@ jobs:
           set -euo pipefail
           # Use the Android SDK's aapt1 binary for legacy nine-patch PNGs.
           java -jar apktool.jar b build/layam-apktool-project \
-            --use-aapt1 \
             --aapt "$ANDROID_BUILD_TOOLS/aapt" \
             -o build/layam-recovered-unsigned.apk
 
