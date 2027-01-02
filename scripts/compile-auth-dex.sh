@@ -6,12 +6,12 @@ HELPER_CLASSES="$ROOT/build/auth-helper-classes"
 mkdir -p "$DEPS_DIR" "$HELPER_CLASSES"
 
 ./gradlew -b scripts/resolve-auth-deps.gradle copyAuthDexDeps --no-daemon
-cp -a build/auth-dex-deps/. "$DEPS_DIR/"
-
 shopt -s nullglob
 for aar in "$DEPS_DIR"/*.aar; do
   base="$(basename "$aar" .aar)"
-  unzip -p "$aar" classes.jar > "$DEPS_DIR/\${base}-classes.jar" || true
+  if unzip -l "$aar" | grep -q "classes.jar"; then
+    unzip -p "$aar" classes.jar > "$DEPS_DIR/\${base}-classes.jar"
+  fi
 done
 
 ANDROID_JAR="$(find "$DEPS_DIR" -maxdepth 1 -type f -name 'android-4.1.1.4.jar' -print -quit)"
