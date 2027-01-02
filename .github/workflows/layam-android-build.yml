@@ -1,6 +1,16 @@
 name: LaYam Android Build
 
 on:
+  push:
+    branches:
+      - feature/nako-cloudflare-realtime-primary
+    paths:
+      - 'app/**'
+      - 'LaYam-Recovered/app/src/main/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/layam-android-build.yml'
   workflow_dispatch:
 
 permissions:
