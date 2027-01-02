@@ -30,11 +30,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK build tools
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android build tools
-        run: sdkmanager "build-tools;36.0.0"
+      - name: Download Android build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/android-build-tools"
+          curl -fL --retry 3 \
+            https://dl.google.com/android/repository/build-tools_r36-linux.zip \
+            -o "$RUNNER_TEMP/build-tools.zip"
+          unzip -q "$RUNNER_TEMP/build-tools.zip" -d "$RUNNER_TEMP/android-build-tools"
+          BT_DIR="$(find "$RUNNER_TEMP/android-build-tools" -type f -name apksigner -printf '%h\\n' | head -n 1)"
+          test -n "$BT_DIR"
+          chmod +x "$BT_DIR/apksigner" "$BT_DIR/zipalign" "$BT_DIR/aapt"
+          echo "ANDROID_BUILD_TOOLS=$BT_DIR" >> "$GITHUB_ENV"
 
       - name: Download Apktool
         shell: bash
@@ -93,7 +101,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          BUILD_TOOLS="$ANDROID_BUILD_TOOLS"
           keytool -genkeypair -v \
             -keystore build/layam-debug.keystore \
             -storepass android -alias androiddebugkey -keypass android \
