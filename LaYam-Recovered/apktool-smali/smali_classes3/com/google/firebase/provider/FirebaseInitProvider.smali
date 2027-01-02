@@ -46,7 +46,7 @@
     .line 4
     .line 5
     .line 6
-    const-string v0, "com.google.firebase.firebaseinitprovider"
+    const-string v0, "com.yfast.nako.firebaseinitprovider"
 
     .line 7
     .line 8
