@@ -19,6 +19,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Job
 import org.webrtc.AudioTrack
 import org.webrtc.SurfaceViewRenderer
 import org.webrtc.VideoTrack
@@ -41,6 +42,7 @@ class NakoRealtimeRoomActivity : Activity() {
     private var ownPublisherSessionId: String? = null
     private var pendingVideo = false
     private var pendingPublish = false
+    private var pollingJob: Job? = null
     private var microphoneOn = true
     private var cameraOn = true
     private val subscribed = mutableSetOf<String>()
@@ -211,7 +213,8 @@ class NakoRealtimeRoomActivity : Activity() {
 
     private fun startPublicationPolling() {
         val id = roomId ?: return
-        uiScope.launch {
+        pollingJob?.cancel()
+        pollingJob = uiScope.launch {
             while (roomId == id) {
                 try {
                     val publications = api.publications(token, id)
@@ -265,6 +268,7 @@ class NakoRealtimeRoomActivity : Activity() {
     }
 
     override fun onDestroy() {
+        pollingJob?.cancel()
         uiScope.cancel()
         media?.close()
         media = null
