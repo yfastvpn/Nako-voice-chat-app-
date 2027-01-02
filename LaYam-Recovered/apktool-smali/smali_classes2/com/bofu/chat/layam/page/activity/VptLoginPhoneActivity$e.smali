@@ -57,7 +57,7 @@
 
 # virtual methods
 .method public onClick(Landroid/view/View;)V
-    .locals 1
+    .locals 2
 
     .line 1
     iget-object p1, p0, Lcom/bofu/chat/layam/page/activity/VptLoginPhoneActivity$e;->a:Lcom/bofu/chat/layam/page/activity/VptLoginPhoneActivity;
@@ -108,7 +108,9 @@
 
     .line 24
     .line 25
-    invoke-static {v0, p1}, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->E0(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-virtual {v0}, Lcom/bofu/chat/layam/page/activity/VptLoginPhoneActivity;->getCountryDialCode()Ljava/lang/String;
+    move-result-object v1
+    invoke-static {v0, p1, v1}, Lcom/bofu/chat/layam/page/activity/VptRegisterActivity;->F0(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 26
     .line 27
