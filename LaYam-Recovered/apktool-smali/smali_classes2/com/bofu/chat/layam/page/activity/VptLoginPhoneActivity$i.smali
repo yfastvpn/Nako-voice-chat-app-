@@ -277,7 +277,8 @@
 
     .line 107
     .line 108
-    invoke-virtual {v1, p1, v0, v2}, Lcom/bofu/chat/layam/page/activity/LoginUI;->g0(Ljava/lang/String;Ljava/lang/String;I)V
+    const/4 v2, 0x1
+    invoke-static {v1, p1, v0, v2}, Lcom/bofu/chat/layam/auth/NakoPhoneAuthFlow;->login(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)V
 
     .line 109
     .line 110
@@ -294,7 +295,8 @@
 
     .line 115
     .line 116
-    invoke-virtual {v1, p1, v0, v3, v2}, Lcom/bofu/chat/layam/page/activity/LoginUI;->f0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+    const/4 v2, 0x0
+    invoke-static {v1, p1, v0, v2}, Lcom/bofu/chat/layam/auth/NakoPhoneAuthFlow;->login(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Z)V
 
     .line 117
     .line 118
