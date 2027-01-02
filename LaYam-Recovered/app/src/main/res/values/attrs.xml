@@ -2523,12 +2523,6 @@
     </attr>
     <attr name="need_animation" format="reference|boolean">
     </attr>
-    <attr name="nestedScrollFlags" format="flags">
-        <flag name="none" value="0" />
-        <flag name="disablePostScroll" value="1" />
-        <flag name="disableScroll" value="2" />
-        <flag name="supportScrollUp" value="4" />
-    </attr>
     <attr name="nestedScrollViewStyle" format="reference">
     </attr>
     <attr name="nestedScrollable" format="boolean">
@@ -2942,13 +2936,6 @@
     <attr name="shapeAppearanceSmallComponent" format="reference">
     </attr>
     <attr name="shortcutMatchRequired" format="boolean">
-    </attr>
-    <attr name="showAsAction" format="flags">
-        <flag name="never" value="0" />
-        <flag name="ifRoom" value="1" />
-        <flag name="always" value="2" />
-        <flag name="withText" value="4" />
-        <flag name="collapseActionView" value="8" />
     </attr>
     <attr name="showCircle" format="boolean">
     </attr>
@@ -3832,12 +3819,6 @@
         <enum name="accelerate" value="1" />
         <enum name="decelerate" value="2" />
         <enum name="linear" value="3" />
-    </attr>
-    <attr name="transitionFlags" format="flags">
-        <flag name="none" value="0" />
-        <flag name="beginOnFirstDraw" value="1" />
-        <flag name="disableIntraAutoTransition" value="2" />
-        <flag name="onInterceptTouchReturnSwipe" value="4" />
     </attr>
     <attr name="transitionPathRotate" format="float">
     </attr>
