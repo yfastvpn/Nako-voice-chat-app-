@@ -2249,7 +2249,7 @@
     iget-object v0, p0, Lcom/bofu/common/base/BaseActivity;->c:Landroidx/databinding/ViewDataBinding;
     check-cast v0, Lcom/bofu/chat/layam/databinding/ActivityVptLoginPhoneBinding;
     iget-object v0, v0, Lcom/bofu/chat/layam/databinding/ActivityVptLoginPhoneBinding;->s:Landroid/widget/TextView;
-    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Landroid/text/Editable;
+    invoke-virtual {v0}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
     move-result-object v0
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
     move-result-object v0
