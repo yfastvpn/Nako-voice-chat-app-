@@ -1,166 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="6dp"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content">
-    <TextView
-        android:textSize="12sp"
-        android:textStyle="bold"
-        android:textColor="@color/ly_chat_time_text"
-        android:id="@+id/message_item_time"
-        android:paddingLeft="7dp"
-        android:paddingRight="7dp"
-        android:visibility="gone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/bubble_time_layout_margin_top"
-        android:layout_marginBottom="@dimen/bubble_time_layout_margin_bottom"
-        android:layout_centerHorizontal="true"/>
-    <androidx.appcompat.widget.AppCompatCheckBox
-        android:enabled="true"
-        android:id="@+id/message_item_multi_check_box"
-        android:visibility="gone"
-        android:layout_width="@dimen/avatar_size_in_session"
-        android:layout_height="@dimen/avatar_size_in_session"
-        android:layout_below="@+id/message_item_time"
-        android:layout_marginEnd="@dimen/bubble_head_margin_horizontal"
-        android:layout_alignParentStart="true"/>
-    <com.netease.nim.uikit.common.ui.imageview.HeadImageView
-        android:id="@+id/message_item_portrait_left"
-        android:visibility="gone"
-        android:layout_width="@dimen/avatar_size_in_session"
-        android:layout_height="@dimen/avatar_size_in_session"
-        android:layout_below="@+id/message_item_time"
-        android:layout_marginEnd="@dimen/bubble_head_margin_horizontal"
-        android:layout_toEndOf="@+id/message_item_multi_check_box"/>
-    <com.netease.nim.uikit.common.ui.imageview.HeadImageView
-        android:id="@+id/message_item_portrait_right"
-        android:visibility="gone"
-        android:layout_width="@dimen/avatar_size_in_session"
-        android:layout_height="@dimen/avatar_size_in_session"
-        android:layout_below="@+id/message_item_time"
-        android:layout_marginStart="@dimen/bubble_head_margin_horizontal"
-        android:layout_alignParentEnd="true"/>
-    <LinearLayout
-        android:orientation="horizontal"
-        android:id="@+id/message_item_name_layout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/message_item_time"
-        android:layout_toStartOf="@+id/message_item_portrait_right"
-        android:layout_toEndOf="@+id/message_item_portrait_left">
-        <ImageView
-            android:id="@+id/message_item_name_icon"
-            android:visibility="gone"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="3dp"
-            android:layout_marginEnd="3dp"/>
-        <TextView
-            android:textSize="12sp"
-            android:textColor="@color/ly_chat_nickname_text"
-            android:ellipsize="end"
-            android:gravity="center_vertical"
-            android:id="@+id/message_item_nickname"
-            android:visibility="gone"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="-3dp"
-            android:layout_marginBottom="3dp"
-            android:maxWidth="160dp"
-            android:singleLine="true"/>
+<RelativeLayout android:orientation="vertical" android:padding="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="@color/ly_chat_time_text" android:id="@id/message_item_time" android:paddingLeft="7.0dip" android:paddingRight="7.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/bubble_time_layout_margin_top" android:layout_marginBottom="@dimen/bubble_time_layout_margin_bottom" android:layout_centerHorizontal="true" />
+    <androidx.appcompat.widget.AppCompatCheckBox android:enabled="true" android:id="@id/message_item_multi_check_box" android:visibility="gone" android:layout_width="@dimen/avatar_size_in_session" android:layout_height="@dimen/avatar_size_in_session" android:layout_below="@id/message_item_time" android:layout_marginEnd="@dimen/bubble_head_margin_horizontal" android:layout_alignParentStart="true" />
+    <com.netease.nim.uikit.common.ui.imageview.HeadImageView android:id="@id/message_item_portrait_left" android:visibility="gone" android:layout_width="@dimen/avatar_size_in_session" android:layout_height="@dimen/avatar_size_in_session" android:layout_below="@id/message_item_time" android:layout_marginEnd="@dimen/bubble_head_margin_horizontal" android:layout_toEndOf="@id/message_item_multi_check_box" />
+    <com.netease.nim.uikit.common.ui.imageview.HeadImageView android:id="@id/message_item_portrait_right" android:visibility="gone" android:layout_width="@dimen/avatar_size_in_session" android:layout_height="@dimen/avatar_size_in_session" android:layout_below="@id/message_item_time" android:layout_marginStart="@dimen/bubble_head_margin_horizontal" android:layout_alignParentEnd="true" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/message_item_name_layout" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/message_item_time" android:layout_toStartOf="@id/message_item_portrait_right" android:layout_toEndOf="@id/message_item_portrait_left">
+        <ImageView android:id="@id/message_item_name_icon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3.0dip" android:layout_marginEnd="3.0dip" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/ly_chat_nickname_text" android:ellipsize="end" android:gravity="center_vertical" android:id="@id/message_item_nickname" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-3.0dip" android:layout_marginBottom="3.0dip" android:maxWidth="160.0dip" android:singleLine="true" />
     </LinearLayout>
-    <FrameLayout
-        android:id="@+id/message_item_body_layout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/message_item_name_layout"
-        android:layout_toStartOf="@+id/message_item_portrait_right"
-        android:layout_toEndOf="@+id/message_item_portrait_left">
-        <LinearLayout
-            android:gravity="bottom"
-            android:orientation="horizontal"
-            android:id="@+id/message_item_body"
-            android:background="@android:color/transparent"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <ProgressBar
-                android:layout_gravity="center"
-                android:id="@+id/message_item_progress"
-                android:visibility="gone"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginLeft="2dp"
-                android:layout_marginRight="2dp"
-                android:indeterminate="true"
-                android:indeterminateDrawable="@drawable/nim_progress_small_white"/>
-            <ImageView
-                android:layout_gravity="center_vertical"
-                android:id="@+id/message_item_alert"
-                android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="2dp"
-                android:layout_marginRight="2dp"
-                android:src="@drawable/nim_ic_failed"/>
-            <include layout="@layout/nim_read_recipt_layout"/>
-            <TextView
-                android:textSize="12sp"
-                android:textColor="#666666"
-                android:layout_gravity="bottom"
-                android:id="@+id/team_ack_msg"
-                android:background="@color/transparent"
-                android:paddingTop="5dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="3dp"
-                android:textIsSelectable="true"/>
-            <LinearLayout
-                android:orientation="vertical"
-                android:id="@+id/message_item_container_with_reply_tip"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-                <TextView
-                    android:id="@+id/tv_reply_tip_above_msg"
-                    android:visibility="gone"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/reply_with_message"/>
-                <FrameLayout
-                    android:layout_gravity="center"
-                    android:id="@+id/message_item_content"
-                    android:background="@android:color/transparent"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"/>
+    <FrameLayout android:id="@id/message_item_body_layout" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_below="@id/message_item_name_layout" android:layout_toStartOf="@id/message_item_portrait_right" android:layout_toEndOf="@id/message_item_portrait_left">
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:id="@id/message_item_body" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ProgressBar android:layout_gravity="center" android:id="@id/message_item_progress" android:visibility="gone" android:layout_width="20.0dip" android:layout_height="20.0dip" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:indeterminate="true" android:indeterminateDrawable="@drawable/nim_progress_small_white" />
+            <ImageView android:layout_gravity="center_vertical" android:id="@id/message_item_alert" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="2.0dip" android:layout_marginRight="2.0dip" android:src="@drawable/nim_ic_failed" />
+            <include layout="@layout/nim_read_recipt_layout" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff666666" android:layout_gravity="bottom" android:id="@id/team_ack_msg" android:background="@color/transparent" android:paddingTop="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3.0dip" android:textIsSelectable="true" />
+            <LinearLayout android:orientation="vertical" android:id="@id/message_item_container_with_reply_tip" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                <TextView android:id="@id/tv_reply_tip_above_msg" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reply_with_message" />
+                <FrameLayout android:layout_gravity="center" android:id="@id/message_item_content" android:background="@android:color/transparent" android:layout_width="wrap_content" android:layout_height="wrap_content" />
             </LinearLayout>
         </LinearLayout>
     </FrameLayout>
-    <FrameLayout
-        android:id="@+id/message_item_extension_layout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/message_item_body_layout"
-        android:layout_toStartOf="@+id/message_item_portrait_right"
-        android:layout_toEndOf="@+id/message_item_portrait_left">
-        <LinearLayout
-            android:orientation="vertical"
-            android:id="@+id/message_item_extension"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-            <ImageView
-                android:id="@+id/message_item_pin"
-                android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:src="0x7f080726"/>
-            <TextView
-                android:id="@+id/message_item_reply"
-                android:visibility="gone"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/reply_has_blank"
-                android:drawableStart="0x7f080727"/>
+    <FrameLayout android:id="@id/message_item_extension_layout" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_below="@id/message_item_body_layout" android:layout_toStartOf="@id/message_item_portrait_right" android:layout_toEndOf="@id/message_item_portrait_left">
+        <LinearLayout android:orientation="vertical" android:id="@id/message_item_extension" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <ImageView android:id="@id/message_item_pin" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@null" />
+            <TextView android:id="@id/message_item_reply" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/reply_has_blank" android:drawableStart="@null" />
         </LinearLayout>
     </FrameLayout>
 </RelativeLayout>
