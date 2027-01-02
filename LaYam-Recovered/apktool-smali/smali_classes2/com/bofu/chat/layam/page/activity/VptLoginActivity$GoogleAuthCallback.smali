@@ -6,21 +6,13 @@
 .implements Ljava/lang/Runnable;
 
 .field private final activity:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
-.field private final email:Ljava/lang/String;
-.field private final idToken:Ljava/lang/String;
-.field private final googleId:Ljava/lang/String;
 .field private final account:Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
-.field private final photoUrl:Ljava/lang/String;
 
-.method public constructor <init>(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;Ljava/lang/String;)V
+.method public constructor <init>(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;)V
     .locals 0
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
     iput-object p1, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->activity:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
-    iput-object p2, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->email:Ljava/lang/String;
-    iput-object p3, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->idToken:Ljava/lang/String;
-    iput-object p4, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->googleId:Ljava/lang/String;
-    iput-object p5, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->account:Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
-    iput-object p6, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->photoUrl:Ljava/lang/String;
+    iput-object p2, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->account:Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
     return-void
 .end method
 
@@ -34,15 +26,24 @@
 .method public run()V
     .locals 13
     iget-object v1, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->activity:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
-    iget-object v2, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->email:Ljava/lang/String;
-    const-string v3, "1"
-    iget-object v4, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->idToken:Ljava/lang/String;
-    iget-object v5, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->googleId:Ljava/lang/String;
-    const/4 v6, 0x1
     iget-object v7, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->account:Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getEmail()Ljava/lang/String;
+    move-result-object v2
+    const-string v3, "1"
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getIdToken()Ljava/lang/String;
+    move-result-object v4
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getId()Ljava/lang/String;
+    move-result-object v5
+    const/4 v6, 0x1
     const/4 v8, 0x0
     const/4 v9, 0x0
-    iget-object v10, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;->photoUrl:Ljava/lang/String;
+    const-string v10, ""
+    invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getPhotoUrl()Landroid/net/Uri;
+    move-result-object v0
+    if-eqz v0, :photo_done
+    invoke-virtual {v0}, Landroid/net/Uri;->toString()Ljava/lang/String;
+    move-result-object v10
+    :photo_done
     const-string v11, ""
     const-string v12, ""
     invoke-virtual/range {v1 .. v12}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->U0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLcom/google/android/gms/auth/api/signin/GoogleSignInAccount;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
