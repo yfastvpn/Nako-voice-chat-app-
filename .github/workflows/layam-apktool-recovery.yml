@@ -170,7 +170,7 @@ jobs:
             --ks "$HOME/.config/.android/debug.keystore" \
             --ks-key-alias AndroidDebugKey \
             --ks-pass pass:android --key-pass pass:android \
-            --out build/LaYam-Nako-recovered-debug.apk \
+            --out build/NakoChat-recovered-debug.apk \
             build/layam-recovered-aligned.apk
           "$BUILD_TOOLS/apksigner" verify --verbose build/LaYam-Nako-recovered-debug.apk
           "$BUILD_TOOLS/aapt" dump badging build/LaYam-Nako-recovered-debug.apk | head -n 8
@@ -190,7 +190,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: LaYam-Nako-apktool-recovered-debug
+          name: NakoChat-apktool-recovered-debug
           path: build/LaYam-Nako-recovered-debug.apk
           if-no-files-found: error
           retention-days: 14
