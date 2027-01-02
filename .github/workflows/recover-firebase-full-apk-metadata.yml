@@ -98,8 +98,8 @@ jobs:
                       if bad:
                           raise SystemExit(f"Corrupt classes.jar member {bad}: {binary_url}")
                       classes = sorted(n for n in class_archive.namelist() if n.endswith(".class"))
-                      if not classes:
-                          raise SystemExit(f"No class files: {binary_url}")
+                      # Some Firebase umbrella/metadata AARs legitimately contain no classes.jar entries;
+                      # the POM and APK marker still identify the exact component. Record zero rather than reject it.
               prefix = f"{artifact}-{version}"
               (out / f"{prefix}.{packaging}").write_bytes(binary)
               (out / f"{prefix}.pom").write_bytes(pom)
