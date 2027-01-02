@@ -10,6 +10,7 @@ import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.FacebookAuthProvider;
 import com.google.firebase.auth.GoogleAuthProvider;
 import com.google.firebase.auth.UserProfileChangeRequest;
 
@@ -22,9 +23,7 @@ import com.google.android.gms.tasks.Task;
  * Firebase authentication entry point for Nako Chat.
  *
  * Email/password account creation intentionally does not send an email
- * verification message. Google sign-in exchanges a Google ID token for a
- * Firebase credential. Phone-number/password accounts use a synthetic Firebase email alias; this does not
- * verify phone ownership. Firebase Phone Auth itself requires SMS verification.
+ * verification message. Google and Facebook sign-in exchange provider tokens for Firebase credentials. Phone-number/password accounts use the separate Cloudflare authentication service.
  */
 public final class NakoFirebaseAuth {
     public interface Callback {
@@ -106,6 +105,19 @@ public final class NakoFirebaseAuth {
             @NonNull String idToken,
             @NonNull Callback callback) {
         AuthCredential credential = GoogleAuthProvider.getCredential(idToken, null);
+        AUTH.signInWithCredential(credential)
+                .addOnCompleteListener(task -> deliver(task, callback));
+    }
+
+    /** Exchanges the Facebook SDK access token for a Firebase Facebook credential. */
+    public static void signInFacebookAccessToken(
+            @NonNull String accessToken,
+            @NonNull Callback callback) {
+        if (accessToken.trim().isEmpty()) {
+            callback.onError(new IllegalArgumentException("Facebook returned an empty access token."));
+            return;
+        }
+        AuthCredential credential = FacebookAuthProvider.getCredential(accessToken);
         AUTH.signInWithCredential(credential)
                 .addOnCompleteListener(task -> deliver(task, callback));
     }
