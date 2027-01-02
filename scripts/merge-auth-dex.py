@@ -114,12 +114,12 @@ if not new_dex:
     raise SystemExit("D8 produced no DEX files")
 
 required = {
+    # FirebaseApp is R8-obfuscated as Lr8/d; in the recovered original DEX.
     "Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;",
     "Lcom/bofu/chat/layam/auth/NakoPhoneAuthClient;",
     "Lcom/bofu/chat/layam/auth/NakoPhoneAuthFlow;",
     "Lcom/bofu/chat/layam/auth/NakoRegistrationFlow;",
     "Lr8/d;",
-    "Lcom/google/firebase/FirebaseApp;",
     "Lcom/google/firebase/provider/FirebaseInitProvider;",
     "Lcom/google/firebase/components/ComponentDiscoveryService;",
 }
