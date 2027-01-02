@@ -130,6 +130,34 @@ jobs:
           set -euo pipefail
           bash scripts/compile-auth-dex.sh
 
+      - name: Compile authentication bridge into an additional DEX
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/auth-bridge/classes build/auth-bridge/dex
+          javac -source 8 -target 8 \
+            -bootclasspath "$RUNNER_TEMP/android-api.jar" \
+            -classpath "$RUNNER_TEMP/android-api.jar" \
+            -d build/auth-bridge/classes \
+            LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/auth/NakoFirebaseAuth.java \
+            LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/auth/NakoPhoneAuthClient.java \
+            LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/auth/NakoPhoneAuthFlow.java \
+            LaYam-Recovered/app/src/main/java/com/bofu/chat/layam/auth/NakoRegistrationFlow.java
+          "$ANDROID_BUILD_TOOLS/d8" --min-api 23 \
+            --lib "$RUNNER_TEMP/android-api.jar" \
+            --output build/auth-bridge/dex \
+            $(find build/auth-bridge/classes -type f -name '*.class' -print | sort)
+          test -s build/auth-bridge/dex/classes.dex
+          mv build/auth-bridge/dex/classes.dex build/auth-bridge/dex/classes5.dex
+          python3 - <<'PY'
+          import zipfile
+          apk = "build/layam-recovered-unsigned.apk"
+          dex = "build/auth-bridge/dex/classes5.dex"
+          with zipfile.ZipFile(apk, "a", compression=zipfile.ZIP_DEFLATED) as archive:
+              archive.write(dex, "classes5.dex")
+          print("Merged authentication bridge as classes5.dex")
+          PY
+
       - name: Align and sign recovered APK
         shell: bash
         run: |
