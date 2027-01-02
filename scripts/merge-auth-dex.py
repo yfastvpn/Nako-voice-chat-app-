@@ -90,6 +90,8 @@ for artifact in sorted(deps_dir.iterdir()):
             extracted.write_bytes(aar.read("classes.jar"))
             source = extracted
     elif artifact.suffix.lower() == ".jar":
+        if artifact.name == "android-4.1.1.4.jar":
+            continue
         source = artifact
     else:
         continue
