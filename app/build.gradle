@@ -45,6 +45,8 @@ android {
             java.exclude 'com/google/android/gms/dynamite/**'
             java.exclude 'com/google/android/gms/internal/measurement/**'
             java.exclude 'com/google/android/gms/measurement/**'
+            // Use the bytecode-verified Facebook SDK 17.0.2 artifact, not incomplete JADX reconstructions.
+            java.exclude 'com/facebook/**'
             java.exclude 'com/google/firebase/analytics/**'
             java.exclude 'androidx/appcompat/**'
             java.exclude 'androidx/core/**'
@@ -93,6 +95,8 @@ android {
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:34.15.0')
     implementation 'com.google.firebase:firebase-auth'
+    // Facebook SDK version 17.0.2 is verified from the original app bytecode.
+    implementation 'com.facebook.android:facebook-login:17.0.2'
     implementation 'com.google.firebase:firebase-analytics:21.1.0'
 
     // Exact vendor SDK versions verified against the original LaYam 1.7.6 APK.
