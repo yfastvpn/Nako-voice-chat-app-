@@ -9,7 +9,7 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders() });
     }
     if (request.method !== "POST" ||
-        !["/v1/phone/register", "/v1/phone/login"].includes(url.pathname)) {
+        !["/v1/phone/register", "/v1/phone/login", "/v1/firebase/claim"].includes(url.pathname)) {
       return json({ ok: false, error: "Not found" }, 404);
     }
     if (!env.DB || !env.AUTH_JWT_SECRET || !env.DEVICE_HASH_SECRET) {
@@ -18,6 +18,48 @@ export default {
 
     try {
       const body = await request.json();
+      if (url.pathname === "/v1/firebase/claim") {
+        const firebase = await verifyFirebaseIdToken(String(body.idToken || ""));
+        const deviceId = String(body.deviceId || "");
+        const installId = String(body.installId || "");
+        if (!/^[a-f0-9]{64}$/i.test(deviceId) || installId.length < 16 || installId.length > 80) {
+          return json({ ok: false, error: "Invalid device identity" }, 400);
+        }
+        const deviceHash = await hmacHex(env.DEVICE_HASH_SECRET, deviceId);
+        const installHash = await hmacHex(env.DEVICE_HASH_SECRET, installId);
+        const existing = await env.DB.prepare(
+          "SELECT 1 AS present FROM firebase_device_accounts WHERE device_hash = ? AND firebase_uid = ? LIMIT 1"
+        ).bind(deviceHash, firebase.uid).first();
+        if (existing) return json({ ok: true, authProvider: "firebase", alreadyLinked: true });
+
+        const now = Math.floor(Date.now() / 1000);
+        const inserted = await env.DB.prepare(`
+          INSERT INTO firebase_device_accounts
+            (device_hash, install_hash, firebase_uid, email, created_at)
+          SELECT ?, ?, ?, ?, ?
+          WHERE (
+            SELECT COUNT(DISTINCT account_key) FROM (
+              SELECT 'phone:' || user_id AS account_key
+                FROM device_account_links WHERE device_hash = ?
+              UNION ALL
+              SELECT 'firebase:' || firebase_uid AS account_key
+                FROM firebase_device_accounts WHERE device_hash = ?
+            )
+          ) < ?
+        `).bind(deviceHash, installHash, firebase.uid, firebase.email || null, now,
+          deviceHash, deviceHash, MAX_ACCOUNTS_PER_DEVICE).run();
+
+        if (!inserted.meta || inserted.meta.changes !== 1) {
+          const raced = await env.DB.prepare(
+            "SELECT 1 AS present FROM firebase_device_accounts WHERE device_hash = ? AND firebase_uid = ? LIMIT 1"
+          ).bind(deviceHash, firebase.uid).first();
+          if (raced) return json({ ok: true, authProvider: "firebase", alreadyLinked: true });
+          return json({ ok: false, code: "DEVICE_ACCOUNT_LIMIT",
+            error: "এই ডিভাইস থেকে সর্বোচ্চ ৪টি account তৈরি করা যাবে।" }, 429);
+        }
+        return json({ ok: true, authProvider: "firebase", alreadyLinked: false }, 201);
+      }
+
       const phone = normalizePhone(body.phone);
       const password = String(body.password || "");
       const deviceId = String(body.deviceId || "");
@@ -48,9 +90,17 @@ export default {
               INSERT INTO phone_users
                 (id, phone_e164, password_salt, password_hash, password_iterations, created_at, updated_at)
               SELECT ?, ?, ?, ?, ?, ?, ?
-              WHERE (SELECT COUNT(*) FROM device_account_links WHERE device_hash = ?) < ?
+              WHERE (
+                SELECT COUNT(DISTINCT account_key) FROM (
+                  SELECT 'phone:' || user_id AS account_key
+                    FROM device_account_links WHERE device_hash = ?
+                  UNION ALL
+                  SELECT 'firebase:' || firebase_uid AS account_key
+                    FROM firebase_device_accounts WHERE device_hash = ?
+                )
+              ) < ?
             `).bind(userId, phone, toBase64(salt), toBase64(passwordHash),
-              PASSWORD_ITERATIONS, now, now, deviceHash, MAX_ACCOUNTS_PER_DEVICE),
+              PASSWORD_ITERATIONS, now, now, deviceHash, deviceHash, MAX_ACCOUNTS_PER_DEVICE),
             env.DB.prepare(`
               INSERT INTO device_account_links (device_hash, install_hash, user_id, created_at)
               SELECT ?, ?, id, ? FROM phone_users WHERE id = ? AND changes() = 1
@@ -97,11 +147,54 @@ export default {
       if (String(error && error.message || "").startsWith("Phone must use E.164")) {
         return json({ ok: false, error: "Phone number must include a valid country code" }, 400);
       }
+      if (String(error && error.message || "").includes("Firebase")) {
+        return json({ ok: false, error: "Firebase identity could not be verified" }, 401);
+      }
       return json({ ok: false, error: "Authentication service error" }, 500);
     }
   }
 };
 
+let firebaseJwksPromise;
+async function verifyFirebaseIdToken(token) {
+  const parts = token.split(".");
+  if (parts.length !== 3) throw new Error("Invalid Firebase ID token");
+  const header = JSON.parse(new TextDecoder().decode(fromBase64Url(parts[0])));
+  const claims = JSON.parse(new TextDecoder().decode(fromBase64Url(parts[1])));
+  if (header.alg !== "RS256" || !header.kid) throw new Error("Invalid Firebase token header");
+  const now = Math.floor(Date.now() / 1000);
+  if (claims.aud !== "nako-chat-669fc" ||
+      claims.iss !== "https://securetoken.google.com/nako-chat-669fc" ||
+      typeof claims.sub !== "string" || !claims.sub ||
+      claims.exp <= now || claims.iat > now + 60) {
+    throw new Error("Firebase token claims are invalid");
+  }
+  if (!firebaseJwksPromise) {
+    firebaseJwksPromise = fetch("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com")
+      .then(response => {
+        if (!response.ok) throw new Error("Unable to load Firebase signing keys");
+        return response.json();
+      });
+  }
+  const jwks = await firebaseJwksPromise;
+  const jwk = (jwks.keys || []).find(key => key.kid === header.kid);
+  if (!jwk) {
+    firebaseJwksPromise = null;
+    throw new Error("Unknown Firebase signing key");
+  }
+  const key = await crypto.subtle.importKey("jwk", jwk,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+  const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key,
+    fromBase64Url(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+  if (!valid) throw new Error("Firebase token signature is invalid");
+  return { uid: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
+}
+function fromBase64Url(value) {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+  const binary = atob(padded);
+  return Uint8Array.from(binary, c => c.charCodeAt(0));
+}
 function normalizePhone(value) {
   const phone = String(value || "").trim();
   if (!/^\+[1-9][0-9]{6,14}$/.test(phone)) throw new Error("Phone must use E.164 format");
