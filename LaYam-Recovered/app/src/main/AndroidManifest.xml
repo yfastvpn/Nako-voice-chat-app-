@@ -958,12 +958,14 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:name="com.android.billingclient.api.ProxyBillingActivity"
             android:exported="false"
-            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"
+            tools:replace="android:configChanges"/>
         <activity
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:name="com.android.billingclient.api.ProxyBillingActivityV2"
             android:exported="false"
-            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"/>
+            android:configChanges="screenSize|screenLayout|orientation|keyboardHidden|keyboard"
+            tools:replace="android:configChanges"/>
         <uses-library
             android:name="org.apache.http.legacy"
             android:required="false"/>
