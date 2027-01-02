@@ -24,6 +24,8 @@ android {
             // Compile against the Android SDK instead; retain android/support generated
             // compatibility sources because app code may reference their Binder contracts.
             java.exclude 'com/facebook/**',
+                         'com/google/firebase/**',
+                         'com/google/android/datatransport/**',
                          'android/app/**',
                          'android/graphics/**',
                          'android/location/**',
@@ -79,6 +81,29 @@ dependencies {
     implementation 'androidx.multidex:multidex:2.0.1'
     // Diagnostic compile-only pass: exact Facebook SDK 17.0.2 classes are available; original APK resources/manifest remain in the recovered app tree.
     compileOnly 'com.facebook.android:facebook-android-sdk:17.0.2'
+    // Exact Firebase/DataTransport versions recovered from original APK META-INF markers.
+    compileOnly 'com.google.firebase:firebase-analytics-ktx:21.1.0'
+    compileOnly 'com.google.firebase:firebase-analytics:21.1.0'
+    compileOnly 'com.google.firebase:firebase-annotations:16.0.0'
+    compileOnly 'com.google.firebase:firebase-common-ktx:20.1.1'
+    compileOnly 'com.google.firebase:firebase-common:20.1.1'
+    compileOnly 'com.google.firebase:firebase-components:17.0.0'
+    compileOnly 'com.google.firebase:firebase-core:21.1.0'
+    compileOnly 'com.google.firebase:firebase-crashlytics-ktx:18.2.11'
+    compileOnly 'com.google.firebase:firebase-crashlytics:18.2.11'
+    compileOnly 'com.google.firebase:firebase-datatransport:18.1.5'
+    compileOnly 'com.google.firebase:firebase-encoders-json:18.0.0'
+    compileOnly 'com.google.firebase:firebase-encoders-proto:16.0.0'
+    compileOnly 'com.google.firebase:firebase-encoders:17.0.0'
+    compileOnly 'com.google.firebase:firebase-iid-interop:17.1.0'
+    compileOnly 'com.google.firebase:firebase-installations-interop:17.0.1'
+    compileOnly 'com.google.firebase:firebase-installations:17.0.1'
+    compileOnly 'com.google.firebase:firebase-measurement-connector:19.0.0'
+    compileOnly 'com.google.firebase:firebase-messaging-ktx:23.0.7'
+    compileOnly 'com.google.firebase:firebase-messaging:23.0.7'
+    compileOnly 'com.google.android.datatransport:transport-api:3.0.0'
+    compileOnly 'com.google.android.datatransport:transport-backend-cct:3.1.8'
+    compileOnly 'com.google.android.datatransport:transport-runtime:3.1.8'
     // Native WebRTC endpoint for Cloudflare Realtime SFU; Agora remains untouched.
     implementation 'io.github.webrtc-sdk:android:150.7871.10'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
