@@ -726,8 +726,8 @@
     <string name="fab_transformation_scrim_behavior">com.google.android.material.transformation.FabTransformationScrimBehavior</string>
     <string name="fab_transformation_sheet_behavior">com.google.android.material.transformation.FabTransformationSheetBehavior</string>
     <string name="facebook">Facebook</string>
-    <string name="facebook_app_id">499689702762266</string>
-    <string name="facebook_client_token">a8d879d297cddcf4a37648ce2e5ffb75</string>
+    <string name="facebook_app_id">1617311254788599</string>
+    <string name="facebook_client_token"></string>
     <string name="failed">Failed</string>
     <string name="failed_enter_chat_room">Failed to enter the room, please try again</string>
     <string name="failed_enter_chat_yx">Connection exception, please try again</string>
