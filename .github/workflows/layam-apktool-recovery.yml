@@ -11,6 +11,7 @@ on:
       - 'app/**'
       - 'cloudflare/**'
       - 'scripts/restore-ninepatch-source.py'
+      - 'scripts/restore-library-attrs.py'
       - 'LaYam-Recovered/app/src/main/res/**'
       - 'LaYam-Recovered/app/src/main/assets/**'
       - 'LaYam-Recovered/app/src/main/jniLibs/**'
