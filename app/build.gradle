@@ -100,7 +100,6 @@ dependencies {
 
     // Google ID token sign-in is exchanged for a Firebase Auth credential.
     implementation 'com.google.android.gms:play-services-auth:21.4.0'
-    implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation fileTree(dir: '../LaYam-Recovered/dependency-artifacts/androidx-apk-markers', include: ['*.aar'])
 
     // Exact ExoPlayer release identified in the original DEX metadata.
