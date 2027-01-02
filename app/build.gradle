@@ -37,6 +37,10 @@ android {
             java.exclude 'com/google/android/gms/internal/measurement/**'
             java.exclude 'com/google/android/gms/measurement/**'
             java.exclude 'com/google/firebase/analytics/**'
+            java.exclude 'androidx/appcompat/**'
+            java.exclude 'androidx/core/**'
+            java.exclude 'androidx/exifinterface/**'
+            java.exclude 'androidx/work/**'
 
             res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
             assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
@@ -91,5 +95,9 @@ dependencies {
     // Google ID token sign-in is exchanged for a Firebase Auth credential.
     implementation 'com.google.android.gms:play-services-auth:21.4.0'
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
+    implementation 'androidx.appcompat:appcompat:1.4.1'
+    implementation 'androidx.core:core:1.13.0'
+    implementation 'androidx.exifinterface:exifinterface:1.3.6'
+    implementation 'androidx.work:work-runtime-ktx:2.7.1'
     implementation 'androidx.multidex:multidex:2.0.1'
 }
