@@ -514,7 +514,6 @@
     <public type="attr" name="cornerFamily" id="0x7f040189" />
     <public type="attr" name="cornerFamilyBottomLeft" id="0x7f04018a" />
     <public type="attr" name="cornerFamilyBottomRight" id="0x7f04018b" />
-    <public type="attr" name="cornerFamilyTopRight" id="0x7f04018d" />
     <public type="attr" name="cornerRadius" id="0x7f04018e" />
     <public type="attr" name="cornerSize" id="0x7f04018f" />
     <public type="attr" name="cornerSizeBottomLeft" id="0x7f040190" />
@@ -611,7 +610,6 @@
     <public type="attr" name="endIconCheckable" id="0x7f0401eb" />
     <public type="attr" name="endIconContentDescription" id="0x7f0401ec" />
     <public type="attr" name="endIconDrawable" id="0x7f0401ed" />
-    <public type="attr" name="endIconMode" id="0x7f0401ee" />
     <public type="attr" name="endIconTint" id="0x7f0401ef" />
     <public type="attr" name="endIconTintMode" id="0x7f0401f0" />
     <public type="attr" name="enforceMaterialTheme" id="0x7f0401f1" />
@@ -1000,7 +998,6 @@
     <public type="attr" name="layout_constraintWidth_max" id="0x7f040375" />
     <public type="attr" name="layout_constraintWidth_min" id="0x7f040376" />
     <public type="attr" name="layout_constraintWidth_percent" id="0x7f040377" />
-    <public type="attr" name="layout_dodgeInsetEdges" id="0x7f040378" />
     <public type="attr" name="layout_editor_absoluteX" id="0x7f040379" />
     <public type="attr" name="layout_editor_absoluteY" id="0x7f04037a" />
     <public type="attr" name="layout_flexBasisPercent" id="0x7f04037b" />
@@ -1629,7 +1626,6 @@
     <public type="attr" name="tabInlineLabel" id="0x7f0405f0" />
     <public type="attr" name="tabMaxWidth" id="0x7f0405f1" />
     <public type="attr" name="tabMinWidth" id="0x7f0405f2" />
-    <public type="attr" name="tabMode" id="0x7f0405f3" />
     <public type="attr" name="tabPadding" id="0x7f0405f4" />
     <public type="attr" name="tabPaddingBottom" id="0x7f0405f5" />
     <public type="attr" name="tabPaddingEnd" id="0x7f0405f6" />
@@ -1737,7 +1733,6 @@
     <public type="attr" name="tintMode" id="0x7f04065c" />
     <public type="attr" name="title" id="0x7f04065d" />
     <public type="attr" name="titleCentered" id="0x7f04065e" />
-    <public type="attr" name="titleCollapseMode" id="0x7f04065f" />
     <public type="attr" name="titleEnabled" id="0x7f040660" />
     <public type="attr" name="titleMargin" id="0x7f040661" />
     <public type="attr" name="titleMarginBottom" id="0x7f040662" />
