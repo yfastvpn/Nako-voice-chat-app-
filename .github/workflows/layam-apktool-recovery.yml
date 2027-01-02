@@ -1,0 +1,120 @@
+name: LaYam Original APKTool Recovery
+
+on:
+  push:
+    branches:
+      - work/layam-android-preflight-2027-01-02
+    paths:
+      - '.github/workflows/layam-apktool-recovery.yml'
+      - 'LaYam-Recovered/app/src/main/AndroidManifest.xml'
+      - 'LaYam-Recovered/app/src/main/res/**'
+      - 'LaYam-Recovered/app/src/main/assets/**'
+      - 'LaYam-Recovered/app/src/main/jniLibs/**'
+      - 'LaYam-Recovered/apktool-smali/**'
+      - 'LaYam-Recovered/base-apk-variants/missing-from-working-tree/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apktool-recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout designated recovery branch
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK build tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build tools
+        run: sdkmanager "build-tools;36.0.0"
+
+      - name: Download Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar \
+            -o apktool.jar
+          java -jar apktool.jar --version
+
+      - name: Assemble original decoded APK project from recovered Smali
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/build/layam-apktool-project"
+          mkdir -p "$PROJECT"
+          cp LaYam-Recovered/app/src/main/AndroidManifest.xml "$PROJECT/AndroidManifest.xml"
+          cp -a LaYam-Recovered/app/src/main/res "$PROJECT/res"
+          if [ -d LaYam-Recovered/app/src/main/assets ]; then
+            cp -a LaYam-Recovered/app/src/main/assets "$PROJECT/assets"
+          fi
+          mkdir -p "$PROJECT/lib"
+          if [ -d LaYam-Recovered/app/src/main/jniLibs ]; then
+            cp -a LaYam-Recovered/app/src/main/jniLibs/. "$PROJECT/lib/"
+          fi
+          cp LaYam-Recovered/base-apk-variants/missing-from-working-tree/apktool.yml "$PROJECT/apktool.yml"
+          cp -a LaYam-Recovered/base-apk-variants/missing-from-working-tree/kotlin "$PROJECT/kotlin"
+          cp -a LaYam-Recovered/base-apk-variants/missing-from-working-tree/unknown "$PROJECT/unknown"
+          for dexdir in LaYam-Recovered/apktool-smali/smali*; do
+            test -d "$dexdir"
+            cp -a "$dexdir" "$PROJECT/$(basename "$dexdir")"
+          done
+          # The rebuilt install package is Nako; all component class names in the
+          # recovered manifest are fully-qualified LaYam classes and stay intact.
+          sed -i 's/^  renameManifestPackage: null$/  renameManifestPackage: com.yfast.nako/' "$PROJECT/apktool.yml"
+          # Preserve the original compiled nine-patch bitmaps as ordinary PNGs;
+          # their embedded npTc chunks are retained as image data.
+          find "$PROJECT/res" -type f -name '*.9.png' -print0 | while IFS= read -r -d '' file; do
+            mv "$file" "${file%.9.png}.png"
+          done
+          echo "Smali roots: $(find "$PROJECT" -maxdepth 1 -type d -name 'smali*' | wc -l)"
+          echo "Smali classes: $(find "$PROJECT"/smali* -type f -name '*.smali' | wc -l)"
+          echo "Resource files: $(find "$PROJECT/res" -type f | wc -l)"
+          test -f "$PROJECT/smali_classes3/com/netease/nim/uikit/business/robot/model/RobotResponseContent.smali"
+          test -f "$PROJECT/smali_classes4/ze/a.smali"
+
+      - name: Build recovered APK with Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          java -jar apktool.jar b build/layam-apktool-project \
+            --use-aapt2 \
+            -o build/layam-recovered-unsigned.apk
+
+      - name: Align and sign recovered APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          keytool -genkeypair -v \
+            -keystore build/layam-debug.keystore \
+            -storepass android -alias androiddebugkey -keypass android \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US" -noprompt
+          "$BUILD_TOOLS/zipalign" -f 4 \
+            build/layam-recovered-unsigned.apk build/layam-recovered-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build/layam-debug.keystore \
+            --ks-key-alias androiddebugkey \
+            --ks-pass pass:android --key-pass pass:android \
+            --out build/LaYam-Nako-recovered-debug.apk \
+            build/layam-recovered-aligned.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose build/LaYam-Nako-recovered-debug.apk
+          "$BUILD_TOOLS/aapt" dump badging build/LaYam-Nako-recovered-debug.apk | head -n 8
+
+      - name: Upload recovered debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaYam-Nako-apktool-recovered-debug
+          path: build/LaYam-Nako-recovered-debug.apk
+          if-no-files-found: error
+          retention-days: 14
