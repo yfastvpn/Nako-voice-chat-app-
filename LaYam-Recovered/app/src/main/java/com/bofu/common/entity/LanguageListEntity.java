@@ -104,10 +104,7 @@ public final class LanguageListEntity implements Parcelable {
         String str2 = this.name;
         int iHashCode2 = (iHashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
         boolean z10 = this.isSelected;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode2 + r10;
     }
 
