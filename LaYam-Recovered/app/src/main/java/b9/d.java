@@ -91,45 +91,27 @@ public class d {
     /* JADX WARN: Type inference failed for: r8v5, types: [java.io.Closeable] */
     /* JADX WARN: Type inference failed for: r8v6 */
     public Map g(String str, boolean z10) throws Throwable {
-        FileInputStream fileInputStream;
-        Exception e10;
-        File fileA = z10 ? a(str) : b(str);
-        if (fileA.exists()) {
-            ?? length = fileA.length();
-            if (length != 0) {
-                ?? r10 = 0;
-                try {
-                    try {
-                        fileInputStream = new FileInputStream(fileA);
-                        try {
-                            Map mapD = d(a9.g.C(fileInputStream));
-                            a9.g.e(fileInputStream, "Failed to close user metadata file.");
-                            return mapD;
-                        } catch (Exception e11) {
-                            e10 = e11;
-                            x8.f.f().l("Error deserializing user metadata.", e10);
-                            i(fileA);
-                            a9.g.e(fileInputStream, "Failed to close user metadata file.");
-                            return Collections.emptyMap();
-                        }
-                    } catch (Throwable th) {
-                        th = th;
-                        r10 = length;
-                        a9.g.e(r10, "Failed to close user metadata file.");
-                        throw th;
-                    }
-                } catch (Exception e12) {
-                    fileInputStream = null;
-                    e10 = e12;
-                } catch (Throwable th2) {
-                    th = th2;
-                    a9.g.e(r10, "Failed to close user metadata file.");
-                    throw th;
-                }
-            }
+        File file = z10 ? a(str) : b(str);
+        if (!file.exists() || file.length() == 0) {
+            i(file);
+            return Collections.emptyMap();
         }
-        i(fileA);
-        return Collections.emptyMap();
+
+        FileInputStream input = null;
+        try {
+            input = new FileInputStream(file);
+            Map result = d(a9.g.C(input));
+            a9.g.e(input, "Failed to close user metadata file.");
+            return result;
+        } catch (Exception exception) {
+            x8.f.f().l("Error deserializing user metadata.", exception);
+            i(file);
+            a9.g.e(input, "Failed to close user metadata file.");
+            return Collections.emptyMap();
+        } catch (Throwable throwable) {
+            a9.g.e(input, "Failed to close user metadata file.");
+            throw throwable;
+        }
     }
 
     public String h(String str) throws Throwable {
