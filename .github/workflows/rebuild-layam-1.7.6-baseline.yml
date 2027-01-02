@@ -37,20 +37,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="original-recovery/recovery/apks/com.bofu.chat.layam.apk"
+          BASE="original-recovery/apks/com.bofu.chat.layam.apk"
           test -s "$BASE"
-          aapt dump badging "$BASE" | tee original-recovery/recovery/reports/aapt-badging.txt
-          grep -F "package: name='com.bofu.chat.layam' versionCode='119' versionName='1.7.6'" original-recovery/recovery/reports/aapt-badging.txt
-          echo "Decoded files: $(cat original-recovery/recovery/reports/decoded-file-count.txt)"
-          test -s original-recovery/recovery/decoded/com.bofu.chat.layam/apktool.yml
-          test -d original-recovery/recovery/decoded/com.bofu.chat.layam/res
-          test -d original-recovery/recovery/decoded/com.bofu.chat.layam/smali
+          aapt dump badging "$BASE" | tee original-recovery/reports/aapt-badging.txt
+          grep -F "package: name='com.bofu.chat.layam' versionCode='119' versionName='1.7.6'" original-recovery/reports/aapt-badging.txt
+          echo "Decoded files: $(cat original-recovery/reports/decoded-file-count.txt)"
+          test -s original-recovery/decoded/com.bofu.chat.layam/apktool.yml
+          test -d original-recovery/decoded/com.bofu.chat.layam/res
+          test -d original-recovery/decoded/com.bofu.chat.layam/smali
       - name: Rebuild unmodified original baseline with Apktool
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p output
-          apktool b original-recovery/recovery/decoded/com.bofu.chat.layam \
+          apktool b original-recovery/decoded/com.bofu.chat.layam \
             -o output/LaYam-1.7.6-original-baseline-unsigned.apk
           test -s output/LaYam-1.7.6-original-baseline-unsigned.apk
           sha256sum output/LaYam-1.7.6-original-baseline-unsigned.apk | tee output/BASELINE-SHA256.txt
@@ -61,7 +61,7 @@ jobs:
           set -euo pipefail
           mkdir -p output
           zip -qr -0 output/LaYam-Recovered-Source.zip \
-            original-recovery/recovery \
+            original-recovery \
             LaYam-Recovered \
             app \
             gradle \
