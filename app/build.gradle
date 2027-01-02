@@ -26,11 +26,14 @@ android {
             java.srcDirs = ['../LaYam-Recovered/app/src/main/java']
 
             // Platform API stubs recovered by JADX are not app source.
-            // Android framework APIs are supplied by compileSdk 36.
             java.exclude 'android/**'
 
-            // Use the Maven Play Services Auth implementation instead of duplicate recovered stubs.
+            // These SDK classes are restored from exact-version vendor artifacts below.
+            java.exclude 'io/agora/**'
+            java.exclude 'com/netease/nimlib/**'
+            java.exclude 'com/android/billingclient/**'
             java.exclude 'com/google/android/gms/auth/api/signin/**'
+            java.exclude 'com/google/android/gms/dynamite/**'
 
             res.srcDirs = ['../LaYam-Recovered/app/src/main/res']
             assets.srcDirs = ['../LaYam-Recovered/app/src/main/assets']
@@ -46,6 +49,22 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            // These vendor native libraries are byte-identical to the APK's recovered copies.
+            pickFirsts += [
+                '**/libagora-fdkaac.so',
+                '**/libagora-ffmpeg.so',
+                '**/libagora-rtc-sdk.so',
+                '**/libagora-soundtouch.so',
+                '**/libagora_ai_noise_suppression_extension.so',
+                '**/libagora_ai_echo_cancellation_extension.so',
+                '**/libaosl.so',
+                '**/libhigh_available_android.so',
+                '**/libne_audio.so',
+                '**/libtraceroute.so',
+                '**/libfusionstorage.so',
+                '**/libquicclient-jni.so',
+                '**/libartemis.so'
+            ]
         }
         resources {
             excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
@@ -56,6 +75,16 @@ android {
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:34.15.0')
     implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-analytics:21.1.0'
+
+    // Exact vendor SDK versions verified against the original LaYam 1.7.6 APK.
+    implementation 'io.agora.rtc:full-rtc-basic:4.5.2'
+    implementation 'io.agora.rtc:ains:4.5.2'
+    implementation 'io.agora.rtc:aiaec:4.5.2'
+    implementation 'io.agora.infra:aosl:1.2.13.1'
+    implementation 'com.netease.nimlib:basesdk:9.21.0'
+    implementation 'com.android.billingclient:billing:8.0.0'
+
     // Google ID token sign-in is exchanged for a Firebase Auth credential.
     implementation 'com.google.android.gms:play-services-auth:21.4.0'
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
