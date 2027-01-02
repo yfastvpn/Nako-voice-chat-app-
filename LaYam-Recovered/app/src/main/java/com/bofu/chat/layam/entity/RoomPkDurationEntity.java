@@ -80,10 +80,7 @@ public final class RoomPkDurationEntity {
         Long l10 = this.f7736id;
         int iHashCode2 = (iHashCode + (l10 != null ? l10.hashCode() : 0)) * 31;
         boolean z10 = this.selected;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode2 + r10;
     }
 
