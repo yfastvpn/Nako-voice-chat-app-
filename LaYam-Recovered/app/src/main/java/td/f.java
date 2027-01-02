@@ -81,47 +81,19 @@ public abstract class f {
     /* JADX WARN: Type inference failed for: r7v0 */
     /* JADX WARN: Type inference failed for: r7v1, types: [android.database.Cursor] */
     /* JADX WARN: Type inference failed for: r7v2 */
-    public static String d(Context context, Uri uri, String str, String[] strArr) throws Throwable {
-        Cursor cursorQuery;
-        ?? r10 = 0;
-        try {
-            try {
-                cursorQuery = context.getContentResolver().query(uri, new String[]{"_data"}, str, strArr, null);
-                if (cursorQuery != null) {
-                    try {
-                        if (cursorQuery.moveToFirst()) {
-                            String string = cursorQuery.getString(cursorQuery.getColumnIndexOrThrow("_data"));
-                            cursorQuery.close();
-                            return string;
-                        }
-                    } catch (IllegalArgumentException e10) {
-                        e = e10;
-                        Log.i("FileUtils", String.format(Locale.getDefault(), "getDataColumn: _data - [%s]", e.getMessage()));
-                        if (cursorQuery != null) {
-                        }
-                        return null;
-                    }
-                }
-                if (cursorQuery != null) {
-                    cursorQuery.close();
-                }
-            } catch (Throwable th) {
-                th = th;
-                r10 = context;
-                if (r10 != 0) {
-                    r10.close();
-                }
-                throw th;
+    public static String d(Context context, Uri uri, String selection, String[] selectionArgs) {
+        if (context == null || uri == null) return null;
+        try (Cursor cursor = context.getContentResolver().query(
+                uri, new String[]{"_data"}, selection, selectionArgs, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int column = cursor.getColumnIndex("_data");
+                if (column >= 0) return cursor.getString(column);
             }
-        } catch (IllegalArgumentException e11) {
-            e = e11;
-            cursorQuery = null;
-        } catch (Throwable th2) {
-            th = th2;
-            if (r10 != 0) {
-                r10.close();
-            }
-            throw th;
+        } catch (IllegalArgumentException error) {
+            Log.i("FileUtils", String.format(Locale.getDefault(),
+                    "getDataColumn: _data - [%s]", error.getMessage()));
+        } catch (Exception error) {
+            Log.w("FileUtils", "Unable to resolve content URI", error);
         }
         return null;
     }
