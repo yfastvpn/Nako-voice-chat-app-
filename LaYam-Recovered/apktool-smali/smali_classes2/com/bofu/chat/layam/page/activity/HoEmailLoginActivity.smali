@@ -1011,6 +1011,17 @@
 .end method
 
 .method public final t0()V
+    .locals 3
+
+    iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;->f:Ljava/lang/String;
+    iget-object v1, p0, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;->g:Ljava/lang/String;
+    new-instance v2, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;
+    invoke-direct {v2, p0}, Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity$d;-><init>(Lcom/bofu/chat/layam/page/activity/HoEmailLoginActivity;)V
+    invoke-static {v0, v1, v2}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInEmailPassword(Ljava/lang/String;Ljava/lang/String;Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;)V
+    return-void
+.end method
+
+.method public final t0Legacy()V
     .locals 4
 
     .line 1
