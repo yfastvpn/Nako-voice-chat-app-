@@ -52,7 +52,7 @@ public interface DrmSessionManager {
             @Override // com.google.android.exoplayer2.drm.DrmSessionManager
             public void setPlayer(Looper looper, PlayerId playerId) {
             }
-        };;
+        };
 
     @Deprecated
     public static final DrmSessionManager DUMMY = DRM_UNSUPPORTED;
