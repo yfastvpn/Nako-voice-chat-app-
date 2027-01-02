@@ -12,8 +12,8 @@ Updated: 2027-01-02
 
 ## Existing staging resources
 
-- SFU application: `nako-chat-staging-primary`
-- SFU App ID: `a37b818d0a1dbce1600e98387d0629c3`
+- SFU application: `nako-chat-staging-direct-v2`
+- SFU App ID: `b0cb483c3f26a5d25f45358d4148dbf0`
 - Realtime Worker: `https://nako-chat-api-staging.soverixnet.workers.dev`
 - Auth Worker: `https://nako-auth-api.soverixnet.workers.dev`
 - Staging D1: `nako-chat-api-staging`
@@ -60,10 +60,14 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Staging D1 room/member/invite/session/publication schema exists.
 - [x] Worker routes for room authorization, SFU session creation, publish/subscribe, renegotiation, and cleanup exist.
 - [x] Replaced the LiveKit Android dependency with a native WebRTC Android dependency.
+- [x] Added a native Cloudflare SFU API client, WebRTC publisher/subscriber engine, signed-in token bridge, and standalone voice/video room Activity.
+- [x] Registered a `nako://realtime?room_id=...` deep link for joining rooms.
+- [x] Provisioned a dedicated Cloudflare Realtime SFU app and stored its App Secret in the staging Worker.
+- [x] Updated the staging Worker so invited voice/video call participants join with speaker permission.
 - [x] Kept Agora code and configuration untouched.
-- [ ] Implement Android WebRTC engine and authenticated API client.
-- [ ] Wire engine into existing voice-room and direct-call UI.
-- [ ] Configure the SFU App Secret in the staging Worker and verify `/health` returns HTTP 200.
+- [x] Implement Android WebRTC engine and authenticated API client.
+- [ ] Integrate the new standalone activity into the original home/room navigation; the recovered original activities are decompiled/obfuscated and their editable source was not found.
+- [x] Configure the SFU App Secret in the staging Worker (health endpoint should now pass the secret check; external health request still needs verification).
 - [ ] Build APK and test voice room, voice call, video call, mute/unmute, camera, speaker routing, reconnect, and leave/rejoin on two physical devices.
 
 ## Important security and deployment boundary
