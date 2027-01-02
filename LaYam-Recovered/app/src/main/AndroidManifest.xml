@@ -1018,7 +1018,8 @@
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.androidx-startup">
+            android:authorities="${applicationId}.androidx-startup"
+            tools:replace="android:authorities">
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"
                 android:value="androidx.startup"/>
