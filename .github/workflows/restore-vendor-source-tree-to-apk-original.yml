@@ -1,0 +1,87 @@
+name: Restore vendor source tree to APK decompilation baseline
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/restore-vendor-source-tree-to-apk-original.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore decompiled app source namespaces from pre-source-import snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="6e3a3d30c93a8fe73261766d5fd0bf1b891988bb"
+          git cat-file -e "${BASE}^{commit}"
+          git checkout "${BASE}" -- \
+            LaYam-Recovered/app/src/main/java/com/google/android/exoplayer2 \
+            LaYam-Recovered/app/src/main/java/com/facebook \
+            LaYam-Recovered/app/src/main/java/com/daimajia \
+            LaYam-Recovered/app/src/main/java/com/youth/banner \
+            LaYam-Recovered/app/src/main/java/me/jessyan/autosize \
+            LaYam-Recovered/app/src/main/java/com/google/firebase \
+            LaYam-Recovered/app/src/main/java/com/google/android/datatransport \
+            LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk
+
+          python3 - <<'PY'
+          from pathlib import Path
+          roots = [
+              "com/google/android/exoplayer2",
+              "com/facebook",
+              "com/daimajia",
+              "com/youth/banner",
+              "me/jessyan/autosize",
+              "com/google/firebase",
+              "com/google/android/datatransport",
+              "com/netease/nimlib/sdk",
+          ]
+          base = Path("LaYam-Recovered/app/src/main/java")
+          counts = {r: sum(1 for p in (base / r).rglob("*") if p.is_file()) if (base / r).exists() else 0 for r in roots}
+          lines = [
+              "# Vendor app-source tree baseline restoration",
+              "",
+              "- Restored these package roots to the pre-vendor-source-import APK decompilation snapshot 6e3a3d30c93a8fe73261766d5fd0bf1b891988bb.",
+              "- Exact vendor AARs, POMs and source JARs remain preserved under dependency-artifacts/ for later Gradle integration and source reference.",
+              "- This avoids compiling vendor source JAR files alongside the same vendor classes from AARs or APK-decompiled source.",
+              "- No Agora files were changed.",
+              "- No Gradle dependency declarations, application-owned source outside these vendor roots, signing files, or production services were changed.",
+              "",
+              "| Restored package root | Files in app source tree |",
+              "|---|---:|",
+          ]
+          for root, count in counts.items():
+              lines.append(f"| {root} | {count} |")
+          lines += [
+              "",
+              "- Vendor source JARs remain available as exact, separately stored recovery artifacts.",
+              "- No APK was built by this restoration step.",
+          ]
+          Path("LaYam-Recovered/VENDOR-SOURCE-TREE-BASELINE-2027-01-02.md").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+          PY
+
+      - name: Commit source-tree baseline restoration
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/app/src/main/java/com/google/android/exoplayer2 LaYam-Recovered/app/src/main/java/com/facebook LaYam-Recovered/app/src/main/java/com/daimajia LaYam-Recovered/app/src/main/java/com/youth/banner LaYam-Recovered/app/src/main/java/me/jessyan/autosize LaYam-Recovered/app/src/main/java/com/google/firebase LaYam-Recovered/app/src/main/java/com/google/android/datatransport LaYam-Recovered/app/src/main/java/com/netease/nimlib/sdk LaYam-Recovered/VENDOR-SOURCE-TREE-BASELINE-2027-01-02.md
+          if git diff --cached --quiet; then
+            echo "Vendor source tree already matches baseline."
+            exit 0
+          fi
+          git commit -m "Restore vendor source tree to APK decompilation baseline"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
