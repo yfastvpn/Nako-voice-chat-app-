@@ -123,13 +123,10 @@ public final class HomeTag {
         String str3 = this.tagIcon;
         int iHashCode4 = (iHashCode3 + (str3 != null ? str3.hashCode() : 0)) * 31;
         boolean z10 = this.isAll;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         int i10 = (iHashCode4 + r10) * 31;
         boolean z11 = this.isSelect;
-        return i10 + (z11 ? 1 : z11);
+        return i10 + (z11 ? 1 : 0);
     }
 
     public final boolean isAll() {
