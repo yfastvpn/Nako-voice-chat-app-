@@ -23,7 +23,8 @@ android {
             // Decompiled APK dumps can contain copies of Android framework API stubs.
             // Compile against the Android SDK instead; retain android/support generated
             // compatibility sources because app code may reference their Binder contracts.
-            java.exclude 'android/app/**',
+            java.exclude 'com/facebook/**',
+                         'android/app/**',
                          'android/graphics/**',
                          'android/location/**',
                          'android/media/**',
@@ -65,6 +66,9 @@ android {
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     exclude { element ->
         def source = element.file
+        def sourceRoot = new File(projectDir, '../LaYam-Recovered/app/src/main/java').canonicalFile
+        def relative = sourceRoot.toPath().relativize(source.canonicalFile.toPath()).toString().replace('\\\\', '/')
+        if (relative.startsWith('com/facebook/')) return true
         if (!source.name.endsWith('.kt')) return false
         def javaName = source.name.substring(0, source.name.length() - 3) + '.java'
         new File(source.parentFile, javaName).isFile()
@@ -74,6 +78,8 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 dependencies {
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation 'androidx.multidex:multidex:2.0.1'
+    // Exact Facebook SDK version recovered from APK bytecode/Maven metadata.
+    implementation 'com.facebook.android:facebook-android-sdk:17.0.2'
     // Native WebRTC endpoint for Cloudflare Realtime SFU; Agora remains untouched.
     implementation 'io.github.webrtc-sdk:android:150.7871.10'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
