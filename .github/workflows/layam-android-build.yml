@@ -31,40 +31,30 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - name: Inspect recovered Java imports
-        shell: bash
-        run: |
-          mkdir -p build/reports
-          grep -RhoE '^import (static )?[a-zA-Z0-9_.]+' LaYam-Recovered/app/src/main/java --include='*.java' \
-            | sed -E 's/^import (static )?//' | sort -u > build/reports/java-imports.txt
-          echo "Unique Java imports: $(wc -l < build/reports/java-imports.txt)"
-          grep -E '^(io\.agora|com\.netease|com\.facebook|com\.google|androidx\.|com\.bumptech|org\.greenrobot|retrofit2|okhttp3|com\.android\.billingclient)' \
-            build/reports/java-imports.txt | head -n 300 || true
       - name: Normalize APK-extracted Android resource filenames
         shell: bash
         run: |
           set -euo pipefail
-          find LaYam-Recovered/app/src/main/res -type f -name '*$*' -print0 |
-            while IFS= read -r -d '' file; do
-              dir="$(dirname "$file")"
-              name="$(basename "$file" | tr '        run: gradle --no-daemon :app:assembleDebug
- '_')"
-              target="$dir/$name"
-              if [ -e "$target" ]; then
-                echo "Resource filename normalization collision: $target"
-                exit 1
-              fi
-              mv "$file" "$target"
-            done
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("LaYam-Recovered/app/src/main/res")
+          dollar = chr(36)
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and dollar in path.name:
+                  target = path.with_name(path.name.replace(dollar, "_"))
+                  if target.exists():
+                      raise SystemExit(f"Resource rename collision: {target}")
+                  path.rename(target)
+          PY
       - name: Resolve byte-identical APK-extracted nine-patch duplicates
         shell: bash
         run: |
           set -euo pipefail
           find LaYam-Recovered/app/src/main/res -type f -name '*.9.png' -print0 |
             while IFS= read -r -d '' file; do
-              base="$(printf '%s' "$file" | sed 's/\.9\.png$//')"
-              if [ -f "$base.png" ]; then
-                if cmp -s "$file" "$base.png"; then
+              base="${file%.9.png}"
+              if [ -f "${base}.png" ]; then
+                if cmp -s "$file" "${base}.png"; then
                   rm "$file"
                 else
                   echo "Conflicting nine-patch resource: $file"
@@ -72,5 +62,12 @@ jobs:
                 fi
               fi
             done
+      - name: Inspect recovered Java imports
+        shell: bash
+        run: |
+          mkdir -p build/reports
+          grep -RhoE '^import (static )?[a-zA-Z0-9_.]+' LaYam-Recovered/app/src/main/java --include='*.java' |
+            sed -E 's/^import (static )?//' | sort -u > build/reports/java-imports.txt
+          echo "Unique Java imports: $(wc -l < build/reports/java-imports.txt)"
       - name: Assemble debug APK
-        run: gradle --no-daemon :app:assembleDebug
+        run: gradle --no-daemon :app:assembleDebug --stacktrace
