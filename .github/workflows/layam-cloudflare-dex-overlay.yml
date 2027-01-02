@@ -176,7 +176,7 @@ jobs:
           def logical_resource_key(path):
               # Android treats foo.png and foo.9.png as the same drawable resource name.
               name=path.name
-              if name.endswith(".9.png"): name=name[:-5]
+              if name.endswith(".9.png"): name=name[:-6]
               else: name=path.stem
               return (str(path.parent),name)
           existing_keys={logical_resource_key(p) for p in dst.rglob("*") if p.is_file()}
