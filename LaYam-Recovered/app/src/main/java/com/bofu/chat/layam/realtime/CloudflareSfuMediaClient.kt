@@ -188,6 +188,10 @@ class CloudflareSfuMediaClient(
         publisherRoomId = null
         subscriberSessionIds.values.toList().forEach { api.leaveSession(token, it) }
         subscriberSessionIds.clear()
+        publisher?.close()
+        publisher?.dispose()
+        publisher = null
+        subscribers.values.forEach { it.close(); it.dispose() }
         subscribers.clear()
         api.leaveRoom(token, roomId)
     }
