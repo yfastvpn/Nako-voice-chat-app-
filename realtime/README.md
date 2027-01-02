@@ -1,145 +1,71 @@
-# Nako Chat — LiveKit media integration with Cloudflare control plane
+# Nako Chat — Cloudflare Realtime SFU (direct)
 
 Updated: 2027-01-02
 
-## Provider decision
+## Confirmed provider decision
 
-- Primary media plane for voice rooms, one-to-one voice calls, and video calls: **dedicated LiveKit Server**.
-- Cloudflare Workers/D1 provide Nako authentication, room authorization, and short-lived LiveKit token issuance. Cloudflare TURN may be evaluated as an ICE relay; it is not an SFU.
-- The existing Cloudflare Realtime SFU staging prototype is retained unchanged and is not connected directly to LiveKit.
-- **Agora is out of scope for this change.** Existing Agora SDK, native code, configuration, and behavior are left untouched.
+- **Cloudflare Realtime SFU is the only new media integration** for voice rooms, one-to-one voice calls, and video calls.
+- No separate VPS or self-hosted media server is required. Cloudflare operates the SFU.
+- Android uses native WebRTC PeerConnection APIs; it must not use the LiveKit SDK.
+- Cloudflare Workers + D1 handle Nako authentication, room membership, authorization, session metadata, and track discovery.
+- Existing Agora SDK, native code, configuration, and app behavior are explicitly out of scope and remain untouched. No Agora fallback or migration is being implemented.
 
-## Dedicated Cloudflare staging resources
+## Existing staging resources
 
-- SFU app: `nako-chat-staging-primary`
+- SFU application: `nako-chat-staging-primary`
 - SFU App ID: `a37b818d0a1dbce1600e98387d0629c3`
-- API Worker: `nako-chat-api-staging`
-- Auth Worker: `nako-auth-api`
-- Staging D1 database: `nako-chat-api-staging`
-- Worker endpoints use the account's `soverixnet.workers.dev` subdomain.
-- Sharika SFU apps, Workers, databases, and production resources are not reused.
+- Realtime Worker: `https://nako-chat-api-staging.soverixnet.workers.dev`
+- Auth Worker: `https://nako-auth-api.soverixnet.workers.dev`
+- Staging D1: `nako-chat-api-staging`
+- SFU App Secret must be stored only as Worker secret `REALTIME_SFU_BEARER_TOKEN`. It must never enter Git, Android resources, APK, BuildConfig, logs, or client responses.
 
-## Implemented staging backend
+## Backend routes
 
-- Auth Worker now exposes `POST /v1/realtime/token`. It accepts an existing Nako auth bearer token or a verified Firebase ID token and returns a five-minute realtime token.
-- Auth Worker now exposes `POST /v1/realtime/verify` for the Nako chat Worker to verify that short-lived token.
-- D1 room, member, invite, session, and publication tables have been created in the Nako Chat staging database.
-- The Cloudflare SFU room/session Worker source is in `cloudflare/nako-chat-api-staging/worker.js` and has been deployed to the staging Worker.
-- The SFU App Secret must be present as the Worker secret `REALTIME_SFU_BEARER_TOKEN`. It must never be added to Git, Android resources, APK assets, BuildConfig, logs, or client responses. The Worker health check reports degraded until this secret is configured.
+All routes below require a short-lived Nako realtime bearer token:
 
-## Backend API routes
-
-- `POST /v1/realtime/rooms` — create a voice room, voice call, or video call.
-- `POST /v1/realtime/rooms/{roomId}/invite` — owner invites a user to a private room/call.
-- `POST /v1/realtime/rooms/{roomId}/join` — join an open room or invited private room.
-- `POST /v1/realtime/rooms/{roomId}/speaker` — owner promotes/demotes a room member.
-- `GET /v1/realtime/rooms/{roomId}/publications` — discover permitted audio/video publications.
-- `POST /v1/realtime/sessions/new` — create a Cloudflare SFU session for an authorized room member.
-- `POST /v1/realtime/sessions/{sessionId}/tracks/new` — publish or subscribe to audio/video tracks.
-- `PUT /v1/realtime/sessions/{sessionId}/renegotiate` — complete SDP renegotiation.
-- `POST /v1/realtime/sessions/{sessionId}/leave` — close session tracks and clean up state.
+- `POST /v1/realtime/rooms` — create voice room, voice call, or video call.
+- `POST /v1/realtime/rooms/{roomId}/join` — join public room or invited private room.
+- `POST /v1/realtime/rooms/{roomId}/invite` — invite a user.
+- `POST /v1/realtime/rooms/{roomId}/speaker` — promote/demote a room member.
+- `GET /v1/realtime/rooms/{roomId}/publications` — discover authorized room publications.
+- `POST /v1/realtime/sessions/new` — create a Cloudflare SFU session.
+- `POST /v1/realtime/sessions/{sessionId}/tracks/new` — publish local or subscribe remote tracks.
+- `PUT /v1/realtime/sessions/{sessionId}/renegotiate` — complete subscriber SDP negotiation.
+- `POST /v1/realtime/sessions/{sessionId}/leave` — close an SFU session.
 - `POST /v1/realtime/rooms/{roomId}/leave` — leave a room.
-- `POST /v1/realtime/rooms/{roomId}/terminate` — owner terminates a room.
+- `POST /v1/realtime/rooms/{roomId}/terminate` — owner terminates the room.
 
-All realtime routes require a short-lived token issued by Nako Auth. The SFU App Secret remains server-side.
+The Worker holds the Cloudflare SFU App Secret and calls the Cloudflare Connection API. The Android client only sends its Nako bearer token and SDP/track requests to the Worker.
 
-## Android integration status
+## WebRTC connection sequence
 
-The LiveKit Android SDK dependency, isolated `NakoLiveKitClient`, and `NakoLiveKitTokenProvider` have been added. The token provider calls the staging token Worker with the user's short-lived Nako realtime bearer token and returns the LiveKit server URL/JWT; the room client connects and exposes microphone, camera, and disconnect controls. Neither class reads or modifies Agora classes.
+Cloudflare Realtime SFU is not a turnkey Android SDK. The app must implement native WebRTC signaling:
 
-The two classes are not yet wired into the existing room/call screens. The UI must obtain the user's short-lived Nako realtime bearer token, request Android runtime `RECORD_AUDIO` and `CAMERA` permissions before publishing tracks, call `NakoLiveKitTokenProvider.fetch(...)`, and pass the returned `serverUrl` and `participantToken` to `NakoLiveKitClient.connect(...)`. Do not claim calls are working until the screens are wired and two physical devices pass end-to-end tests.
+1. Authenticate through Nako and obtain a short-lived realtime bearer token.
+2. Create/join the Nako room using the Worker.
+3. Create a local WebRTC PeerConnection and capture microphone (and camera for video).
+4. Ask the Worker for `POST /v1/realtime/sessions/new`; the Worker creates the Cloudflare SFU session.
+5. Create a local SDP offer, set it locally, wait for ICE gathering, then send it with local audio/video track names to `/tracks/new`.
+6. Apply the SFU's SDP answer to complete publishing.
+7. Read room publications. For each authorized remote track, create a receiving PeerConnection/session and request the remote `sessionId` + `trackName`.
+8. Apply the SFU offer, create/set the local answer, wait for ICE gathering, and send it to `/renegotiate`.
+9. Render remote video/audio, manage mute/camera/speaker route, reconnection, and close tracks/sessions on leave.
 
-## Cost protection
+Serialize all operations on each PeerConnection: do not start another track mutation before the previous SDP exchange finishes. Check top-level and per-track errors.
 
-Cloudflare Realtime SFU and TURN share a monthly 1,000 GB free egress allowance; usage above the allowance is billed at USD $0.05/GB. The allowance is shared across Realtime SFU and TURN, not per SFU app. Workers and Durable Objects have separate pricing. Add usage monitoring and a conservative stop threshold before public production rollout. This is not unlimited free usage.
+## Current implementation status
 
-## Validation checklist
+- [x] Cloudflare Realtime SFU app and staging Worker exist.
+- [x] Nako auth token issuance/verification exists.
+- [x] Staging D1 room/member/invite/session/publication schema exists.
+- [x] Worker routes for room authorization, SFU session creation, publish/subscribe, renegotiation, and cleanup exist.
+- [x] Replaced the LiveKit Android dependency with a native WebRTC Android dependency.
+- [x] Kept Agora code and configuration untouched.
+- [ ] Implement Android WebRTC engine and authenticated API client.
+- [ ] Wire engine into existing voice-room and direct-call UI.
+- [ ] Configure the SFU App Secret in the staging Worker and verify `/health` returns HTTP 200.
+- [ ] Build APK and test voice room, voice call, video call, mute/unmute, camera, speaker routing, reconnect, and leave/rejoin on two physical devices.
 
-- Authenticated users only; room owner, speaker, and listener permissions enforced server-side.
-- Two Android devices: voice room, one-to-one voice call, video call, mute/unmute, speaker route, camera switch, background/foreground, leave/rejoin.
-- Wi-Fi and mobile-data tests, including restrictive NAT/TURN, packet loss, reconnect, and app process death.
-- No SFU secret in APK, Git history, client logs, or API responses.
-- Agora is never selected for ordinary production sessions.
-- Usage and cost guardrails verified before production cutover.
+## Important security and deployment boundary
 
-## Current status
-
-- [x] Dedicated Nako staging SFU app created.
-- [x] Cloudflare primary / Agora testing-only provider policy recorded.
-- [x] Auth Worker token issuance and verification routes deployed.
-- [x] Staging D1 room/session schema created.
-- [x] Realtime backend source committed and deployed to the staging API Worker.
-- [ ] Store the SFU App Secret in the staging API Worker's `REALTIME_SFU_BEARER_TOKEN` secret and verify health.
-- [ ] Integrate Android native WebRTC with room and direct-call UI.
-- [ ] Pass two-device end-to-end tests.
-- [ ] Production cutover separately approved and completed.
-
-No production SFU, production API Worker, DNS, or existing Agora configuration was changed.
-
-
-## LiveKit compatibility boundary (verified 2027-01-02)
-
-Cloudflare Realtime SFU and LiveKit Server are two separate SFU implementations. A LiveKit Android Room client cannot connect directly to a Cloudflare Realtime SFU endpoint: LiveKit uses its own signaling/WebSocket protocol and room/token model, while Cloudflare Realtime SFU exposes its own Connection API and SDP/track lifecycle. They cannot be combined by simply pointing the LiveKit SDK at the Cloudflare SFU URL.
-
-There are two valid designs:
-
-1. **LiveKit media server + Cloudflare services:** run LiveKit Server on a VPS/host; use Cloudflare Workers + D1 for Nako authentication, room permissions and LiveKit access-token issuance; use Cloudflare DNS for the signaling hostname and Cloudflare Realtime TURN credentials as ICE relay servers where needed. Media connects to LiveKit directly (or via TURN), not through the Cloudflare SFU.
-2. **Cloudflare Realtime SFU:** keep the current Cloudflare SFU Connection API as the media plane and implement the Android client with native WebRTC PeerConnection/SDP/track handling. The LiveKit Android Room SDK is not used for this path.
-
-Cloudflare officially documents that its TURN service can be used with a user's own SFU, and distinguishes TURN relay from SFU forwarding. A TURN server does not replace an SFU.
-
-### Current state after the latest request
-
-- Existing Agora source and settings remain unchanged; the provider policy no longer declares Agora as an active backup or fallback.
-- The current Cloudflare Realtime SFU staging Worker remains deployed and unchanged.
-- No LiveKit server URL, host, API key, or API secret was found in the Nako repository or the prior project setup. A LiveKit server deployment/token endpoint cannot be completed or tested without a reachable LiveKit server and server-side credentials.
-- Do not claim LiveKit is connected or calls are live until one of the two designs above is selected, configured, and tested on two devices.
-
-
-## LiveKit integration selected (2027-01-02)
-
-The selected app media architecture is **LiveKit Server + LiveKit Android SDK**. Cloudflare Workers/D1 remain the Nako control plane for authentication, room authorization, and short-lived LiveKit token issuance. Cloudflare Realtime SFU is a separate product and cannot be inserted as LiveKit's media SFU; the earlier Cloudflare SFU staging prototype is retained but is not the media route for the LiveKit client.
-
-### Implemented in this branch
-
-- Added `io.livekit:livekit-android:2.32.0` to the Android Gradle dependencies.
-- Added and deployed `nako-livekit-token-staging`, a Cloudflare Worker that verifies the existing Nako realtime bearer token and issues a 15-minute room-scoped LiveKit JWT.
-- Worker URL: `https://nako-livekit-token-staging.soverixnet.workers.dev`.
-- Worker is intentionally in degraded state until the dedicated LiveKit host and credentials are configured.
-- Existing Agora dependencies, SDK files, app integration and settings are untouched.
-
-### Required to make media actually connect
-
-1. Provision a dedicated Nako LiveKit Server host. Do not reuse the SYQA VPS or any Sharika resources.
-2. Configure a public DNS hostname and TLS for the LiveKit signaling endpoint.
-3. Set Cloudflare Worker variables/secrets on `nako-livekit-token-staging`: `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET`. The API secret must never enter Git or the APK.
-4. Add the Android LiveKit Room client to the existing voice-room/direct-call UI, preserving the original UI and Agora code untouched.
-5. Test room creation, publish/subscribe, audio routing, camera, reconnection, and two-device calls on Wi-Fi and mobile data.
-
-LiveKit requires a reachable signaling endpoint and a valid JWT signed by its API secret. Its self-hosted deployment also needs public networking, TLS, and UDP media ports. Cloudflare TURN is a relay, not an SFU; it can be evaluated as an additional ICE relay after the LiveKit host is working. Do not mark the integration live until end-to-end device tests pass.
-
-Official references:
-- LiveKit self-host deployment: https://docs.livekit.io/transport/self-hosting/deployment/
-- LiveKit access tokens: https://docs.livekit.io/frontends/reference/tokens-grants/
-- Cloudflare TURN with an external SFU: https://developers.cloudflare.com/realtime/turn/
-
-
-## LiveKit staging progress
-
-- [x] Selected LiveKit Server as the media plane; Cloudflare Workers remain the control plane.
-- [x] Added LiveKit Android SDK 2.32.0 to `app/build.gradle`.
-- [x] Enabled Kotlin Android compilation for the recovered Android source tree.
-- [x] Added isolated `NakoLiveKitClient` connect/microphone/camera/disconnect wrapper; existing Agora implementation remains untouched.
-- [x] Added `NakoLiveKitTokenProvider` to fetch room-scoped JWTs from the staging Worker without embedding server secrets.
-- [x] Added the short-lived, room-scoped LiveKit token issuer source.
-- [x] Deployed `nako-livekit-token-staging` to Cloudflare and enabled its workers.dev endpoint.
-- [x] Added a dedicated LiveKit Server configuration template; it does not reuse other projects' VPS resources.
-- [ ] Deploy a dedicated Nako LiveKit Server with public TLS and UDP media ports.
-- [ ] Securely set `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` on the staging token Worker.
-- [ ] Wire `NakoLiveKitClient` and the token Worker into the existing Nako room/call screens; request Android runtime camera/microphone permissions.
-- [ ] Build and run two-device end-to-end tests.
-
-The token Worker currently returns `livekit_not_configured` until its required server settings are provided. This is deliberate fail-closed behavior; it must not issue fake tokens or expose secrets. The deployed Worker endpoint is:
-`https://nako-livekit-token-staging.soverixnet.workers.dev`.
-
-The Android dependency being present does not by itself mean the call UI is integrated or that calls work. No production cutover was made.
+The current Worker returns HTTP 503 until `REALTIME_SFU_BEARER_TOKEN` is configured. This is fail-closed and expected. No secret is embedded in the Android app. No production Worker, production database, production DNS, or Agora resource is changed. No production cutover is authorized by this branch change.
