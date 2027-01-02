@@ -5,7 +5,6 @@
     "clientSdk": "io.github.webrtc-sdk:android:150.7871.10",
     "backend": "Cloudflare Workers + D1",
     "mediaTransport": "native-webrtc-peerconnection",
-    "livekit": "removed",
     "sfuApp": "nako-chat-staging-direct-v2",
     "sfuAppId": "b0cb483c3f26a5d25f45358d4148dbf0"
   },
