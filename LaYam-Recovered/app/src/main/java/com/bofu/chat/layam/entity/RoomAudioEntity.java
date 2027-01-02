@@ -125,10 +125,7 @@ public final class RoomAudioEntity {
         Long l10 = this.sort;
         int iHashCode5 = (iHashCode4 + (l10 != null ? l10.hashCode() : 0)) * 31;
         boolean z10 = this.isPay;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode5 + r10;
     }
 
