@@ -1,0 +1,135 @@
+name: Restore exact public Android SDK sources
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/restore-pinned-public-sdk-original-sources.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Restore official source JARs into matching vendor namespaces
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, zipfile
+
+          artifact_root = Path("LaYam-Recovered/dependency-artifacts/open-source-sdk-pins")
+          source_root = Path("LaYam-Recovered/app/src/main/java")
+          expected = [
+              "com-facebook-android-facebook-android-sdk-17.0.2-sources.jar",
+              "com-facebook-android-facebook-core-17.0.2-sources.jar",
+              "com-facebook-android-facebook-common-17.0.2-sources.jar",
+              "com-facebook-android-facebook-login-17.0.2-sources.jar",
+              "com-facebook-android-facebook-share-17.0.2-sources.jar",
+              "com-facebook-android-facebook-applinks-17.0.2-sources.jar",
+              "com-facebook-android-facebook-messenger-17.0.2-sources.jar",
+              "com-facebook-android-facebook-gamingservices-17.0.2-sources.jar",
+              "com-daimajia-androidanimations-library-2.4-sources.jar",
+              "com-daimajia-easing-library-2.4-sources.jar",
+              "com-youth-banner-banner-2.1.0-sources.jar",
+              "me-jessyan-autosize-1.2.1-sources.jar",
+          ]
+          missing = [n for n in expected if not (artifact_root / n).is_file()]
+          if missing:
+              raise SystemExit(f"Missing exact public SDK source JARs: {missing}")
+
+          roots = (
+              "com/facebook/",
+              "com/daimajia/",
+              "com/youth/banner/",
+              "me/jessyan/autosize/",
+          )
+          staged = {}
+          for name in expected:
+              jar_path = artifact_root / name
+              with zipfile.ZipFile(jar_path) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt source JAR {name}: {bad}")
+                  for member in archive.namelist():
+                      if not member.endswith((".java", ".kt")):
+                          continue
+                      if not member.startswith(roots):
+                          continue
+                      if member.rsplit("/", 1)[-1] in ("R.java", "BuildConfig.java", "Manifest.java"):
+                          continue
+                      if member.startswith("/") or ".." in Path(member).parts:
+                          raise SystemExit(f"Unsafe source path in {name}: {member}")
+                      data = archive.read(member)
+                      digest = hashlib.sha256(data).hexdigest()
+                      previous = staged.get(member)
+                      if previous and previous[0] != digest:
+                          raise SystemExit(f"Conflicting official source for {member}: {previous[1]} vs {name}")
+                      staged[member] = (digest, name, data)
+
+          restored = []
+          unchanged = []
+          for member, (digest, origin, data) in sorted(staged.items()):
+              target = source_root / member
+              target.parent.mkdir(parents=True, exist_ok=True)
+              old_digest = hashlib.sha256(target.read_bytes()).hexdigest() if target.exists() else None
+              if old_digest == digest:
+                  unchanged.append(member)
+                  continue
+              target.write_bytes(data)
+              restored.append((member, old_digest, digest, origin))
+
+          report = [
+              "# Exact public Android SDK source restoration",
+              "",
+              "- All copied sources come from official/vendor-published source JARs for APK-pinned versions.",
+              "- Replaced decompiler output only within Facebook, Daimajia, Youth Banner, and JessYan AutoSize package namespaces.",
+              "- No Agora, app-owned, ExoPlayer, Firebase, Google Play Services, Huawei, NIM, or other vendor source was changed.",
+              "- No Gradle dependency declarations were changed.",
+              "",
+              f"- Source JARs inspected: {len(expected)}",
+              f"- Unique exact source files: {len(staged)}",
+              f"- Recovered/replaced files: {len(restored)}",
+              f"- Already byte-identical files: {len(unchanged)}",
+              "",
+              "## Recovered file manifest",
+              "",
+              "| File | Previous SHA-256 | Recovered SHA-256 | Source JAR |",
+              "|---|---|---|---|",
+          ]
+          for member, old, new, origin in restored:
+              report.append(f"| {member} | {old or 'not-present'} | {new} | {origin} |")
+          report += [
+              "",
+              "## Safety boundary",
+              "",
+              "- Generated R.java, BuildConfig.java, and Manifest.java files were not copied.",
+              "- Conflicting duplicate source paths cause the workflow to stop without committing.",
+              "- No APK was built by this source-restoration workflow.",
+          ]
+          Path("LaYam-Recovered/PUBLIC-SDK-SOURCE-RESTORE-REPORT-2027-01-02.md").write_text(chr(10).join(report) + chr(10), encoding="utf-8")
+          print(f"RESTORED {len(restored)} exact public SDK sources; unchanged={len(unchanged)}; total={len(staged)}")
+          PY
+
+      - name: Commit restored exact vendor sources
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/app/src/main/java/com/facebook LaYam-Recovered/app/src/main/java/com/daimajia LaYam-Recovered/app/src/main/java/com/youth/banner LaYam-Recovered/app/src/main/java/me/jessyan/autosize LaYam-Recovered/PUBLIC-SDK-SOURCE-RESTORE-REPORT-2027-01-02.md
+          if git diff --cached --quiet; then
+            echo "No source changes."
+            exit 0
+          fi
+          git commit -m "Restore exact public Android SDK sources"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
