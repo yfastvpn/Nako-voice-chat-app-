@@ -1,31 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="0x7f080698"/>
-    <item
-        android:left="1dp"
-        android:top="1dp"
-        android:right="1dp"
-        android:bottom="2dp">
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@null" />
+    <item android:left="1.0dip" android:top="1.0dip" android:right="1.0dip" android:bottom="2.0dip">
         <selector>
             <item android:state_pressed="true">
                 <shape android:shape="oval">
-                    <solid android:color="#1f8eff"/>
+                    <solid android:color="#ff1f8eff" />
                 </shape>
             </item>
             <item>
                 <shape android:shape="oval">
-                    <solid android:color="#0084ff"/>
+                    <solid android:color="#ff0084ff" />
                 </shape>
             </item>
         </selector>
     </item>
-    <item
-        android:left="1dp"
-        android:top="1dp"
-        android:right="1dp"
-        android:bottom="2dp">
-        <bitmap
-            android:gravity="center"
-            android:src="0x7f080693"/>
+    <item android:left="1.0dip" android:top="1.0dip" android:right="1.0dip" android:bottom="2.0dip">
+        <bitmap android:gravity="center" android:src="@null" />
     </item>
 </layer-list>
