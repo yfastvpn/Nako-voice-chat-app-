@@ -10,6 +10,7 @@ on:
       - 'LaYam-Recovered/app/src/main/java/**'
       - 'app/**'
       - 'cloudflare/**'
+      - 'scripts/restore-ninepatch-source.py'
       - 'LaYam-Recovered/app/src/main/res/**'
       - 'LaYam-Recovered/app/src/main/assets/**'
       - 'LaYam-Recovered/app/src/main/jniLibs/**'
@@ -47,6 +48,9 @@ jobs:
           test -n "$BT_DIR"
           chmod +x "$BT_DIR/apksigner" "$BT_DIR/zipalign" "$BT_DIR/aapt"
           echo "ANDROID_BUILD_TOOLS=$BT_DIR" >> "$GITHUB_ENV"
+
+      - name: Install PNG processing dependency
+        run: python3 -m pip install --user Pillow
 
       - name: Download Apktool
         shell: bash
@@ -88,11 +92,17 @@ jobs:
           test -f "$PROJECT/smali_classes3/com/netease/nim/uikit/business/robot/model/RobotResponseContent.smali"
           test -f "$PROJECT/smali_classes4/ze/a.smali"
 
+      - name: Restore source-format NinePatch metadata in temporary build tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/restore-ninepatch-source.py build/layam-apktool-project/res
+
       - name: Build recovered APK with Apktool
         shell: bash
         run: |
           set -euo pipefail
-          # Use Apktool's aapt2 backend; do not rewrite the recovered PNG assets.
+          # Use Apktool's aapt2 backend on source-format nine-patch PNGs.
           java -jar apktool.jar b build/layam-apktool-project \
             --use-aapt2 \
             --no-crunch \
