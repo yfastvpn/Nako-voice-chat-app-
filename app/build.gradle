@@ -8,11 +8,13 @@ android {
     compileSdk 36
 
     defaultConfig {
-        applicationId 'com.yfast.nako'
+        // Exact package identity recovered from the original APK.
+        applicationId 'com.bofu.chat.layam'
         minSdk 23
         targetSdk 36
-        versionCode 1
-        versionName '1.0.0'
+        // Original APK metadata: version 1.7.6 / versionCode 119.
+        versionCode 119
+        versionName '1.7.6'
         multiDexEnabled true
     }
 
@@ -60,10 +62,9 @@ android {
 }
 
 /*
- * The recovered APK includes decompiled Kotlin source copies of bundled SDKs.
- * Facebook is supplied by the declared Maven SDK; Firebase's Java recovery is
- * retained in the Java source set. Exclude only the extracted Kotlin SDK
- * namespaces to avoid compiling decompiler output as a second SDK.
+ * Vendor namespaces with exact recovered Maven coordinates are supplied by
+ * their version-pinned SDK dependencies. Exclude the APK-decompiled copies
+ * from both Java and Kotlin compilation to prevent duplicate vendor classes.
  */
 kotlin {
     sourceSets {
