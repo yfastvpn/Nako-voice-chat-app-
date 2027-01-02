@@ -11,14 +11,23 @@ export default {
       let database = "ok";
       try { await env.DB.prepare("SELECT 1 AS ok").first(); } catch (_) { database = "error"; }
       const turnConfigured = !!env.TURN_KEY_ID && !!env.TURN_KEY_API_TOKEN;
-      const ready = database === "ok" && !!env.REALTIME_SFU_BEARER_TOKEN && turnConfigured;
+      let turnStatus = turnConfigured ? "error" : "missing";
+      if (turnConfigured) {
+        try {
+          await createTurnIceServers(env, 60);
+          turnStatus = "ok";
+        } catch (_) {
+          turnStatus = "error";
+        }
+      }
+      const ready = database === "ok" && !!env.REALTIME_SFU_BEARER_TOKEN && turnStatus === "ok";
       return json({
         service: "Nako Chat Realtime API",
         environment: "staging",
         status: ready ? "ok" : "degraded",
         database,
         sfuSecret: env.REALTIME_SFU_BEARER_TOKEN ? "configured" : "missing",
-        turn: turnConfigured ? "configured" : "missing",
+        turn: turnStatus,
         primaryProvider: "cloudflare-realtime-sfu"
       }, ready ? 200 : 503);
     }
@@ -240,7 +249,7 @@ async function closeSfuSession(env, sessionId) {
   await env.DB.prepare("DELETE FROM nako_realtime_publications WHERE sfu_session_id=?").bind(sessionId).run();
 }
 
-async function createTurnIceServers(env) {
+async function createTurnIceServers(env, ttl = 86400) {
   if (!env.TURN_KEY_ID || !env.TURN_KEY_API_TOKEN) {
     throw new Error("Cloudflare TURN credentials are not configured");
   }
@@ -252,7 +261,7 @@ async function createTurnIceServers(env) {
         Authorization: `Bearer ${env.TURN_KEY_API_TOKEN}`,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ ttl: 86400 })
+      body: JSON.stringify({ ttl })
     }
   );
   if (!response.ok) throw new Error(`Cloudflare TURN credential generation failed: ${response.status}`);
