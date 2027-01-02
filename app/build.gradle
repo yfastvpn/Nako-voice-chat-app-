@@ -67,7 +67,7 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
     exclude { element ->
         def source = element.file
         def sourceRoot = new File(projectDir, '../LaYam-Recovered/app/src/main/java').canonicalFile
-        def relative = sourceRoot.toPath().relativize(source.canonicalFile.toPath()).toString().replace('\\\\', '/')
+        def relative = sourceRoot.toPath().relativize(source.canonicalFile.toPath()).toString().replace(File.separator, '/')
         if (relative.startsWith('com/facebook/')) return true
         if (!source.name.endsWith('.kt')) return false
         def javaName = source.name.substring(0, source.name.length() - 3) + '.java'
