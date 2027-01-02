@@ -63,11 +63,29 @@ jobs:
             done
           } > recovered-xapk/RECOVERY-MANIFEST.md
 
-      - name: Upload verified XAPK files as workflow artifact
+      - name: Decode LaYam 1.7.6 base and split APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y apktool
+          mkdir -p decoded-1.7.6/apks decoded-1.7.6/source
+          unzip -q recovered-xapk/LaYam-1.7.6-v119.xapk -d decoded-1.7.6/apks
+          for apk in decoded-1.7.6/apks/*.apk; do
+            name="$(basename "$apk" .apk)"
+            apktool d -f "$apk" -o "decoded-1.7.6/source/$name"
+          done
+          find decoded-1.7.6 -type f | sort > decoded-1.7.6/FILE-INVENTORY.txt
+          find decoded-1.7.6/source -type f | wc -l > decoded-1.7.6/DECODED-FILE-COUNT.txt
+          sha256sum recovered-xapk/LaYam-1.7.6-v119.xapk > decoded-1.7.6/SHA256.txt
+      - name: Upload verified XAPK files and decoded source recovery
         uses: actions/upload-artifact@v4
         with:
           name: layam-public-xapk-releases
-          path: recovered-xapk/
+          path: |
+            recovered-xapk/
+            decoded-1.7.6/
           if-no-files-found: error
           retention-days: 30
+          compression-level: 0
 # Re-run public XAPK mirror verification for the recovery branch.
