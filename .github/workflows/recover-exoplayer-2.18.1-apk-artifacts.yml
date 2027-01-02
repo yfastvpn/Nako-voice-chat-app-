@@ -1,0 +1,141 @@
+name: Recover exact ExoPlayer 2.18.1 APK artifacts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/recover-exoplayer-2.18.1-apk-artifacts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and verify ExoPlayer 2.18.1 modules
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          import hashlib, io, zipfile, xml.etree.ElementTree as ET
+
+          repo = "https://maven.google.com"
+          group = "com.google.android.exoplayer"
+          modules = [
+              "exoplayer-core",
+              "exoplayer-ui",
+              "exoplayer-dash",
+              "exoplayer-hls",
+              "exoplayer-smoothstreaming",
+              "exoplayer-database",
+              "exoplayer-decoder",
+              "exoplayer-extractor",
+              "exoplayer-common",
+              "exoplayer-datasource",
+          ]
+          version = "2.18.1"
+          out = Path("LaYam-Recovered/dependency-artifacts/exoplayer-2.18.1")
+          out.mkdir(parents=True, exist_ok=True)
+
+          def fetch(url):
+              req = Request(url, headers={"User-Agent": "LaYam-Dependency-Recovery/1.0"})
+              with urlopen(req, timeout=90) as response:
+                  if response.status != 200:
+                      raise RuntimeError(f"HTTP {response.status}: {url}")
+                  return response.read()
+
+          def val(root, name):
+              for e in root.iter():
+                  if e.tag.split("}")[-1] == name:
+                      return (e.text or "").strip()
+              return None
+
+          lines = [
+              "# ExoPlayer 2.18.1 exact APK-version artifact recovery",
+              "",
+              "- Version 2.18.1 is established by the recovered APK's ExoPlayer bytecode/version metadata.",
+              "- Module selection is limited to modules whose package families are present in the original APK's recovered smali tree.",
+              "- Official repository: Google Maven.",
+              "- Recovery only: no Gradle dependency declarations are changed.",
+              "",
+              "| Coordinate | Packaging | Bytes | Class files | SHA-256 |",
+              "|---|---|---:|---:|---|",
+          ]
+          for artifact in modules:
+              stem = f"{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}"
+              pom_url = f"{repo}/{stem}.pom"
+              aar_url = f"{repo}/{stem}.aar"
+              pom = fetch(pom_url)
+              root = ET.fromstring(pom)
+              coords = {k: val(root, k) for k in ("groupId", "artifactId", "version")}
+              expected = {"groupId": group, "artifactId": artifact, "version": version}
+              if coords != expected:
+                  raise SystemExit(f"POM mismatch {expected}: {coords}")
+              packaging = val(root, "packaging") or "jar"
+              if packaging != "aar":
+                  raise SystemExit(f"Expected AAR packaging, got {packaging}: {artifact}")
+              aar = fetch(aar_url)
+              if aar[:4] != bytes.fromhex("504b0304"):
+                  raise SystemExit(f"Not a ZIP/AAR: {aar_url}")
+              with zipfile.ZipFile(io.BytesIO(aar)) as archive:
+                  bad = archive.testzip()
+                  if bad:
+                      raise SystemExit(f"Corrupt AAR member {bad}: {aar_url}")
+                  if "classes.jar" not in archive.namelist():
+                      raise SystemExit(f"Missing classes.jar: {aar_url}")
+                  jar = archive.read("classes.jar")
+                  with zipfile.ZipFile(io.BytesIO(jar)) as class_archive:
+                      bad = class_archive.testzip()
+                      if bad:
+                          raise SystemExit(f"Corrupt classes.jar member {bad}: {aar_url}")
+                      classes = sorted(n for n in class_archive.namelist() if n.endswith(".class"))
+              sha = hashlib.sha256(aar).hexdigest()
+              (out / f"{artifact}-{version}.aar").write_bytes(aar)
+              (out / f"{artifact}-{version}.pom").write_bytes(pom)
+              (out / f"{artifact}-{version}-classes.txt").write_text(chr(10).join(classes) + (chr(10) if classes else ""), encoding="utf-8")
+              lines += [
+                  f"| {group}:{artifact}:{version} | aar | {len(aar)} | {len(classes)} | {sha} |",
+                  "",
+                  f"### {group}:{artifact}:{version}",
+                  "",
+                  f"- Official POM: {pom_url}",
+                  f"- Official AAR: {aar_url}",
+                  f"- Verified class files: {len(classes)}",
+                  f"- SHA-256: {sha}",
+                  "",
+              ]
+              print(f"VERIFIED {group}:{artifact}:{version} bytes={len(aar)} classes={len(classes)} sha256={sha}")
+
+          lines += [
+              "## Boundaries",
+              "",
+              "- The APK's package tree confirms the relevant ExoPlayer module families, but does not by itself prove which modules were direct Gradle declarations versus transitive dependencies.",
+              "- These exact AARs are retained for source-recovery/build analysis and are not yet added to the app's Gradle configuration.",
+              "- No app source, Agora code, signing configuration, or production service was changed.",
+              "- No APK was built.",
+          ]
+          (out / "RECOVERY-MANIFEST.md").write_text(chr(10).join(lines) + chr(10), encoding="utf-8")
+          PY
+
+      - name: Commit exact recovery artifacts
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_NAME}" != "feature/nako-cloudflare-realtime-primary" ]; then
+            echo "Refusing to write outside the authorized feature branch: ${GITHUB_REF_NAME}"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f LaYam-Recovered/dependency-artifacts/exoplayer-2.18.1
+          if git diff --cached --quiet; then
+            echo "No artifact changes."
+            exit 0
+          fi
+          git commit -m "Recover exact ExoPlayer 2.18.1 modules"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
