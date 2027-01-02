@@ -46,6 +46,8 @@ jobs:
           test -d original-recovery/decoded/com.bofu.chat.layam/res
           test -d original-recovery/decoded/com.bofu.chat.layam/smali
       - name: Rebuild unmodified original baseline with Apktool
+        id: baseline
+        continue-on-error: true
         shell: bash
         run: |
           set -euo pipefail
@@ -55,21 +57,32 @@ jobs:
           test -s output/LaYam-1.7.6-original-baseline-unsigned.apk
           sha256sum output/LaYam-1.7.6-original-baseline-unsigned.apk | tee output/BASELINE-SHA256.txt
           aapt dump badging output/LaYam-1.7.6-original-baseline-unsigned.apk | tee output/BASELINE-BADGING.txt
+      - name: Record baseline rebuild status
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p output
+          if [ "${{ steps.baseline.outcome }}" = "success" ]; then
+            echo "Baseline APK rebuild: SUCCESS" > output/BASELINE-STATUS.txt
+          else
+            echo "Baseline APK rebuild: FAILED; original APK and decoded source recovery are retained. See workflow logs." > output/BASELINE-STATUS.txt
+          fi
       - name: Package complete recovered project and original assets
+        if: always()
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p output
-          zip -qr -0 output/LaYam-Recovered-Source.zip \
-            original-recovery \
-            LaYam-Recovered \
-            app \
-            gradle \
-            .github/workflows \
-            build.gradle settings.gradle gradle.properties 2>/dev/null || true
+          ITEMS=()
+          for item in original-recovery LaYam-Recovered app gradle .github/workflows build.gradle settings.gradle gradle.properties; do
+            if [ -e "$item" ]; then ITEMS+=("$item"); fi
+          done
+          test "${#ITEMS[@]}" -gt 0
+          zip -qr -0 output/LaYam-Recovered-Source.zip "${ITEMS[@]}"
           test -s output/LaYam-Recovered-Source.zip
           sha256sum output/LaYam-Recovered-Source.zip | tee output/SOURCE-ZIP-SHA256.txt
       - name: Upload baseline APK and complete source recovery
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: LaYam-Recovered-Source-and-Baseline
