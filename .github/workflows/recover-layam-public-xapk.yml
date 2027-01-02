@@ -70,3 +70,4 @@ jobs:
           path: recovered-xapk/
           if-no-files-found: error
           retention-days: 30
+# Re-run public XAPK mirror verification for the recovery branch.
