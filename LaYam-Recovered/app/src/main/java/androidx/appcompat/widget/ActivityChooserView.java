@@ -455,7 +455,7 @@ public class ActivityChooserView extends ViewGroup implements ActivityChooserMod
             throw new IllegalStateException("No data model. Did you call #setDataModel?");
         }
         getViewTreeObserver().addOnGlobalLayoutListener(this.mOnGlobalLayoutListener);
-        ?? r10 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
+        int r10 = this.mDefaultActivityButton.getVisibility() == 0 ? 1 : 0;
         int activityCount = this.mAdapter.getActivityCount();
         if (i10 == Integer.MAX_VALUE || activityCount <= i10 + r10) {
             this.mAdapter.setShowFooterView(false);
