@@ -63,7 +63,7 @@ public class LiveDataUtils {
 
     public static <In, Out> LiveData<Out> dedupedMappedLiveDataFor(@NonNull LiveData<In> liveData, @NonNull Function<In, Out> function, @NonNull TaskExecutor taskExecutor) {
         Object obj = new Object();
-        MediatorLiveData mediatorLiveData = new MediatorLiveData();
+        MediatorLiveData<Out> mediatorLiveData = new MediatorData<>();
         mediatorLiveData.addSource(liveData, new AnonymousClass1<In, Out>(taskExecutor, obj, function, mediatorLiveData));
         return mediatorLiveData;
     }
