@@ -139,6 +139,41 @@ export default {
         return json({ ok: false, error: "Phone number or password is incorrect" }, 401);
       }
 
+      // A successful login on a new device also consumes one of its four account slots.
+      const deviceHash = await hmacHex(env.DEVICE_HASH_SECRET, deviceId);
+      const installHash = await hmacHex(env.DEVICE_HASH_SECRET, installId);
+      const linked = await env.DB.prepare(
+        "SELECT 1 AS present FROM device_account_links WHERE device_hash = ? AND user_id = ? LIMIT 1"
+      ).bind(deviceHash, row.id).first();
+      if (!linked) {
+        const now = Math.floor(Date.now() / 1000);
+        const inserted = await env.DB.prepare(`
+          INSERT OR IGNORE INTO device_account_links
+            (device_hash, install_hash, user_id, created_at)
+          SELECT ?, ?, ?, ?
+          WHERE (
+            SELECT COUNT(DISTINCT account_key) FROM (
+              SELECT 'phone:' || user_id AS account_key
+                FROM device_account_links WHERE device_hash = ?
+              UNION ALL
+              SELECT 'firebase:' || firebase_uid AS account_key
+                FROM firebase_device_accounts WHERE device_hash = ?
+            )
+          ) < ?
+        `).bind(deviceHash, installHash, row.id, now,
+          deviceHash, deviceHash, MAX_ACCOUNTS_PER_DEVICE).run();
+
+        if (!inserted.meta || inserted.meta.changes !== 1) {
+          const raced = await env.DB.prepare(
+            "SELECT 1 AS present FROM device_account_links WHERE device_hash = ? AND user_id = ? LIMIT 1"
+          ).bind(deviceHash, row.id).first();
+          if (!raced) {
+            return json({ ok: false, code: "DEVICE_ACCOUNT_LIMIT",
+              error: "এই ডিভাইস থেকে সর্বোচ্চ ৪টি account ব্যবহার করা যাবে।" }, 429);
+          }
+        }
+      }
+
       const token = await issueToken(env.AUTH_JWT_SECRET, row.id, row.phone_e164);
       return json({ ok: true, token, tokenType: "Bearer", expiresIn: TOKEN_TTL_SECONDS,
         user: { id: row.id, phone: row.phone_e164, authProvider: "cloudflare_phone" } });
