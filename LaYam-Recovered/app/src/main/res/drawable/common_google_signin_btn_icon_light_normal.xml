@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="0x7f080349"/>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@null" />
     <item>
-        <bitmap
-            android:gravity="center"
-            android:src="0x7f0803e1"/>
+        <bitmap android:gravity="center" android:src="@null" />
     </item>
 </layer-list>
