@@ -7883,21 +7883,11 @@
 
     .line 210
     invoke-virtual {v7}, Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;->getIdToken()Ljava/lang/String;
-
     move-result-object v8
 
-    invoke-static {p0, v8}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInGoogleIdToken(Landroid/content/Context;Ljava/lang/String;)V
-
-    const/4 v8, 0x0
-
-    .line 211
-    const/4 v9, 0x0
-
-    .line 212
-    move-object v1, p0
-
-    .line 213
-    invoke-virtual/range {v1 .. v12}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->U0(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLcom/google/android/gms/auth/api/signin/GoogleSignInAccount;ZLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    new-instance v9, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;
+    invoke-direct {v9, p0, v2, v4, v5, v7, v10}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;-><init>(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;Ljava/lang/String;)V
+    invoke-static {p0, v8, v9}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInGoogleIdToken(Landroid/content/Context;Ljava/lang/String;Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;)V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
