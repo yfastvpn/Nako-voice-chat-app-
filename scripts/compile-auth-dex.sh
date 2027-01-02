@@ -10,7 +10,7 @@ shopt -s nullglob
 for aar in "$DEPS_DIR"/*.aar; do
   base="$(basename "$aar" .aar)"
   if unzip -l "$aar" | grep -q "classes.jar"; then
-    unzip -p "$aar" classes.jar > "$DEPS_DIR/\${base}-classes.jar"
+    unzip -p "$aar" classes.jar > "$DEPS_DIR/"$base"-classes.jar"
   fi
 done
 
