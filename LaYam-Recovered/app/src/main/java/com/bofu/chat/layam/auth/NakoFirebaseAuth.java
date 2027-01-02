@@ -187,7 +187,7 @@ public final class NakoFirebaseAuth {
             StringBuilder raw = new StringBuilder();
             if (stream != null) {
                 try (BufferedReader reader = new BufferedReader(
-                        new InputStreamReader(stream, StandardCharsets.UTF_8))) {
+                        new InputStreamReader(stream, Charset.forName("UTF-8")))) {
                     String line;
                     while ((line = reader.readLine()) != null) raw.append(line);
                 }
