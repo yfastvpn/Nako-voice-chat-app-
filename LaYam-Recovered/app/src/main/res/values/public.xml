@@ -1242,7 +1242,6 @@
     <public type="attr" name="navigationRailStyle" id="0x7f040460" />
     <public type="attr" name="navigationViewStyle" id="0x7f040461" />
     <public type="attr" name="need_animation" id="0x7f040462" />
-    <public type="attr" name="nestedScrollFlags" id="0x7f040463" />
     <public type="attr" name="nestedScrollViewStyle" id="0x7f040464" />
     <public type="attr" name="nestedScrollable" id="0x7f040465" />
     <public type="attr" name="number" id="0x7f040466" />
@@ -1427,7 +1426,6 @@
     <public type="attr" name="shapeAppearanceSmallComponent" id="0x7f040519" />
     <public type="attr" name="shortcutMatchRequired" id="0x7f04051a" />
     <public type="attr" name="showAnimationBehavior" id="0x7f04051b" />
-    <public type="attr" name="showAsAction" id="0x7f04051c" />
     <public type="attr" name="showCircle" id="0x7f04051d" />
     <public type="attr" name="showCross" id="0x7f04051e" />
     <public type="attr" name="showDelay" id="0x7f04051f" />
@@ -1824,7 +1822,6 @@
     <public type="attr" name="transformPivotTarget" id="0x7f0406a6" />
     <public type="attr" name="transitionDisable" id="0x7f0406a7" />
     <public type="attr" name="transitionEasing" id="0x7f0406a8" />
-    <public type="attr" name="transitionFlags" id="0x7f0406a9" />
     <public type="attr" name="transitionPathRotate" id="0x7f0406aa" />
     <public type="attr" name="transitionShapeAppearance" id="0x7f0406ab" />
     <public type="attr" name="triggerId" id="0x7f0406ac" />
