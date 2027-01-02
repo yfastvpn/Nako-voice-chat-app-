@@ -164,8 +164,9 @@ jobs:
               -keyalg RSA -keysize 2048 -validity 10000 \
               -dname "CN=Android Debug,O=Android,C=US" -noprompt
           fi
-          "$BUILD_TOOLS/zipalign" -f 4 \
+          "$BUILD_TOOLS/zipalign" -P 16 -f 4 \
             build/layam-recovered-unsigned.apk build/layam-recovered-aligned.apk
+          "$BUILD_TOOLS/zipalign" -c -P 16 4 build/layam-recovered-aligned.apk
           "$BUILD_TOOLS/apksigner" sign \
             --ks "$HOME/.config/.android/debug.keystore" \
             --ks-key-alias AndroidDebugKey \
