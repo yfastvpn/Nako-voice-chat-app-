@@ -88,7 +88,7 @@ public final class e implements n {
         /* JADX INFO: renamed from: a, reason: collision with root package name */
         public final a f31754a = new a();
 
-        public class a implements a {
+        public class a implements u2.e.a {
             public a() {
             }
 
