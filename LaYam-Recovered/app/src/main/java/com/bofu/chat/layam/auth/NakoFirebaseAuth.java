@@ -122,6 +122,21 @@ public final class NakoFirebaseAuth {
                 .addOnCompleteListener(task -> deliver(task, callback));
     }
 
+    /** Convenience bridge for the recovered Facebook login flow. */
+    public static void signInFacebookAccessToken(@NonNull String accessToken) {
+        signInFacebookAccessToken(accessToken, new Callback() {
+            @Override
+            public void onSuccess(@NonNull FirebaseUser user) {
+                android.util.Log.i("NakoFirebaseAuth", "Firebase Facebook sign-in succeeded.");
+            }
+
+            @Override
+            public void onError(@NonNull Exception error) {
+                android.util.Log.e("NakoFirebaseAuth", "Firebase Facebook sign-in failed.", error);
+            }
+        });
+    }
+
     public static void sendPasswordReset(
             @NonNull String email,
             @NonNull OnCompleteListener<Void> listener) {
