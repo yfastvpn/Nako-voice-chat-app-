@@ -401,8 +401,7 @@ public abstract class a extends q8.a implements p8.b {
         }
         f30282d = z10;
         f30283e = Logger.getLogger(a.class.getName());
-        ?? r10 = 0;
-        r10 = 0;
+        Throwable r10 = null;
         try {
             gVar = new i();
             th = null;
@@ -417,7 +416,7 @@ public abstract class a extends q8.a implements p8.b {
         }
         f30284f = gVar;
         if (r10 != 0) {
-            ?? r11 = f30283e;
+            Logger r11 = f30283e;
             Level level = Level.SEVERE;
             r11.log(level, "UnsafeAtomicHelper is broken!", th);
             r11.log(level, "SafeAtomicHelper is broken!", r10);
