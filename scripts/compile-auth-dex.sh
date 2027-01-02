@@ -45,6 +45,5 @@ python3 scripts/merge-auth-dex.py \
   "$DEPS_DIR" \
   build/auth-helpers.jar \
   "$ANDROID_JAR" \
-  "$JSON_JAR" \
   "$D8" \
   build/auth-dex-work
