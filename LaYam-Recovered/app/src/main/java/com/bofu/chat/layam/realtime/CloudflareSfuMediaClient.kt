@@ -141,7 +141,7 @@ class CloudflareSfuMediaClient(
         publication: CloudflareRealtimeApi.Publication
     ) {
         check(!closed) { "Media client is closed" }
-        val session = api.createSession(nakoRealtimeBearerToken, roomId, "voice")
+        val session = api.createSession(nakoRealtimeBearerToken, roomId, if (publication.trackName == "video") "video" else "voice")
         val peer = createPeer(session.iceServers)
         val publicationKey = publication.sessionId + ":" + publication.trackName
         subscribers[publicationKey] = peer
