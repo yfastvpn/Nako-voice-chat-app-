@@ -850,10 +850,6 @@
         <enum name="rounded" value="0" />
         <enum name="cut" value="1" />
     </attr>
-    <attr name="cornerFamilyTopRight" format="enum">
-        <enum name="rounded" value="0" />
-        <enum name="cut" value="1" />
-    </attr>
     <attr name="cornerRadius" format="dimension">
     </attr>
     <attr name="cornerSize" format="dimension|fraction">
@@ -1063,13 +1059,6 @@
     <attr name="endIconContentDescription" format="string">
     </attr>
     <attr name="endIconDrawable" format="reference">
-    </attr>
-    <attr name="endIconMode" format="enum">
-        <enum name="custom" value="-1" />
-        <enum name="none" value="0" />
-        <enum name="password_toggle" value="1" />
-        <enum name="clear_text" value="2" />
-        <enum name="dropdown_menu" value="3" />
     </attr>
     <attr name="endIconTint" format="color">
     </attr>
@@ -1960,16 +1949,6 @@
         <enum name="wrap" value="-2" />
     </attr>
     <attr name="layout_constraintWidth_percent" format="float">
-    </attr>
-    <attr name="layout_dodgeInsetEdges" format="flags">
-        <flag name="none" value="0x0" />
-        <flag name="top" value="0x30" />
-        <flag name="bottom" value="0x50" />
-        <flag name="left" value="0x3" />
-        <flag name="right" value="0x5" />
-        <flag name="start" value="0x800003" />
-        <flag name="end" value="0x800005" />
-        <flag name="all" value="0x77" />
     </attr>
     <attr name="layout_editor_absoluteX" format="dimension">
     </attr>
@@ -3364,11 +3343,6 @@
     </attr>
     <attr name="tabMinWidth" format="dimension">
     </attr>
-    <attr name="tabMode" format="enum">
-        <enum name="scrollable" value="0" />
-        <enum name="fixed" value="1" />
-        <enum name="auto" value="2" />
-    </attr>
     <attr name="tabPadding" format="dimension">
     </attr>
     <attr name="tabPaddingBottom" format="dimension">
@@ -3572,10 +3546,6 @@
     <attr name="title" format="string">
     </attr>
     <attr name="titleCentered" format="boolean">
-    </attr>
-    <attr name="titleCollapseMode" format="enum">
-        <enum name="scale" value="0" />
-        <enum name="fade" value="1" />
     </attr>
     <attr name="titleEnabled" format="boolean">
     </attr>
