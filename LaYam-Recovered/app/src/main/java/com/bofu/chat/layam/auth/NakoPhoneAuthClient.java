@@ -53,8 +53,13 @@ public final class NakoPhoneAuthClient {
                 callback.onError("Country code সহ সঠিক phone number দিন (যেমন +968XXXXXXXX)।");
                 return;
             }
-            if (password == null || password.codePointCount(0, password.length()) < 8) {
+            if (route.endsWith("/register") &&
+                    (password == null || password.codePointCount(0, password.length()) < 8)) {
                 callback.onError("Password কমপক্ষে ৮ অক্ষরের হতে হবে।");
+                return;
+            }
+            if (password == null || password.isEmpty() || password.length() > 128) {
+                callback.onError("সঠিক password দিন।");
                 return;
             }
             body = new JSONObject();
