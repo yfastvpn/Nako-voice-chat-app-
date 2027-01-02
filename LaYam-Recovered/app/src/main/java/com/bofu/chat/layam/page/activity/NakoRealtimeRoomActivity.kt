@@ -13,6 +13,7 @@ import android.widget.TextView
 import com.bofu.chat.layam.realtime.CloudflareRealtimeApi
 import com.bofu.chat.layam.realtime.CloudflareSfuMediaClient
 import com.bofu.chat.layam.realtime.NakoRealtimeAuthToken
+import com.bofu.chat.layam.realtime.NakoRealtimeTokenProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -30,6 +31,7 @@ import org.webrtc.VideoTrack
  */
 class NakoRealtimeRoomActivity : Activity() {
     private val api = CloudflareRealtimeApi()
+    private val tokenProvider = NakoRealtimeTokenProvider()
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private lateinit var roomInput: EditText
     private lateinit var inviteInput: EditText
@@ -37,6 +39,7 @@ class NakoRealtimeRoomActivity : Activity() {
     private lateinit var localVideo: SurfaceViewRenderer
     private lateinit var remoteVideo: SurfaceViewRenderer
     private var media: CloudflareSfuMediaClient? = null
+    private var appAccessToken: String = ""
     private var token: String = ""
     private var roomId: String? = null
     private var ownPublisherSessionId: String? = null
@@ -49,7 +52,7 @@ class NakoRealtimeRoomActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        token = NakoRealtimeAuthToken.current()
+        appAccessToken = NakoRealtimeAuthToken.current()
         buildUi()
         val incomingRoom = intent?.data?.getQueryParameter("room_id")
             ?: intent?.getStringExtra(EXTRA_ROOM_ID)
@@ -105,8 +108,8 @@ class NakoRealtimeRoomActivity : Activity() {
         Button(this).apply { text = label; setOnClickListener { action() } }
 
     private fun ensureAuth(): Boolean {
-        if (token.isBlank()) token = NakoRealtimeAuthToken.current()
-        if (token.isBlank()) {
+        if (appAccessToken.isBlank()) appAccessToken = NakoRealtimeAuthToken.current()
+        if (appAccessToken.isBlank()) {
             status.text = "Nako login token is missing. Sign in again and retry."
             return false
         }
@@ -122,6 +125,8 @@ class NakoRealtimeRoomActivity : Activity() {
         }
         uiScope.launch {
             try {
+                status.text = "Securing realtime session..."
+                token = tokenProvider.issue(appAccessToken)
                 status.text = "Creating $type..."
                 val room = api.createRoom(token, type, visibility)
                 roomId = room.roomId
@@ -143,6 +148,8 @@ class NakoRealtimeRoomActivity : Activity() {
         }
         uiScope.launch {
             try {
+                status.text = "Securing realtime session..."
+                token = tokenProvider.issue(appAccessToken)
                 status.text = "Joining room..."
                 val joined = api.joinRoom(token, id)
                 roomId = id
@@ -215,7 +222,12 @@ class NakoRealtimeRoomActivity : Activity() {
         val id = roomId ?: return
         pollingJob?.cancel()
         pollingJob = uiScope.launch {
+            var lastTokenRefresh = System.currentTimeMillis()
             while (roomId == id) {
+                if (System.currentTimeMillis() - lastTokenRefresh > 240_000) {
+                    token = tokenProvider.issue(appAccessToken)
+                    lastTokenRefresh = System.currentTimeMillis()
+                }
                 try {
                     val publications = api.publications(token, id)
                     for (publication in publications) {
@@ -237,6 +249,7 @@ class NakoRealtimeRoomActivity : Activity() {
         val id = roomId ?: return
         uiScope.launch {
             try {
+                token = tokenProvider.issue(appAccessToken)
                 media?.leaveRoom(id)
                 status.text = "You left the room."
             } catch (error: Exception) {
