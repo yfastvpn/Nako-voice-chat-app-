@@ -220,468 +220,56 @@ public class ReadApkFileUtil {
     /* JADX WARN: Type inference failed for: r4v1, types: [java.util.zip.ZipFile] */
     /* JADX WARN: Type inference failed for: r4v3, types: [java.util.zip.ZipFile] */
     @TargetApi(19)
-    public static boolean isCertFound(String str) throws Throwable {
-        ?? zipFile;
-        boolean z10 = false;
-        ?? r10 = 0;
-        StringBuilder sb2 = null;
-        ?? r11 = 0;
+    @TargetApi(19)
+    public static boolean isCertFound(String apkPath) throws Throwable {
+        ZipFile zipFile = null;
+        boolean found = false;
         try {
-            try {
-                zipFile = new ZipFile(str);
-                try {
-                    boolean z11 = zipFile.getEntry("META-INF/HUAWEI.CER") != null;
-                    if (z11) {
-                        b(a((ZipFile) zipFile, "META-INF/HUAWEI.CER"));
-                    }
-                    try {
-                        zipFile.close();
-                    } catch (IOException e10) {
-                        String str2 = f20726a;
-                        StringBuilder sb3 = new StringBuilder();
-                        sb3.append("zipFile.close Exception!");
-                        sb3.append(e10.getMessage());
-                        HMSLog.e(str2, sb3.toString());
-                        sb2 = sb3;
-                    }
-                    z10 = z11;
-                    r10 = sb2;
-                } catch (Exception e11) {
-                    e = e11;
-                    r11 = zipFile;
-                    HMSLog.e(f20726a, "isCertFound Exception!" + e.getMessage());
-                    r10 = r11;
-                    if (r11 != 0) {
-                        try {
-                            r11.close();
-                            r10 = r11;
-                        } catch (IOException e12) {
-                            String str3 = f20726a;
-                            StringBuilder sb4 = new StringBuilder();
-                            sb4.append("zipFile.close Exception!");
-                            sb4.append(e12.getMessage());
-                            HMSLog.e(str3, sb4.toString());
-                            r10 = sb4;
-                        }
-                    }
-                } catch (Throwable th) {
-                    th = th;
-                    if (zipFile != 0) {
-                        try {
-                            zipFile.close();
-                        } catch (IOException e13) {
-                            HMSLog.e(f20726a, "zipFile.close Exception!" + e13.getMessage());
-                        }
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                zipFile = r10;
+            zipFile = new ZipFile(apkPath);
+            found = zipFile.getEntry("META-INF/HUAWEI.CER") != null;
+            if (found) {
+                b(a(zipFile, "META-INF/HUAWEI.CER"));
             }
-        } catch (Exception e14) {
-            e = e14;
+        } catch (Exception error) {
+            HMSLog.e(f20726a, "isCertFound Exception!" + error.getMessage());
+        } finally {
+            if (zipFile != null) {
+                try {
+                    zipFile.close();
+                } catch (IOException error) {
+                    HMSLog.e(f20726a, "zipFile.close Exception!" + error.getMessage());
+                }
+            }
         }
-        return z10;
+        return found;
     }
 
-    /* JADX WARN: Code duplicated, block: B:44:0x00b7 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v0 */
-    /* JADX WARN: Type inference failed for: r2v1, types: [java.util.zip.ZipFile] */
-    /* JADX WARN: Type inference failed for: r2v8 */
-    public static boolean verifyApkHash(String str) throws Throwable {
-        ?? r10;
-        String str2 = null;
+    public static boolean verifyApkHash(String apkPath) throws Throwable {
         ZipFile zipFile = null;
         try {
-            try {
-                ZipFile zipFile2 = new ZipFile(str);
-                try {
-                    byte[] bArrA = a(zipFile2);
-                    ArrayList<String> arrayListA = a(bArrA);
-                    if (arrayListA != null) {
-                        bArrA = a(arrayListA);
-                    }
-                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-                    messageDigest.update(bArrA);
-                    String strBytesToString = bytesToString(messageDigest.digest());
-                    String str3 = f20731f;
-                    if (str3 == null || !str3.equals(strBytesToString)) {
-                        try {
-                            zipFile2.close();
-                            return false;
-                        } catch (Exception e10) {
-                            HMSLog.i(f20726a, "close stream Exception!" + e10.getMessage());
-                            return false;
-                        }
-                    }
-                    try {
-                        zipFile2.close();
-                        return true;
-                    } catch (Exception e11) {
-                        HMSLog.i(f20726a, "close stream Exception!" + e11.getMessage());
-                        return true;
-                    }
-                } catch (Exception e12) {
-                    e = e12;
-                    zipFile = zipFile2;
-                    HMSLog.i(f20726a, "verifyApkHash Exception!" + e.getMessage());
-                    if (zipFile == null) {
-                        return false;
-                    }
-                    try {
-                        zipFile.close();
-                        return false;
-                    } catch (Exception e13) {
-                        str2 = f20726a;
-                        HMSLog.i(str2, "close stream Exception!" + e13.getMessage());
-                        return false;
-                    }
-                    if (r10 != 0) {
-                        try {
-                            r10.close();
-                        } catch (Exception e14) {
-                            HMSLog.i(f20726a, "close stream Exception!" + e14.getMessage());
-                        }
-                    }
-                    throw th;
-                } catch (Throwable th) {
-                    th = th;
-                    r10 = zipFile2;
-                    if (r10 != 0) {
-                        r10.close();
-                    }
-                    throw th;
-                }
-            } catch (Throwable th2) {
-                th = th2;
-                r10 = str2;
+            zipFile = new ZipFile(apkPath);
+            byte[] manifestBytes = a(zipFile);
+            ArrayList<String> manifestEntries = a(manifestBytes);
+            if (manifestEntries != null) {
+                manifestBytes = a(manifestEntries);
             }
-        } catch (Exception e15) {
-            e = e15;
-        }
-    }
-
-    private static byte[] a(ZipFile zipFile, String str) throws Throwable {
-        Throwable th;
-        InputStream inputStream;
-        Exception e10;
-        Throwable th2;
-        BufferedInputStream bufferedInputStream;
-        ByteArrayOutputStream byteArrayOutputStream;
-        OutputStream outputStream;
-        OutputStream outputStream2;
-        OutputStream outputStream3;
-        ZipEntry entry = zipFile.getEntry(str);
-        OutputStream outputStream4 = null;
-        outputStream4 = null;
-        if (entry == null) {
-            return null;
-        }
-        try {
-            inputStream = zipFile.getInputStream(entry);
-            if (inputStream == null) {
-                IOUtils.closeQuietly(inputStream);
-                IOUtils.closeQuietly((InputStream) null);
-                IOUtils.closeQuietly((OutputStream) null);
-                IOUtils.closeQuietly((OutputStream) null);
-                return null;
-            }
-            try {
-                bufferedInputStream = new BufferedInputStream(inputStream);
-                try {
-                    byte[] bArr = new byte[4096];
-                    byteArrayOutputStream = new ByteArrayOutputStream();
-                    try {
-                        BufferedOutputStream bufferedOutputStream = new BufferedOutputStream(byteArrayOutputStream);
-                        try {
-                            for (int i10 = bufferedInputStream.read(bArr, 0, 4096); i10 > 0; i10 = bufferedInputStream.read(bArr, 0, 4096)) {
-                                bufferedOutputStream.write(bArr, 0, i10);
-                            }
-                            bufferedOutputStream.flush();
-                            byte[] byteArray = byteArrayOutputStream.toByteArray();
-                            IOUtils.closeQuietly(inputStream);
-                            IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                            IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                            IOUtils.closeQuietly((OutputStream) bufferedOutputStream);
-                            return byteArray;
-                        } catch (Exception e11) {
-                            e10 = e11;
-                            outputStream = bufferedOutputStream;
-                            try {
-                                HMSLog.i(f20726a, "getManifestBytes Exception!" + e10.getMessage());
-                                IOUtils.closeQuietly(inputStream);
-                                IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                                IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                                IOUtils.closeQuietly(outputStream);
-                                return null;
-                            } catch (Throwable th3) {
-                                th2 = th3;
-                                outputStream3 = outputStream;
-                                bufferedInputStream = bufferedInputStream;
-                                outputStream2 = outputStream3;
-                                outputStream4 = outputStream2;
-                                IOUtils.closeQuietly(inputStream);
-                                IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                                IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                                IOUtils.closeQuietly(outputStream4);
-                                throw th2;
-                            }
-                        } catch (Throwable th4) {
-                            th2 = th4;
-                            outputStream2 = bufferedOutputStream;
-                            outputStream4 = outputStream2;
-                            IOUtils.closeQuietly(inputStream);
-                            IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                            IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                            IOUtils.closeQuietly(outputStream4);
-                            throw th2;
-                        }
-                    } catch (Exception e12) {
-                        e10 = e12;
-                        outputStream = null;
-                    } catch (Throwable th5) {
-                        th2 = th5;
-                        IOUtils.closeQuietly(inputStream);
-                        IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                        IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                        IOUtils.closeQuietly(outputStream4);
-                        throw th2;
-                    }
-                } catch (Exception e13) {
-                    e10 = e13;
-                    byteArrayOutputStream = null;
-                    outputStream = byteArrayOutputStream;
-                    HMSLog.i(f20726a, "getManifestBytes Exception!" + e10.getMessage());
-                    IOUtils.closeQuietly(inputStream);
-                    IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                    IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                    IOUtils.closeQuietly(outputStream);
-                    return null;
-                } catch (Throwable th6) {
-                    th2 = th6;
-                    byteArrayOutputStream = null;
-                    outputStream3 = null;
-                    bufferedInputStream = bufferedInputStream;
-                    outputStream2 = outputStream3;
-                    outputStream4 = outputStream2;
-                    IOUtils.closeQuietly(inputStream);
-                    IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                    IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                    IOUtils.closeQuietly(outputStream4);
-                    throw th2;
-                }
-            } catch (Exception e14) {
-                e10 = e14;
-                bufferedInputStream = null;
-                byteArrayOutputStream = null;
-                outputStream = byteArrayOutputStream;
-                HMSLog.i(f20726a, "getManifestBytes Exception!" + e10.getMessage());
-                IOUtils.closeQuietly(inputStream);
-                IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                IOUtils.closeQuietly(outputStream);
-                return null;
-            } catch (Throwable th7) {
-                th = th7;
-                th2 = th;
-                bufferedInputStream = null;
-                byteArrayOutputStream = null;
-                IOUtils.closeQuietly(inputStream);
-                IOUtils.closeQuietly((InputStream) bufferedInputStream);
-                IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-                IOUtils.closeQuietly(outputStream4);
-                throw th2;
-            }
-        } catch (Exception e15) {
-            e10 = e15;
-            inputStream = null;
-        } catch (Throwable th8) {
-            th = th8;
-            inputStream = null;
-        }
-    }
-
-    @TargetApi(19)
-    private static ArrayList<String> a(byte[] bArr) {
-        if (bArr == null) {
-            HMSLog.e(f20726a, "manifest is null！");
-            return null;
-        }
-        ArrayList<String> arrayList = new ArrayList<>();
-        try {
-            ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr);
-            try {
-                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(byteArrayInputStream, StandardCharsets.UTF_8));
-                try {
-                    if (a(bufferedReader, arrayList)) {
-                        bufferedReader.close();
-                        byteArrayInputStream.close();
-                        return arrayList;
-                    }
-                    bufferedReader.close();
-                    byteArrayInputStream.close();
-                    return null;
-                } catch (Throwable th) {
-                    try {
-                        bufferedReader.close();
-                    } catch (Throwable th2) {
-                        th.addSuppressed(th2);
-                    }
-                    throw th;
-                }
-            } catch (Throwable th3) {
-                try {
-                    byteArrayInputStream.close();
-                } catch (Throwable th4) {
-                    th3.addSuppressed(th4);
-                }
-                throw th3;
-            }
-        } catch (IOException unused) {
-            HMSLog.e(f20726a, "getManifestLinesArrary IOException!");
-            return null;
-        }
-    }
-
-    private static boolean b() {
-        try {
-            if (a(Base64.decode(EMUI10_PK, 0), a(f20732g, "SHA-256"), b(f20729d), OidcSecurityUtil.SIGNATURE_ALGORITHM_SHA256)) {
-                HMSLog.i(f20726a, "verifyMDMSignatureV2 verify successful!");
-                return true;
-            }
-            HMSLog.i(f20726a, "verifyMDMSignatureV2 verify failure!");
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            digest.update(manifestBytes);
+            String actualHash = bytesToString(digest.digest());
+            String expectedHash = f20731f;
+            return expectedHash != null && expectedHash.equals(actualHash);
+        } catch (Exception error) {
+            HMSLog.i(f20726a, "verifyApkHash Exception!" + error.getMessage());
             return false;
-        } catch (Exception e10) {
-            HMSLog.i(f20726a, "verifyMDMSignatureV2 MDM verify Exception!:" + e10.getMessage());
-        }
-    }
-
-    private static byte[] b(String str) {
-        int i10;
-        if (TextUtils.isEmpty(str)) {
-            return new byte[0];
-        }
-        int length = str.length();
-        if (length % 2 == 0) {
-            i10 = length / 2;
-        } else {
-            i10 = (length / 2) + 1;
-        }
-        byte[] bArr = new byte[i10];
-        for (int i11 = 0; i11 < length; i11 += 2) {
-            int i12 = i11 + 1;
-            if (i12 < length) {
-                bArr[i11 / 2] = (byte) ((Character.digit(str.charAt(i11), 16) << 4) + Character.digit(str.charAt(i12), 16));
-            } else {
-                bArr[i11 / 2] = (byte) (Character.digit(str.charAt(i11), 16) << 4);
-            }
-        }
-        return bArr;
-    }
-
-    @TargetApi(19)
-    private static byte[] a(ArrayList<String> arrayList) {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        BufferedWriter bufferedWriter = new BufferedWriter(new OutputStreamWriter(byteArrayOutputStream, StandardCharsets.UTF_8));
-        try {
-            try {
-                Collections.sort(arrayList);
-                int size = arrayList.size();
-                for (int i10 = 0; i10 < size; i10++) {
-                    String str = arrayList.get(i10);
-                    bufferedWriter.write(str, 0, str.length());
-                    bufferedWriter.write(HTTP.CRLF, 0, 2);
-                }
-                bufferedWriter.flush();
-            } catch (Exception e10) {
-                HMSLog.i(f20726a, "getManifestBytesbySorted Exception!" + e10.getMessage());
-            }
-            return byteArrayOutputStream.toByteArray();
         } finally {
-            IOUtils.closeQuietly((OutputStream) byteArrayOutputStream);
-            IOUtils.closeQuietly((Writer) bufferedWriter);
-        }
-    }
-
-    private static boolean a(BufferedReader bufferedReader, ArrayList<String> arrayList) throws IOException {
-        String strA = a(bufferedReader);
-        boolean z10 = false;
-        while (strA != null) {
-            if (strA.equals("Name: META-INF/HUAWEI.CER")) {
-                String strA2 = a(bufferedReader);
-                while (strA2 != null) {
-                    if (strA2.startsWith("Name:")) {
-                        strA = strA2;
-                        break;
-                    }
-                    strA2 = a(bufferedReader);
+            if (zipFile != null) {
+                try {
+                    zipFile.close();
+                } catch (Exception error) {
+                    HMSLog.i(f20726a, "close stream Exception!" + error.getMessage());
                 }
-                z10 = true;
             }
-            if (strA.length() != 0) {
-                arrayList.add(strA);
-            }
-            strA = a(bufferedReader);
-        }
-        return z10;
-    }
-
-    private static String a(BufferedReader bufferedReader) throws IOException {
-        int i10;
-        if (bufferedReader == null || (i10 = bufferedReader.read()) == -1) {
-            return null;
-        }
-        StringBuilder sb2 = new StringBuilder(10);
-        while (i10 != -1) {
-            char c10 = (char) i10;
-            if (c10 == '\n') {
-                break;
-            }
-            if (sb2.length() < 4096) {
-                sb2.append(c10);
-                i10 = bufferedReader.read();
-            } else {
-                throw new IOException("cert line is too long!");
-            }
-        }
-        String string = sb2.toString();
-        return (string.isEmpty() || !string.endsWith("\r")) ? string : string.substring(0, string.length() - 1);
-    }
-
-    private static boolean a() {
-        try {
-            if (a(b("30820122300d06092a864886f70d01010105000382010f003082010a0282010100a3d269348ac59923f65e8111c337605e29a1d1bc54fa96c1445050dd14d8d63b10f9f0230bb87ef348183660bedcabfdec045e235ed96935799fcdb4af5c97717ff3b0954eaf1b723225b3a00f81cbd67ce6dc5a4c07f7741ad3bf1913a480c6e267ab1740f409edd2dc33c8b718a8e30e56d9a93f321723c1d0c9ea62115f996812ceef186954595e39a19b74245542c407f7dddb1d12e6eedcfc0bd7cd945ef7255ad0fc9e796258e0fb5e52a23013d15033a32b4071b65f3f924ae5c5761e22327b4d2ae60f4158a5eb15565ba079de29b81540f5fbb3be101a95357f367fc661d797074ff3826950029c52223e4594673a24a334cae62d63b838ba3df9770203010001"), a(f20732g, "SHA-256"), b(f20728c), OidcSecurityUtil.SIGNATURE_ALGORITHM_SHA256)) {
-                HMSLog.i(f20726a, "verifyMDMSignatureV1 verify successful!");
-                return true;
-            }
-            HMSLog.i(f20726a, "verifyMDMSignatureV1 verify failure!");
-            return false;
-        } catch (Exception e10) {
-            HMSLog.i(f20726a, "verifyMDMSignatureV1 MDM verify Exception!:" + e10.getMessage());
-            return false;
         }
     }
 
-    private static boolean a(byte[] bArr, byte[] bArr2, byte[] bArr3, String str) throws Exception {
-        Signature signature = Signature.getInstance(str);
-        signature.initVerify(KeyFactory.getInstance("RSA").generatePublic(new X509EncodedKeySpec(bArr)));
-        signature.update(bArr2);
-        return signature.verify(bArr3);
-    }
-
-    @TargetApi(19)
-    private static byte[] a(String str, String str2) throws Exception {
-        MessageDigest messageDigest = MessageDigest.getInstance(str2);
-        messageDigest.update(str.getBytes(StandardCharsets.UTF_8.name()));
-        return messageDigest.digest();
-    }
-
-    private static String a(String str) {
-        if (str == null) {
-            return "";
-        }
-        return f20727b.matcher(str).replaceAll("");
-    }
 }
