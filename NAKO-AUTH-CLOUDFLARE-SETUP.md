@@ -1,3 +1,17 @@
+## Deployment status (2027-01-02)
+
+- Worker deployed: `nako-auth-api`
+- Public endpoint: `https://nako-auth-api.soverixnet.workers.dev`
+- D1 database: `nako-chat-auth`
+- D1 database ID: `470dd378-28ea-4bad-885c-b20585d38a2a`
+- D1 binding: `DB`
+- Migration `0001_phone_auth.sql`: applied successfully
+- Worker secrets `AUTH_JWT_SECRET` and `DEVICE_HASH_SECRET`: generated and stored directly in Cloudflare; values are intentionally not written to GitHub or chat.
+- Workers.dev endpoint: enabled
+- Android client endpoint: updated to the deployed Worker URL.
+
+The Worker and D1 infrastructure are deployed, but the Android phone login/register screens still need to be connected to `NakoPhoneAuthClient` and exercised end-to-end before release.
+
 # Nako Chat authentication split
 
 ## Required behavior
