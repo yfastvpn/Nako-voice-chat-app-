@@ -254,7 +254,6 @@
     <public type="attr" name="behavior_hideable" id="0x7f040084" />
     <public type="attr" name="behavior_overlapTop" id="0x7f040085" />
     <public type="attr" name="behavior_peekHeight" id="0x7f040086" />
-    <public type="attr" name="behavior_saveFlags" id="0x7f040087" />
     <public type="attr" name="behavior_skipCollapsed" id="0x7f040088" />
     <public type="attr" name="bgColor" id="0x7f040089" />
     <public type="attr" name="blendSrc" id="0x7f04008a" />
@@ -515,7 +514,6 @@
     <public type="attr" name="cornerFamily" id="0x7f040189" />
     <public type="attr" name="cornerFamilyBottomLeft" id="0x7f04018a" />
     <public type="attr" name="cornerFamilyBottomRight" id="0x7f04018b" />
-    <public type="attr" name="cornerFamilyTopLeft" id="0x7f04018c" />
     <public type="attr" name="cornerFamilyTopRight" id="0x7f04018d" />
     <public type="attr" name="cornerRadius" id="0x7f04018e" />
     <public type="attr" name="cornerSize" id="0x7f04018f" />
@@ -630,7 +628,6 @@
     <public type="attr" name="expandActivityOverflowButtonDrawable" id="0x7f0401fc" />
     <public type="attr" name="expanded" id="0x7f0401fd" />
     <public type="attr" name="expandedHintEnabled" id="0x7f0401fe" />
-    <public type="attr" name="expandedTitleGravity" id="0x7f0401ff" />
     <public type="attr" name="expandedTitleMargin" id="0x7f040200" />
     <public type="attr" name="expandedTitleMarginBottom" id="0x7f040201" />
     <public type="attr" name="expandedTitleMarginEnd" id="0x7f040202" />
@@ -646,7 +643,6 @@
     <public type="attr" name="extendedFloatingActionButtonTertiaryStyle" id="0x7f04020c" />
     <public type="attr" name="extraMultilineHeightEnabled" id="0x7f04020d" />
     <public type="attr" name="fabAlignmentMode" id="0x7f04020e" />
-    <public type="attr" name="fabAnimationMode" id="0x7f04020f" />
     <public type="attr" name="fabCradleMargin" id="0x7f040210" />
     <public type="attr" name="fabCradleRoundedCornerRadius" id="0x7f040211" />
     <public type="attr" name="fabCradleVerticalOffset" id="0x7f040212" />
@@ -743,7 +739,6 @@
     <public type="attr" name="helperTextEnabled" id="0x7f04026d" />
     <public type="attr" name="helperTextTextAppearance" id="0x7f04026e" />
     <public type="attr" name="helperTextTextColor" id="0x7f04026f" />
-    <public type="attr" name="hideAnimationBehavior" id="0x7f040270" />
     <public type="attr" name="hideMotionSpec" id="0x7f040271" />
     <public type="attr" name="hideOnContentScroll" id="0x7f040272" />
     <public type="attr" name="hideOnScroll" id="0x7f040273" />
@@ -808,7 +803,6 @@
     <public type="attr" name="iconSize" id="0x7f0402ae" />
     <public type="attr" name="iconStartPadding" id="0x7f0402af" />
     <public type="attr" name="iconTint" id="0x7f0402b0" />
-    <public type="attr" name="iconTintMode" id="0x7f0402b1" />
     <public type="attr" name="iconifiedByDefault" id="0x7f0402b2" />
     <public type="attr" name="ifTagNotSet" id="0x7f0402b3" />
     <public type="attr" name="ifTagSet" id="0x7f0402b4" />
@@ -823,7 +817,6 @@
     <public type="attr" name="indeterminateProgressStyle" id="0x7f0402bd" />
     <public type="attr" name="indicatorColor" id="0x7f0402be" />
     <public type="attr" name="indicatorDirectionCircular" id="0x7f0402bf" />
-    <public type="attr" name="indicatorDirectionLinear" id="0x7f0402c0" />
     <public type="attr" name="indicatorInset" id="0x7f0402c1" />
     <public type="attr" name="indicatorSize" id="0x7f0402c2" />
     <public type="attr" name="initialActivityCount" id="0x7f0402c3" />
@@ -1020,7 +1013,6 @@
     <public type="attr" name="layout_goneMarginRight" id="0x7f040382" />
     <public type="attr" name="layout_goneMarginStart" id="0x7f040383" />
     <public type="attr" name="layout_goneMarginTop" id="0x7f040384" />
-    <public type="attr" name="layout_insetEdge" id="0x7f040385" />
     <public type="attr" name="layout_keyline" id="0x7f040386" />
     <public type="attr" name="layout_marginBaseline" id="0x7f040387" />
     <public type="attr" name="layout_maxHeight" id="0x7f040388" />
@@ -1029,7 +1021,6 @@
     <public type="attr" name="layout_minWidth" id="0x7f04038b" />
     <public type="attr" name="layout_optimizationLevel" id="0x7f04038c" />
     <public type="attr" name="layout_order" id="0x7f04038d" />
-    <public type="attr" name="layout_scrollEffect" id="0x7f04038e" />
     <public type="attr" name="layout_scrollFlags" id="0x7f04038f" />
     <public type="attr" name="layout_scrollInterpolator" id="0x7f040390" />
     <public type="attr" name="layout_srlBackgroundColor" id="0x7f040391" />
@@ -1543,7 +1534,6 @@
     <public type="attr" name="startIconContentDescription" id="0x7f04058f" />
     <public type="attr" name="startIconDrawable" id="0x7f040590" />
     <public type="attr" name="startIconTint" id="0x7f040591" />
-    <public type="attr" name="startIconTintMode" id="0x7f040592" />
     <public type="attr" name="startText" id="0x7f040593" />
     <public type="attr" name="state_above_anchor" id="0x7f040594" />
     <public type="attr" name="state_collapsed" id="0x7f040595" />
@@ -1632,7 +1622,6 @@
     <public type="attr" name="tabIconTintMode" id="0x7f0405e8" />
     <public type="attr" name="tabIndicator" id="0x7f0405e9" />
     <public type="attr" name="tabIndicatorAnimationDuration" id="0x7f0405ea" />
-    <public type="attr" name="tabIndicatorAnimationMode" id="0x7f0405eb" />
     <public type="attr" name="tabIndicatorColor" id="0x7f0405ec" />
     <public type="attr" name="tabIndicatorFullWidth" id="0x7f0405ed" />
     <public type="attr" name="tabIndicatorGravity" id="0x7f0405ee" />
