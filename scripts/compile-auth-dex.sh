@@ -23,12 +23,9 @@ echo "0bb560a90a7a2cbd0dd8348224d518b638fe7949  $PLATFORM_ZIP" | sha1sum -c -
 mkdir -p "$RUNNER_TEMP/android-platform-35"
 unzip -q "$PLATFORM_ZIP" -d "$RUNNER_TEMP/android-platform-35"
 ANDROID_JAR="$(find "$RUNNER_TEMP/android-platform-35" -type f -name 'android.jar' -print -quit)"
-JSON_JAR="$(find "$DEPS_DIR" -maxdepth 1 -type f -name 'json-*.jar' -print -quit)"
 test -n "$ANDROID_JAR"
-test -n "$JSON_JAR"
 echo "Android API stub: $ANDROID_JAR"
-echo "JSON compile stub: $JSON_JAR"
-CP="$ANDROID_JAR:$JSON_JAR"
+CP="$ANDROID_JAR"
 for jar in "$DEPS_DIR"/*.jar; do
   CP="$CP:$jar"
 done
