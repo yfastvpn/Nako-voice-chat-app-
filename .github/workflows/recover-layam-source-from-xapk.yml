@@ -1,0 +1,66 @@
+name: Recover LaYam 1.7.6 original APK resources and Smali
+
+on:
+  push:
+    branches: [feature/nako-cloudflare-realtime-primary]
+    paths:
+      - ".github/workflows/recover-layam-source-from-xapk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download and verify original LaYam 1.7.6 XAPK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovery/xapk recovery/apks recovery/decoded recovery/reports
+          curl -fL --retry 4 --retry-delay 3 \
+            'https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?version=latest' \
+            -o recovery/xapk/LaYam-1.7.6-v119.xapk
+          echo 'f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546  recovery/xapk/LaYam-1.7.6-v119.xapk' | sha256sum -c -
+          unzip -t recovery/xapk/LaYam-1.7.6-v119.xapk
+          unzip -q recovery/xapk/LaYam-1.7.6-v119.xapk -d recovery/apks
+          find recovery/apks -maxdepth 1 -type f -printf '%f\t%s bytes\n' | sort > recovery/reports/archive-inventory.tsv
+          jq . recovery/apks/manifest.json > recovery/reports/xapk-manifest.json
+      - name: Install Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y apktool
+          apktool --version
+      - name: Decode base and configuration split APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+          for apk in recovery/apks/*.apk; do
+            name="$(basename "$apk" .apk)"
+            echo "Decoding $name"
+            apktool d -f "$apk" -o "recovery/decoded/$name"
+          done
+          {
+            echo "# LaYam 1.7.6 recovery report"
+            echo
+            echo "- Package expected: com.bofu.chat.layam"
+            echo "- Version expected: 1.7.6 (versionCode 119)"
+            echo "- XAPK SHA-256: f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546"
+            echo
+            echo "## Decoded files"
+            find recovery/decoded -type f | sort
+          } > recovery/reports/DECODE-REPORT.md
+          find recovery/decoded -type f | wc -l > recovery/reports/decoded-file-count.txt
+          find recovery/decoded -type f \( -path '*/res/*' -o -path '*/assets/*' -o -path '*/lib/*' -o -path '*/smali*/*' \) | sort > recovery/reports/resource-smali-inventory.txt
+      - name: Upload original APKs and decoded recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-1.7.6-decoded-source-recovery
+          path: recovery/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
