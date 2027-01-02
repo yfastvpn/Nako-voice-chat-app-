@@ -271,19 +271,12 @@
     .line 136
     move-result-object p1
 
-    invoke-virtual {p1}, Lcom/facebook/AccessToken;->getToken()Ljava/lang/String;
-
-    move-result-object v0
-
     iget-object v2, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$k;->a:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
-    invoke-static {v2, v0}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInFacebookAccessToken(Landroid/content/Context;Ljava/lang/String;)V
-
-    .line 137
-    iget-object v0, p0, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$k;->a:Lcom/bofu/chat/layam/page/activity/VptLoginActivity;
-
-    .line 138
-    .line 139
-    invoke-static {v0, p1}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity;->B0(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Lcom/facebook/AccessToken;)V
+    new-instance v3, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$FacebookAuthCallback;
+    invoke-direct {v3, v2, p1}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$FacebookAuthCallback;-><init>(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Lcom/facebook/AccessToken;)V
+    invoke-virtual {p1}, Lcom/facebook/AccessToken;->getToken()Ljava/lang/String;
+    move-result-object v0
+    invoke-static {v2, v0, v3}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInFacebookAccessToken(Landroid/content/Context;Ljava/lang/String;Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;)V
 
     .line 140
     .line 141
