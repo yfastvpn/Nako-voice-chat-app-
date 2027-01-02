@@ -23,6 +23,7 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
           import hashlib, io, zipfile, xml.etree.ElementTree as ET
+          from urllib.error import HTTPError
 
           repo = "https://dl.google.com/dl/android/maven2"
           items = [
@@ -103,7 +104,26 @@ jobs:
               prefix = f"{artifact}-{version}"
               (out / f"{prefix}.{packaging}").write_bytes(binary)
               (out / f"{prefix}.pom").write_bytes(pom)
-              (out / f"{prefix}-classes.txt").write_text(chr(10).join(classes) + chr(10), encoding="utf-8")
+              (out / f"{prefix}-classes.txt").write_text(chr(10).join(classes) + (chr(10) if classes else ""), encoding="utf-8")
+              sources_url = f"{repo}/{stem}-sources.jar"
+              source_count = 0
+              try:
+                  sources = fetch(sources_url)
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise
+                  sources = None
+              if sources is not None:
+                  if sources[:4] != bytes.fromhex("504b0304"):
+                      raise SystemExit(f"Not a ZIP source JAR: {sources_url}")
+                  with zipfile.ZipFile(io.BytesIO(sources)) as source_archive:
+                      bad = source_archive.testzip()
+                      if bad:
+                          raise SystemExit(f"Corrupt source JAR member {bad}: {sources_url}")
+                      source_files = sorted(n for n in source_archive.namelist() if n.endswith((".java", ".kt")))
+                      source_count = len(source_files)
+                  (out / f"{prefix}-sources.jar").write_bytes(sources)
+                  (out / f"{prefix}-sources.txt").write_text(chr(10).join(source_files) + (chr(10) if source_files else ""), encoding="utf-8")
               sha = hashlib.sha256(binary).hexdigest()
               lines += [
                   f"| {group}:{artifact}:{version} | {packaging} | {len(binary)} | {sha} |",
@@ -113,10 +133,12 @@ jobs:
                   f"- Official POM: {pom_url}",
                   f"- Official artifact: {binary_url}",
                   f"- Verified class count: {len(classes)}",
+                  f"- Published source files: {source_count}",
+                  (f"- Source JAR: {sources_url}" if source_count else "- Published source JAR: not available"),
                   f"- SHA-256: {sha}",
                   "",
               ]
-              print(f"VERIFIED {group}:{artifact}:{version} {packaging} {len(binary)} bytes {len(classes)} classes SHA256={sha}")
+              print(f"VERIFIED {group}:{artifact}:{version} {packaging} {len(binary)} bytes {len(classes)} classes sources={source_count} SHA256={sha}")
 
           license_data = fetch("https://www.apache.org/licenses/LICENSE-2.0.txt")
           if b"Apache License" not in license_data or b"Version 2.0" not in license_data:
