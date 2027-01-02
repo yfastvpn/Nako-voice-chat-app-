@@ -4,7 +4,10 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.util.AttributeSet;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * 圆形指示器
+ * 如果想要大小一样，可以将选中和默认设置成同样大小
+ */
 public class CircleIndicator extends BaseIndicator {
     private int mNormalRadius;
     private int mSelectedRadius;
@@ -14,47 +17,56 @@ public class CircleIndicator extends BaseIndicator {
         this(context, null);
     }
 
-    @Override // android.view.View
-    public void onDraw(Canvas canvas) {
+    public CircleIndicator(Context context, AttributeSet attrs) {
+        this(context, attrs, 0);
+    }
+
+    public CircleIndicator(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        mNormalRadius = config.getNormalWidth() / 2;
+        mSelectedRadius = config.getSelectedWidth() / 2;
+    }
+
+    @Override
+    protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+        super.onMeasure(widthMeasureSpec, heightMeasureSpec);
+        int count = config.getIndicatorSize();
+        if (count <= 1) {
+            return;
+        }
+
+        mNormalRadius = config.getNormalWidth() / 2;
+        mSelectedRadius = config.getSelectedWidth() / 2;
+        //考虑当 选中和默认 的大小不一样的情况
+        maxRadius = Math.max(mSelectedRadius, mNormalRadius);
+        //间距*（总数-1）+选中宽度+默认宽度*（总数-1）
+        int width = (count - 1) * config.getIndicatorSpace() + config.getSelectedWidth() + config.getNormalWidth() * (count - 1);
+        setMeasuredDimension(width, Math.max(config.getNormalWidth(), config.getSelectedWidth()));
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int indicatorSize = this.config.getIndicatorSize();
-        if (indicatorSize <= 1) {
+        int count = config.getIndicatorSize();
+        if (count <= 1) {
             return;
         }
-        float indicatorSpace = 0.0f;
-        int i10 = 0;
-        while (i10 < indicatorSize) {
-            this.mPaint.setColor(this.config.getCurrentPosition() == i10 ? this.config.getSelectedColor() : this.config.getNormalColor());
-            int selectedWidth = this.config.getCurrentPosition() == i10 ? this.config.getSelectedWidth() : this.config.getNormalWidth();
-            float f10 = this.config.getCurrentPosition() == i10 ? this.mSelectedRadius : this.mNormalRadius;
-            canvas.drawCircle(indicatorSpace + f10, this.maxRadius, f10, this.mPaint);
-            indicatorSpace += selectedWidth + this.config.getIndicatorSpace();
-            i10++;
+        float left = 0;
+        for (int i = 0; i < count; i++) {
+            mPaint.setColor(config.getCurrentPosition() == i ? config.getSelectedColor() : config.getNormalColor());
+            int indicatorWidth = config.getCurrentPosition() == i ? config.getSelectedWidth() : config.getNormalWidth();
+            int radius = config.getCurrentPosition() == i ? mSelectedRadius : mNormalRadius;
+            canvas.drawCircle(left + radius, maxRadius, radius, mPaint);
+            left += indicatorWidth + config.getIndicatorSpace();
         }
+//        mPaint.setColor(config.getNormalColor());
+//        for (int i = 0; i < count; i++) {
+//            canvas.drawCircle(left + maxRadius, maxRadius, mNormalRadius, mPaint);
+//            left += config.getNormalWidth() + config.getIndicatorSpace();
+//        }
+//        mPaint.setColor(config.getSelectedColor());
+//        left = maxRadius + (config.getNormalWidth() + config.getIndicatorSpace()) * config.getCurrentPosition();
+//        canvas.drawCircle(left, maxRadius, mSelectedRadius, mPaint);
     }
 
-    @Override // android.view.View
-    public void onMeasure(int i10, int i11) {
-        super.onMeasure(i10, i11);
-        int indicatorSize = this.config.getIndicatorSize();
-        if (indicatorSize <= 1) {
-            return;
-        }
-        this.mNormalRadius = this.config.getNormalWidth() / 2;
-        int selectedWidth = this.config.getSelectedWidth() / 2;
-        this.mSelectedRadius = selectedWidth;
-        this.maxRadius = Math.max(selectedWidth, this.mNormalRadius);
-        int i12 = indicatorSize - 1;
-        setMeasuredDimension((this.config.getIndicatorSpace() * i12) + this.config.getSelectedWidth() + (this.config.getNormalWidth() * i12), Math.max(this.config.getNormalWidth(), this.config.getSelectedWidth()));
-    }
-
-    public CircleIndicator(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
-    }
-
-    public CircleIndicator(Context context, AttributeSet attributeSet, int i10) {
-        super(context, attributeSet, i10);
-        this.mNormalRadius = this.config.getNormalWidth() / 2;
-        this.mSelectedRadius = this.config.getSelectedWidth() / 2;
-    }
 }

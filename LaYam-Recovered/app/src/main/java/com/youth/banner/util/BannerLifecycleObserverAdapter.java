@@ -5,31 +5,31 @@ import androidx.lifecycle.LifecycleObserver;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.OnLifecycleEvent;
 
-/* JADX INFO: loaded from: classes4.dex */
 public class BannerLifecycleObserverAdapter implements LifecycleObserver {
-    private final LifecycleOwner mLifecycleOwner;
     private final BannerLifecycleObserver mObserver;
+    private final LifecycleOwner mLifecycleOwner;
 
-    public BannerLifecycleObserverAdapter(LifecycleOwner lifecycleOwner, BannerLifecycleObserver bannerLifecycleObserver) {
-        this.mLifecycleOwner = lifecycleOwner;
-        this.mObserver = bannerLifecycleObserver;
-    }
-
-    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
-    public void onDestroy() {
-        LogUtils.i("onDestroy");
-        this.mObserver.onDestroy(this.mLifecycleOwner);
+    public BannerLifecycleObserverAdapter(LifecycleOwner lifecycleOwner, BannerLifecycleObserver observer) {
+        mLifecycleOwner = lifecycleOwner;
+        mObserver = observer;
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_START)
     public void onStart() {
         LogUtils.i("onStart");
-        this.mObserver.onStart(this.mLifecycleOwner);
+        mObserver.onStart(mLifecycleOwner);
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
     public void onStop() {
         LogUtils.i("onStop");
-        this.mObserver.onStop(this.mLifecycleOwner);
+        mObserver.onStop(mLifecycleOwner);
     }
+
+    @OnLifecycleEvent(Lifecycle.Event.ON_DESTROY)
+    public void onDestroy() {
+        LogUtils.i("onDestroy");
+        mObserver.onDestroy(mLifecycleOwner);
+    }
+
 }

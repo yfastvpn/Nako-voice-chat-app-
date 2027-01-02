@@ -3,13 +3,19 @@ package com.youth.banner.indicator;
 import android.content.Context;
 import android.graphics.Paint;
 import android.util.AttributeSet;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
+import android.view.animation.Interpolator;
 import android.widget.FrameLayout;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import com.youth.banner.config.IndicatorConfig;
 
-/* JADX INFO: loaded from: classes4.dex */
+import com.youth.banner.config.IndicatorConfig;
+import com.youth.banner.util.LogUtils;
+
 public class BaseIndicator extends View implements Indicator {
     protected IndicatorConfig config;
     protected Paint mPaint;
@@ -19,66 +25,71 @@ public class BaseIndicator extends View implements Indicator {
         this(context, null);
     }
 
-    @Override // com.youth.banner.indicator.Indicator
-    public IndicatorConfig getIndicatorConfig() {
-        return this.config;
+    public BaseIndicator(Context context, @Nullable AttributeSet attrs) {
+        this(context, attrs, 0);
     }
 
-    @Override // com.youth.banner.indicator.Indicator
+    public BaseIndicator(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        config = new IndicatorConfig();
+        mPaint = new Paint();
+        mPaint.setAntiAlias(true);
+        mPaint.setColor(config.getNormalColor());
+    }
+
     @NonNull
+    @Override
     public View getIndicatorView() {
-        if (this.config.isAttachToBanner()) {
-            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-2, -2);
-            int gravity = this.config.getGravity();
-            if (gravity == 0) {
-                layoutParams.gravity = 8388691;
-            } else if (gravity == 1) {
-                layoutParams.gravity = 81;
-            } else if (gravity == 2) {
-                layoutParams.gravity = 8388693;
+        if (config.isAttachToBanner()) {
+            FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            switch (config.getGravity()) {
+                case IndicatorConfig.Direction.LEFT:
+                    layoutParams.gravity = Gravity.BOTTOM | Gravity.START;
+                    break;
+                case IndicatorConfig.Direction.CENTER:
+                    layoutParams.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+                    break;
+                case IndicatorConfig.Direction.RIGHT:
+                    layoutParams.gravity = Gravity.BOTTOM | Gravity.END;
+                    break;
             }
-            layoutParams.leftMargin = this.config.getMargins().leftMargin;
-            layoutParams.rightMargin = this.config.getMargins().rightMargin;
-            layoutParams.topMargin = this.config.getMargins().topMargin;
-            layoutParams.bottomMargin = this.config.getMargins().bottomMargin;
+            layoutParams.leftMargin = config.getMargins().leftMargin;
+            layoutParams.rightMargin = config.getMargins().rightMargin;
+            layoutParams.topMargin = config.getMargins().topMargin;
+            layoutParams.bottomMargin = config.getMargins().bottomMargin;
             setLayoutParams(layoutParams);
         }
         return this;
     }
 
-    @Override // com.youth.banner.indicator.Indicator
-    public void onPageChanged(int i10, int i11) {
-        this.config.setIndicatorSize(i10);
-        this.config.setCurrentPosition(i11);
+    @Override
+    public IndicatorConfig getIndicatorConfig() {
+        return config;
+    }
+
+    @Override
+    public void onPageChanged(int count, int currentPosition) {
+        config.setIndicatorSize(count);
+        config.setCurrentPosition(currentPosition);
         requestLayout();
     }
 
-    @Override // com.youth.banner.listener.OnPageChangeListener
-    public void onPageScrollStateChanged(int i10) {
+    @Override
+    public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+        offset = positionOffset;
+        invalidate();
+
     }
 
-    @Override // com.youth.banner.listener.OnPageChangeListener
-    public void onPageScrolled(int i10, float f10, int i11) {
-        this.offset = f10;
+    @Override
+    public void onPageSelected(int position) {
+        config.setCurrentPosition(position);
         invalidate();
     }
 
-    @Override // com.youth.banner.listener.OnPageChangeListener
-    public void onPageSelected(int i10) {
-        this.config.setCurrentPosition(i10);
-        invalidate();
-    }
+    @Override
+    public void onPageScrollStateChanged(int state) {
 
-    public BaseIndicator(Context context, @Nullable AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
-    }
-
-    public BaseIndicator(Context context, @Nullable AttributeSet attributeSet, int i10) {
-        super(context, attributeSet, i10);
-        this.config = new IndicatorConfig();
-        Paint paint = new Paint();
-        this.mPaint = paint;
-        paint.setAntiAlias(true);
-        this.mPaint.setColor(this.config.getNormalColor());
     }
 }

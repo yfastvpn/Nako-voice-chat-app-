@@ -1,136 +1,67 @@
 package com.youth.banner.config;
 
 import androidx.annotation.ColorInt;
+import androidx.annotation.IntDef;
+
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
-/* JADX INFO: loaded from: classes4.dex */
 public class IndicatorConfig {
-    private int currentPosition;
+
     private int indicatorSize;
-    private Margins margins;
-    private int gravity = 1;
+    private int currentPosition;
+    private int gravity = Direction.CENTER;
     private int indicatorSpace = BannerConfig.INDICATOR_SPACE;
     private int normalWidth = BannerConfig.INDICATOR_NORMAL_WIDTH;
     private int selectedWidth = BannerConfig.INDICATOR_SELECTED_WIDTH;
-
     @ColorInt
     private int normalColor = BannerConfig.INDICATOR_NORMAL_COLOR;
-
     @ColorInt
     private int selectedColor = BannerConfig.INDICATOR_SELECTED_COLOR;
+
     private int radius = BannerConfig.INDICATOR_RADIUS;
     private int height = BannerConfig.INDICATOR_HEIGHT;
+
+    private Margins margins;
+
+    //是将指示器添加到banner上
     private boolean attachToBanner = true;
 
+    @IntDef({Direction.LEFT, Direction.CENTER, Direction.RIGHT})
     @Retention(RetentionPolicy.SOURCE)
     public @interface Direction {
-        public static final int CENTER = 1;
-        public static final int LEFT = 0;
-        public static final int RIGHT = 2;
+        int LEFT = 0;
+        int CENTER = 1;
+        int RIGHT = 2;
     }
 
     public static class Margins {
-        public int bottomMargin;
         public int leftMargin;
-        public int rightMargin;
         public int topMargin;
+        public int rightMargin;
+        public int bottomMargin;
 
         public Margins() {
             this(BannerConfig.INDICATOR_MARGIN);
         }
 
-        public Margins(int i10) {
-            this(i10, i10, i10, i10);
+        public Margins(int marginSize) {
+            this(marginSize, marginSize, marginSize, marginSize);
         }
 
-        public Margins(int i10, int i11, int i12, int i13) {
-            this.leftMargin = i10;
-            this.topMargin = i11;
-            this.rightMargin = i12;
-            this.bottomMargin = i13;
+        public Margins(int leftMargin, int topMargin, int rightMargin, int bottomMargin) {
+            this.leftMargin = leftMargin;
+            this.topMargin = topMargin;
+            this.rightMargin = rightMargin;
+            this.bottomMargin = bottomMargin;
         }
-    }
-
-    public int getCurrentPosition() {
-        return this.currentPosition;
-    }
-
-    public int getGravity() {
-        return this.gravity;
-    }
-
-    public int getHeight() {
-        return this.height;
-    }
-
-    public int getIndicatorSize() {
-        return this.indicatorSize;
-    }
-
-    public int getIndicatorSpace() {
-        return this.indicatorSpace;
     }
 
     public Margins getMargins() {
-        if (this.margins == null) {
+        if (margins == null) {
             setMargins(new Margins());
         }
-        return this.margins;
-    }
-
-    public int getNormalColor() {
-        return this.normalColor;
-    }
-
-    public int getNormalWidth() {
-        return this.normalWidth;
-    }
-
-    public int getRadius() {
-        return this.radius;
-    }
-
-    public int getSelectedColor() {
-        return this.selectedColor;
-    }
-
-    public int getSelectedWidth() {
-        return this.selectedWidth;
-    }
-
-    public boolean isAttachToBanner() {
-        return this.attachToBanner;
-    }
-
-    public IndicatorConfig setAttachToBanner(boolean z10) {
-        this.attachToBanner = z10;
-        return this;
-    }
-
-    public IndicatorConfig setCurrentPosition(int i10) {
-        this.currentPosition = i10;
-        return this;
-    }
-
-    public IndicatorConfig setGravity(int i10) {
-        this.gravity = i10;
-        return this;
-    }
-
-    public IndicatorConfig setHeight(int i10) {
-        this.height = i10;
-        return this;
-    }
-
-    public IndicatorConfig setIndicatorSize(int i10) {
-        this.indicatorSize = i10;
-        return this;
-    }
-
-    public IndicatorConfig setIndicatorSpace(int i10) {
-        this.indicatorSpace = i10;
-        return this;
+        return margins;
     }
 
     public IndicatorConfig setMargins(Margins margins) {
@@ -138,28 +69,102 @@ public class IndicatorConfig {
         return this;
     }
 
-    public IndicatorConfig setNormalColor(int i10) {
-        this.normalColor = i10;
+    public int getIndicatorSize() {
+        return indicatorSize;
+    }
+
+    public IndicatorConfig setIndicatorSize(int indicatorSize) {
+        this.indicatorSize = indicatorSize;
         return this;
     }
 
-    public IndicatorConfig setNormalWidth(int i10) {
-        this.normalWidth = i10;
+    public int getNormalColor() {
+        return normalColor;
+    }
+
+    public IndicatorConfig setNormalColor(int normalColor) {
+        this.normalColor = normalColor;
         return this;
     }
 
-    public IndicatorConfig setRadius(int i10) {
-        this.radius = i10;
+    public int getSelectedColor() {
+        return selectedColor;
+    }
+
+    public IndicatorConfig setSelectedColor(int selectedColor) {
+        this.selectedColor = selectedColor;
         return this;
     }
 
-    public IndicatorConfig setSelectedColor(int i10) {
-        this.selectedColor = i10;
+    public int getIndicatorSpace() {
+        return indicatorSpace;
+    }
+
+    public IndicatorConfig setIndicatorSpace(int indicatorSpace) {
+        this.indicatorSpace = indicatorSpace;
         return this;
     }
 
-    public IndicatorConfig setSelectedWidth(int i10) {
-        this.selectedWidth = i10;
+    public int getCurrentPosition() {
+        return currentPosition;
+    }
+
+    public IndicatorConfig setCurrentPosition(int currentPosition) {
+        this.currentPosition = currentPosition;
+        return this;
+    }
+
+    public int getNormalWidth() {
+        return normalWidth;
+    }
+
+    public IndicatorConfig setNormalWidth(int normalWidth) {
+        this.normalWidth = normalWidth;
+        return this;
+    }
+
+    public int getSelectedWidth() {
+        return selectedWidth;
+    }
+
+    public IndicatorConfig setSelectedWidth(int selectedWidth) {
+        this.selectedWidth = selectedWidth;
+        return this;
+    }
+
+    public int getGravity() {
+        return gravity;
+    }
+
+    public IndicatorConfig setGravity(@Direction int gravity) {
+        this.gravity = gravity;
+        return this;
+    }
+
+    public boolean isAttachToBanner() {
+        return attachToBanner;
+    }
+
+    public IndicatorConfig setAttachToBanner(boolean attachToBanner) {
+        this.attachToBanner = attachToBanner;
+        return this;
+    }
+
+    public int getRadius() {
+        return radius;
+    }
+
+    public IndicatorConfig setRadius(int radius) {
+        this.radius = radius;
+        return this;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public IndicatorConfig setHeight(int height) {
+        this.height = height;
         return this;
     }
 }

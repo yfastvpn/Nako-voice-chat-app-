@@ -2,48 +2,54 @@ package com.youth.banner.transformer;
 
 import android.view.View;
 
-/* JADX INFO: loaded from: classes4.dex */
+import androidx.viewpager2.widget.ViewPager2;
+
+
 public class ZoomOutPageTransformer extends BasePageTransformer {
-    private static final float DEFAULT_MIN_ALPHA = 0.5f;
     private static final float DEFAULT_MIN_SCALE = 0.85f;
-    private float mMinAlpha;
-    private float mMinScale;
+    private static final float DEFAULT_MIN_ALPHA = 0.5f;
+    private float mMinScale = DEFAULT_MIN_SCALE;
+    private float mMinAlpha = DEFAULT_MIN_ALPHA;
 
     public ZoomOutPageTransformer() {
-        this.mMinScale = DEFAULT_MIN_SCALE;
-        this.mMinAlpha = 0.5f;
     }
 
-    @Override // androidx.viewpager2.widget.ViewPager2.PageTransformer
-    public void transformPage(View view, float f10) {
-        int width = view.getWidth();
-        int height = view.getHeight();
-        if (f10 < -1.0f) {
-            view.setAlpha(0.0f);
-            return;
-        }
-        if (f10 > 1.0f) {
-            view.setAlpha(0.0f);
-            return;
-        }
-        float fMax = Math.max(this.mMinScale, 1.0f - Math.abs(f10));
-        float f11 = 1.0f - fMax;
-        float f12 = (height * f11) / 2.0f;
-        float f13 = (width * f11) / 2.0f;
-        if (f10 < 0.0f) {
-            view.setTranslationX(f13 - (f12 / 2.0f));
-        } else {
-            view.setTranslationX((-f13) + (f12 / 2.0f));
-        }
-        view.setScaleX(fMax);
-        view.setScaleY(fMax);
-        float f14 = this.mMinAlpha;
-        float f15 = this.mMinScale;
-        view.setAlpha(f14 + (((fMax - f15) / (1.0f - f15)) * (1.0f - f14)));
+    public ZoomOutPageTransformer(float minScale,float minAlpha ) {
+        this.mMinScale = minScale;
+        this.mMinAlpha = minAlpha;
     }
 
-    public ZoomOutPageTransformer(float f10, float f11) {
-        this.mMinScale = f10;
-        this.mMinAlpha = f11;
+    public void transformPage(View view, float position) {
+        int pageWidth = view.getWidth();
+        int pageHeight = view.getHeight();
+
+        if (position < -1) { // [-Infinity,-1)
+            // This page is way off-screen to the left.
+            view.setAlpha(0f);
+
+        } else if (position <= 1) { // [-1,1]
+            // Modify the default slide transition to shrink the page as well
+            float scaleFactor = Math.max(mMinScale, 1 - Math.abs(position));
+            float vertMargin = pageHeight * (1 - scaleFactor) / 2;
+            float horzMargin = pageWidth * (1 - scaleFactor) / 2;
+            if (position < 0) {
+                view.setTranslationX(horzMargin - vertMargin / 2);
+            } else {
+                view.setTranslationX(-horzMargin + vertMargin / 2);
+            }
+
+            // Scale the page down (between MIN_SCALE and 1)
+            view.setScaleX(scaleFactor);
+            view.setScaleY(scaleFactor);
+
+            // Fade the page relative to its size.
+            view.setAlpha(mMinAlpha +
+                    (scaleFactor - mMinScale) /
+                            (1 - mMinScale) * (1 - mMinAlpha));
+
+        } else { // (1,+Infinity]
+            // This page is way off-screen to the right.
+            view.setAlpha(0f);
+        }
     }
 }

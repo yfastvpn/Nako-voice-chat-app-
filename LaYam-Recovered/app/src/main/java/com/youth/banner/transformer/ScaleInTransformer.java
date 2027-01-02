@@ -1,51 +1,61 @@
 package com.youth.banner.transformer;
 
 import android.view.View;
-import androidx.annotation.NonNull;
+import android.view.ViewParent;
 
-/* JADX INFO: loaded from: classes4.dex */
+import androidx.annotation.NonNull;
+import androidx.annotation.Px;
+import androidx.core.view.ViewCompat;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.viewpager2.widget.ViewPager2;
+
 public class ScaleInTransformer extends BasePageTransformer {
     private static final float DEFAULT_MIN_SCALE = 0.85f;
-    private float mMinScale;
+    private float mMinScale = DEFAULT_MIN_SCALE;
 
     public ScaleInTransformer() {
-        this.mMinScale = DEFAULT_MIN_SCALE;
     }
 
-    @Override // androidx.viewpager2.widget.ViewPager2.PageTransformer
-    public void transformPage(@NonNull View view, float f10) {
-        int width = view.getWidth();
-        view.setPivotY(view.getHeight() / 2);
-        view.setPivotX(width / 2);
-        if (f10 < -1.0f) {
-            view.setScaleX(this.mMinScale);
-            view.setScaleY(this.mMinScale);
-            view.setPivotX(width);
-            return;
-        }
-        if (f10 > 1.0f) {
-            view.setPivotX(0.0f);
-            view.setScaleX(this.mMinScale);
-            view.setScaleY(this.mMinScale);
-        } else {
-            if (f10 < 0.0f) {
-                float f11 = this.mMinScale;
-                float f12 = ((f10 + 1.0f) * (1.0f - f11)) + f11;
-                view.setScaleX(f12);
-                view.setScaleY(f12);
-                view.setPivotX(width * (((-f10) * 0.5f) + 0.5f));
-                return;
+    public ScaleInTransformer(float minScale) {
+        this.mMinScale = minScale;
+    }
+
+    @Override
+    public void transformPage(@NonNull View view, float position) {
+        int pageWidth = view.getWidth();
+        int pageHeight = view.getHeight();
+
+        view.setPivotY(pageHeight / 2);
+        view.setPivotX(pageWidth / 2);
+        if (position < -1) { // [-Infinity,-1)
+            // This page is way off-screen to the left.
+            view.setScaleX(mMinScale);
+            view.setScaleY(mMinScale);
+            view.setPivotX(pageWidth);
+        } else if (position <= 1) { // [-1,1]
+            // Modify the default slide transition to shrink the page as well
+            if (position < 0) //1-2:1[0,-1] ;2-1:1[-1,0]
+            {
+
+                float scaleFactor = (1 + position) * (1 - mMinScale) + mMinScale;
+                view.setScaleX(scaleFactor);
+                view.setScaleY(scaleFactor);
+
+                view.setPivotX(pageWidth * (DEFAULT_CENTER + (DEFAULT_CENTER * -position)));
+
+            } else //1-2:2[1,0] ;2-1:2[0,1]
+            {
+                float scaleFactor = (1 - position) * (1 - mMinScale) + mMinScale;
+                view.setScaleX(scaleFactor);
+                view.setScaleY(scaleFactor);
+                view.setPivotX(pageWidth * ((1 - position) * DEFAULT_CENTER));
             }
-            float f13 = 1.0f - f10;
-            float f14 = this.mMinScale;
-            float f15 = ((1.0f - f14) * f13) + f14;
-            view.setScaleX(f15);
-            view.setScaleY(f15);
-            view.setPivotX(width * f13 * 0.5f);
-        }
-    }
 
-    public ScaleInTransformer(float f10) {
-        this.mMinScale = f10;
+
+        } else { // (1,+Infinity]
+            view.setPivotX(0);
+            view.setScaleX(mMinScale);
+            view.setScaleY(mMinScale);
+        }
     }
 }

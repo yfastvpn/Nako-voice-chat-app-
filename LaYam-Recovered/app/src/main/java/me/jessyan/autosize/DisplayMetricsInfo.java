@@ -1,117 +1,150 @@
+/*
+ * Copyright 2018 JessYan
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package me.jessyan.autosize;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.util.DisplayMetrics;
 
-/* JADX INFO: loaded from: classes4.dex */
+/**
+ * ================================================
+ * {@link DisplayMetrics} 封装类
+ * <p>
+ * Created by JessYan on 2018/8/11 16:42
+ * <a href="mailto:jess.yan.effort@gmail.com">Contact me</a>
+ * <a href="https://github.com/JessYanCoding">Follow me</a>
+ * ================================================
+ */
 public class DisplayMetricsInfo implements Parcelable {
-    public static final Parcelable.Creator<DisplayMetricsInfo> CREATOR = new Parcelable.Creator<DisplayMetricsInfo>() { // from class: me.jessyan.autosize.DisplayMetricsInfo.1
-        @Override // android.os.Parcelable.Creator
-        public DisplayMetricsInfo createFromParcel(Parcel parcel) {
-            return new DisplayMetricsInfo(parcel);
-        }
-
-        @Override // android.os.Parcelable.Creator
-        public DisplayMetricsInfo[] newArray(int i10) {
-            return new DisplayMetricsInfo[i10];
-        }
-    };
     private float density;
     private int densityDpi;
     private float scaledDensity;
-    private int screenHeightDp;
-    private int screenWidthDp;
     private float xdpi;
+    private int screenWidthDp;
+    private int screenHeightDp;
 
-    public DisplayMetricsInfo(float f10, int i10, float f11, float f12) {
-        this.density = f10;
-        this.densityDpi = i10;
-        this.scaledDensity = f11;
-        this.xdpi = f12;
+    public DisplayMetricsInfo(float density, int densityDpi, float scaledDensity, float xdpi) {
+        this.density = density;
+        this.densityDpi = densityDpi;
+        this.scaledDensity = scaledDensity;
+        this.xdpi = xdpi;
     }
 
-    @Override // android.os.Parcelable
+    public DisplayMetricsInfo(float density, int densityDpi, float scaledDensity, float xdpi, int screenWidthDp, int screenHeightDp) {
+        this.density = density;
+        this.densityDpi = densityDpi;
+        this.scaledDensity = scaledDensity;
+        this.xdpi = xdpi;
+        this.screenWidthDp = screenWidthDp;
+        this.screenHeightDp = screenHeightDp;
+    }
+
+    public float getDensity() {
+        return density;
+    }
+
+    public void setDensity(float density) {
+        this.density = density;
+    }
+
+    public int getDensityDpi() {
+        return densityDpi;
+    }
+
+    public void setDensityDpi(int densityDpi) {
+        this.densityDpi = densityDpi;
+    }
+
+    public float getScaledDensity() {
+        return scaledDensity;
+    }
+
+    public void setScaledDensity(float scaledDensity) {
+        this.scaledDensity = scaledDensity;
+    }
+
+    public float getXdpi() {
+        return xdpi;
+    }
+
+    public void setXdpi(float xdpi) {
+        this.xdpi = xdpi;
+    }
+
+    public int getScreenWidthDp() {
+        return screenWidthDp;
+    }
+
+    public void setScreenWidthDp(int screenWidthDp) {
+        this.screenWidthDp = screenWidthDp;
+    }
+
+    public int getScreenHeightDp() {
+        return screenHeightDp;
+    }
+
+    public void setScreenHeightDp(int screenHeightDp) {
+        this.screenHeightDp = screenHeightDp;
+    }
+
+    @Override
     public int describeContents() {
         return 0;
     }
 
-    public float getDensity() {
-        return this.density;
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeFloat(this.density);
+        dest.writeInt(this.densityDpi);
+        dest.writeFloat(this.scaledDensity);
+        dest.writeFloat(this.xdpi);
+        dest.writeInt(this.screenWidthDp);
+        dest.writeInt(this.screenHeightDp);
     }
 
-    public int getDensityDpi() {
-        return this.densityDpi;
+    protected DisplayMetricsInfo(Parcel in) {
+        this.density = in.readFloat();
+        this.densityDpi = in.readInt();
+        this.scaledDensity = in.readFloat();
+        this.xdpi = in.readFloat();
+        this.screenWidthDp = in.readInt();
+        this.screenHeightDp = in.readInt();
     }
 
-    public float getScaledDensity() {
-        return this.scaledDensity;
-    }
+    public static final Creator<DisplayMetricsInfo> CREATOR = new Creator<DisplayMetricsInfo>() {
+        @Override
+        public DisplayMetricsInfo createFromParcel(Parcel source) {
+            return new DisplayMetricsInfo(source);
+        }
 
-    public int getScreenHeightDp() {
-        return this.screenHeightDp;
-    }
+        @Override
+        public DisplayMetricsInfo[] newArray(int size) {
+            return new DisplayMetricsInfo[size];
+        }
+    };
 
-    public int getScreenWidthDp() {
-        return this.screenWidthDp;
-    }
-
-    public float getXdpi() {
-        return this.xdpi;
-    }
-
-    public void setDensity(float f10) {
-        this.density = f10;
-    }
-
-    public void setDensityDpi(int i10) {
-        this.densityDpi = i10;
-    }
-
-    public void setScaledDensity(float f10) {
-        this.scaledDensity = f10;
-    }
-
-    public void setScreenHeightDp(int i10) {
-        this.screenHeightDp = i10;
-    }
-
-    public void setScreenWidthDp(int i10) {
-        this.screenWidthDp = i10;
-    }
-
-    public void setXdpi(float f10) {
-        this.xdpi = f10;
-    }
-
+    @Override
     public String toString() {
-        return "DisplayMetricsInfo{density=" + this.density + ", densityDpi=" + this.densityDpi + ", scaledDensity=" + this.scaledDensity + ", xdpi=" + this.xdpi + ", screenWidthDp=" + this.screenWidthDp + ", screenHeightDp=" + this.screenHeightDp + '}';
-    }
-
-    @Override // android.os.Parcelable
-    public void writeToParcel(Parcel parcel, int i10) {
-        parcel.writeFloat(this.density);
-        parcel.writeInt(this.densityDpi);
-        parcel.writeFloat(this.scaledDensity);
-        parcel.writeFloat(this.xdpi);
-        parcel.writeInt(this.screenWidthDp);
-        parcel.writeInt(this.screenHeightDp);
-    }
-
-    public DisplayMetricsInfo(float f10, int i10, float f11, float f12, int i11, int i12) {
-        this.density = f10;
-        this.densityDpi = i10;
-        this.scaledDensity = f11;
-        this.xdpi = f12;
-        this.screenWidthDp = i11;
-        this.screenHeightDp = i12;
-    }
-
-    public DisplayMetricsInfo(Parcel parcel) {
-        this.density = parcel.readFloat();
-        this.densityDpi = parcel.readInt();
-        this.scaledDensity = parcel.readFloat();
-        this.xdpi = parcel.readFloat();
-        this.screenWidthDp = parcel.readInt();
-        this.screenHeightDp = parcel.readInt();
+        return "DisplayMetricsInfo{" +
+                "density=" + density +
+                ", densityDpi=" + densityDpi +
+                ", scaledDensity=" + scaledDensity +
+                ", xdpi=" + xdpi +
+                ", screenWidthDp=" + screenWidthDp +
+                ", screenHeightDp=" + screenHeightDp +
+                '}';
     }
 }

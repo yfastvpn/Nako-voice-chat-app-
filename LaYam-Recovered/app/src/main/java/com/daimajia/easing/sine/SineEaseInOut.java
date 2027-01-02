@@ -1,15 +1,38 @@
+/*
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2014 daimajia
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 package com.daimajia.easing.sine;
 
 import com.daimajia.easing.BaseEasingMethod;
 
-/* JADX INFO: loaded from: classes2.dex */
-public class SineEaseInOut extends BaseEasingMethod {
-    public SineEaseInOut(float f10) {
-        super(f10);
+public class SineEaseInOut extends BaseEasingMethod{
+    public SineEaseInOut(float duration) {
+        super(duration);
     }
 
-    @Override // com.daimajia.easing.BaseEasingMethod
-    public Float calculate(float f10, float f11, float f12, float f13) {
-        return Float.valueOf((((-f12) / 2.0f) * (((float) Math.cos((((double) f10) * 3.141592653589793d) / ((double) f13))) - 1.0f)) + f11);
+    @Override
+    public Float calculate(float t, float b, float c, float d) {
+        return -c/2 * ((float)Math.cos(Math.PI*t/d) - 1) + b;
     }
 }

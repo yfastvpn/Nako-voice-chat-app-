@@ -1,42 +1,47 @@
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ * All rights reserved.
+ *
+ * This source code is licensed under the license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
 package com.facebook.gamingservices.cloudgaming.internal;
 
 import androidx.annotation.Nullable;
 
-/* JADX INFO: loaded from: classes2.dex */
 public enum SDKShareIntentEnum {
-    INVITE("INVITE"),
-    REQUEST("REQUEST"),
-    CHALLENGE("CHALLENGE"),
-    SHARE("SHARE");
+  INVITE("INVITE"),
+  REQUEST("REQUEST"),
+  CHALLENGE("CHALLENGE"),
+  SHARE("SHARE");
 
-    private final String mStringValue;
+  private final String mStringValue;
 
-    SDKShareIntentEnum(String str) {
-        this.mStringValue = str;
+  SDKShareIntentEnum(String stringValue) {
+    this.mStringValue = stringValue;
+  }
+
+  @Override
+  public String toString() {
+    return mStringValue;
+  }
+
+  public static @Nullable String validate(String intentType) {
+    for (SDKShareIntentEnum intentEnum : SDKShareIntentEnum.values()) {
+      if (intentEnum.toString().equals(intentType)) {
+        return intentType;
+      }
     }
+    return null;
+  }
 
-    @Nullable
-    public static SDKShareIntentEnum fromString(String str) {
-        for (SDKShareIntentEnum sDKShareIntentEnum : values()) {
-            if (sDKShareIntentEnum.toString().equals(str)) {
-                return sDKShareIntentEnum;
-            }
-        }
-        return null;
+  public static @Nullable SDKShareIntentEnum fromString(String intentType) {
+    for (SDKShareIntentEnum intentEnum : SDKShareIntentEnum.values()) {
+      if (intentEnum.toString().equals(intentType)) {
+        return intentEnum;
+      }
     }
-
-    @Nullable
-    public static String validate(String str) {
-        for (SDKShareIntentEnum sDKShareIntentEnum : values()) {
-            if (sDKShareIntentEnum.toString().equals(str)) {
-                return str;
-            }
-        }
-        return null;
-    }
-
-    @Override // java.lang.Enum
-    public String toString() {
-        return this.mStringValue;
-    }
+    return null;
+  }
 }
