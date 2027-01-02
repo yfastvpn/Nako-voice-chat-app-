@@ -27,6 +27,10 @@ fi
 
 MANIFEST_TREE="$("$ANDROID_BUILD_TOOLS/aapt" dump xmltree "$APK" AndroidManifest.xml)"
 grep -Fq "com.yfast.nako.firebaseinitprovider" <<< "$MANIFEST_TREE"
+if grep -Eq "requiredSplitTypes|com.android.vending.splits.required|com.android.vending.splits" <<< "$MANIFEST_TREE"; then
+  echo "Split-only APK metadata remains; Nako Chat must install as a standalone APK" >&2
+  exit 1
+fi
 if grep -Fq "com.google.firebase.firebaseinitprovider" <<< "$MANIFEST_TREE" ||
    grep -Fq '${applicationId}' <<< "$MANIFEST_TREE"; then
   echo "Invalid FirebaseInitProvider authority or unresolved manifest placeholder remains in APK" >&2
@@ -43,4 +47,4 @@ if grep -Fq "google signInResult:success token:" <<< "$DEX_STRINGS"; then
   exit 1
 fi
 
-echo "Firebase project, OAuth IDs, Facebook app config, provider authority, package name, version 1.0.0 (code 1), Nako Chat label and token-log checks passed."
+echo "Firebase project, OAuth IDs, Facebook app config, provider authority, standalone APK metadata, package name, version 1.0.0 (code 1), Nako Chat label and token-log checks passed."
