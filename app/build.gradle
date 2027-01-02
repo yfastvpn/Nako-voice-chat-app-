@@ -92,6 +92,29 @@ android {
     }
 }
 
+// Prefer the recovered AndroidX AAR versions in dependency-artifacts/androidx-apk-markers.
+configurations.configureEach {
+    exclude group: 'androidx.browser', module: 'browser'
+    exclude group: 'androidx.core', module: 'core'
+    exclude group: 'androidx.media', module: 'media'
+    exclude group: 'androidx.activity', module: 'activity'
+    exclude group: 'androidx.annotation', module: 'annotation-experimental'
+    exclude group: 'androidx.core', module: 'core-ktx'
+    exclude group: 'androidx.customview', module: 'customview'
+    exclude group: 'androidx.documentfile', module: 'documentfile'
+    exclude group: 'androidx.fragment', module: 'fragment'
+    exclude group: 'androidx.interpolator', module: 'interpolator'
+    exclude group: 'androidx.legacy', module: 'legacy-support-core-utils'
+    exclude group: 'androidx.loader', module: 'loader'
+    exclude group: 'androidx.localbroadcastmanager', module: 'localbroadcastmanager'
+    exclude group: 'androidx.print', module: 'print'
+    exclude group: 'androidx.recyclerview', module: 'recyclerview'
+    exclude group: 'androidx.savedstate', module: 'savedstate'
+    exclude group: 'androidx.tracing', module: 'tracing'
+    exclude group: 'androidx.versionedparcelable', module: 'versionedparcelable'
+    exclude group: 'androidx.viewpager', module: 'viewpager'
+}
+
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:34.15.0')
     implementation 'com.google.firebase:firebase-auth'
