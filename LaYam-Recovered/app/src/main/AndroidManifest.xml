@@ -1017,7 +1017,7 @@
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:exported="false"
-            android:authorities="${applicationId}.androidx-startup"
+            android:authorities="com.yfast.nako.androidx-startup"
             tools:replace="android:authorities">
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"
