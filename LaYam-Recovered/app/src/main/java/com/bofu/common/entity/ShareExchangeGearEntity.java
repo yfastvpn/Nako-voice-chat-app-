@@ -62,11 +62,7 @@ public final class ShareExchangeGearEntity {
         String str = this.amount;
         int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
         boolean z10 = this.selected;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
-        return iHashCode + r10;
+        return iHashCode + (z10 ? 1 : 0);
     }
 
     public final void setSelected(boolean z10) {
