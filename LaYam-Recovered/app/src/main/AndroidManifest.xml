@@ -989,7 +989,7 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:name="com.google.android.gms.common.api.GoogleApiActivity"
             android:exported="false"/>
-        <!-- Keep this literal: FirebaseInitProvider.smali checks it in attachInfo. -->
+        <!-- FirebaseInitProvider.smali throws if the library placeholder authority is used. -->
         <provider
             android:name="com.google.firebase.provider.FirebaseInitProvider"
             android:exported="false"
