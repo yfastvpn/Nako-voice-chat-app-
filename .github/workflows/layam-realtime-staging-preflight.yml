@@ -1,0 +1,48 @@
+name: LaYam Cloudflare Realtime Staging Preflight
+
+on:
+  push:
+    branches:
+      - feature/nako-cloudflare-realtime-primary
+    paths:
+      - '.github/workflows/layam-realtime-staging-preflight.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  staging-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe staging Worker root and health endpoints
+        shell: bash
+        run: |
+          set -u
+          mkdir -p output
+          probe() {
+            local name="$1"
+            local url="$2"
+            local body="output/${name}.txt"
+            local code
+            code="$(curl --silent --show-error --location --max-time 35 \
+              --output "$body" --write-out '%{http_code}' "$url" 2>"output/${name}-curl-error.txt" || true)"
+            printf 'URL: %s\nHTTP_STATUS: %s\n' "$url" "$code" > "output/${name}-summary.txt"
+            cat "$body" >> "output/${name}-summary.txt" 2>/dev/null || true
+            echo "$name HTTP $code"
+          }
+          probe worker-root 'https://nako-chat-api-staging.soverixnet.workers.dev/'
+          probe worker-health 'https://nako-chat-api-staging.soverixnet.workers.dev/health'
+          {
+            echo 'This workflow performs GET requests only against the staging Worker.'
+            echo 'The /health handler runs a D1 SELECT 1 check and requests short-lived Cloudflare TURN ICE credentials.'
+            echo 'No room, membership, session, wallet, database, DNS, or production configuration is changed by this workflow.'
+          } > output/PROBE-SCOPE.txt
+      - name: Upload staging preflight report
+        uses: actions/upload-artifact@v4
+        with:
+          name: LaYam-Realtime-Staging-Preflight
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
