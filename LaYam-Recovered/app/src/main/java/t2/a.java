@@ -275,13 +275,13 @@ public final class a implements ExecutorService {
         public static final e f31520a = new C0281a();
 
         /* JADX INFO: renamed from: b, reason: collision with root package name */
-        public static final e f31521b;
+        public static final e f31521b = new b();
 
         /* JADX INFO: renamed from: c, reason: collision with root package name */
-        public static final e f31522c;
+        public static final e f31522c = new c();
 
         /* JADX INFO: renamed from: d, reason: collision with root package name */
-        public static final e f31523d;
+        public static final e f31523d = f31521b;
 
         public class b implements e {
             @Override // t2.a.e
@@ -302,14 +302,7 @@ public final class a implements ExecutorService {
             }
         }
 
-        static {
-            b bVar = new b();
-            f31521b = bVar;
-            f31522c = new c();
-            f31523d = bVar;
-        }
-
-        void a(Throwable th);
+void a(Throwable th);
 
         /* JADX INFO: renamed from: t2.a$e$a, reason: collision with other inner class name */
         public class C0281a implements e {
