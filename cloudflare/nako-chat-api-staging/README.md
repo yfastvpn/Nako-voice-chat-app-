@@ -1,35 +1,26 @@
-# Nako Chat staging realtime Worker
+# Nako Chat staging Realtime SFU Worker
 
 Worker: `nako-chat-api-staging`
 Public base: `https://nako-chat-api-staging.soverixnet.workers.dev`
-Source: `worker.js`
-Database: the staging `nako-chat-api-staging` D1 binding.
+Staging D1: `nako-chat-api-staging`
 
-## Required secret
+## Cloudflare Realtime SFU app
 
-Add this under Worker Settings → Variables and Secrets → Secrets:
-
-- Name: `REALTIME_SFU_BEARER_TOKEN`
-- Value: the App Secret for SFU app `nako-chat-staging-direct` (App ID `1c4229597e08c3c127f5f834f1b595e5`).
-
-Never use a plaintext variable for the App Secret. Never commit it to Git or place it in the Android app.
+- App name: `nako-chat-staging-direct-v2`
+- App ID: `b0cb483c3f26a5d25f45358d4148dbf0`
+- The app's App Secret is stored in Worker secret `REALTIME_SFU_BEARER_TOKEN`; it is not in Git or the Android client.
 
 ## Authentication
 
-The Worker validates the short-lived realtime bearer token by calling:
+The Worker validates the short-lived Nako realtime bearer token through:
+`POST https://nako-auth-api.soverixnet.workers.dev/v1/realtime/verify`.
 
-`POST https://nako-auth-api.soverixnet.workers.dev/v1/realtime/verify`
+The app reads the existing signed-in Nako token from the recovered app preference key `VPT_SP_APP_TOKEN_INFO`, then the Nako Auth Worker exchanges it for the short-lived realtime token according to the auth service contract.
 
-The token is issued by:
+## Health
 
-`POST https://nako-auth-api.soverixnet.workers.dev/v1/realtime/token`
-
-The auth Worker accepts the current Nako bearer token, or a verified Firebase ID token in the JSON body. Realtime tokens expire after five minutes.
-
-## Health check
-
-`GET /health` must return HTTP 200 and `sfuSecret: "configured"`. Until the SFU secret is installed it intentionally returns HTTP 503 and all realtime routes return `realtime_not_configured`.
+`GET /health` checks D1 and the SFU secret. It should return HTTP 200 with `sfuSecret: "configured"` after the secret was stored.
 
 ## Safety
 
-Only staging is configured. Do not add a production route, change the production Worker, or switch the Android production provider until Android WebRTC integration and two-device tests pass.
+Only staging resources are used. No production Worker, production D1, DNS, or Agora integration is modified.
