@@ -153,7 +153,7 @@
                 android:visibility="gone"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="0x7f080726"/>
+                android:src="@drawable/nim_uikit_icon_pin"/>
             <TextView
                 android:id="@+id/message_item_reply"
                 android:visibility="gone"
