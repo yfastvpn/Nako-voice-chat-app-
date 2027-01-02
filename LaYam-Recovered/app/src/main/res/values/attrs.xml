@@ -5,11 +5,11 @@
     <attr name="SharedValueId" format="reference">
     </attr>
     <attr name="actionBarSize" format="dimension" />
-    <attr name="buttonGravity" format="enum">
+    <attr name="buttonGravity" >
         <enum name="top" value="48" />
         <enum name="center_vertical" value="16" />
     </attr>
-    <attr name="displayOptions" format="flags">
+    <attr name="displayOptions" >
         <flag name="none" value="0" />
         <flag name="useLogo" value="1" />
         <flag name="showHome" value="2" />
@@ -17,28 +17,28 @@
         <flag name="showTitle" value="8" />
         <flag name="showCustom" value="16" />
     </attr>
-    <attr name="showDividers" format="flags">
+    <attr name="showDividers" >
         <flag name="none" value="0" />
         <flag name="beginning" value="1" />
         <flag name="middle" value="2" />
         <flag name="end" value="4" />
     </attr>
-    <attr name="tabIndicatorAnimationMode" format="enum">
+    <attr name="tabIndicatorAnimationMode" >
         <enum name="linear" value="0" />
         <enum name="elastic" value="1" />
         <enum name="fade" value="2" />
     </attr>
-    <attr name="tabIndicatorGravity" format="enum">
+    <attr name="tabIndicatorGravity" >
         <enum name="bottom" value="0" />
         <enum name="center" value="1" />
         <enum name="top" value="2" />
         <enum name="stretch" value="3" />
     </attr>
-    <attr name="titleCollapseMode" format="enum">
+    <attr name="titleCollapseMode" >
         <enum name="scale" value="0" />
         <enum name="fade" value="1" />
     </attr>
-    <attr name="trackTintMode" format="enum">
+    <attr name="trackTintMode" >
         <enum name="src_over" value="3" />
         <enum name="src_in" value="5" />
         <enum name="src_atop" value="9" />
@@ -46,48 +46,48 @@
         <enum name="screen" value="15" />
         <enum name="add" value="16" />
     </attr>
-    <attr name="boxBackgroundMode" format="enum">
+    <attr name="boxBackgroundMode" >
         <enum name="none" value="0" />
         <enum name="filled" value="1" />
         <enum name="outline" value="2" />
     </attr>
-    <attr name="cornerFamily" format="enum">
+    <attr name="cornerFamily" >
         <enum name="rounded" value="0" />
         <enum name="cut" value="1" />
     </attr>
-    <attr name="labelVisibilityMode" format="enum">
+    <attr name="labelVisibilityMode" >
         <enum name="auto" value="0" />
         <enum name="selected" value="1" />
         <enum name="labeled" value="2" />
         <enum name="unlabeled" value="3" />
     </attr>
-    <attr name="behavior_peekHeight" format="dimension|enum">
+    <attr name="behavior_peekHeight" >
         <enum name="auto" value="-1" />
     </attr>
-    <attr name="fabSize" format="enum">
+    <attr name="fabSize" >
         <enum name="auto" value="-1" />
         <enum name="normal" value="0" />
         <enum name="mini" value="1" />
     </attr>
-    <attr name="animationMode" format="enum">
+    <attr name="animationMode" >
         <enum name="none" value="0" />
         <enum name="slide" value="1" />
         <enum name="fade" value="2" />
     </attr>
-    <attr name="tabGravity" format="enum">
+    <attr name="tabGravity" >
         <enum name="fill" value="0" />
         <enum name="center" value="1" />
     </attr>
-    <attr name="tabMode" format="enum">
+    <attr name="tabMode" >
         <enum name="scrollable" value="0" />
         <enum name="fixed" value="1" />
         <enum name="auto" value="2" />
     </attr>
-    <attr name="fabAnimationMode" format="enum">
+    <attr name="fabAnimationMode" >
         <enum name="scale" value="0" />
         <enum name="slide" value="1" />
     </attr>
-    <attr name="iconGravity" format="enum">
+    <attr name="iconGravity" >
         <enum name="start" value="1" />
         <enum name="textStart" value="2" />
         <enum name="end" value="3" />
@@ -95,38 +95,38 @@
         <enum name="top" value="5" />
         <enum name="textTop" value="6" />
     </attr>
-    <attr name="endIconMode" format="enum">
+    <attr name="endIconMode" >
         <enum name="none" value="0" />
         <enum name="password_toggle" value="1" />
         <enum name="clear_text" value="2" />
         <enum name="dropdown_menu" value="3" />
         <enum name="custom" value="4" />
     </attr>
-    <attr name="badgeGravity" format="enum">
+    <attr name="badgeGravity" >
         <enum name="TOP_START" value="0" />
         <enum name="TOP_END" value="1" />
         <enum name="BOTTOM_START" value="2" />
         <enum name="BOTTOM_END" value="3" />
     </attr>
-    <attr name="indicatorDirectionCircular" format="enum">
+    <attr name="indicatorDirectionCircular" >
         <enum name="clockwise" value="0" />
         <enum name="counterclockwise" value="1" />
     </attr>
-    <attr name="indeterminateAnimationType" format="enum">
+    <attr name="indeterminateAnimationType" >
         <enum name="contiguous" value="0" />
         <enum name="disjoint" value="1" />
     </attr>
-    <attr name="indicatorDirectionLinear" format="enum">
+    <attr name="indicatorDirectionLinear" >
         <enum name="leftToRight" value="0" />
         <enum name="rightToLeft" value="1" />
         <enum name="startToEnd" value="2" />
         <enum name="endToStart" value="3" />
     </attr>
-    <attr name="autoSizeTextType" format="enum">
+    <attr name="autoSizeTextType" >
         <enum name="none" value="0" />
         <enum name="uniform" value="1" />
     </attr>
-    <attr name="menuGravity" format="enum">
+    <attr name="menuGravity" >
         <enum name="top" value="48" />
         <enum name="center" value="17" />
         <enum name="bottom" value="80" />
@@ -225,7 +225,7 @@
     </attr>
     <attr name="alertTitle" format="string">
     </attr>
-    <attr name="alignContent" format="enum">
+    <attr name="alignContent" >
         <enum name="flex_start" value="0" />
         <enum name="flex_end" value="1" />
         <enum name="center" value="2" />
@@ -233,7 +233,7 @@
         <enum name="space_around" value="4" />
         <enum name="stretch" value="5" />
     </attr>
-    <attr name="alignItems" format="enum">
+    <attr name="alignItems" >
         <enum name="flex_start" value="0" />
         <enum name="flex_end" value="1" />
         <enum name="center" value="2" />
@@ -248,7 +248,7 @@
     </attr>
     <attr name="ambientEnabled" format="boolean">
     </attr>
-    <attr name="animateCircleAngleTo" format="enum">
+    <attr name="animateCircleAngleTo" >
         <enum name="bestChoice" value="0" />
         <enum name="closest" value="1" />
         <enum name="clockwise" value="2" />
@@ -265,13 +265,13 @@
     </attr>
     <attr name="appBarLayoutStyle" format="reference">
     </attr>
-    <attr name="appTheme" format="enum">
+    <attr name="appTheme" >
         <enum name="holo_dark" value="0" />
         <enum name="holo_light" value="1" />
     </attr>
     <attr name="applyMotionScene" format="boolean">
     </attr>
-    <attr name="arcMode" format="enum">
+    <attr name="arcMode" >
         <enum name="startVertical" value="0" />
         <enum name="startHorizontal" value="1" />
         <enum name="flip" value="2" />
@@ -340,7 +340,7 @@
     </attr>
     <attr name="banner_auto_loop" format="boolean">
     </attr>
-    <attr name="banner_indicator_gravity" format="enum">
+    <attr name="banner_indicator_gravity" >
         <enum name="left" value="0" />
         <enum name="center" value="1" />
         <enum name="right" value="2" />
@@ -373,7 +373,7 @@
     </attr>
     <attr name="banner_loop_time" format="integer">
     </attr>
-    <attr name="banner_orientation" format="enum">
+    <attr name="banner_orientation" >
         <enum name="horizontal" value="0" />
         <enum name="vertical" value="1" />
     </attr>
@@ -381,7 +381,7 @@
     </attr>
     <attr name="barLength" format="dimension">
     </attr>
-    <attr name="bar_gravity" format="enum">
+    <attr name="bar_gravity" >
         <enum name="center" value="0" />
         <enum name="bottom" value="1" />
     </attr>
@@ -389,7 +389,7 @@
     </attr>
     <attr name="barrierAllowsGoneWidgets" format="boolean">
     </attr>
-    <attr name="barrierDirection" format="enum">
+    <attr name="barrierDirection" >
         <enum name="left" value="0" />
         <enum name="right" value="1" />
         <enum name="top" value="2" />
@@ -437,7 +437,7 @@
     </attr>
     <attr name="blur_down_sample" format="float">
     </attr>
-    <attr name="blur_mode" format="enum">
+    <attr name="blur_mode" >
         <enum name="rectangle" value="0" />
         <enum name="circle" value="1" />
         <enum name="oval" value="2" />
@@ -508,13 +508,13 @@
     </attr>
     <attr name="buttonStyleSmall" format="reference">
     </attr>
-    <attr name="buttonTheme" format="enum">
+    <attr name="buttonTheme" >
         <enum name="dark" value="1" />
         <enum name="light" value="2" />
     </attr>
     <attr name="buttonTint" format="color">
     </attr>
-    <attr name="buyButtonAppearance" format="enum">
+    <attr name="buyButtonAppearance" >
         <enum name="google_wallet_classic" value="1" />
         <enum name="google_wallet_grayscale" value="2" />
         <enum name="google_wallet_monochrome" value="3" />
@@ -529,7 +529,7 @@
         <enum name="match_parent" value="-1" />
         <enum name="wrap_content" value="-2" />
     </attr>
-    <attr name="buyButtonText" format="enum">
+    <attr name="buyButtonText" >
         <enum name="buy_with" value="5" />
         <enum name="logo_only" value="6" />
         <enum name="donate_with" value="7" />
@@ -678,7 +678,7 @@
     </attr>
     <attr name="ci_drawable_unselected" format="reference">
     </attr>
-    <attr name="ci_gravity" format="flags">
+    <attr name="ci_gravity" >
         <flag name="top" value="0x30" />
         <flag name="bottom" value="0x50" />
         <flag name="left" value="0x3" />
@@ -698,7 +698,7 @@
     </attr>
     <attr name="ci_margin" format="dimension">
     </attr>
-    <attr name="ci_orientation" format="enum">
+    <attr name="ci_orientation" >
         <enum name="horizontal" value="0" />
         <enum name="vertical" value="1" />
     </attr>
@@ -954,7 +954,7 @@
     </attr>
     <attr name="cropMaskColor" format="color">
     </attr>
-    <attr name="cropStyle" format="enum">
+    <attr name="cropStyle" >
         <enum name="rectangle" value="0" />
         <enum name="circle" value="1" />
     </attr>
@@ -966,7 +966,7 @@
     </attr>
     <attr name="currentState" format="reference">
     </attr>
-    <attr name="curveFit" format="enum">
+    <attr name="curveFit" >
         <enum name="spline" value="0" />
         <enum name="linear" value="1" />
     </attr>
@@ -990,7 +990,7 @@
     </attr>
     <attr name="customStringValue" format="string">
     </attr>
-    <attr name="customThemeStyle" format="enum">
+    <attr name="customThemeStyle" >
         <enum name="material" value="1" />
         <enum name="googleMaterial2" value="2" />
     </attr>
@@ -1044,13 +1044,13 @@
     </attr>
     <attr name="dividerVertical" format="reference">
     </attr>
-    <attr name="dividerVisibility" format="flags">
+    <attr name="dividerVisibility" >
         <flag name="visible" value="0x0" />
         <flag name="gone" value="0x8" />
     </attr>
     <attr name="divisions" format="integer">
     </attr>
-    <attr name="dragDirection" format="enum">
+    <attr name="dragDirection" >
         <enum name="dragUp" value="0" />
         <enum name="dragDown" value="1" />
         <enum name="dragLeft" value="2" />
@@ -1064,7 +1064,7 @@
     </attr>
     <attr name="dragThreshold" format="float">
     </attr>
-    <attr name="drawPath" format="enum">
+    <attr name="drawPath" >
         <enum name="none" value="0" />
         <enum name="path" value="1" />
         <enum name="pathRelative" value="2" />
@@ -1136,7 +1136,7 @@
     </attr>
     <attr name="ensureMinTouchTargetSize" format="boolean">
     </attr>
-    <attr name="environment" format="enum">
+    <attr name="environment" >
         <enum name="production" value="1" />
         <enum name="test" value="3" />
         <enum name="sandbox" value="0" />
@@ -1222,20 +1222,20 @@
     </attr>
     <attr name="fgv_useGradient" format="boolean">
     </attr>
-    <attr name="fillMode" format="enum">
+    <attr name="fillMode" >
         <enum name="Backward" value="0" />
         <enum name="Forward" value="1" />
         <enum name="Clear" value="2" />
     </attr>
     <attr name="firstBaselineToTopHeight" format="dimension">
     </attr>
-    <attr name="flexDirection" format="enum">
+    <attr name="flexDirection" >
         <enum name="row" value="0" />
         <enum name="row_reverse" value="1" />
         <enum name="column" value="2" />
         <enum name="column_reverse" value="3" />
     </attr>
-    <attr name="flexWrap" format="enum">
+    <attr name="flexWrap" >
         <enum name="nowrap" value="0" />
         <enum name="wrap" value="1" />
         <enum name="wrap_reverse" value="2" />
@@ -1264,19 +1264,19 @@
     </attr>
     <attr name="flow_firstHorizontalBias" format="float">
     </attr>
-    <attr name="flow_firstHorizontalStyle" format="enum">
+    <attr name="flow_firstHorizontalStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
     </attr>
     <attr name="flow_firstVerticalBias" format="float">
     </attr>
-    <attr name="flow_firstVerticalStyle" format="enum">
+    <attr name="flow_firstVerticalStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
     </attr>
-    <attr name="flow_horizontalAlign" format="enum">
+    <attr name="flow_horizontalAlign" >
         <enum name="start" value="0" />
         <enum name="end" value="1" />
         <enum name="center" value="2" />
@@ -1285,21 +1285,21 @@
     </attr>
     <attr name="flow_horizontalGap" format="dimension">
     </attr>
-    <attr name="flow_horizontalStyle" format="enum">
+    <attr name="flow_horizontalStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
     </attr>
     <attr name="flow_lastHorizontalBias" format="float">
     </attr>
-    <attr name="flow_lastHorizontalStyle" format="enum">
+    <attr name="flow_lastHorizontalStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
     </attr>
     <attr name="flow_lastVerticalBias" format="float">
     </attr>
-    <attr name="flow_lastVerticalStyle" format="enum">
+    <attr name="flow_lastVerticalStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
@@ -1308,7 +1308,7 @@
     </attr>
     <attr name="flow_padding" format="dimension">
     </attr>
-    <attr name="flow_verticalAlign" format="enum">
+    <attr name="flow_verticalAlign" >
         <enum name="top" value="0" />
         <enum name="bottom" value="1" />
         <enum name="center" value="2" />
@@ -1318,12 +1318,12 @@
     </attr>
     <attr name="flow_verticalGap" format="dimension">
     </attr>
-    <attr name="flow_verticalStyle" format="enum">
+    <attr name="flow_verticalStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
     </attr>
-    <attr name="flow_wrapMode" format="enum">
+    <attr name="flow_wrapMode" >
         <enum name="none" value="0" />
         <enum name="chain" value="1" />
         <enum name="aligned" value="2" />
@@ -1351,7 +1351,7 @@
     </attr>
     <attr name="foregroundInsidePadding" format="boolean">
     </attr>
-    <attr name="fragmentMode" format="enum">
+    <attr name="fragmentMode" >
         <enum name="buyButton" value="1" />
         <enum name="selectionDetails" value="2" />
     </attr>
@@ -1385,7 +1385,7 @@
     </attr>
     <attr name="gradient_stroke_endColor" format="reference|color">
     </attr>
-    <attr name="gradient_stroke_join" format="enum">
+    <attr name="gradient_stroke_join" >
         <enum name="miter" value="0" />
         <enum name="round" value="1" />
         <enum name="bevel" value="2" />
@@ -1478,7 +1478,7 @@
     </attr>
     <attr name="hl_shadowSymmetry" format="boolean">
     </attr>
-    <attr name="hl_shapeMode" format="enum">
+    <attr name="hl_shapeMode" >
         <enum name="pressed" value="1" />
         <enum name="selected" value="2" />
         <enum name="ripple" value="3" />
@@ -1618,7 +1618,7 @@
     </attr>
     <attr name="isb_seek_smoothly" format="boolean">
     </attr>
-    <attr name="isb_show_indicator" format="enum">
+    <attr name="isb_show_indicator" >
         <enum name="none" value="0" />
         <enum name="circular_bubble" value="1" />
         <enum name="rounded_rectangle" value="2" />
@@ -1627,7 +1627,7 @@
     </attr>
     <attr name="isb_show_thumb_text" format="boolean">
     </attr>
-    <attr name="isb_show_tick_marks_type" format="enum">
+    <attr name="isb_show_tick_marks_type" >
         <enum name="none" value="0" />
         <enum name="oval" value="1" />
         <enum name="square" value="2" />
@@ -1661,7 +1661,7 @@
     </attr>
     <attr name="isb_tick_texts_size" format="reference|dimension">
     </attr>
-    <attr name="isb_tick_texts_typeface" format="enum">
+    <attr name="isb_tick_texts_typeface" >
         <enum name="normal" value="0" />
         <enum name="monospace" value="1" />
         <enum name="sans" value="2" />
@@ -1739,7 +1739,7 @@
     </attr>
     <attr name="itemVerticalPadding" format="dimension">
     </attr>
-    <attr name="justifyContent" format="enum">
+    <attr name="justifyContent" >
         <enum name="flex_start" value="0" />
         <enum name="flex_end" value="1" />
         <enum name="center" value="2" />
@@ -1801,7 +1801,7 @@
     </attr>
     <attr name="labelBackground" format="reference|color">
     </attr>
-    <attr name="labelGravity" format="flags">
+    <attr name="labelGravity" >
         <flag name="top" value="0x30" />
         <flag name="bottom" value="0x50" />
         <flag name="left" value="0x3" />
@@ -1859,14 +1859,14 @@
     </attr>
     <attr name="layoutDescription" format="reference">
     </attr>
-    <attr name="layoutDuringTransition" format="enum">
+    <attr name="layoutDuringTransition" >
         <enum name="ignoreRequest" value="0" />
         <enum name="honorRequest" value="1" />
         <enum name="callMeasure" value="2" />
     </attr>
     <attr name="layoutManager" format="string">
     </attr>
-    <attr name="layout_alignSelf" format="enum">
+    <attr name="layout_alignSelf" >
         <enum name="auto" value="-1" />
         <enum name="flex_start" value="0" />
         <enum name="flex_end" value="1" />
@@ -1929,7 +1929,7 @@
         <enum name="match_constraint" value="-3" />
         <enum name="wrap_content_constrained" value="-4" />
     </attr>
-    <attr name="layout_constraintHeight_default" format="enum">
+    <attr name="layout_constraintHeight_default" >
         <enum name="spread" value="0" />
         <enum name="wrap" value="1" />
         <enum name="percent" value="2" />
@@ -1944,7 +1944,7 @@
     </attr>
     <attr name="layout_constraintHorizontal_bias" format="float">
     </attr>
-    <attr name="layout_constraintHorizontal_chainStyle" format="enum">
+    <attr name="layout_constraintHorizontal_chainStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
@@ -1985,7 +1985,7 @@
     </attr>
     <attr name="layout_constraintVertical_bias" format="float">
     </attr>
-    <attr name="layout_constraintVertical_chainStyle" format="enum">
+    <attr name="layout_constraintVertical_chainStyle" >
         <enum name="spread" value="0" />
         <enum name="spread_inside" value="1" />
         <enum name="packed" value="2" />
@@ -1998,7 +1998,7 @@
         <enum name="match_constraint" value="-3" />
         <enum name="wrap_content_constrained" value="-4" />
     </attr>
-    <attr name="layout_constraintWidth_default" format="enum">
+    <attr name="layout_constraintWidth_default" >
         <enum name="spread" value="0" />
         <enum name="wrap" value="1" />
         <enum name="percent" value="2" />
@@ -2047,7 +2047,7 @@
     </attr>
     <attr name="layout_minWidth" format="dimension">
     </attr>
-    <attr name="layout_optimizationLevel" format="flags">
+    <attr name="layout_optimizationLevel" >
         <flag name="none" value="0" />
         <flag name="legacy" value="0" />
         <flag name="standard" value="257" />
@@ -2069,7 +2069,7 @@
     </attr>
     <attr name="layout_srlBackgroundColor" format="color">
     </attr>
-    <attr name="layout_srlSpinnerStyle" format="enum">
+    <attr name="layout_srlSpinnerStyle" >
         <enum name="Translate" value="0" />
         <enum name="Scale" value="1" />
         <enum name="FixedBehind" value="2" />
@@ -2078,7 +2078,7 @@
     </attr>
     <attr name="layout_wrapBefore" format="boolean">
     </attr>
-    <attr name="layout_wrapBehaviorInParent" format="enum">
+    <attr name="layout_wrapBehaviorInParent" >
         <enum name="included" value="0" />
         <enum name="horizontal_only" value="1" />
         <enum name="vertical_only" value="2" />
@@ -2168,14 +2168,14 @@
     </attr>
     <attr name="lottie_rawRes" format="reference">
     </attr>
-    <attr name="lottie_renderMode" format="enum">
+    <attr name="lottie_renderMode" >
         <enum name="automatic" value="0" />
         <enum name="hardware" value="1" />
         <enum name="software" value="2" />
     </attr>
     <attr name="lottie_repeatCount" format="integer">
     </attr>
-    <attr name="lottie_repeatMode" format="enum">
+    <attr name="lottie_repeatMode" >
         <enum name="restart" value="1" />
         <enum name="reverse" value="2" />
     </attr>
@@ -2185,7 +2185,7 @@
     </attr>
     <attr name="mapId" format="string">
     </attr>
-    <attr name="mapType" format="enum">
+    <attr name="mapType" >
         <enum name="none" value="0" />
         <enum name="normal" value="1" />
         <enum name="satellite" value="2" />
@@ -2210,7 +2210,7 @@
     </attr>
     <attr name="maskedWalletDetailsHeaderTextAppearance" format="reference">
     </attr>
-    <attr name="maskedWalletDetailsLogoImageType" format="enum">
+    <attr name="maskedWalletDetailsLogoImageType" >
         <enum name="google_wallet_classic" value="1" />
         <enum name="google_wallet_monochrome" value="2" />
         <enum name="android_pay" value="3" />
@@ -2325,7 +2325,7 @@
     </attr>
     <attr name="md_background_color" format="color">
     </attr>
-    <attr name="md_button_casing" format="enum">
+    <attr name="md_button_casing" >
         <enum name="upper" value="1" />
         <enum name="literal" value="2" />
     </attr>
@@ -2519,7 +2519,7 @@
     </attr>
     <attr name="onShow" format="boolean">
     </attr>
-    <attr name="onStateTransition" format="enum">
+    <attr name="onStateTransition" >
         <enum name="actionDown" value="1" />
         <enum name="actionUp" value="2" />
         <enum name="actionDownUp" value="3" />
@@ -2566,7 +2566,7 @@
     </attr>
     <attr name="passwordToggleTint" format="color">
     </attr>
-    <attr name="pathMotionArc" format="enum">
+    <attr name="pathMotionArc" >
         <enum name="none" value="0" />
         <enum name="startVertical" value="1" />
         <enum name="startHorizontal" value="2" />
@@ -2634,7 +2634,7 @@
     </attr>
     <attr name="perfect_text_background" format="reference|color">
     </attr>
-    <attr name="perfect_text_background_scope" format="enum">
+    <attr name="perfect_text_background_scope" >
         <enum name="wrappedText" value="0" />
         <enum name="fitDrawablePadding" value="1" />
     </attr>
@@ -2649,7 +2649,7 @@
     </attr>
     <attr name="placeholderTextColor" format="color">
     </attr>
-    <attr name="placeholder_emptyVisibility" format="enum">
+    <attr name="placeholder_emptyVisibility" >
         <enum name="visible" value="0" />
         <enum name="invisible" value="4" />
         <enum name="gone" value="8" />
@@ -2758,12 +2758,12 @@
     </attr>
     <attr name="region_widthMoreThan" format="dimension">
     </attr>
-    <attr name="repeat_toggle_modes" format="flags">
+    <attr name="repeat_toggle_modes" >
         <flag name="none" value="0" />
         <flag name="one" value="1" />
         <flag name="all" value="2" />
     </attr>
-    <attr name="resize_mode" format="enum">
+    <attr name="resize_mode" >
         <enum name="fit" value="0" />
         <enum name="fixed_width" value="1" />
         <enum name="fixed_height" value="2" />
@@ -2776,7 +2776,7 @@
     </attr>
     <attr name="ri_ratio_width" format="float">
     </attr>
-    <attr name="ri_standard" format="enum">
+    <attr name="ri_standard" >
         <enum name="width" value="0" />
         <enum name="height" value="1" />
     </attr>
@@ -2800,7 +2800,7 @@
     </attr>
     <attr name="rpb_max" format="integer">
     </attr>
-    <attr name="rpb_orientation" format="enum">
+    <attr name="rpb_orientation" >
         <enum name="horizontal" value="0" />
         <enum name="vertical" value="1" />
     </attr>
@@ -2872,7 +2872,7 @@
     </attr>
     <attr name="seekBarStyle" format="reference">
     </attr>
-    <attr name="selectType" format="enum">
+    <attr name="selectType" >
         <enum name="NONE" value="1" />
         <enum name="SINGLE" value="2" />
         <enum name="SINGLE_IRREVOCABLY" value="3" />
@@ -2906,19 +2906,19 @@
     </attr>
     <attr name="showDelay" format="integer">
     </attr>
-    <attr name="showDivider" format="flags">
+    <attr name="showDivider" >
         <flag name="none" value="0" />
         <flag name="beginning" value="1" />
         <flag name="middle" value="2" />
         <flag name="end" value="4" />
     </attr>
-    <attr name="showDividerHorizontal" format="flags">
+    <attr name="showDividerHorizontal" >
         <flag name="none" value="0" />
         <flag name="beginning" value="1" />
         <flag name="middle" value="2" />
         <flag name="end" value="4" />
     </attr>
-    <attr name="showDividerVertical" format="flags">
+    <attr name="showDividerVertical" >
         <flag name="none" value="0" />
         <flag name="beginning" value="1" />
         <flag name="middle" value="2" />
@@ -2934,7 +2934,7 @@
     </attr>
     <attr name="showTitle" format="boolean">
     </attr>
-    <attr name="show_buffering" format="enum">
+    <attr name="show_buffering" >
         <enum name="never" value="0" />
         <enum name="when_playing" value="1" />
         <enum name="always" value="2" />
@@ -3007,7 +3007,7 @@
     </attr>
     <attr name="srlAccentColor" format="color">
     </attr>
-    <attr name="srlClassicsSpinnerStyle" format="enum">
+    <attr name="srlClassicsSpinnerStyle" >
         <enum name="Translate" value="0" />
         <enum name="Scale" value="1" />
         <enum name="FixedBehind" value="2" />
@@ -3170,7 +3170,7 @@
     </attr>
     <attr name="statusBarScrim" format="color">
     </attr>
-    <attr name="statusBarVisibility" format="flags">
+    <attr name="statusBarVisibility" >
         <flag name="visible" value="0x0" />
         <flag name="gone" value="0x8" />
     </attr>
@@ -3202,7 +3202,7 @@
     </attr>
     <attr name="stv_right_top_corner" format="boolean">
     </attr>
-    <attr name="stv_scaleType" format="enum">
+    <attr name="stv_scaleType" >
         <enum name="fitXY" value="0" />
         <enum name="fitCenter" value="1" />
         <enum name="center" value="2" />
@@ -3211,7 +3211,7 @@
     </attr>
     <attr name="stv_shaderEndColor" format="reference|color">
     </attr>
-    <attr name="stv_shaderMode" format="enum">
+    <attr name="stv_shaderMode" >
         <enum name="topToBottom" value="0" />
         <enum name="bottomToTop" value="1" />
         <enum name="leftToRight" value="2" />
@@ -3227,11 +3227,11 @@
     </attr>
     <attr name="stv_state_drawable2_height" format="dimension">
     </attr>
-    <attr name="stv_state_drawable2_layer" format="enum">
+    <attr name="stv_state_drawable2_layer" >
         <enum name="beforeText" value="0" />
         <enum name="afterText" value="1" />
     </attr>
-    <attr name="stv_state_drawable2_mode" format="enum">
+    <attr name="stv_state_drawable2_mode" >
         <enum name="left" value="0" />
         <enum name="top" value="1" />
         <enum name="right" value="2" />
@@ -3255,11 +3255,11 @@
     </attr>
     <attr name="stv_state_drawable_height" format="dimension">
     </attr>
-    <attr name="stv_state_drawable_layer" format="enum">
+    <attr name="stv_state_drawable_layer" >
         <enum name="beforeText" value="0" />
         <enum name="afterText" value="1" />
     </attr>
-    <attr name="stv_state_drawable_mode" format="enum">
+    <attr name="stv_state_drawable_mode" >
         <enum name="left" value="0" />
         <enum name="top" value="1" />
         <enum name="right" value="2" />
@@ -3289,7 +3289,7 @@
     </attr>
     <attr name="stv_textShaderEndColor" format="reference|color">
     </attr>
-    <attr name="stv_textShaderMode" format="enum">
+    <attr name="stv_textShaderMode" >
         <enum name="topToBottom" value="0" />
         <enum name="bottomToTop" value="1" />
         <enum name="leftToRight" value="2" />
@@ -3335,7 +3335,7 @@
     </attr>
     <attr name="suggestionRowLayout" format="reference">
     </attr>
-    <attr name="surface_type" format="enum">
+    <attr name="surface_type" >
         <enum name="none" value="0" />
         <enum name="surface_view" value="1" />
         <enum name="texture_view" value="2" />
@@ -3612,7 +3612,7 @@
     </attr>
     <attr name="tl_divider_width" format="dimension">
     </attr>
-    <attr name="tl_iconGravity" format="enum">
+    <attr name="tl_iconGravity" >
         <enum name="LEFT" value="3" />
         <enum name="TOP" value="48" />
         <enum name="RIGHT" value="5" />
@@ -3636,7 +3636,7 @@
     </attr>
     <attr name="tl_indicator_corner_radius" format="dimension">
     </attr>
-    <attr name="tl_indicator_gravity" format="enum">
+    <attr name="tl_indicator_gravity" >
         <enum name="TOP" value="48" />
         <enum name="BOTTOM" value="80" />
     </attr>
@@ -3650,7 +3650,7 @@
     </attr>
     <attr name="tl_indicator_margin_top" format="dimension">
     </attr>
-    <attr name="tl_indicator_style" format="enum">
+    <attr name="tl_indicator_style" >
         <enum name="NORMAL" value="0" />
         <enum name="TRIANGLE" value="1" />
         <enum name="BLOCK" value="2" />
@@ -3667,7 +3667,7 @@
     </attr>
     <attr name="tl_textAllCaps" format="boolean">
     </attr>
-    <attr name="tl_textBold" format="enum">
+    <attr name="tl_textBold" >
         <enum name="NONE" value="0" />
         <enum name="SELECT" value="1" />
         <enum name="BOTH" value="2" />
@@ -3680,7 +3680,7 @@
     </attr>
     <attr name="tl_underline_color" format="color">
     </attr>
-    <attr name="tl_underline_gravity" format="enum">
+    <attr name="tl_underline_gravity" >
         <enum name="TOP" value="48" />
         <enum name="BOTTOM" value="80" />
     </attr>
@@ -3694,7 +3694,7 @@
     </attr>
     <attr name="toolbarSurfaceStyle" format="reference">
     </attr>
-    <attr name="toolbarTextColorStyle" format="enum">
+    <attr name="toolbarTextColorStyle" >
         <enum name="light" value="1" />
         <enum name="dark" value="2" />
     </attr>
@@ -3710,7 +3710,7 @@
     </attr>
     <attr name="touchAnchorId" format="reference">
     </attr>
-    <attr name="touchAnchorSide" format="enum">
+    <attr name="touchAnchorSide" >
         <enum name="top" value="0" />
         <enum name="left" value="1" />
         <enum name="right" value="2" />
@@ -3835,7 +3835,7 @@
     </attr>
     <attr name="viewInflaterClass" format="string">
     </attr>
-    <attr name="viewTransitionMode" format="enum">
+    <attr name="viewTransitionMode" >
         <enum name="currentState" value="0" />
         <enum name="allStates" value="1" />
         <enum name="noState" value="2" />
@@ -3846,7 +3846,7 @@
     </attr>
     <attr name="viewTransitionOnPositiveCross" format="reference">
     </attr>
-    <attr name="visibilityMode" format="enum">
+    <attr name="visibilityMode" >
         <enum name="normal" value="0" />
         <enum name="ignore" value="1" />
     </attr>
@@ -3866,7 +3866,7 @@
     </attr>
     <attr name="vp_ratio_width" format="float">
     </attr>
-    <attr name="vp_standard" format="enum">
+    <attr name="vp_standard" >
         <enum name="width" value="0" />
         <enum name="height" value="1" />
     </attr>
@@ -3927,7 +3927,7 @@
         <enum name="cos" value="5" />
         <enum name="bounce" value="6" />
     </attr>
-    <attr name="waveVariesBy" format="enum">
+    <attr name="waveVariesBy" >
         <enum name="position" value="0" />
         <enum name="path" value="1" />
     </attr>
@@ -3935,7 +3935,7 @@
     </attr>
     <attr name="wheelview_dividerWidth" format="dimension">
     </attr>
-    <attr name="wheelview_gravity" format="enum">
+    <attr name="wheelview_gravity" >
         <enum name="center" value="17" />
         <enum name="left" value="3" />
         <enum name="right" value="5" />
@@ -3968,7 +3968,7 @@
     </attr>
     <attr name="windowNoTitle" format="boolean">
     </attr>
-    <attr name="windowTransitionStyle" format="enum">
+    <attr name="windowTransitionStyle" >
         <enum name="slide" value="1" />
         <enum name="none" value="2" />
     </attr>
