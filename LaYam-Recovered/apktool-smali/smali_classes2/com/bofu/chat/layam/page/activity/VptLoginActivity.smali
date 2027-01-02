@@ -7465,8 +7465,8 @@
     if-eqz v3, :facebook_dispatch_done
 
     move v4, p1
-    move v5, p2
-    move-object v6, p3
+    move/from16 v5, p2
+    move-object/from16 v6, p3
     invoke-interface {v3, v4, v5, v6}, Lcom/facebook/CallbackManager;->onActivityResult(IILandroid/content/Intent;)Z
 
     :facebook_dispatch_done
