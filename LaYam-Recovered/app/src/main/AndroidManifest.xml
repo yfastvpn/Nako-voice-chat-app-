@@ -727,11 +727,13 @@
             android:name="com.netease.nimlib.ipc.NIMContentProvider"
             android:exported="false"
             android:process=":core"
-            android:authorities="com.bofu.chat.layam.ipc.provider"/>
+            android:authorities="${applicationId}.ipc.provider"
+            tools:replace="android:authorities"/>
         <provider
             android:name="com.netease.nimlib.ipc.cp.provider.PreferenceContentProvider"
             android:exported="false"
-            android:authorities="com.bofu.chat.layam.ipc.provider.preference"/>
+            android:authorities="${applicationId}.ipc.provider.preference"
+            tools:replace="android:authorities"/>
         <receiver
             android:name="com.bofu.chat.layam.receiver.NotificationClickReceiver"
             android:exported="false">
