@@ -7443,7 +7443,7 @@
 .end method
 
 .method public onActivityResult(IILandroid/content/Intent;)V
-    .locals 21
+    .locals 14
 
     .line 1
     move-object v13, p0
@@ -7886,14 +7886,7 @@
     move-result-object v8
 
     new-instance v9, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;
-    move-object v14, v9
-    move-object/from16 v15, p0
-    move-object/from16 v16, v2
-    move-object/from16 v17, v4
-    move-object/from16 v18, v5
-    move-object/from16 v19, v7
-    move-object/from16 v20, v10
-    invoke-direct/range {v14 .. v20}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;-><init>(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;Ljava/lang/String;)V
+    invoke-direct {v9, p0, v7}, Lcom/bofu/chat/layam/page/activity/VptLoginActivity$GoogleAuthCallback;-><init>(Lcom/bofu/chat/layam/page/activity/VptLoginActivity;Lcom/google/android/gms/auth/api/signin/GoogleSignInAccount;)V
     invoke-static {p0, v8, v9}, Lcom/bofu/chat/layam/auth/NakoFirebaseAuth;->signInGoogleIdToken(Landroid/content/Context;Ljava/lang/String;Lcom/bofu/chat/layam/auth/NakoFirebaseAuth$Callback;)V
     :try_end_1
     .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
