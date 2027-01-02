@@ -137,10 +137,7 @@ public final class RoomPkInfoEntity implements Serializable {
         TopUserInfo topUserInfo2 = this.userInfo;
         int iHashCode7 = (((iHashCode6 + (topUserInfo2 != null ? topUserInfo2.hashCode() : 0)) * 31) + this.localSerialNumber) * 31;
         boolean z10 = this.hasHandledPkOngoing;
-        ?? r10 = z10;
-        if (z10) {
-            r10 = 1;
-        }
+        int r10 = z10 ? 1 : 0;
         return iHashCode7 + r10;
     }
 
