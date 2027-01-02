@@ -6,9 +6,6 @@ configurations {
     authDexDeps
 }
 dependencies {
-    // The auth bridge is pure Android/Java and talks to Firebase over REST.
-    // Google Sign-In and Facebook SDK implementations are already recovered in the original DEX.
-    authDexDeps('com.google.android:android:4.1.1.4') { transitive = false }
     authDexDeps('org.json:json:20240303') { transitive = false }
 }
 tasks.register('copyAuthDexDeps', Copy) {
