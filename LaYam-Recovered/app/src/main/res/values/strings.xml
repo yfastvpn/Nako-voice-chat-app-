@@ -526,7 +526,7 @@
     <string name="day">Day</string>
     <string name="days">Days</string>
     <string name="deduction_failed">Diamond deduction failed</string>
-    <string name="default_web_client_id">105275624697-2np05o8n5qk8cmdqe52f61q3fkc9ou3h.apps.googleusercontent.com</string>
+    <string name="default_web_client_id">90167736340-mgcf23ifkcccph92ona9nbp6md40c289.apps.googleusercontent.com</string>
     <string name="delete">Delete</string>
     <string name="delete_has_blank">Delete</string>
     <string name="delete_tip">Are you sure you want to delete?</string>
@@ -859,7 +859,7 @@
     <string name="game_progress">The game is in progress.</string>
     <string name="game_select">Game Select</string>
     <string name="game_unfortunately">Unfortunately</string>
-    <string name="gcm_defaultSenderId">105275624697</string>
+    <string name="gcm_defaultSenderId">90167736340</string>
     <string name="gemstones">Gemstones</string>
     <string name="gender">Gender</string>
     <string name="gender_mao">Gender:</string>
@@ -892,11 +892,11 @@
     <string name="gold">Gold</string>
     <string name="gold_coins_will_be_deducted_for_participating_in_the_game_and_the_winner_will_receive_90_of_the_total_bet">gold coins will be deducted for participating in the game, and the winner will receive 90% of the total bet</string>
     <string name="goldnum_error">GoldNum Error</string>
-    <string name="google_api_key">AIzaSyCSXwD0gXbG7XMIATI4RfvVYRasSLMZdL4</string>
-    <string name="google_app_id">1:105275624697:android:a377f0e508f0a5b252a628</string>
-    <string name="google_crash_reporting_api_key">AIzaSyCSXwD0gXbG7XMIATI4RfvVYRasSLMZdL4</string>
+    <string name="google_api_key">AIzaSyDWZvSCzSNtkkMjzZfVKctJ0PDOIfbjjhw</string>
+    <string name="google_app_id">1:90167736340:android:a377f0e508f0a5b252a628</string>
+    <string name="google_crash_reporting_api_key">AIzaSyDWZvSCzSNtkkMjzZfVKctJ0PDOIfbjjhw</string>
     <string name="google_pay_unavailable">Google payment not available</string>
-    <string name="google_storage_bucket">able-river-373806.appspot.com</string>
+    <string name="google_storage_bucket">nako-chat-669fc.firebasestorage.app</string>
     <string name="greedy_today_round">Today Round:%1$s</string>
     <string name="greeting">Greeting</string>
     <string name="growth_value">Growth Value</string>
@@ -1553,7 +1553,7 @@
     <string name="prize_show">Prize Show</string>
     <string name="profile_card">Profile card</string>
     <string name="profile_photo">Profile Photo</string>
-    <string name="project_id">able-river-373806</string>
+    <string name="project_id">nako-chat-669fc</string>
     <string name="prompt">prompt</string>
     <string name="ps_all_audio">所有音频</string>
     <string name="ps_audio">获取系统录音权限被拒绝</string>
