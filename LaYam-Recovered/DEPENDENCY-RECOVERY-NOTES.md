@@ -57,3 +57,30 @@ Verified recovery manifests now cover:
 - Therefore the exact original Gradle files and Wrapper remain unavailable; no replacement has been invented.
 
 The artifact recovery workflows were made branch-safe and executed only on feature/nako-cloudflare-realtime-primary; no files were pushed to main. No recovered AAR/JAR was added to Gradle, and no application source, Agora configuration, signing configuration, or production service was changed. Remaining unresolved vendor components (including the exact local HTProtect 5.6.7 AAR), incomplete decompiled Java source, and the missing original Gradle project/Wrapper/lockfiles still block a verified whole-app build.
+
+
+## Further exact source and artifact recovery — 2027-01-02
+
+### Exact public vendor source restoration
+
+The following source files were restored from official/version-matched source JARs, replacing only decompiled files in the matching vendor package namespaces:
+- ExoPlayer 2.18.1: 764 source files restored from 10 official Google Maven source JARs. See `EXOPLAYER-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+- Facebook 17.0.2, Daimajia 2.4, Youth Banner 2.1.0, JessYan AutoSize 1.2.1: 473 source files restored from 12 exact source JARs. See `PUBLIC-SDK-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+- Firebase/DataTransport: 173 source files restored from official Google Maven source JARs. See `FIREBASE-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+- NetEase NIM 9.21.0: 263 public SDK source files restored from the official basesdk source JAR, limited to `com/netease/nimlib/sdk/`. NIM UIKit/private implementation packages were not modified. See `NIM-SOURCE-RESTORE-REPORT-2027-01-02.md`.
+
+Total exact vendor source files restored in this phase: **1,673**. These are upstream/vendor source files pinned to the APK's version evidence, not newly authored replacements. No Agora source was touched.
+
+### Additional exact artifact bundles
+
+- Google Play Services: 21 exact APK-marked AAR/JAR artifacts verified from official Google Maven and stored under `dependency-artifacts/google-play-services-apk-metadata`.
+- Firebase: full 19-component APK-marked version set covered across the Firebase and Firebase/DataTransport recovery folders; published source JARs were preserved where available.
+- Huawei/AGConnect: 12 exact APK-marked AARs verified from Huawei Maven, including HMS 6.8.0.300, AGConnect Core 1.7.2.300, and Network Kit 6.0.4.300. The Huawei repository did not provide usable source JARs for this bundle.
+- Public Android SDK pins: Facebook module AARs, Daimajia AAR/JAR variants, Youth Banner and AutoSize were recovered with POMs, SHA-256 fingerprints and source JARs where published. The two Daimajia `library:2.4` coordinates are stored with group-qualified filenames to prevent collisions.
+- ExoPlayer 2.18.1: 10 exact module AARs/POMs and matching source JARs verified from Google Maven.
+
+All recovery and source-restore workflows are restricted to `feature/nako-cloudflare-realtime-primary`; no files were pushed to `main`. None of these AAR/JAR artifacts has yet been added to Gradle. Production services, signing files, Agora, and unrelated projects remain unchanged.
+
+### Current build limitation
+
+The most recent whole-app build attempts still fail at `:app:compileDebugJavaWithJavac` because additional JADX-generated Java files are syntactically invalid or incomplete (including app/obfuscated classes, Android framework stubs, Google Play Services, Billing, NIM private implementation, image picker, and Agora). Exact ExoPlayer, Firebase, public SDK and NIM public API sources have now been restored, but the build must be rerun against the latest branch after these source changes. Do not claim an APK exists until that build succeeds and install/runtime tests pass.
