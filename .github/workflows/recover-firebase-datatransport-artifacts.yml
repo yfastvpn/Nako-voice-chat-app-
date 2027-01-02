@@ -124,6 +124,25 @@ jobs:
               prefix = f"{artifact}-{version}"
               (out / f"{prefix}.{packaging}").write_bytes(binary)
               (out / f"{prefix}.pom").write_bytes(pom)
+              sources_url = f"{repo}/{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}-sources.jar"
+              source_count = 0
+              try:
+                  sources = fetch(sources_url)
+              except HTTPError as exc:
+                  if exc.code != 404:
+                      raise
+                  sources = None
+              if sources is not None:
+                  if sources[:4] != bytes.fromhex("504b0304"):
+                      raise SystemExit(f"Not a ZIP source JAR: {sources_url}")
+                  with zipfile.ZipFile(io.BytesIO(sources)) as source_archive:
+                      bad = source_archive.testzip()
+                      if bad:
+                          raise SystemExit(f"Corrupt source JAR member {bad}: {sources_url}")
+                      source_files = sorted(n for n in source_archive.namelist() if n.endswith((".java", ".kt")))
+                      source_count = len(source_files)
+                  (out / f"{prefix}-sources.jar").write_bytes(sources)
+                  (out / f"{prefix}-sources.txt").write_text(chr(10).join(source_files) + (chr(10) if source_files else ""), encoding="utf-8")
               sha = hashlib.sha256(binary).hexdigest()
               manifest.append(f"| {group}:{artifact}:{version} | {packaging} | {len(binary)} | {sha} | {repo} |")
               manifest += [
@@ -133,11 +152,13 @@ jobs:
                   f"- POM: {pom_url}",
                   f"- Binary: {artifact_url}",
                   f"- Class files verified: {class_count}",
+                  f"- Published source files: {source_count}",
+                  (f"- Source JAR: {sources_url}" if source_count else "- Published source JAR: not available"),
                   f"- License metadata: {', '.join(license_names) if license_names else 'not declared in POM'}",
                   f"- SHA-256: {sha}",
                   "",
               ]
-              print(f"VERIFIED {group}:{artifact}:{version} ({packaging}, {len(binary)} bytes, {class_count} classes)")
+              print(f"VERIFIED {group}:{artifact}:{version} ({packaging}, {len(binary)} bytes, {class_count} classes, {source_count} source files)")
 
           license_url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
           license_data = fetch(license_url)
