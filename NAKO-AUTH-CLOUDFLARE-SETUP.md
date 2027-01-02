@@ -92,3 +92,8 @@ Important: Android identifiers can be spoofed by a modified/rooted client, and c
 - Passwords are salted PBKDF2 hashes in D1; plaintext passwords are never stored or logged.
 - Worker secrets are only configured as Cloudflare secrets.
 - Test against staging D1/Worker first; do not change unrelated production data.
+
+
+## Shared device account limit
+
+The deployed Worker now accepts `POST /v1/firebase/claim`. It verifies Firebase ID tokens against the Firebase project signing keys and stores Firebase UIDs in `firebase_device_accounts`. Phone registrations and Firebase identity claims both count distinct accounts across the same device hash; the server rejects a fifth account. The Android Firebase helper calls this endpoint after Firebase sign-in/account creation and signs out if the server rejects the device claim. This server-side check is implemented, but the recovered legacy Activity flows still need end-to-end wiring and device testing.
