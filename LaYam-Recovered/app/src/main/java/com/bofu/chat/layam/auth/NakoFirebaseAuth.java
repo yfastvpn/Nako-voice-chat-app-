@@ -1,5 +1,6 @@
 package com.bofu.chat.layam.auth;
 
+import android.app.Activity;
 import android.content.Context;
 import android.util.Log;
 
@@ -136,9 +137,9 @@ public final class NakoFirebaseAuth {
         IO.execute(() -> {
             try {
                 JSONObject result = post("accounts:sendOobCode", body);
-                callback.onSuccess("", result.optString("email", email));
+                notify(context, () -> callback.onSuccess("", result.optString("email", email)));
             } catch (Exception error) {
-                callback.onError(error);
+                notify(context, () -> callback.onError(error));
             }
         });
     }
@@ -164,16 +165,24 @@ public final class NakoFirebaseAuth {
                                 context.getSharedPreferences("nako_phone_auth", Context.MODE_PRIVATE)
                                         .edit().putString("firebase_id_token", idToken)
                                         .putString("firebase_local_id", localId).apply();
-                                callback.onSuccess(idToken, localId);
+                                notify(context, () -> callback.onSuccess(idToken, localId));
                             }
                             @Override public void onError(String message) {
-                                callback.onError(new IllegalStateException(message));
+                                notify(context, () -> callback.onError(new IllegalStateException(message)));
                             }
                         });
             } catch (Exception error) {
-                callback.onError(error);
+                notify(context, () -> callback.onError(error));
             }
         });
+    }
+
+    private static void notify(Context context, Runnable callback) {
+        if (context instanceof Activity) {
+            ((Activity) context).runOnUiThread(callback);
+        } else {
+            callback.run();
+        }
     }
 
     private static JSONObject post(String endpoint, JSONObject body) throws Exception {
