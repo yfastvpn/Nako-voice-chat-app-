@@ -281,7 +281,7 @@ public abstract class m0 {
     }
 
     public static com.google.common.base.f f() {
-        return c.f19627a;
+        return c.KEY;
     }
 
     public static Iterator g(Iterator it) {
@@ -350,7 +350,7 @@ public abstract class m0 {
     }
 
     public static com.google.common.base.f o() {
-        return c.f19628b;
+        return c.VALUE;
     }
 
     public static Iterator p(Iterator it) {
