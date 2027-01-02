@@ -14,4 +14,4 @@
 | LaYam-Recovered/decompiled-vendor-sources/exoplayer | 960 |
 | LaYam-Recovered/decompiled-vendor-sources/billing | 35 |
 | LaYam-Recovered/decompiled-vendor-sources/huawei | 551 |
-| LaYam-Recovered/decompiled-vendor-sources/netease-nim | 2268 |
+| LaYam-Recovered/decompiled-vendor-sources/netease-nim | 2304 |
