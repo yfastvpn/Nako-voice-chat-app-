@@ -1,0 +1,69 @@
+name: Decode original LaYam 1.7.6 APK and splits
+
+on:
+  push:
+    branches: [feature/nako-cloudflare-realtime-primary]
+    paths:
+      - ".github/workflows/decode-layam-1.7.6.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Download and verify exact LaYam 1.7.6 XAPK
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p input decoded
+          curl -fL --retry 4 --retry-delay 3 \
+            'https://d.apkpure.net/b/XAPK/com.bofu.chat.layam?version=latest' \
+            -o input/LaYam-1.7.6-v119.xapk
+          echo 'f1912c594f7826f581c426739cfc2d9a3f88476e0214d8996767ff673f1be546  input/LaYam-1.7.6-v119.xapk' | sha256sum -c -
+          unzip -t input/LaYam-1.7.6-v119.xapk
+          unzip -q input/LaYam-1.7.6-v119.xapk -d input/xapk
+          find input/xapk -maxdepth 1 -type f -printf '%f\t%s bytes\n' | sort > input/archive-inventory.tsv
+          cp input/xapk/manifest.json input/xapk-manifest.json
+      - name: Install Apktool
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y apktool unzip
+          apktool --version
+      - name: Decode base APK and every configuration split
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p decoded
+          for apk in input/xapk/*.apk; do
+            name="$(basename "$apk" .apk)"
+            echo "Decoding $name"
+            apktool d -f "$apk" -o "decoded/$name"
+          done
+          {
+            echo "# LaYam 1.7.6 recovery inventory"
+            echo
+            echo "Package expected: com.bofu.chat.layam"
+            echo "Version expected: 1.7.6 (versionCode 119)"
+            echo
+            echo "## XAPK entries"
+            cat input/archive-inventory.tsv
+            echo
+            echo "## Decoded files"
+            find decoded -type f -printf '%P\t%s bytes\n' | sort
+          } > decoded/RECOVERY-INVENTORY.md
+      - name: Upload decoded original resources and split APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: layam-1.7.6-decoded-original
+          path: |
+            input/
+            decoded/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 1
