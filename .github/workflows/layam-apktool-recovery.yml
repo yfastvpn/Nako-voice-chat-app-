@@ -52,6 +52,13 @@ jobs:
       - name: Install PNG processing dependency
         run: python3 -m pip install --user Pillow
 
+      - name: Download original AndroidX and Material resource definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://dl.google.com/dl/android/maven2/androidx/appcompat/appcompat/1.4.1/appcompat-1.4.1.aar -o "$RUNNER_TEMP/appcompat.aar"
+          curl -fL --retry 3 https://dl.google.com/dl/android/maven2/com/google/android/material/material/1.6.0/material-1.6.0.aar -o "$RUNNER_TEMP/material.aar"
+
       - name: Download Apktool
         shell: bash
         run: |
@@ -91,6 +98,10 @@ jobs:
           echo "Resource files: $(find "$PROJECT/res" -type f | wc -l)"
           test -f "$PROJECT/smali_classes3/com/netease/nim/uikit/business/robot/model/RobotResponseContent.smali"
           test -f "$PROJECT/smali_classes4/ze/a.smali"
+
+      - name: Restore original library attributes in temporary build tree
+        run: |
+          python3 scripts/restore-library-attrs.py build/layam-apktool-project/res "$RUNNER_TEMP/appcompat.aar" "$RUNNER_TEMP/material.aar"
 
       - name: Restore source-format NinePatch metadata in temporary build tree
         shell: bash
