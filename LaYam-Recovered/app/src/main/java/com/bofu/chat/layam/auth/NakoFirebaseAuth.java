@@ -137,9 +137,9 @@ public final class NakoFirebaseAuth {
         IO.execute(() -> {
             try {
                 JSONObject result = post("accounts:sendOobCode", body);
-                notify(context, () -> callback.onSuccess("", result.optString("email", email)));
+                NakoFirebaseAuth.notify(context, () -> callback.onSuccess("", result.optString("email", email)));
             } catch (Exception error) {
-                notify(context, () -> callback.onError(error));
+                NakoFirebaseAuth.notify(context, () -> callback.onError(error));
             }
         });
     }
@@ -165,14 +165,14 @@ public final class NakoFirebaseAuth {
                                 context.getSharedPreferences("nako_phone_auth", Context.MODE_PRIVATE)
                                         .edit().putString("firebase_id_token", idToken)
                                         .putString("firebase_local_id", localId).apply();
-                                notify(context, () -> callback.onSuccess(idToken, localId));
+                                NakoFirebaseAuth.notify(context, () -> callback.onSuccess(idToken, localId));
                             }
                             @Override public void onError(String message) {
-                                notify(context, () -> callback.onError(new IllegalStateException(message)));
+                                NakoFirebaseAuth.notify(context, () -> callback.onError(new IllegalStateException(message)));
                             }
                         });
             } catch (Exception error) {
-                notify(context, () -> callback.onError(error));
+                NakoFirebaseAuth.notify(context, () -> callback.onError(error));
             }
         });
     }
