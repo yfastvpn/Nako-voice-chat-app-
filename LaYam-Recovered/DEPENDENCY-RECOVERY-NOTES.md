@@ -45,7 +45,7 @@ Verified recovery manifests now cover:
 - SmartRefreshLayout 2.0.3: kernel, Material header, and Classics footer AARs verified by exact module class and SHA-256.
 - Firebase: all 19 APK-marked Firebase component versions are now covered across the Firebase/DataTransport and Firebase metadata artifact bundles; exact POM coordinates, published packaging, archive integrity and SHA-256 were checked. Two umbrella AARs (firebase-analytics and firebase-core) legitimately contain no classes and are recorded as metadata-only archives.
 - Google Play Services: 21 APK-marked components recovered from official Google Maven, including Auth, Base, Basement, FIDO, Location, Maps, Measurement, Tasks, Wallet and related modules; each artifact passed POM-coordinate and archive integrity checks.
-- Huawei/AGConnect: official Maven AAR/POM recovery workflow added for exact APK markers hatool 6.8.0.300, agconnect-core 1.7.2.300, and Network Kit components network-common, network-framework-compat, network-grs at 6.0.4.300; workflow result is pending at the time of this note update.
+- Huawei/AGConnect: official Maven AAR/POM recovery workflow added for exact APK markers hatool 6.8.0.300, agconnect-core 1.7.2.300, and Network Kit components network-common, network-framework-compat, network-grs at 6.0.4.300; workflow completed successfully; all five official AARs passed POM-coordinate, ZIP integrity and class-inventory checks.
 
 ## Original build metadata and source archive boundary
 
