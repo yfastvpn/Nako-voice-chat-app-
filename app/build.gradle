@@ -31,6 +31,11 @@ android {
             java.exclude 'androidx/**'
             // Google measurement implementation is supplied by the exact-version Play services artifact.
             java.exclude 'com/google/android/gms/internal/measurement/**'
+            // Android platform provides org.json; use the platform implementation.
+            java.exclude 'org/json/**'
+            // Restore the original OkHttp 5 binary rather than incomplete JADX Java output.
+            java.exclude 'okhttp3/**'
+            java.exclude 'okio/**'
 
             // These SDK classes are restored from exact-version vendor artifacts below.
             java.exclude 'io/agora/**'
@@ -111,5 +116,6 @@ dependencies {
     implementation 'androidx.annotation:annotation:1.8.2'
     implementation 'androidx.concurrent:concurrent-futures:1.1.0'
     implementation 'com.google.android.gms:play-services-measurement:21.1.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.0.0-alpha.6'
     implementation 'androidx.multidex:multidex:2.0.1'
 }
