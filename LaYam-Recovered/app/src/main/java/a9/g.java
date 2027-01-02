@@ -179,47 +179,24 @@ public abstract class g {
     /* JADX WARN: Type inference failed for: r2v1 */
     /* JADX WARN: Type inference failed for: r2v2, types: [java.io.Closeable] */
     /* JADX WARN: Type inference failed for: r2v8 */
-    public static String i(File file, String str) throws Throwable {
-        ?? Exists = file.exists();
-        String str2 = null;
-        str2 = null;
-        str2 = null;
-        ?? r10 = 0;
-        try {
-            if (Exists != 0) {
-                try {
-                    Exists = new BufferedReader(new FileReader(file), 1024);
-                    while (true) {
-                        try {
-                            String line = Exists.readLine();
-                            if (line == null) {
-                                break;
-                            }
-                            String[] strArrSplit = Pattern.compile("\\s*:\\s*").split(line, 2);
-                            if (strArrSplit.length > 1 && strArrSplit[0].equals(str)) {
-                                str2 = strArrSplit[1];
-                                break;
-                            }
-                        } catch (Exception e10) {
-                            e = e10;
-                            x8.f.f().e("Error parsing " + file, e);
-                        }
-                    }
-                } catch (Exception e11) {
-                    e = e11;
-                    Exists = 0;
-                } catch (Throwable th) {
-                    th = th;
-                    e(r10, "Failed to close system file reader.");
-                    throw th;
-                }
-                e(Exists, "Failed to close system file reader.");
-            }
-            return str2;
-        } catch (Throwable th2) {
-            th = th2;
-            r10 = Exists;
+    public static String i(File file, String key) throws Throwable {
+        if (file == null || !file.exists()) {
+            return null;
         }
+        String value = null;
+        try (BufferedReader reader = new BufferedReader(new FileReader(file), 1024)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = Pattern.compile("\\s*:\\s*").split(line, 2);
+                if (parts.length > 1 && parts[0].equals(key)) {
+                    value = parts[1];
+                    break;
+                }
+            }
+        } catch (Exception error) {
+            x8.f.f().e("Error parsing " + file, error);
+        }
+        return value;
     }
 
     public static ActivityManager.RunningAppProcessInfo j(String str, Context context) {
@@ -258,12 +235,12 @@ public abstract class g {
     /* JADX WARN: Type inference failed for: r0v5 */
     /* JADX WARN: Type inference failed for: r0v6 */
     public static int m(Context context) {
-        boolean zY = y(context);
-        ?? r10 = zY;
+        boolean emulator = y(context);
+        int flags = emulator ? 1 : 0;
         if (z(context)) {
-            r10 = (zY ? 1 : 0) | 2;
+            flags = (emulator ? 1 : 0) | 2;
         }
-        return x() ? r10 | 4 : r10;
+        return x() ? flags | 4 : flags;
     }
 
     public static String n(Context context) {
