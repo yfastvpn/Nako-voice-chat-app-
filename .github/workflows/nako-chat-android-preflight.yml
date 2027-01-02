@@ -1,0 +1,72 @@
+name: Nako Chat Android Preflight
+
+on:
+  push:
+    branches:
+      - fix/nako-preflight-resource-build-2027-01-02
+    paths:
+      - '.github/workflows/nako-chat-android-preflight.yml'
+      - 'app/**'
+      - 'LaYam-Recovered/app/src/main/**'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle.properties'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.13
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Verify Nako Chat configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q "applicationId 'com.yfast.nako'" app/build.gradle
+          grep -q "versionCode 1" app/build.gradle
+          grep -q "versionName '1.0.0'" app/build.gradle
+          test -f LaYam-Recovered/app/src/main/AndroidManifest.xml
+          test -d LaYam-Recovered/app/src/main/java
+          test -d LaYam-Recovered/app/src/main/res
+          echo "Application ID: com.yfast.nako"
+          echo "Version: 1.0.0 (1)"
+          echo "Minimum Android API: 23"
+
+      - name: Assemble debug APK
+        run: gradle --no-daemon :app:assembleDebug --stacktrace
+
+      - name: Verify APK output and package metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          echo "APK_SIZE=$(stat -c '%s' "$APK")"
+          sha256sum "$APK"
+          "$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n1)/aapt" dump badging "$APK" | head -n 5
+          jarsigner -verify -verbose -certs "$APK" >/tmp/signature-check.txt
+          grep -q "jar verified" /tmp/signature-check.txt
+          echo "APK_SIGNATURE=VERIFIED"
+
+      - name: Upload diagnostic APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NakoChat-debug-preflight
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
