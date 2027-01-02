@@ -15,14 +15,14 @@ public class LiveDataUtils {
 
     /* JADX INFO: Add missing generic type declarations: [In] */
     /* JADX INFO: renamed from: androidx.work.impl.utils.LiveDataUtils$1, reason: invalid class name */
-    public class AnonymousClass1<In> implements Observer<In> {
+    public class AnonymousClass1<In, Out> implements Observer<In> {
         Out mCurrentOutput = null;
         final /* synthetic */ Object val$lock;
         final /* synthetic */ Function val$mappingMethod;
         final /* synthetic */ MediatorLiveData val$outputLiveData;
         final /* synthetic */ TaskExecutor val$workTaskExecutor;
 
-        public AnonymousClass1(TaskExecutor taskExecutor, Object obj, Function function, MediatorLiveData mediatorLiveData) {
+        public AnonymousClass1(TaskExecutor taskExecutor, Object obj, Function<In, Out> function, MediatorLiveData<Out> mediatorLiveData) {
             this.val$workTaskExecutor = taskExecutor;
             this.val$lock = obj;
             this.val$mappingMethod = function;
@@ -38,16 +38,16 @@ public class LiveDataUtils {
                 public void run() {
                     synchronized (AnonymousClass1.this.val$lock) {
                         try {
-                            ?? Apply = AnonymousClass1.this.val$mappingMethod.apply(in);
+                            Out apply = AnonymousClass1.this.val$mappingMethod.apply(in);
                             AnonymousClass1 anonymousClass1 = AnonymousClass1.this;
                             Out out = anonymousClass1.mCurrentOutput;
-                            if (out == 0 && Apply != 0) {
-                                anonymousClass1.mCurrentOutput = Apply;
-                                anonymousClass1.val$outputLiveData.postValue(Apply);
-                            } else if (out != 0 && !out.equals(Apply)) {
+                            if (out == null && apply != null) {
+                                anonymousClass1.mCurrentOutput = apply;
+                                anonymousClass1.val$outputLiveData.postValue(apply);
+                            } else if (out != null && !out.equals(apply)) {
                                 AnonymousClass1 anonymousClass2 = AnonymousClass1.this;
-                                anonymousClass2.mCurrentOutput = Apply;
-                                anonymousClass2.val$outputLiveData.postValue(Apply);
+                                anonymousClass2.mCurrentOutput = apply;
+                                anonymousClass2.val$outputLiveData.postValue(apply);
                             }
                         } catch (Throwable th) {
                             throw th;
@@ -64,7 +64,7 @@ public class LiveDataUtils {
     public static <In, Out> LiveData<Out> dedupedMappedLiveDataFor(@NonNull LiveData<In> liveData, @NonNull Function<In, Out> function, @NonNull TaskExecutor taskExecutor) {
         Object obj = new Object();
         MediatorLiveData mediatorLiveData = new MediatorLiveData();
-        mediatorLiveData.addSource(liveData, new AnonymousClass1(taskExecutor, obj, function, mediatorLiveData));
+        mediatorLiveData.addSource(liveData, new AnonymousClass1<In, Out>(taskExecutor, obj, function, mediatorLiveData));
         return mediatorLiveData;
     }
 }
