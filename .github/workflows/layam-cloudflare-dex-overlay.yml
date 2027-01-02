@@ -1,4 +1,4 @@
-name: LaYam Cloudflare Realtime DEX Overlay Test Build
+name: Nako Chat Independent Android App Test Build
 
 on:
   push:
@@ -286,12 +286,52 @@ jobs:
           ET.register_namespace("android",android)
           tree=ET.parse(manifest); root=tree.getroot()
           A="{"+android+"}"
+          # Independent install identity: original Java class namespace is retained.
+          root.set("package","com.yfast.nako")
+          root.set(A+"versionCode","1")
+          root.set(A+"versionName","1.0.0")
           present={x.get(A+"name") for x in root.findall("uses-permission")}
           for name in ["android.permission.CAMERA","android.permission.RECORD_AUDIO","android.permission.INTERNET","android.permission.ACCESS_NETWORK_STATE","android.permission.MODIFY_AUDIO_SETTINGS"]:
               if name not in present:
                   ET.SubElement(root,"uses-permission",{A+"name":name})
           app=root.find("application")
           if app is None: raise SystemExit("Original manifest has no application node")
+          app.set(A+"label","@string/app_name")
+          app.set(A+"icon","@drawable/nako_launcher")
+          app.set(A+"roundIcon","@drawable/nako_launcher")
+          # Isolate app-owned provider/permission/action identifiers from the original package.
+          for node in root.iter():
+              auth=node.get(A+"authorities")
+              if auth and "com.bofu.chat.layam" in auth:
+                  node.set(A+"authorities",auth.replace("com.bofu.chat.layam","com.yfast.nako"))
+              if node.tag in ("permission","uses-permission"):
+                  name=node.get(A+"name")
+                  if name and name.startswith("com.bofu.chat.layam."):
+                      node.set(A+"name",name.replace("com.bofu.chat.layam","com.yfast.nako",1))
+              if node.tag=="action":
+                  name=node.get(A+"name")
+                  if name and name.startswith("com.bofu.chat.layam."):
+                      node.set(A+"name",name.replace("com.bofu.chat.layam","com.yfast.nako",1))
+              if node.tag=="data" and node.get(A+"host")=="cct.com.bofu.chat.layam":
+                  node.set(A+"host","cct.com.yfast.nako")
+          # Rename app label in decoded resources.
+          res=Path("original-recovery/decoded/com.bofu.chat.layam/res")
+          found=False
+          for resource_file in res.glob("values*/strings.xml"):
+              try: rt=ET.parse(resource_file); rr=rt.getroot()
+              except ET.ParseError: continue
+              changed=False
+              for item in rr.findall("string"):
+                  if item.get("name")=="app_name":
+                      item.text="Nako Chat"; changed=True; found=True
+              if changed: rt.write(resource_file,encoding="utf-8",xml_declaration=True)
+          if not found:
+              values=res/"values"; values.mkdir(parents=True,exist_ok=True)
+              (values/"nako_brand.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\\n<resources><string name="app_name">Nako Chat</string></resources>\\n')
+          icon_src=Path("LaYam-Recovered/app/src/main/res/drawable/nako_launcher.xml")
+          icon_dst=res/"drawable"/"nako_launcher.xml"
+          icon_dst.parent.mkdir(parents=True,exist_ok=True)
+          icon_dst.write_text(icon_src.read_text())
           activity_name="com.bofu.chat.layam.page.activity.NakoRealtimeRoomActivity"
           if not any(x.get(A+"name")==activity_name for x in app.findall("activity")):
               activity=ET.SubElement(app,"activity",{A+"name":activity_name,A+"exported":"true",A+"screenOrientation":"portrait"})
@@ -300,10 +340,10 @@ jobs:
               ET.SubElement(intent,"category",{A+"name":"android.intent.category.DEFAULT"})
               ET.SubElement(intent,"category",{A+"name":"android.intent.category.BROWSABLE"})
               ET.SubElement(intent,"data",{A+"scheme":"nako",A+"host":"realtime"})
-          # Keep original LaYam launcher only; the Nako room is available through its nako://realtime deep link.\n          tree.write(manifest,encoding="utf-8",xml_declaration=True)
-          print("Patched only Nako room activity, launcher alias, and missing media/network permissions.")
+          tree.write(manifest,encoding="utf-8",xml_declaration=True)
+          print("Nako identity set to com.yfast.nako; custom launcher and app-specific authorities configured.")
           PY
-          java -jar /tmp/apktool.jar b --use-aapt2 "$DECODED" -o /tmp/layam-cloudflare-unsigned.apk
+          java -jar /tmp/apktool.jar b          java -jar /tmp/apktool.jar b --use-aapt2 "$DECODED" -o /tmp/layam-cloudflare-unsigned.apk
           test -s /tmp/layam-cloudflare-unsigned.apk
           unzip -tq /tmp/layam-cloudflare-unsigned.apk
           cp /tmp/layam-cloudflare-unsigned.apk /tmp/layam-cloudflare-with-overlay.apk
@@ -330,26 +370,26 @@ jobs:
                   print(f"Added {name} ({dex.stat().st_size} bytes)")
           PY
           unzip -tq /tmp/layam-cloudflare-with-overlay.apk
-          zipalign -f 4 /tmp/layam-cloudflare-with-overlay.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
+          zipalign -f 4 /tmp/layam-cloudflare-with-overlay.apk output/Nako-Chat-1.0.0-unsigned-aligned.apk
           aapt dump badging output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk | tee output/APK-BADGING.txt
-          grep -F "package: name='com.bofu.chat.layam' versionCode='119' versionName='1.7.6'" output/APK-BADGING.txt
+          grep -F "package: name='com.yfast.nako' versionCode='1' versionName='1.0.0'" output/APK-BADGING.txt
           unzip -l output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk | grep -E 'classes[0-9]*\.dex|lib/arm64-v8a/'
 
       - name: Sign test build with temporary CI debug key and validate
         run: |
           set -euo pipefail
-          keytool -genkeypair -v -keystore /tmp/layam-ci-debug.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=LaYam CI Test,O=Local Test,C=US"
-          apksigner sign --ks /tmp/layam-ci-debug.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
+          keytool -genkeypair -v -keystore /tmp/layam-ci-debug.jks -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Nako Chat CI Test,O=Local Test,C=US"
+          apksigner sign --ks /tmp/layam-ci-debug.jks --ks-pass pass:android --key-pass pass:android --ks-key-alias androiddebugkey --out output/Nako-Chat-1.0.0-debug-test.apk output/LaYam-1.7.6-Cloudflare-Realtime-unsigned-aligned.apk
           apksigner verify --verbose --print-certs output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/SIGNATURE-VERIFICATION.txt
           aapt dump badging output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/APK-BADGING-FINAL.txt
           unzip -t output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk > output/ZIP-INTEGRITY.txt
           sha256sum output/LaYam-1.7.6-Cloudflare-Realtime-debug-test.apk | tee output/APK-SHA256.txt
-          echo "CI debug signature only; not signed with the original developer key. Arm64-v8a native split was merged; physical-device installation and call testing remain required." > output/TEST-LIMITATIONS.txt
+          echo "Nako independent package and branding test build. CI debug signature only; original developer key unavailable. Backend/API isolation and physical-device installation, permission, call, and event tests remain unverified." > output/TEST-LIMITATIONS.txt
 
       - name: Upload DEX overlay test build and validation reports
         uses: actions/upload-artifact@v4
         with:
-          name: LaYam-1.7.6-Cloudflare-Realtime-Dex-Overlay-Test
+          name: Nako-Chat-1.0.0-Independent-App-Test
           path: output/
           if-no-files-found: error
           retention-days: 30
