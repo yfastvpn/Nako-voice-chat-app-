@@ -78,8 +78,8 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
 dependencies {
     implementation fileTree(dir: '../LaYam-Recovered/app/libs', include: ['*.jar', '*.aar'])
     implementation 'androidx.multidex:multidex:2.0.1'
-    // Exact Facebook SDK version recovered from APK bytecode/Maven metadata.
-    implementation 'com.facebook.android:facebook-android-sdk:17.0.2'
+    // Diagnostic compile-only pass: exact Facebook SDK 17.0.2 classes are available; original APK resources/manifest remain in the recovered app tree.
+    compileOnly 'com.facebook.android:facebook-android-sdk:17.0.2'
     // Native WebRTC endpoint for Cloudflare Realtime SFU; Agora remains untouched.
     implementation 'io.github.webrtc-sdk:android:150.7871.10'
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2'
