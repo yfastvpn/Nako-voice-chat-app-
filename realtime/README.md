@@ -62,6 +62,7 @@ Serialize all operations on each PeerConnection: do not start another track muta
 - [x] Replaced the LiveKit Android dependency with a native WebRTC Android dependency.
 - [x] Added a native Cloudflare SFU API client, WebRTC publisher/subscriber engine, signed-in token bridge, short-lived realtime token exchange, and standalone voice/video room Activity.
 - [x] Registered a `nako://realtime?room_id=...` deep link for joining rooms.
+- [x] Added a separate `Nako Voice Room` app-drawer launcher alias without replacing the original app launcher.
 - [x] Added invite-based voice/video calls; invited call participants receive speaker permission automatically.
 - [x] Provisioned a dedicated Cloudflare Realtime SFU app and stored its App Secret in the staging Worker.
 - [x] Created a Cloudflare TURN key, stored its ID/secret in the Worker, and return short-lived TURN ICE credentials with each SFU session.
