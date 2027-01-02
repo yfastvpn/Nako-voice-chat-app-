@@ -36,62 +36,17 @@ public abstract class m0 {
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    public static abstract class c implements com.google.common.base.f {
+    /** Reconstructed enum constants from original classes3 DEX Smali. */
+    public enum c implements com.google.common.base.f {
+        KEY {
+            @Override public Object apply(Object value) { return ((Map.Entry) value).getKey(); }
+        },
+        VALUE {
+            @Override public Object apply(Object value) { return ((Map.Entry) value).getValue(); }
+        };
 
-        /* JADX INFO: renamed from: a, reason: collision with root package name */
-        public static final c f19627a = new a("KEY", 0);
-
-        /* JADX INFO: renamed from: b, reason: collision with root package name */
-        public static final c f19628b = new b("VALUE", 1);
-
-        /* JADX INFO: renamed from: c, reason: collision with root package name */
-        public static final /* synthetic */ c[] f19629c = a();
-
-        public final enum a extends c {
-            public a(String str, int i10) {
-                super(str, i10, null);
-            }
-
-            @Override // com.google.common.base.f
-            /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-            public Object apply(Map.Entry entry) {
-                return entry.getKey();
-            }
-        }
-
-        public final enum b extends c {
-            public b(String str, int i10) {
-                super(str, i10, null);
-            }
-
-            @Override // com.google.common.base.f
-            /* JADX INFO: renamed from: b, reason: merged with bridge method [inline-methods] */
-            public Object apply(Map.Entry entry) {
-                return entry.getValue();
-            }
-        }
-
-        public c(String str, int i10) {
-            super(str, i10);
-        }
-
-        public static /* synthetic */ c[] a() {
-            return new c[]{f19627a, f19628b};
-        }
-
-        public static c valueOf(String str) {
-            return (c) Enum.valueOf(c.class, str);
-        }
-
-        public static c[] values() {
-            return (c[]) f19629c.clone();
-        }
-
-        public /* synthetic */ c(String str, int i10, a aVar) {
-            this(str, i10);
-        }
+        public static final c f19627a = KEY;
+        public static final c f19628b = VALUE;
     }
 
     public static abstract class d extends i1.d {
