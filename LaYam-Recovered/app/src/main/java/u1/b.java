@@ -8,143 +8,106 @@ import android.graphics.drawable.NinePatchDrawable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
 /* JADX INFO: loaded from: classes2.dex */
-public abstract class b {
-
-    /* JADX INFO: renamed from: a, reason: collision with root package name */
-    public static final b f31734a = new a("NinePatch", 0);
-
-    /* JADX INFO: renamed from: b, reason: collision with root package name */
-    public static final b f31735b = new C0284b("RawNinePatch", 1);
-
-    /* JADX INFO: renamed from: c, reason: collision with root package name */
-    public static final b f31736c = new c("PlainImage", 2);
-
-    /* JADX INFO: renamed from: d, reason: collision with root package name */
-    public static final b f31737d = new d("NULL", 3);
-
-    /* JADX INFO: renamed from: e, reason: collision with root package name */
-    public static final /* synthetic */ b[] f31738e = a();
-
-    public final enum a extends b {
-        @Override // u1.b
+public enum b {
+    NinePatch {
+        @Override
         public j b(Bitmap bitmap) {
             return j.o(bitmap.getNinePatchChunk());
         }
-
-        public a(String str, int i10) {
-            super(str, i10);
-        }
-    }
-
-    /* JADX INFO: renamed from: u1.b$b, reason: collision with other inner class name */
-    public final enum C0284b extends b {
-        @Override // u1.b
+    },
+    RawNinePatch {
+        @Override
         public j b(Bitmap bitmap) {
             try {
                 return j.c(bitmap, false);
-            } catch (i unused) {
+            } catch (i ignored) {
                 return j.d();
-            } catch (k unused2) {
+            } catch (k ignored) {
                 return j.d();
             }
         }
 
-        @Override // u1.b
-        public Bitmap f(Resources resources, Bitmap bitmap, j jVar) {
-            Bitmap bitmapCreateBitmap = Bitmap.createBitmap(bitmap, 1, 1, bitmap.getWidth() - 2, bitmap.getHeight() - 2);
-            int i10 = resources.getDisplayMetrics().densityDpi;
-            float density = i10 / bitmap.getDensity();
-            if (density == 1.0f) {
-                return bitmapCreateBitmap;
+        @Override
+        public Bitmap f(Resources resources, Bitmap bitmap, j metadata) {
+            Bitmap cropped = Bitmap.createBitmap(
+                    bitmap, 1, 1, bitmap.getWidth() - 2, bitmap.getHeight() - 2);
+            int densityDpi = resources.getDisplayMetrics().densityDpi;
+            float scale = densityDpi / (float) bitmap.getDensity();
+            if (scale == 1.0f) {
+                return cropped;
             }
-            Bitmap bitmapCreateScaledBitmap = Bitmap.createScaledBitmap(bitmapCreateBitmap, Math.round(bitmapCreateBitmap.getWidth() * density), Math.round(bitmapCreateBitmap.getHeight() * density), true);
-            bitmapCreateScaledBitmap.setDensity(i10);
-            jVar.padding = new Rect(Math.round(jVar.padding.left * density), Math.round(jVar.padding.top * density), Math.round(jVar.padding.right * density), Math.round(jVar.padding.bottom * density));
-            g(density, jVar.xDivs);
-            g(density, jVar.yDivs);
-            return bitmapCreateScaledBitmap;
+
+            Bitmap scaled = Bitmap.createScaledBitmap(
+                    cropped,
+                    Math.round(cropped.getWidth() * scale),
+                    Math.round(cropped.getHeight() * scale),
+                    true);
+            scaled.setDensity(densityDpi);
+            Rect padding = metadata.padding;
+            metadata.padding = new Rect(
+                    Math.round(padding.left * scale),
+                    Math.round(padding.top * scale),
+                    Math.round(padding.right * scale),
+                    Math.round(padding.bottom * scale));
+            scaleDivisions(scale, metadata.xDivs);
+            scaleDivisions(scale, metadata.yDivs);
+            return scaled;
         }
 
-        public final void g(float f10, ArrayList arrayList) {
-            Iterator it = arrayList.iterator();
-            while (it.hasNext()) {
-                h hVar = (h) it.next();
-                hVar.start = Math.round(hVar.start * f10);
-                hVar.stop = Math.round(hVar.stop * f10);
+        private void scaleDivisions(float scale, ArrayList divisions) {
+            Iterator iterator = divisions.iterator();
+            while (iterator.hasNext()) {
+                h division = (h) iterator.next();
+                division.start = Math.round(division.start * scale);
+                division.stop = Math.round(division.stop * scale);
             }
         }
-
-        public C0284b(String str, int i10) {
-            super(str, i10);
-        }
-    }
-
-    public final enum c extends b {
-        @Override // u1.b
+    },
+    PlainImage {
+        @Override
         public j b(Bitmap bitmap) {
             return j.d();
         }
-
-        public c(String str, int i10) {
-            super(str, i10);
-        }
-    }
-
-    public final enum d extends b {
-        @Override // u1.b
-        public NinePatchDrawable c(Resources resources, Bitmap bitmap, String str) {
+    },
+    NULL {
+        @Override
+        public NinePatchDrawable c(Resources resources, Bitmap bitmap, String srcName) {
             return null;
         }
-
-        public d(String str, int i10) {
-            super(str, i10);
-        }
-    }
-
-    public static /* synthetic */ b[] a() {
-        return new b[]{f31734a, f31735b, f31736c, f31737d};
-    }
+    };
 
     public static b d(Bitmap bitmap) {
         if (bitmap == null) {
-            return f31737d;
+            return NULL;
         }
-        byte[] ninePatchChunk = bitmap.getNinePatchChunk();
-        if (ninePatchChunk == null || !NinePatch.isNinePatchChunk(ninePatchChunk)) {
-            return j.m(bitmap) ? f31735b : f31736c;
+        byte[] chunk = bitmap.getNinePatchChunk();
+        if (chunk != null && NinePatch.isNinePatchChunk(chunk)) {
+            return NinePatch;
         }
-        return f31734a;
+        if (j.m(bitmap)) {
+            return RawNinePatch;
+        }
+        return PlainImage;
     }
 
-    public static NinePatchDrawable e(Resources resources, Bitmap bitmap, String str) {
-        return d(bitmap).c(resources, bitmap, str);
-    }
-
-    public static b valueOf(String str) {
-        return (b) Enum.valueOf(b.class, str);
-    }
-
-    public static b[] values() {
-        return (b[]) f31738e.clone();
+    public static NinePatchDrawable e(Resources resources, Bitmap bitmap, String srcName) {
+        b type = d(bitmap);
+        return type.c(resources, bitmap, srcName);
     }
 
     public j b(Bitmap bitmap) {
         return j.d();
     }
 
-    public NinePatchDrawable c(Resources resources, Bitmap bitmap, String str) {
-        j jVarB = b(bitmap);
-        return new NinePatchDrawable(resources, f(resources, bitmap, jVarB), jVarB.u(), jVarB.padding, str);
+    public NinePatchDrawable c(Resources resources, Bitmap bitmap, String srcName) {
+        j metadata = b(bitmap);
+        Bitmap drawableBitmap = f(resources, bitmap, metadata);
+        return new NinePatchDrawable(
+                resources, drawableBitmap, metadata.u(), metadata.padding, srcName);
     }
 
-    public b(String str, int i10) {
-        super(str, i10);
-    }
-
-    public Bitmap f(Resources resources, Bitmap bitmap, j jVar) {
+    public Bitmap f(Resources resources, Bitmap bitmap, j metadata) {
         return bitmap;
     }
 }
